@@ -51,6 +51,7 @@ import {
   ToggleGroupItem,
 } from "@/styles/base-nova/ui/toggle-group"
 import { usePresetCode } from "@/app/(app)/(create)/hooks/use-design-system"
+import { applyCustomPrimary } from "@/app/(app)/(create)/lib/custom-primary"
 import {
   useDesignSystemSearchParams,
   type DesignSystemSearchParams,
@@ -303,8 +304,8 @@ export function ProjectForm({
       return ""
     }
 
-    return formatThemeCss(theme.cssVars)
-  }, [themeConfig])
+    return formatThemeCss(applyCustomPrimary(theme.cssVars, params.primary))
+  }, [themeConfig, params.primary])
 
   React.useEffect(() => {
     if (copiedTarget) {
@@ -478,6 +479,12 @@ export function ProjectForm({
               </FieldGroup>
               <DialogFooter className="m-0 min-h-0 min-w-0 p-6">
                 <div className="flex min-h-0 w-full min-w-0 flex-col gap-3">
+                  {params.primary && (
+                    <p className="text-sm text-muted-foreground">
+                      The preset does not include your custom primary color yet.
+                      Copy it from the Theme tab.
+                    </p>
+                  )}
                   <Tabs
                     value={packageManager}
                     onValueChange={(value) => {
@@ -581,6 +588,12 @@ export function ProjectForm({
               </FieldGroup>
               <DialogFooter className="m-0 min-w-0 p-6">
                 <div className="flex w-full min-w-0 flex-col gap-3">
+                  {params.primary && (
+                    <p className="text-sm text-muted-foreground">
+                      The preset does not include your custom primary color yet.
+                      Copy it from the Theme tab.
+                    </p>
+                  )}
                   <Tabs
                     value={packageManager}
                     onValueChange={(value) => {
