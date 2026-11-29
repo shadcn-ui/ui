@@ -2955,6 +2955,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='var(--foreground)'><rect x='32' y='32' width='64' height='64'/><rect x='160' y='32' width='64' height='64'/><rect x='96' y='96' width='64' height='64'/><rect x='32' y='160' width='64' height='64'/><rect x='160' y='160' width='64' height='64'/></svg>"
   },
   {
+    "name": "@reacthive",
+    "homepage": "https://reacthive.dev/components",
+    "url": "https://reacthive.dev/r/{name}.json",
+    "description": "Interactions that make people stop scrolling. WebGL fabric, scroll galleries, sliders and cursor effects for Next.js and Tailwind CSS v4. Free, MIT.",
+    "author": "ReactHive",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100' fill='var(--foreground)'><mask id='reacthive-cut'><rect x='-50' y='-50' width='100' height='100' fill='#fff'/><path d='M-1.3 -45.5H9.4V-17.2A8.5 8.5 0 0 0 17.9 -8.7H46V2H11.7A13 13 0 0 1 -1.3 -11ZM1.3 45.5H-9.4V17.2A8.5 8.5 0 0 0 -17.9 8.7H-46V-2H-11.7A13 13 0 0 1 1.3 11Z' stroke='#000' stroke-width='2.6'/></mask><path d='M-34.96 -42.04L42.04 34.96L34.96 42.04L-42.04 -34.96Z' mask='url(#reacthive-cut)'/><path d='M-1.3 -45.5H9.4V-17.2A8.5 8.5 0 0 0 17.9 -8.7H46V2H11.7A13 13 0 0 1 -1.3 -11ZM1.3 45.5H-9.4V17.2A8.5 8.5 0 0 0 -17.9 8.7H-46V-2H-11.7A13 13 0 0 1 1.3 11Z'/></svg>"
+  },
+  {
     "name": "@registrydirectory",
     "homepage": "https://registry.directory",
     "url": "https://registry.directory/r/{name}.json",
