@@ -251,6 +251,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' fill='none' stroke='var(--foreground)' stroke-linecap='round'><path d='M38.4 102.9a43.5 43.5 0 1 1 51.2 0' stroke-width='8.6'/><path d='m63.3 70 20.5-23.8' stroke-width='8'/></svg>"
   },
   {
+    "name": "@authui",
+    "homepage": "https://authui.pro",
+    "url": "https://registry.authui.pro/r/{name}.json",
+    "description": "Auth, account and billing blocks for shadcn: sign-in and sign-up, two-factor, account settings, plans and checkout, API keys and webhooks, AI chat, plus themes. Works with Radix and Base UI.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='var(--foreground)' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='26' height='26' rx='7.5' stroke-width='2.4'/><path d='M11 21 L16 10.5 L21 21' stroke-width='2.6'/></svg>"
+  },
+  {
     "name": "@avara-ui",
     "homepage": "https://avaraui.com",
     "url": "https://avaraui.com/r/{name}.json",
