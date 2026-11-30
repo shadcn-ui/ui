@@ -65,17 +65,11 @@ export function formatDryRunResult(
 ) {
   // --diff and --view get a focused output with just the file.
   if (options.diff) {
-    if (typeof options.diff === "string") {
-      return formatDiffOutput(result, componentNames, options.diff)
-    }
-    return formatDiffOverview(result, componentNames)
+    return formatDiffOutput(result, componentNames, options.diff)
   }
 
   if (options.view) {
-    if (typeof options.view === "string") {
-      return formatViewOutput(result, componentNames, options.view)
-    }
-    return formatViewOverview(result, componentNames)
+    return formatViewOutput(result, componentNames, options.view)
   }
 
   return formatSummaryOutput(result, componentNames)
@@ -144,19 +138,30 @@ function formatSummaryOutput(result: DryRunResult, componentNames: string[]) {
 function formatDiffOutput(
   result: DryRunResult,
   componentNames: string[],
-  filterPath: string
+  filterPath: string | true
 ) {
   const lines: string[] = []
 
   lines.push(formatHeader(componentNames))
   lines.push(dim("│"))
 
-  const filesToDiff = resolveFilterPath(result.files, filterPath)
-  const cssMatch = result.css && matchesCssPath(result.css.path, filterPath)
+  const filesToDiff =
+    typeof filterPath === "string"
+      ? resolveFilterPath(result.files, filterPath)
+      : result.files.slice(0, MAX_OVERVIEW_FILES)
+  const cssMatch =
+    result.css &&
+    (typeof filterPath === "string"
+      ? matchesCssPath(result.css.path, filterPath)
+      : filesToDiff.length < MAX_OVERVIEW_FILES)
 
   if (filesToDiff.length === 0 && !cssMatch) {
     lines.push(
-      `${dim("│")} ${yellow(`No file matching "${filterPath}" found.`)}`
+      `${dim("│")} ${
+        filterPath === true
+          ? dim("No changes.")
+          : yellow(`No file matching "${filterPath}" found.`)
+      }`
     )
     lines.push(dim("│"))
   } else {
@@ -189,84 +194,12 @@ function formatDiffOutput(
     }
   }
 
-  lines.push(`${dim("└")} ${dim("Run without --dry-run to apply.")}`)
-
-  return lines.join("\n")
-}
-
-// Overview output for --diff (no path).
-function formatDiffOverview(result: DryRunResult, componentNames: string[]) {
-  const lines: string[] = []
-
-  lines.push(formatHeader(componentNames))
-  lines.push(dim("│"))
-
-  const filesToDiff = result.files.slice(0, MAX_OVERVIEW_FILES)
-
-  if (filesToDiff.length === 0 && !result.css) {
-    lines.push(`${dim("│")} ${dim("No changes.")}`)
-    lines.push(dim("│"))
-  } else {
-    for (const file of filesToDiff) {
-      formatFileDiff(file, lines)
-    }
-
-    const total = result.files.length
-    if (total > MAX_OVERVIEW_FILES) {
-      lines.push(dim("│"))
-    }
-  }
-
-  const total = result.files.length
-  if (total > MAX_OVERVIEW_FILES) {
+  const total = result.files.length + (result.css ? 1 : 0)
+  if (filterPath === true && total > MAX_OVERVIEW_FILES) {
     lines.push(
-      `  ${dim(
-        `Showing ${MAX_OVERVIEW_FILES} of ${total} files. Use --diff <path> to view a specific file.`
-      )}`
-    )
-  }
-
-  lines.push(`${dim("└")} ${dim("Run without --dry-run to apply.")}`)
-
-  return lines.join("\n")
-}
-
-// Overview output for --view (no path).
-function formatViewOverview(result: DryRunResult, componentNames: string[]) {
-  const lines: string[] = []
-
-  lines.push(formatHeader(componentNames))
-  lines.push(dim("│"))
-
-  const filesToView = result.files.slice(0, MAX_OVERVIEW_FILES)
-
-  if (filesToView.length === 0 && !result.css) {
-    lines.push(`${dim("│")} ${dim("No files.")}`)
-    lines.push(dim("│"))
-  } else {
-    for (const file of filesToView) {
-      const contentLines = file.content.split("\n")
-      lines.push(
-        `${dim("├")} ${bold(file.path)} ${dim("(")}${colorAction(
-          file.action
-        )}${dim(")")} ${dim(`${contentLines.length} lines`)}`
+      dim(
+        `  Showing ${MAX_OVERVIEW_FILES} of ${total} files. Use --diff <path> to view a specific file.`
       )
-      pushContentBox(lines, contentLines)
-      lines.push(dim("│"))
-    }
-
-    const total = result.files.length
-    if (total > MAX_OVERVIEW_FILES) {
-      lines.push(dim("│"))
-    }
-  }
-
-  const total = result.files.length
-  if (total > MAX_OVERVIEW_FILES) {
-    lines.push(
-      `  ${dim(
-        `Showing ${MAX_OVERVIEW_FILES} of ${total} files. Use --view <path> to view a specific file.`
-      )}`
     )
   }
 
@@ -303,19 +236,30 @@ function formatFileDiff(file: DryRunFile, lines: string[]) {
 function formatViewOutput(
   result: DryRunResult,
   componentNames: string[],
-  filterPath: string
+  filterPath: string | true
 ) {
   const lines: string[] = []
 
   lines.push(formatHeader(componentNames))
   lines.push(dim("│"))
 
-  const filesToView = resolveFilterPath(result.files, filterPath)
-  const cssMatch = result.css && matchesCssPath(result.css.path, filterPath)
+  const filesToView =
+    typeof filterPath === "string"
+      ? resolveFilterPath(result.files, filterPath)
+      : result.files.slice(0, MAX_OVERVIEW_FILES)
+  const cssMatch =
+    result.css &&
+    (typeof filterPath === "string"
+      ? matchesCssPath(result.css.path, filterPath)
+      : filesToView.length < MAX_OVERVIEW_FILES)
 
   if (filesToView.length === 0 && !cssMatch) {
     lines.push(
-      `${dim("│")} ${yellow(`No file matching "${filterPath}" found.`)}`
+      `${dim("│")} ${
+        filterPath === true
+          ? dim("No files.")
+          : yellow(`No file matching "${filterPath}" found.`)
+      }`
     )
     lines.push(dim("│"))
   } else {
@@ -340,6 +284,15 @@ function formatViewOutput(
       pushContentBox(lines, contentLines)
       lines.push(dim("│"))
     }
+  }
+
+  const total = result.files.length + (result.css ? 1 : 0)
+  if (filterPath === true && total > MAX_OVERVIEW_FILES) {
+    lines.push(
+      dim(
+        `  Showing ${MAX_OVERVIEW_FILES} of ${total} files. Use --view <path> to view a specific file.`
+      )
+    )
   }
 
   lines.push(`${dim("└")} ${dim("Run without --dry-run to apply.")}`)
@@ -386,8 +339,8 @@ function formatFilesSection(result: DryRunResult, lines: string[]) {
       file.action === "create"
         ? green
         : file.action === "overwrite"
-          ? yellow
-          : dim
+        ? yellow
+        : dim
 
     const pathStr = file.action === "skip" ? dim(file.path) : file.path
 
