@@ -115,11 +115,33 @@ function getMessageScrollerItems(
   )
 }
 
-function getNewScrollAnchor(items: HTMLElement[], previousItemCount: number) {
-  for (let index = previousItemCount; index < items.length; index++) {
-    const item = items[index]
+// An item keeps its key across renders: its message id, or the element itself
+// when it has none. A remounted row with the same message id is not new.
+type MessageScrollerItemKey = string | HTMLElement
 
-    if (item?.dataset.scrollAnchor === "true") {
+function getItemKey(item: HTMLElement): MessageScrollerItemKey {
+  return item.dataset.messageId ?? item
+}
+
+// New items are the ones whose key the content did not have before, wherever
+// they were inserted: a transcript may keep rows after its messages (a
+// composer, actions), so a new turn is not always past the previous count.
+function isNewItem(
+  item: HTMLElement,
+  previousItemKeys: { has(key: MessageScrollerItemKey): boolean }
+) {
+  return !previousItemKeys.has(getItemKey(item))
+}
+
+function getNewScrollAnchor(
+  items: HTMLElement[],
+  previousItemKeys: { has(key: MessageScrollerItemKey): boolean }
+) {
+  for (const item of items) {
+    if (
+      item.dataset.scrollAnchor === "true" &&
+      isNewItem(item, previousItemKeys)
+    ) {
       return item
     }
   }
@@ -142,14 +164,15 @@ function getUnanchoredScrollAnchor(
 
 function hasMultipleNewScrollAnchors(
   items: HTMLElement[],
-  previousItemCount: number
+  previousItemKeys: { has(key: MessageScrollerItemKey): boolean }
 ) {
   let count = 0
 
-  for (let index = previousItemCount; index < items.length; index++) {
-    const item = items[index]
-
-    if (item?.dataset.scrollAnchor !== "true") {
+  for (const item of items) {
+    if (
+      item.dataset.scrollAnchor !== "true" ||
+      !isNewItem(item, previousItemKeys)
+    ) {
       continue
     }
 
@@ -375,6 +398,7 @@ export {
   getElementViewportTop,
   getFirstVisibleMessageItem,
   getFlexGap,
+  getItemKey,
   getLastScrollAnchor,
   getMaxScrollTop,
   getMessageScrollerItems,
@@ -385,3 +409,4 @@ export {
   getUnanchoredScrollAnchor,
   hasMultipleNewScrollAnchors,
 }
+export type { MessageScrollerItemKey }
