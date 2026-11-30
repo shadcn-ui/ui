@@ -3012,6 +3012,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='101' height='100' fill='none' viewBox='0 0 101 100'><g fill='var(--foreground)' clip-path='url(#a)'><path fill-rule='evenodd' d='M67.167 3.846H33.833c-16.285 0-29.487 13.202-29.487 29.487v33.334c0 16.285 13.202 29.487 29.487 29.487h33.334c16.285 0 29.487-13.202 29.487-29.487V33.333c0-16.285-13.202-29.487-29.487-29.487M33.833 0C15.423 0 .5 14.924.5 33.333v33.334C.5 85.077 15.424 100 33.833 100h33.334c18.41 0 33.333-14.924 33.333-33.333V33.333C100.5 14.923 85.576 0 67.167 0z' clip-rule='evenodd' opacity='.2'/><path d='M70.636 34.396a4.698 4.698 0 1 0 0-9.396 4.698 4.698 0 0 0 0 9.396'/><path fill-rule='evenodd' d='M25.672 56.879V29.698a4.698 4.698 0 1 1 9.396 0v27.181a8.725 8.725 0 0 0 8.725 8.725h13.423a8.725 8.725 0 0 0 8.724-8.725V43.59a4.698 4.698 0 1 1 9.396 0v13.29c0 10.008-8.113 18.12-18.12 18.12H43.793c-10.008 0-18.121-8.113-18.121-18.121' clip-rule='evenodd'/></g><defs><clipPath id='a'><path fill='var(--background)' d='M0 0h101v100H0z'/></clipPath></defs></svg>"
   },
   {
+    "name": "@riff",
+    "homepage": "https://sarthakmishra.com/riff-ui",
+    "url": "https://sarthakmishra.com/riff-ui/r/{name}.json",
+    "description": "Standalone React 19 components with native CSS and microinteractions: a dock, video player, file tree, diagrams and more. Copy the source into your project and own it. MIT.",
+    "author": "Sarthak Mishra",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 911 911'><rect width='911' height='911' rx='210' fill='#ff4e00'/><path fill='#fff' d='M302.53 525.27H198.42l-39.07 199.51h212.88l18.6-94.95c10.33-52.76-20.5-106.33-88.29-104.55ZM708.01 432.35c40.46-123.97-49.06-246.14-171.19-246.14H264.83l-36.43 186h305.43c53.93 0 112.65 1.11 174.18 60.14ZM671.26 525.23c-28.61-70.2-109.32-121.19-212.13-121.41H222.22l-17.64 90.12h120.83c107.49.36 153.77 40.87 173.51 118.58l27.45 112.02 225.3.11-80.39-199.41Z'/></svg>"
+  },
+  {
     "name": "@roiui",
     "homepage": "https://roiui.com",
     "url": "https://roiui.com/r/{name}.json",
