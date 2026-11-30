@@ -423,6 +423,24 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
   },
   {
+    name: "hover-card",
+    type: "registry:ui",
+    files: [
+      {
+        path: "ui/hover-card.tsx",
+        type: "registry:ui",
+      },
+    ],
+    meta: {
+      links: {
+        docs: "https://ui.shadcn.com/docs/components/aria/hover-card",
+        examples:
+          "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/hover-card-example.tsx",
+        api: "https://react-aria.adobe.com/PreviewTrigger#api",
+      },
+    },
+  },
+  {
     name: "input",
     type: "registry:ui",
     files: [
@@ -1008,6 +1026,25 @@ export const ui: Registry["items"] = [
     },
   },
   {
+    name: "questionnaire",
+    type: "registry:ui",
+    dependencies: ["@shadcn/react"],
+    registryDependencies: ["button"],
+    files: [
+      {
+        path: "ui/questionnaire.tsx",
+        type: "registry:ui",
+      },
+    ],
+    meta: {
+      links: {
+        docs: "https://ui.shadcn.com/docs/components/aria/questionnaire",
+        examples:
+          "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/questionnaire-example.tsx",
+      },
+    },
+  },
+  {
     name: "marker",
     type: "registry:ui",
     files: [
@@ -1021,6 +1058,42 @@ export const ui: Registry["items"] = [
         docs: "https://ui.shadcn.com/docs/components/aria/marker",
         examples:
           "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/marker-example.tsx",
+      },
+    },
+  },
+  {
+    name: "trace",
+    type: "registry:ui",
+    registryDependencies: ["collapsible"],
+    files: [
+      {
+        path: "ui/trace.tsx",
+        type: "registry:ui",
+      },
+    ],
+    meta: {
+      links: {
+        docs: "https://ui.shadcn.com/docs/components/aria/trace",
+        examples:
+          "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/trace-example.tsx",
+      },
+    },
+  },
+  {
+    name: "code-block",
+    type: "registry:ui",
+    registryDependencies: ["button", "use-highlighted-code"],
+    files: [
+      {
+        path: "ui/code-block.tsx",
+        type: "registry:ui",
+      },
+    ],
+    meta: {
+      links: {
+        docs: "https://ui.shadcn.com/docs/components/aria/code-block",
+        examples:
+          "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/code-block-example.tsx",
       },
     },
   },
