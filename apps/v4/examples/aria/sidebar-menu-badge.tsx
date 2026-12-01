@@ -67,7 +67,7 @@ export default function AppSidebar() {
                   <SidebarMenuItem key={project.name}>
                     <SidebarMenuButton
                       href={project.url}
-                      className="group-has-[[data-state=open]]/menu-item:bg-sidebar-accent"
+                      className="group-has-data-[state=open]/menu-item:bg-sidebar-accent"
                     >
                       <project.icon />
                       <span>{project.name}</span>

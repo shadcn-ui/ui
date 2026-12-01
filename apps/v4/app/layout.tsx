@@ -79,7 +79,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         fontVariables,
-        "[--header-height:calc(var(--spacing)*14)] lg:[--header-height:calc(var(--spacing)*16)]"
+        "[--header-height:--spacing(14)] lg:[--header-height:--spacing(16)]"
       )}
     >
       <head>
@@ -103,7 +103,7 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          "group/body overscroll-none antialiased [--footer-height:calc(var(--spacing)*14)] xl:[--footer-height:calc(var(--spacing)*24)]"
+          "group/body overscroll-none antialiased [--footer-height:--spacing(14)] xl:[--footer-height:--spacing(24)]"
         )}
       >
         <ThemeProvider>

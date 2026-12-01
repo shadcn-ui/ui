@@ -60,7 +60,7 @@ export function CardsPaymentMethod() {
           <RadioGroup defaultValue="starter" className="grid gap-3">
             {plans.map((plan) => (
               <Label
-                className="flex items-start gap-3 rounded-lg border p-3 has-[[data-state=checked]]:border-ring has-[[data-state=checked]]:bg-primary/5"
+                className="flex items-start gap-3 rounded-lg border p-3 has-data-[state=checked]:border-ring has-data-[state=checked]:bg-primary/5"
                 key={plan.id}
               >
                 <RadioGroupItem

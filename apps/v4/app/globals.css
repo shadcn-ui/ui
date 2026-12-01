@@ -290,19 +290,19 @@
 
   .steps {
     &:first-child {
-      @apply !mt-0;
+      @apply mt-0!;
     }
 
     &:first-child > h3:first-child {
-      @apply !mt-0;
+      @apply mt-0!;
     }
 
     > h3 {
-      @apply !mt-8;
+      @apply mt-8!;
     }
 
     > h3 + p {
-      @apply !mt-2;
+      @apply mt-2!;
     }
   }
 

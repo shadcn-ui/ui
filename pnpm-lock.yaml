@@ -102,6 +102,9 @@ importers:
         specifier: ^3.2.7
         version: 3.2.7(@types/debug@4.1.12)(@types/node@20.19.10)(@vitest/browser@3.2.7)(jiti@1.21.7)(jsdom@28.1.0(@noble/hashes@1.8.0))(lightningcss@1.32.0)(msw@2.10.4(@types/node@20.19.10)(typescript@5.9.2))(tsx@4.20.3)
     devDependencies:
+      '@tailwindcss/language-server':
+        specifier: ^0.16.0
+        version: 0.16.0
       '@types/hast':
         specifier: ^3.0.4
         version: 3.0.4
@@ -120,6 +123,9 @@ importers:
       start-server-and-test:
         specifier: ^2.0.12
         version: 2.0.13
+      tailwint:
+        specifier: ^1.1.16
+        version: 1.1.16(@tailwindcss/language-server@0.16.0)
       typescript:
         specifier: ^5.5.3
         version: 5.9.2
@@ -3770,6 +3776,11 @@ packages:
   '@tabler/icons@3.34.1':
     resolution: {integrity: sha512-9gTnUvd7Fd/DmQgr3MKY+oJLa1RfNsQo8c/ir3TJAWghOuZXodbtbVp0QBY2DxWuuvrSZFys0HEbv1CoiI5y6A==}
 
+  '@tailwindcss/language-server@0.16.0':
+    resolution: {integrity: sha512-ko2xr4nlFIkqwJFnnw7hfdpjbsnK0DOk+QEEI51tvKOCF97OG0RU59iGfadoaOoY6I9xkSMbTW+AAwgnGnLH3w==}
+    engines: {node: '>=18.0.0'}
+    hasBin: true
+
   '@tailwindcss/node@4.3.0':
     resolution: {integrity: sha512-aFb4gUhFOgdh9AXo4IzBEOzBkkAxm9VigwDJnMIYv3lcfXCJVesNfbEaBl4BNgVRyid92AmdviqwBUBRKSeY3g==}
 
@@ -6914,6 +6925,9 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
+  jsonc-parser@3.3.1:
+    resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
+
   jsonfile@4.0.0:
     resolution: {integrity: sha512-m6F1R3z8jjlf2imQHS2Qez5sjKWQzbuuhuJ/FKYFRZvPE3PuHcSMVZzfsLhGVOkfd20obL5SWEBew5ShlquNxg==}
 
@@ -8807,6 +8821,13 @@ packages:
 
   tailwindcss@4.3.0:
     resolution: {integrity: sha512-y6nxMGB1nMW9R6k96e5gdIFzcfL/gTJRNaqGes1YvkLnPVXzWgbqFF2yLC0T8G774n24cx3Pe8XrKoniCOAH+Q==}
+
+  tailwint@1.1.16:
+    resolution: {integrity: sha512-QetaPGhuTSM2wAQCFzegfwSJ18kYiUykF74E5CW5MgaStF9stxBqm8e20OxFfrOUr75V1nFDkiSJg9ha5dWORA==}
+    engines: {node: '>=18'}
+    hasBin: true
+    peerDependencies:
+      '@tailwindcss/language-server': '>=0.14.0'
 
   tapable@2.3.3:
     resolution: {integrity: sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==}
@@ -12383,6 +12404,8 @@ snapshots:
       react: 19.2.3
 
   '@tabler/icons@3.34.1': {}
+
+  '@tailwindcss/language-server@0.16.0': {}
 
   '@tailwindcss/node@4.3.0':
     dependencies:
@@ -16086,6 +16109,8 @@ snapshots:
 
   json5@2.2.3: {}
 
+  jsonc-parser@3.3.1: {}
+
   jsonfile@4.0.0:
     optionalDependencies:
       graceful-fs: 4.2.11
@@ -18480,6 +18505,12 @@ snapshots:
       - yaml
 
   tailwindcss@4.3.0: {}
+
+  tailwint@1.1.16(@tailwindcss/language-server@0.16.0):
+    dependencies:
+      '@tailwindcss/language-server': 0.16.0
+      glob: 10.5.0
+      jsonc-parser: 3.3.1
 
   tapable@2.3.3: {}
 
