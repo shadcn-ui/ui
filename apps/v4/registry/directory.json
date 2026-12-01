@@ -365,7 +365,7 @@
     "name": "@chartslibraryui",
     "homepage": "https://chartslibraryui.com",
     "url": "https://chartslibraryui.com/r/{name}.json",
-    "description": "React chart components for finance, SaaS and analytics dashboards. One dependency-free file each on a small shared core; 26 free under MIT.",
+    "description": "React chart components for finance, SaaS and analytics dashboards. 71 charts, one dependency-free file each on a small shared core; 39 free under MIT.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='var(--foreground)'><rect x='6' y='17' width='5' height='9' rx='1.3' opacity='.4'/><rect x='13.5' y='12' width='5' height='14' rx='1.3' opacity='.7'/><rect x='21' y='6' width='5' height='20' rx='1.3'/></svg>"
   },
   {
