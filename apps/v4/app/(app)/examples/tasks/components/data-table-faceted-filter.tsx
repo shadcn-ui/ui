@@ -107,7 +107,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
                   >
                     <div
                       className={cn(
-                        "flex size-4 items-center justify-center rounded-lg border",
+                        "flex size-4 items-center justify-center rounded-[4px] border",
                         isSelected
                           ? "border-primary bg-primary text-primary-foreground"
                           : "border-input [&_svg]:invisible"
