@@ -3116,6 +3116,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'><rect width='24' height='24' rx='6' fill='#1f5b40'/><g transform='translate(3 3) scale(.75)'><path fill='#fff' d='M12 2 6.5 9h3L5 15h4.5L4 21h7v1h2v-1h7l-5.5-6H19l-4.5-6h3z'/></g></svg>"
   },
   {
+    "name": "@s7ui",
+    "homepage": "https://s7ui.nijland.cc",
+    "url": "https://s7ui.nijland.cc/r/{name}.json",
+    "description": "Apple System 7-style components for shadcn/ui: windows, menus, file browser views, desk accessories and control panels in 1-bit, with original pixel art and bitmap fonts.",
+    "author": "Niek Nijland",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' width='256' height='256' shape-rendering='crispEdges'><rect width='16' height='16' fill='#fff'/><g fill='#000'><rect x='1' y='2' width='13' height='1'/><rect x='1' y='3' width='1' height='1'/><rect x='13' y='3' width='1' height='1'/><rect x='1' y='4' width='1' height='1'/><rect x='3' y='4' width='9' height='1'/><rect x='13' y='4' width='1' height='1'/><rect x='1' y='5' width='1' height='1'/><rect x='3' y='5' width='9' height='1'/><rect x='13' y='5' width='1' height='1'/><rect x='1' y='6' width='1' height='1'/><rect x='9' y='6' width='2' height='1'/><rect x='13' y='6' width='1' height='1'/><rect x='1' y='7' width='1' height='1'/><rect x='8' y='7' width='2' height='1'/><rect x='13' y='7' width='1' height='1'/><rect x='1' y='8' width='1' height='1'/><rect x='7' y='8' width='2' height='1'/><rect x='13' y='8' width='1' height='1'/><rect x='1' y='9' width='1' height='1'/><rect x='6' y='9' width='2' height='1'/><rect x='13' y='9' width='1' height='1'/><rect x='1' y='10' width='1' height='1'/><rect x='6' y='10' width='2' height='1'/><rect x='13' y='10' width='1' height='1'/><rect x='1' y='11' width='1' height='1'/><rect x='6' y='11' width='2' height='1'/><rect x='13' y='11' width='1' height='1'/><rect x='1' y='12' width='1' height='1'/><rect x='13' y='12' width='1' height='1'/><rect x='1' y='13' width='13' height='1'/></g></svg>"
+  },
+  {
     "name": "@sabraman",
     "homepage": "https://sabraman.ru/components",
     "url": "https://sabraman.ru/r/{name}.json",
