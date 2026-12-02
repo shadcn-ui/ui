@@ -1536,6 +1536,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='#c8f031'/><path d='M9.5 11l5.5 5-5.5 5' fill='none' stroke='#0e0e0f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M17.5 21.5h6' fill='none' stroke='#0e0e0f' stroke-width='3' stroke-linecap='round'/></svg>"
   },
   {
+    "name": "@ghost-ui",
+    "homepage": "https://ghost-ui.com",
+    "url": "https://ghost-ui.com/r/{name}.json",
+    "description": "React components for chat, agent interactions, and product UI, built on Base UI.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><path d='M25 100V50a35 35 0 0 1 70 0v50L80 90 60 100 40 90 25 100Z' fill='none' stroke='var(--foreground)' stroke-width='6' stroke-linejoin='round'/><path d='M45 50v10 M75 50v10' fill='none' stroke='var(--foreground)' stroke-width='5' stroke-linecap='round'/></svg>"
+  },
+  {
     "name": "@glass-ui",
     "homepage": "https://glass-ui.crenspire.com",
     "url": "https://glass-ui.crenspire.com/r/{name}.json",
