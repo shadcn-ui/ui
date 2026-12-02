@@ -1539,7 +1539,7 @@
     "name": "@ghost-ui",
     "homepage": "https://ghost-ui.com",
     "url": "https://ghost-ui.com/r/{name}.json",
-    "description": "React components for chat, agent interactions, and product UI, built on Base UI.",
+    "description": "Build agent workspaces with streaming chat, tool approvals, editable data grids, and diagrams that share one theme. Use your existing backend with optional runtime adapters.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><path d='M25 100V50a35 35 0 0 1 70 0v50L80 90 60 100 40 90 25 100Z' fill='none' stroke='var(--foreground)' stroke-width='6' stroke-linejoin='round'/><path d='M45 50v10 M75 50v10' fill='none' stroke='var(--foreground)' stroke-width='5' stroke-linecap='round'/></svg>"
   },
   {
