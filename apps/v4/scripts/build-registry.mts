@@ -375,7 +375,8 @@ function shouldGenerateRtlStyles(styleName: string) {
   return (
     styleName === "base-nova" ||
     styleName === "radix-nova" ||
-    styleName === "aria-nova"
+    styleName === "aria-nova" ||
+    styleName === "ui-sdk-nova"
   )
 }
 

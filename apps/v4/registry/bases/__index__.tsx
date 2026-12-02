@@ -7650,6 +7650,341 @@ export const Index: Record<string, Record<string, any>> = {
       meta: undefined,
     },
   },
+  "ui-sdk": {
+    button: {
+      name: "button",
+      title: "undefined",
+      description: "",
+      type: "registry:ui",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/ui-sdk/ui/button.tsx",
+          type: "registry:ui",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: {
+        links: {
+          docs: "https://ui.shadcn.com/docs/components/ui-sdk/button",
+          examples:
+            "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/button-example.tsx",
+          api: "https://ui-sdk.dev/docs/react/components/button",
+        },
+      },
+    },
+    dialog: {
+      name: "dialog",
+      title: "undefined",
+      description: "",
+      type: "registry:ui",
+      registryDependencies: ["button"],
+      files: [
+        {
+          path: "registry/bases/ui-sdk/ui/dialog.tsx",
+          type: "registry:ui",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: {
+        links: {
+          docs: "https://ui.shadcn.com/docs/components/ui-sdk/dialog",
+          examples:
+            "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dialog-example.tsx",
+          api: "https://ui-sdk.dev/docs/react/components/dialog",
+        },
+      },
+    },
+    "dropdown-menu": {
+      name: "dropdown-menu",
+      title: "undefined",
+      description: "",
+      type: "registry:ui",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/ui-sdk/ui/dropdown-menu.tsx",
+          type: "registry:ui",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: {
+        links: {
+          docs: "https://ui.shadcn.com/docs/components/ui-sdk/dropdown-menu",
+          examples:
+            "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dropdown-menu-example.tsx",
+          api: "https://ui-sdk.dev/docs/react/components/menu",
+        },
+      },
+    },
+    select: {
+      name: "select",
+      title: "undefined",
+      description: "",
+      type: "registry:ui",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/ui-sdk/ui/select.tsx",
+          type: "registry:ui",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: {
+        links: {
+          docs: "https://ui.shadcn.com/docs/components/ui-sdk/select",
+          examples:
+            "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/select-example.tsx",
+          api: "https://ui-sdk.dev/docs/react/components/select",
+        },
+      },
+    },
+    tabs: {
+      name: "tabs",
+      title: "undefined",
+      description: "",
+      type: "registry:ui",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/ui-sdk/ui/tabs.tsx",
+          type: "registry:ui",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: {
+        links: {
+          docs: "https://ui.shadcn.com/docs/components/ui-sdk/tabs",
+          examples:
+            "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tabs-example.tsx",
+          api: "https://ui-sdk.dev/docs/react/components/tabs",
+        },
+      },
+    },
+    tooltip: {
+      name: "tooltip",
+      title: "undefined",
+      description: "",
+      type: "registry:ui",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/ui-sdk/ui/tooltip.tsx",
+          type: "registry:ui",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: {
+        links: {
+          docs: "https://ui.shadcn.com/docs/components/ui-sdk/tooltip",
+          examples:
+            "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tooltip-example.tsx",
+          api: "https://ui-sdk.dev/docs/react/components/tooltip",
+        },
+      },
+    },
+    "button-example": {
+      name: "button-example",
+      title: "Button",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["button", "example"],
+      files: [
+        {
+          path: "registry/bases/ui-sdk/examples/button-example.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "dialog-example": {
+      name: "dialog-example",
+      title: "Dialog",
+      description: "",
+      type: "registry:example",
+      registryDependencies: [
+        "button",
+        "dialog",
+        "select",
+        "tabs",
+        "tooltip",
+        "example",
+      ],
+      files: [
+        {
+          path: "registry/bases/ui-sdk/examples/dialog-example.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "dropdown-menu-example": {
+      name: "dropdown-menu-example",
+      title: "Dropdown Menu",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["button", "dialog", "dropdown-menu", "example"],
+      files: [
+        {
+          path: "registry/bases/ui-sdk/examples/dropdown-menu-example.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "select-example": {
+      name: "select-example",
+      title: "Select",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["button", "dialog", "select", "example"],
+      files: [
+        {
+          path: "registry/bases/ui-sdk/examples/select-example.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "tabs-example": {
+      name: "tabs-example",
+      title: "Tabs",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["button", "dropdown-menu", "tabs", "example"],
+      files: [
+        {
+          path: "registry/bases/ui-sdk/examples/tabs-example.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "tooltip-example": {
+      name: "tooltip-example",
+      title: "Tooltip",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["button", "tooltip", "example"],
+      files: [
+        {
+          path: "registry/bases/ui-sdk/examples/tooltip-example.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    utils: {
+      name: "utils",
+      title: "undefined",
+      description: "",
+      type: "registry:lib",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/ui-sdk/lib/utils.ts",
+          type: "registry:lib",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    example: {
+      name: "example",
+      title: "Example",
+      description: "",
+      type: "registry:component",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/ui-sdk/components/example.tsx",
+          type: "registry:component",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "preview-02": {
+      name: "preview-02",
+      title: "Preview 02",
+      description: "",
+      type: "registry:block",
+      registryDependencies: [
+        "button",
+        "dialog",
+        "dropdown-menu",
+        "select",
+        "tabs",
+        "tooltip",
+      ],
+      files: [
+        {
+          path: "registry/bases/ui-sdk/blocks/preview-02/index.tsx",
+          type: "registry:block",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "use-mobile": {
+      name: "use-mobile",
+      title: "undefined",
+      description: "",
+      type: "registry:hook",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/ui-sdk/hooks/use-mobile.ts",
+          type: "registry:hook",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "use-highlighted-code": {
+      name: "use-highlighted-code",
+      title: "undefined",
+      description: "",
+      type: "registry:hook",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/ui-sdk/hooks/use-highlighted-code.ts",
+          type: "registry:hook",
+          target: "",
+        },
+        {
+          path: "registry/bases/ui-sdk/lib/highlighter.tsx",
+          type: "registry:lib",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+  },
   radix: {
     accordion: {
       name: "accordion",

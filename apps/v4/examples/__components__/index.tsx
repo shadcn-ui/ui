@@ -1204,6 +1204,17 @@ const shards: Record<
       "typography-table",
     ]),
   },
+  "ui-sdk": {
+    load: () => import("./ui-sdk"),
+    names: new Set([
+      "button-demo",
+      "dialog-demo",
+      "dropdown-menu-demo",
+      "select-demo",
+      "tabs-demo",
+      "tooltip-demo",
+    ]),
+  },
   radix: {
     load: () => import("./radix"),
     names: new Set([

@@ -1822,4 +1822,9 @@
   .cn-dropdown-menu-sub-content-aria {
     @apply ring-foreground/10 bg-popover text-popover-foreground min-w-[96px] rounded-lg p-1 shadow-lg ring-1 duration-100;
   }
+
+  /* UI SDK. */
+  .cn-tabs-trigger-ui-sdk {
+    @apply group-data-[variant=default]/tabs-list:data-[selected]:shadow-sm group-data-[variant=line]/tabs-list:data-[selected]:shadow-none;
+  }
 }

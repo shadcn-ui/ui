@@ -619,6 +619,17 @@ const shards: Record<
       "message",
     ]),
   },
+  "ui-sdk-nova": {
+    load: () => import("./ui-sdk-nova"),
+    names: new Set([
+      "button",
+      "dialog",
+      "dropdown-menu",
+      "select",
+      "tabs",
+      "tooltip",
+    ]),
+  },
   "base-vega": {
     load: () => import("./base-vega"),
     names: new Set([
@@ -1562,6 +1573,83 @@ const shards: Record<
       "trace",
       "code-block",
       "message",
+    ]),
+  },
+  "ui-sdk-vega": {
+    load: () => import("./ui-sdk-vega"),
+    names: new Set([
+      "button",
+      "dialog",
+      "dropdown-menu",
+      "select",
+      "tabs",
+      "tooltip",
+    ]),
+  },
+  "ui-sdk-maia": {
+    load: () => import("./ui-sdk-maia"),
+    names: new Set([
+      "button",
+      "dialog",
+      "dropdown-menu",
+      "select",
+      "tabs",
+      "tooltip",
+    ]),
+  },
+  "ui-sdk-lyra": {
+    load: () => import("./ui-sdk-lyra"),
+    names: new Set([
+      "button",
+      "dialog",
+      "dropdown-menu",
+      "select",
+      "tabs",
+      "tooltip",
+    ]),
+  },
+  "ui-sdk-mira": {
+    load: () => import("./ui-sdk-mira"),
+    names: new Set([
+      "button",
+      "dialog",
+      "dropdown-menu",
+      "select",
+      "tabs",
+      "tooltip",
+    ]),
+  },
+  "ui-sdk-luma": {
+    load: () => import("./ui-sdk-luma"),
+    names: new Set([
+      "button",
+      "dialog",
+      "dropdown-menu",
+      "select",
+      "tabs",
+      "tooltip",
+    ]),
+  },
+  "ui-sdk-sera": {
+    load: () => import("./ui-sdk-sera"),
+    names: new Set([
+      "button",
+      "dialog",
+      "dropdown-menu",
+      "select",
+      "tabs",
+      "tooltip",
+    ]),
+  },
+  "ui-sdk-rhea": {
+    load: () => import("./ui-sdk-rhea"),
+    names: new Set([
+      "button",
+      "dialog",
+      "dropdown-menu",
+      "select",
+      "tabs",
+      "tooltip",
     ]),
   },
   "radix-vega": {

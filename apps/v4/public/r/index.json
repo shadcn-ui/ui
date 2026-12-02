@@ -249,6 +249,11 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/button-example.tsx",
           "api": "https://react-aria.adobe.com/Button#api"
         },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/button",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/button-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/button"
+        },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/button",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/button-example.tsx"
@@ -597,6 +602,11 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/dialog-example.tsx",
           "api": "https://react-aria.adobe.com/Modal#api"
         },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/dialog",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dialog-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/dialog"
+        },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/dialog",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/dialog-example.tsx",
@@ -682,6 +692,11 @@
           "docs": "https://ui.shadcn.com/docs/components/aria/dropdown-menu",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/dropdown-menu-example.tsx",
           "api": "https://react-aria.adobe.com/Menu#api"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/dropdown-menu",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dropdown-menu-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/menu"
         },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/dropdown-menu",
@@ -1297,6 +1312,11 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/select-example.tsx",
           "api": "https://react-aria.adobe.com/Select#api"
         },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/select",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/select-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/select"
+        },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/select",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/select-example.tsx",
@@ -1587,6 +1607,11 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/tabs-example.tsx",
           "api": "https://react-aria.adobe.com/Tabs#api"
         },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/tabs",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tabs-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/tabs"
+        },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/tabs",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/tabs-example.tsx",
@@ -1723,6 +1748,11 @@
           "docs": "https://ui.shadcn.com/docs/components/aria/tooltip",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/tooltip-example.tsx",
           "api": "https://react-aria.adobe.com/Tooltip#api"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/tooltip",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tooltip-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/tooltip"
         },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/tooltip",

@@ -37,11 +37,13 @@ export function getPagesFromFolder(
         const isRadix = child.$id === "radix" || child.name === "Radix UI"
         const isBase = child.$id === "base" || child.name === "Base UI"
         const isReactAria = child.$id === "aria" || child.name === "React Aria"
+        const isUiSdk = child.$id === "ui-sdk" || child.name === "UI SDK"
 
         if (
           (currentBase === "radix" && isRadix) ||
           (currentBase === "base" && isBase) ||
-          (currentBase === "aria" && isReactAria)
+          (currentBase === "aria" && isReactAria) ||
+          (currentBase === "ui-sdk" && isUiSdk)
         ) {
           return withAiElementsIntroduction(
             folder,
@@ -88,10 +90,10 @@ function withAiElementsIntroduction(
   return [{ ...index, name: "Introduction" }, ...pages]
 }
 
-// Get current base (radix, base, or aria) from pathname.
+// Get current base (radix, base, aria, or ui-sdk) from pathname.
 export function getCurrentBase(pathname: string): string {
   const baseMatch = pathname.match(
-    /\/docs\/(?:components|ai-elements)\/(radix|base|aria)\//
+    /\/docs\/(?:components|ai-elements)\/(radix|base|aria|ui-sdk)\//
   )
   return baseMatch ? baseMatch[1] : "base" // Default to base.
 }

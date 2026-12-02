@@ -10,7 +10,7 @@ export const dynamic = "force-static"
 export const dynamicParams = true
 
 function getStyleFromSlug(slug: string[] | undefined, fallbackStyle: string) {
-  // Detect base from URL: /docs/components/base, /radix, or /aria.
+  // Detect base from URL: /docs/components/base, /radix, /aria, or /ui-sdk.
   if (
     slug &&
     (slug[0] === "components" || slug[0] === "ai-elements") &&
@@ -21,6 +21,9 @@ function getStyleFromSlug(slug: string[] | undefined, fallbackStyle: string) {
     }
     if (slug[1] === "aria") {
       return "aria-nova"
+    }
+    if (slug[1] === "ui-sdk") {
+      return "ui-sdk-nova"
     }
     if (slug[1] === "radix") {
       return "new-york-v4"

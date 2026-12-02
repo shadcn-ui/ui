@@ -348,6 +348,28 @@ const shards: Record<
       "use-highlighted-code",
     ]),
   },
+  "ui-sdk": {
+    load: () => import("./ui-sdk"),
+    names: new Set([
+      "button",
+      "dialog",
+      "dropdown-menu",
+      "select",
+      "tabs",
+      "tooltip",
+      "button-example",
+      "dialog-example",
+      "dropdown-menu-example",
+      "select-example",
+      "tabs-example",
+      "tooltip-example",
+      "utils",
+      "example",
+      "preview-02",
+      "use-mobile",
+      "use-highlighted-code",
+    ]),
+  },
   radix: {
     load: () => import("./radix"),
     names: new Set([

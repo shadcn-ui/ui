@@ -24,6 +24,20 @@ export const BASES: RegistryItem[] = [
     },
   },
   {
+    name: "ui-sdk",
+    type: "registry:style",
+    title: "UI SDK",
+    description:
+      "Components for building accessible web apps and design systems.",
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core"],
+    css: {
+      "@layer ui-sdk": {},
+    },
+    meta: {
+      logo: "<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path fill='currentColor' d='M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM17 13a4 4 0 1 1 0 8a4 4 0 0 1 0-8z'/></svg>",
+    },
+  },
+  {
     name: "radix",
     type: "registry:style",
     title: "Radix UI",
