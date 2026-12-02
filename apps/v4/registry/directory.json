@@ -2359,6 +2359,14 @@
     "logo": "<svg role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70' aria-label='MP Logo' width='70' height='70' fill='none'><path stroke='currentColor' stroke-linecap='round' stroke-width='3' d='M51.883 26.495c-7.277-4.124-18.08-7.004-26.519-7.425-2.357-.118-4.407-.244-6.364 1.06M59.642 51c-10.47-7.25-26.594-13.426-39.514-15.664-3.61-.625-6.744-1.202-9.991.263'/></svg>"
   },
   {
+    "name": "@motionkit",
+    "homepage": "https://reactmotionkit.com",
+    "url": "https://reactmotionkit.com/r/{name}.json",
+    "description": "Animated components for product UI: forms, tables, overlays, effects and sections that read your shadcn theme. 39 free components under MIT; Pro with a license.",
+    "author": "Leonardo Cahuas",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path fill-rule='evenodd' d='M48 0a48 48 0 1 0 0 96a48 48 0 1 0 0-96ZM28.8 28.8a16 16 0 1 0 0 32a16 16 0 1 0 0-32ZM67.2 28.8a16 16 0 1 0 0 32a16 16 0 1 0 0-32ZM28.8 36.8a8 8 0 1 0 0 16a8 8 0 1 0 0-16ZM67.2 36.8a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z'/></svg>"
+  },
+  {
     "name": "@motiq",
     "homepage": "https://motiq.dev",
     "url": "https://motiq.dev/r/{name}.json",
