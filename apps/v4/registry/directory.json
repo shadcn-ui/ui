@@ -3094,6 +3094,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='101' height='100' fill='none' viewBox='0 0 101 100'><g fill='var(--foreground)' clip-path='url(#a)'><path fill-rule='evenodd' d='M67.167 3.846H33.833c-16.285 0-29.487 13.202-29.487 29.487v33.334c0 16.285 13.202 29.487 29.487 29.487h33.334c16.285 0 29.487-13.202 29.487-29.487V33.333c0-16.285-13.202-29.487-29.487-29.487M33.833 0C15.423 0 .5 14.924.5 33.333v33.334C.5 85.077 15.424 100 33.833 100h33.334c18.41 0 33.333-14.924 33.333-33.333V33.333C100.5 14.923 85.576 0 67.167 0z' clip-rule='evenodd' opacity='.2'/><path d='M70.636 34.396a4.698 4.698 0 1 0 0-9.396 4.698 4.698 0 0 0 0 9.396'/><path fill-rule='evenodd' d='M25.672 56.879V29.698a4.698 4.698 0 1 1 9.396 0v27.181a8.725 8.725 0 0 0 8.725 8.725h13.423a8.725 8.725 0 0 0 8.724-8.725V43.59a4.698 4.698 0 1 1 9.396 0v13.29c0 10.008-8.113 18.12-18.12 18.12H43.793c-10.008 0-18.121-8.113-18.121-18.121' clip-rule='evenodd'/></g><defs><clipPath id='a'><path fill='var(--background)' d='M0 0h101v100H0z'/></clipPath></defs></svg>"
   },
   {
+    "name": "@rhoe",
+    "homepage": "https://rhoe.syadah.my.id",
+    "url": "https://rhoe.syadah.my.id/r/{name}.json",
+    "description": "Rhoe UI is a React component library that uses spatial morphing: the smallest element — a button, an input, a trigger — morphs and expands into the full panel, dialog, menu, or overlay it opens, instead of appearing out of nowhere, with 66 free MIT components installable with the shadcn CLI.",
+    "author": "Irsyad Agung Hidayatullah",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 427 421' fill='none'><g fill='var(--foreground)'><path d='M83 41.5H213C246 41.5 269 59 282 88C294 114 289 139 273.5 157.5C280 133 261 114.5 237 114.5H158C117 114.5 86 84 83 41.5Z'/><path d='M85 129.5H141C155 129.5 165 136 174 148L199.5 181.5C160 192 126 216 105 254H85C67 254 54.5 240 54.5 222V161C54.5 143 67 129.5 85 129.5Z'/><path d='M258 42C314 48 354 95 354 149C354 211 317 254 251 258C204 258 178 274 178 317C178 360 151 387 101.5 387V319C101.5 246 158 187 230 187C273 187 300.5 159 300.5 116C300.5 86 284 58 258 42Z'/><path d='M292 260L378 377H314C292 377 276 368 264 351L224 295C218 287 210 284 200 284C213 274 228 270 249 270C265 269 280 266 292 260Z'/></g></svg>"
+  },
+  {
     "name": "@riff",
     "homepage": "https://sarthakmishra.com/riff-ui",
     "url": "https://sarthakmishra.com/riff-ui/r/{name}.json",
