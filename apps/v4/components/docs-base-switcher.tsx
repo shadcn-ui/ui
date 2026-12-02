@@ -38,7 +38,7 @@ export function DocsBaseSwitcher({
       ))}
       {activeBase?.meta?.logo && (
         <div
-          className="ml-auto size-4 shrink-0 text-muted-foreground opacity-80 [&_svg]:size-4"
+          className="ml-auto flex h-4 shrink-0 items-center text-muted-foreground opacity-80 [&_svg]:h-4 [&_svg]:w-auto"
           dangerouslySetInnerHTML={{
             __html: activeBase.meta.logo,
           }}

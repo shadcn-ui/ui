@@ -24,6 +24,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/accordion",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/accordion-example.tsx",
           "api": "https://www.radix-ui.com/primitives/docs/components/accordion.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/accordion",
+          "api": "https://ui-sdk.dev/docs/react/components/accordion"
         }
       }
     }
@@ -50,6 +54,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/alert",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/alert-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/alert"
         }
       }
     }
@@ -80,6 +87,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/alert-dialog",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/alert-dialog-example.tsx",
           "api": "https://www.radix-ui.com/primitives/docs/components/alert-dialog.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/alert-dialog",
+          "api": "https://ui-sdk.dev/docs/react/components/alert-dialog"
         }
       }
     }
@@ -107,6 +118,9 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/aspect-ratio",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/aspect-ratio-example.tsx",
           "api": "https://www.radix-ui.com/primitives/docs/components/aspect-ratio.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/aspect-ratio"
         }
       }
     }
@@ -154,6 +168,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/avatar",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/avatar-example.tsx",
           "api": "https://www.radix-ui.com/primitives/docs/components/avatar.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/avatar",
+          "api": "https://ui-sdk.dev/docs/react/components/avatar"
         }
       }
     }
@@ -180,6 +198,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/badge",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/badge-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/badge"
         }
       }
     }
@@ -207,6 +228,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/breadcrumb",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/breadcrumb-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/breadcrumb"
         }
       }
     }
@@ -249,14 +273,14 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/button-example.tsx",
           "api": "https://react-aria.adobe.com/Button#api"
         },
+        "radix": {
+          "docs": "https://ui.shadcn.com/docs/components/radix/button",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/button-example.tsx"
+        },
         "ui-sdk": {
           "docs": "https://ui.shadcn.com/docs/components/ui-sdk/button",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/button-example.tsx",
           "api": "https://ui-sdk.dev/docs/react/components/button"
-        },
-        "radix": {
-          "docs": "https://ui.shadcn.com/docs/components/radix/button",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/button-example.tsx"
         }
       }
     }
@@ -284,6 +308,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/button-group",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/button-group-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/button-group"
         }
       }
     }
@@ -315,6 +342,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/calendar",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/calendar-example.tsx",
           "api": "https://react-day-picker.js.org"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/calendar",
+          "api": "https://ui-sdk.dev/docs/react/components/calendar"
         }
       }
     }
@@ -341,6 +372,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/card",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/card-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/card"
         }
       }
     }
@@ -372,6 +406,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/carousel",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/carousel-example.tsx",
           "api": "https://www.embla-carousel.com/get-started/react"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/carousel",
+          "api": "https://ui-sdk.dev/docs/react/components/carousel"
         }
       }
     }
@@ -400,6 +438,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/chart",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/chart-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/chart"
         }
       }
     }
@@ -429,6 +470,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/checkbox",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/checkbox-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/checkbox.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/checkbox",
+          "api": "https://ui-sdk.dev/docs/react/components/checkbox"
         }
       }
     }
@@ -456,6 +501,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/code-block",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/code-block-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/code-block"
         }
       }
     }
@@ -485,6 +533,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/collapsible",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/collapsible-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/collapsible.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/collapsible",
+          "api": "https://ui-sdk.dev/docs/react/components/collapsible"
         }
       }
     }
@@ -516,6 +568,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/combobox",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/combobox-example.tsx",
           "api": "https://base-ui.com/react/components/combobox"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/combobox",
+          "api": "https://ui-sdk.dev/docs/react/components/combobox"
         }
       }
     }
@@ -547,6 +603,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/command",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/command-example.tsx",
           "api": "https://github.com/dip/cmdk"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/command",
+          "api": "https://ui-sdk.dev/docs/react/components/command"
         }
       }
     }
@@ -576,6 +636,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/context-menu",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/context-menu-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/context-menu.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/context-menu",
+          "api": "https://ui-sdk.dev/docs/react/components/menu"
         }
       }
     }
@@ -602,15 +666,15 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/dialog-example.tsx",
           "api": "https://react-aria.adobe.com/Modal#api"
         },
-        "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/dialog",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dialog-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/dialog"
-        },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/dialog",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/dialog-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/dialog.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/dialog",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dialog-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/dialog"
         }
       }
     }
@@ -668,6 +732,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/drawer",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/drawer-example.tsx",
           "api": "https://vaul.emilkowal.ski/getting-started"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/drawer",
+          "api": "https://ui-sdk.dev/docs/react/components/drawer"
         }
       }
     }
@@ -693,15 +761,15 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/dropdown-menu-example.tsx",
           "api": "https://react-aria.adobe.com/Menu#api"
         },
-        "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/dropdown-menu",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dropdown-menu-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/menu"
-        },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/dropdown-menu",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/dropdown-menu-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/dropdown-menu.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/dropdown-menu",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dropdown-menu-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/menu"
         }
       }
     }
@@ -728,6 +796,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/empty",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/empty-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/empty"
         }
       }
     }
@@ -755,6 +826,10 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/field",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/field-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/field",
+          "api": "https://ui-sdk.dev/docs/react/components/field"
         }
       }
     }
@@ -788,6 +863,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/hover-card",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/hover-card-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/hover-card.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/hover-card",
+          "api": "https://ui-sdk.dev/docs/react/components/hover-card"
         }
       }
     }
@@ -815,6 +894,10 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/input",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/input-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/input",
+          "api": "https://ui-sdk.dev/docs/react/components/input"
         }
       }
     }
@@ -843,6 +926,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/input-group",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/input-group-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/input-group"
         }
       }
     }
@@ -873,6 +959,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/input-otp",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/input-otp-example.tsx",
           "api": "https://input-otp.rodz.dev"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/input-otp",
+          "api": "https://ui-sdk.dev/docs/react/components/otp-input"
         }
       }
     }
@@ -901,6 +991,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/item",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/item-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/item"
         }
       }
     }
@@ -927,6 +1020,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/kbd",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/kbd-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/kbd"
         }
       }
     }
@@ -956,6 +1052,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/label",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/label-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/label.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/label",
+          "api": "https://ui-sdk.dev/docs/react/components/label"
         }
       }
     }
@@ -999,6 +1099,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/menubar",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/menubar-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/menubar.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/menubar",
+          "api": "https://ui-sdk.dev/docs/react/components/menubar"
         }
       }
     }
@@ -1063,6 +1167,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/native-select",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/native-select-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/native-select"
         }
       }
     }
@@ -1087,6 +1194,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/navigation-menu",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/navigation-menu-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/navigation-menu.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/navigation-menu",
+          "api": "https://ui-sdk.dev/docs/react/components/navigation-menu"
         }
       }
     }
@@ -1114,6 +1225,10 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/pagination",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/pagination-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/pagination",
+          "api": "https://ui-sdk.dev/docs/react/components/pagination"
         }
       }
     }
@@ -1143,6 +1258,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/popover",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/popover-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/popover.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/popover",
+          "api": "https://ui-sdk.dev/docs/react/components/popover"
         }
       }
     }
@@ -1172,6 +1291,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/progress",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/progress-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/progress.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/progress",
+          "api": "https://ui-sdk.dev/docs/react/components/progress"
         }
       }
     }
@@ -1200,6 +1323,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/questionnaire",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/questionnaire-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/questionnaire"
         }
       }
     }
@@ -1229,6 +1355,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/radio-group",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/radio-group-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/radio-group.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/radio-group",
+          "api": "https://ui-sdk.dev/docs/react/components/radio"
         }
       }
     }
@@ -1259,6 +1389,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/resizable",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/resizable-example.tsx",
           "api": "https://github.com/bvaughn/react-resizable-panels"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/resizable",
+          "api": "https://ui-sdk.dev/docs/react/components/resizable"
         }
       }
     }
@@ -1287,6 +1421,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/scroll-area",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/scroll-area-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/scroll-area.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/scroll-area",
+          "api": "https://ui-sdk.dev/docs/react/components/scroll-area"
         }
       }
     }
@@ -1312,15 +1450,15 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/select-example.tsx",
           "api": "https://react-aria.adobe.com/Select#api"
         },
-        "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/select",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/select-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/select"
-        },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/select",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/select-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/select.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/select",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/select-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/select"
         }
       }
     }
@@ -1350,6 +1488,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/separator",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/separator-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/separator.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/separator",
+          "api": "https://ui-sdk.dev/docs/react/components/separator"
         }
       }
     }
@@ -1380,6 +1522,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/sheet",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/sheet-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/dialog.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/sheet",
+          "api": "https://ui-sdk.dev/docs/react/components/dialog"
         }
       }
     }
@@ -1415,6 +1561,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/sidebar",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/sidebar-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/sidebar"
         }
       }
     }
@@ -1441,6 +1590,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/skeleton",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/skeleton-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/skeleton"
         }
       }
     }
@@ -1470,6 +1622,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/slider",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/slider-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/slider.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/slider",
+          "api": "https://ui-sdk.dev/docs/react/components/slider"
         }
       }
     }
@@ -1526,6 +1682,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/spinner",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/spinner-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/spinner"
         }
       }
     }
@@ -1555,6 +1714,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/switch",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/switch-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/switch.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/switch",
+          "api": "https://ui-sdk.dev/docs/react/components/switch"
         }
       }
     }
@@ -1582,6 +1745,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/table",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/table-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/table"
         }
       }
     }
@@ -1607,15 +1773,15 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/tabs-example.tsx",
           "api": "https://react-aria.adobe.com/Tabs#api"
         },
-        "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/tabs",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tabs-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/tabs"
-        },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/tabs",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/tabs-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/tabs.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/tabs",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tabs-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/tabs"
         }
       }
     }
@@ -1643,6 +1809,10 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/textarea",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/textarea-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/textarea",
+          "api": "https://ui-sdk.dev/docs/react/components/textarea"
         }
       }
     }
@@ -1664,6 +1834,10 @@
           "docs": "https://ui.shadcn.com/docs/components/base/toast",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/toast-example.tsx",
           "api": "https://base-ui.com/react/components/toast.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/toast",
+          "api": "https://ui-sdk.dev/docs/react/components/toast"
         }
       }
     }
@@ -1693,6 +1867,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/toggle",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/toggle-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/toggle.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/toggle",
+          "api": "https://ui-sdk.dev/docs/react/components/toggle"
         }
       }
     }
@@ -1723,6 +1901,10 @@
           "docs": "https://ui.shadcn.com/docs/components/radix/toggle-group",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/toggle-group-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/toggle-group.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/toggle-group",
+          "api": "https://ui-sdk.dev/docs/react/components/toggle"
         }
       }
     }
@@ -1749,15 +1931,15 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/tooltip-example.tsx",
           "api": "https://react-aria.adobe.com/Tooltip#api"
         },
-        "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/tooltip",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tooltip-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/tooltip"
-        },
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/tooltip",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/tooltip-example.tsx",
           "api": "https://www.radix-ui.com/docs/primitives/components/tooltip.md"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/tooltip",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tooltip-example.tsx",
+          "api": "https://ui-sdk.dev/docs/react/components/tooltip"
         }
       }
     }
@@ -1785,6 +1967,9 @@
         "radix": {
           "docs": "https://ui.shadcn.com/docs/components/radix/trace",
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/trace-example.tsx"
+        },
+        "ui-sdk": {
+          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/trace"
         }
       }
     }
