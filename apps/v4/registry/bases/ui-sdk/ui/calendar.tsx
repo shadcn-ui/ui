@@ -4,7 +4,7 @@ import * as React from "react"
 import * as CalendarPrimitive from "@ui-sdk/react/calendar"
 import { cn } from "cn"
 
-import { Button, buttonVariants } from "@/registry/bases/ui-sdk/ui/button"
+import { buttonVariants, type Button } from "@/registry/bases/ui-sdk/ui/button"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 function Calendar({
@@ -13,6 +13,7 @@ function Calendar({
   showOutsideDays = true,
   captionLayout = "label",
   buttonVariant = "ghost",
+  weekdayFormat,
   children,
   ...props
 }: React.ComponentProps<typeof CalendarPrimitive.Calendar> & {
@@ -23,6 +24,7 @@ function Calendar({
     <CalendarPrimitive.Calendar
       months={months}
       showOutsideDays={showOutsideDays}
+      weekdayFormat={weekdayFormat}
       className={cn(
         "cn-calendar group/calendar w-fit bg-background in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
         className
@@ -69,6 +71,7 @@ function Calendar({
               offset={offset}
               months={months}
               captionLayout={captionLayout}
+              shortWeekdays={weekdayFormat === undefined}
             />
           ))}
         </div>
@@ -81,10 +84,12 @@ function CalendarMonth({
   offset,
   months,
   captionLayout,
+  shortWeekdays,
 }: {
   offset: number
   months: number
   captionLayout: "label" | "dropdown"
+  shortWeekdays: boolean
 }) {
   return (
     <CalendarPrimitive.CalendarGrid
@@ -93,35 +98,39 @@ function CalendarMonth({
     >
       {(grid) => (
         <>
-          <caption className="mb-4 flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)">
-            {captionLayout === "dropdown" && offset === 0 ? (
-              <span className="flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium">
-                <CalendarDropdown kind="month" />
-                <CalendarDropdown kind="year" />
-              </span>
-            ) : offset === 0 ? (
-              <CalendarPrimitive.CalendarHeading
-                className={cn(
-                  "cn-calendar-caption text-sm font-medium select-none",
-                  months > 1 && "sr-only"
-                )}
-              />
-            ) : null}
-            {months > 1 && captionLayout === "label" && (
-              <span
-                aria-hidden="true"
-                className="cn-calendar-caption text-sm font-medium select-none"
-              >
-                {grid.label}
-              </span>
-            )}
+          <caption className="mb-4">
+            <div className="flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)">
+              {captionLayout === "dropdown" && offset === 0 ? (
+                <span className="flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium">
+                  <CalendarDropdown kind="month" />
+                  <CalendarDropdown kind="year" />
+                </span>
+              ) : offset === 0 ? (
+                <CalendarPrimitive.CalendarHeading
+                  className={cn(
+                    "cn-calendar-caption text-sm font-medium select-none",
+                    months > 1 && "sr-only"
+                  )}
+                />
+              ) : null}
+              {months > 1 && captionLayout === "label" && (
+                <span
+                  aria-hidden="true"
+                  className="cn-calendar-caption text-sm font-medium select-none"
+                >
+                  {grid.label}
+                </span>
+              )}
+            </div>
           </caption>
           <CalendarPrimitive.CalendarWeekdays className="[&>tr]:flex">
             {(index) => (
               <CalendarPrimitive.CalendarWeekday
                 index={index}
                 className="flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none"
-              />
+              >
+                {shortWeekdays ? (state) => state.label.slice(0, 2) : undefined}
+              </CalendarPrimitive.CalendarWeekday>
             )}
           </CalendarPrimitive.CalendarWeekdays>
           <CalendarPrimitive.CalendarWeeks className="[&>tr]:mt-2 [&>tr]:flex [&>tr]:w-full [&>tr>td]:flex-1">
