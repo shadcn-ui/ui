@@ -30,6 +30,7 @@ type MessageScrollerRefs = {
   lastScrollTopRef: React.RefObject<number>
   messageElementsRef: React.RefObject<Map<string, HTMLElement>>
   modeRef: React.RefObject<MessageScrollerMode>
+  openingEndHeightRef: React.RefObject<number | null>
   pendingScrollFrameRef: React.RefObject<number | null>
   pendingScrollToMessageRef: React.RefObject<{
     messageId: string
@@ -87,6 +88,9 @@ function useMessageScrollerRefs({
     autoScroll ? "following-bottom" : "free-scrolling"
   )
   const messageElementsRef = React.useRef(new Map<string, HTMLElement>())
+  // The scrollHeight the opening "end" position was last pinned at, while the
+  // untouched transcript is still settling; null once that hold is released.
+  const openingEndHeightRef = React.useRef<number | null>(null)
   const pendingScrollToMessageRef = React.useRef<{
     messageId: string
     options?: MessageScrollerScrollOptions
@@ -160,6 +164,7 @@ function useMessageScrollerRefs({
     lastScrollTopRef,
     messageElementsRef,
     modeRef,
+    openingEndHeightRef,
     pendingScrollFrameRef,
     pendingScrollToMessageRef,
     prependRestoreRef,
