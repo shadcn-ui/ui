@@ -232,10 +232,13 @@ function resolvePresetParams(
     const decoded = decodePreset(rawParams.preset)
     if (decoded) {
       const presetOverrides = resolvePresetOverrides(searchParams, decoded)
+      const nonDesignSystemParams = Object.fromEntries(
+        NON_DESIGN_SYSTEM_KEYS.map((key) => [key, rawParams[key]])
+      )
       const resolved = normalizeDesignSystemParams({
         ...decoded,
         ...presetOverrides,
-        ...rawParams,
+        ...nonDesignSystemParams,
       })
 
       return resolved

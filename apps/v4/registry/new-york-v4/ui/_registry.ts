@@ -104,6 +104,11 @@ export const ui: Registry["items"] = [
         type: "registry:ui",
         target: "@ui/button.tsx",
       },
+      {
+        path: "ui/button-ripple-client.tsx",
+        type: "registry:ui",
+        target: "@ui/button-ripple-client.tsx",
+      },
     ],
   },
   {
@@ -549,6 +554,11 @@ export const ui: Registry["items"] = [
         path: "ui/button-soft-ripple.tsx",
         type: "registry:ui",
         target: "@ui/button.tsx",
+      },
+      {
+        path: "ui/button-ripple-client.tsx",
+        type: "registry:ui",
+        target: "@ui/button-ripple-client.tsx",
       },
     ],
   },

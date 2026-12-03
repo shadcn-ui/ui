@@ -464,8 +464,20 @@ function buildLayoutFile(
 }
 
 async function buildComponentFiles(designSystemConfig: DesignSystemConfig) {
+  const selectedRippleItem =
+    designSystemConfig.buttonFeedback === "ripple"
+      ? "button-ripple"
+      : designSystemConfig.buttonFeedback === "soft-ripple"
+        ? "button-soft-ripple"
+        : undefined
+
   const allItemsForBase = Object.values(Index[designSystemConfig.base])
     .filter((item: RegistryItem) => item.type === "registry:ui")
+    .filter(
+      (item: RegistryItem) =>
+        !["button-ripple", "button-soft-ripple"].includes(item.name) ||
+        item.name === selectedRippleItem
+    )
     .map((item) => item.name)
 
   // Build config once for all components.
