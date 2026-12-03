@@ -145,6 +145,11 @@ export const Index: Record<string, Record<string, any>> = {
           type: "registry:ui",
           target: "@ui/button.tsx",
         },
+        {
+          path: "registry/new-york-v4/ui/button-ripple-client.tsx",
+          type: "registry:ui",
+          target: "@ui/button-ripple-client.tsx",
+        },
       ],
       categories: undefined,
       meta: undefined,
@@ -712,6 +717,11 @@ export const Index: Record<string, Record<string, any>> = {
           path: "registry/new-york-v4/ui/button-soft-ripple.tsx",
           type: "registry:ui",
           target: "@ui/button.tsx",
+        },
+        {
+          path: "registry/new-york-v4/ui/button-ripple-client.tsx",
+          type: "registry:ui",
+          target: "@ui/button-ripple-client.tsx",
         },
       ],
       categories: undefined,

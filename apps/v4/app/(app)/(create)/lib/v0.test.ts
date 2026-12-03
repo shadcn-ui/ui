@@ -26,12 +26,36 @@ vi.mock("shadcn/utils", async () => {
 vi.mock("@/registry/bases/__index__", () => ({
   Index: {
     base: {
+      button: {
+        name: "button",
+        type: "registry:ui",
+      },
+      "button-ripple": {
+        name: "button-ripple",
+        type: "registry:ui",
+      },
+      "button-soft-ripple": {
+        name: "button-soft-ripple",
+        type: "registry:ui",
+      },
       card: {
         name: "card",
         type: "registry:ui",
       },
     },
     radix: {
+      button: {
+        name: "button",
+        type: "registry:ui",
+      },
+      "button-ripple": {
+        name: "button-ripple",
+        type: "registry:ui",
+      },
+      "button-soft-ripple": {
+        name: "button-soft-ripple",
+        type: "registry:ui",
+      },
       card: {
         name: "card",
         type: "registry:ui",
@@ -58,18 +82,44 @@ describe("buildV0Payload", () => {
               ? input.toString()
               : input.url
         const name = url.split("/").pop()?.replace(".json", "") ?? "component"
+        const files =
+          name === "button-ripple" || name === "button-soft-ripple"
+            ? [
+                {
+                  path: `registry/new-york-v4/ui/${name}.tsx`,
+                  type: "registry:ui",
+                  target: "@ui/button.tsx",
+                  content: `export function Button() { return <button data-feedback="${name}" /> }`,
+                },
+                {
+                  path: "registry/new-york-v4/ui/button-ripple-client.tsx",
+                  type: "registry:ui",
+                  target: "@ui/button-ripple-client.tsx",
+                  content:
+                    "export function ButtonRippleClient() { return null }",
+                },
+              ]
+            : [
+                {
+                  path: `registry/base-nova/ui/${name}.tsx`,
+                  type: "registry:ui",
+                  content: `import * as React from "react"\n\nexport function Component() {\n  return <div className="cn-font-heading text-xl" />\n}\n`,
+                },
+              ]
 
         return new Response(
           JSON.stringify({
             name,
             type: "registry:ui",
-            files: [
-              {
-                path: `registry/base-nova/ui/${name}.tsx`,
-                type: "registry:ui",
-                content: `import * as React from "react"\n\nexport function Component() {\n  return <div className="cn-font-heading text-xl" />\n}\n`,
-              },
-            ],
+            dependencies:
+              name === "button-ripple" || name === "button-soft-ripple"
+                ? ["@base-ripple/react"]
+                : undefined,
+            css:
+              name === "button-ripple" || name === "button-soft-ripple"
+                ? { '@import "@base-ripple/react/styles.css"': {} }
+                : undefined,
+            files,
           }),
           {
             status: 200,
@@ -134,4 +184,35 @@ describe("buildV0Payload", () => {
       })
     ).resolves.toBeDefined()
   })
+
+  it.each([
+    ["ripple", "button-ripple"],
+    ["soft-ripple", "button-soft-ripple"],
+  ] as const)(
+    "exports the %s button feedback implementation",
+    async (feedback, itemName) => {
+      const payload = await buildV0Payload({
+        ...DEFAULT_CONFIG,
+        item: undefined,
+        buttonFeedback: feedback,
+      })
+      const buttonFiles = payload.files?.filter(
+        (file) => file.target === "components/ui/button.tsx"
+      )
+      const rippleClientFile = payload.files?.find(
+        (file) => file.target === "components/ui/button-ripple-client.tsx"
+      )
+      const globalsCss = payload.files?.find(
+        (file) => file.target === "app/globals.css"
+      )
+
+      expect(buttonFiles).toHaveLength(1)
+      expect(buttonFiles?.[0]?.content).toContain(itemName)
+      expect(rippleClientFile).toBeDefined()
+      expect(globalsCss?.content).toContain(
+        '@import "@base-ripple/react/styles.css";'
+      )
+      expect(payload.dependencies).toContain("@base-ripple/react")
+    }
+  )
 })

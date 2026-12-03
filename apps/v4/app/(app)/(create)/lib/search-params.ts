@@ -234,7 +234,10 @@ function resolvePresetParams(
       const presetOverrides = resolvePresetOverrides(searchParams, decoded)
       const nonDesignSystemParams = Object.fromEntries(
         NON_DESIGN_SYSTEM_KEYS.map((key) => [key, rawParams[key]])
-      )
+      ) as Pick<
+        DesignSystemSearchParams,
+        (typeof NON_DESIGN_SYSTEM_KEYS)[number]
+      >
       const resolved = normalizeDesignSystemParams({
         ...decoded,
         ...presetOverrides,
