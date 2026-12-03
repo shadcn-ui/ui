@@ -1,3 +1,7 @@
+/* UI SDK adds its runtime CSS to this layer. Declare it first so the app's
+   own layers win over it. */
+@layer ui-sdk;
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -20,6 +24,14 @@
 @source "../styles/aria-rhea/**/*.tsx";
 @source "../styles/aria-sera/**/*.tsx";
 @source "../styles/aria-vega/**/*.tsx";
+@source "../styles/ui-sdk-luma/**/*.tsx";
+@source "../styles/ui-sdk-lyra/**/*.tsx";
+@source "../styles/ui-sdk-maia/**/*.tsx";
+@source "../styles/ui-sdk-mira/**/*.tsx";
+@source "../styles/ui-sdk-nova/**/*.tsx";
+@source "../styles/ui-sdk-rhea/**/*.tsx";
+@source "../styles/ui-sdk-sera/**/*.tsx";
+@source "../styles/ui-sdk-vega/**/*.tsx";
 @source "../styles/radix-luma/**/*.tsx";
 @source "../styles/radix-lyra/**/*.tsx";
 @source "../styles/radix-maia/**/*.tsx";
