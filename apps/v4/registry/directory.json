@@ -2716,6 +2716,12 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 104' fill='var(--foreground)'><path fill-rule='evenodd' d='M47 2C62 1 74 8 79 21C82 30 85 34 92 41C102 51 101 68 94 80C85 96 69 103 51 103C23 103 3 84 1 56C-1 32 18 6 47 2ZM55 22C43 26 25 39 23 51C19 68 30 81 46 83C61 86 74 81 76 70C79 59 66 54 65 45C63 36 72 28 67 23C64 19 60 20 55 22Z'/></svg>"
   },
   {
+    "name": "@orvain",
+    "homepage": "https://orvain.dev",
+    "url": "https://orvain.dev/r/{name}.json",
+    "description": "React and Vue design system with a matching Figma library and a hosted MCP server, so AI coding tools use your real components. 34 components free on npm."
+  },
+  {
     "name": "@oui",
     "homepage": "https://oui.mw10013.workers.dev",
     "url": "https://oui.mw10013.workers.dev/r/{name}.json",
