@@ -1,5 +1,11 @@
 # @shadcn/registry
 
+## 0.3.0
+
+### Minor Changes
+
+- [#12942](https://github.com/shadcn-ui/ui/pull/12942) [`05e7346`](https://github.com/shadcn-ui/ui/commit/05e734641b76aec67a1bed32b0ef9fee28a02047) Thanks [@shadcn](https://github.com/shadcn)! - Add UI SDK as a base option (`ui-sdk`) for `init`, `add` and presets.
+
 ## 0.2.2
 
 ### Patch Changes
