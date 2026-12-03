@@ -47,7 +47,7 @@ export function ComponentPreviewTabs({
   styleName?: string
 }) {
   const [isMobileCodeVisible, setIsMobileCodeVisible] = React.useState(false)
-  const base = styleName?.match(/^(base|radix|aria|ui-sdk)-/)?.[1] || "radix"
+  const base = styleName?.match(/^(base|radix|aria)-/)?.[1] || "radix"
 
   return (
     <div
@@ -263,11 +263,6 @@ function DirectionProviderWrapper({
     return (
       <BaseDirectionProvider direction={dir}>{children}</BaseDirectionProvider>
     )
-  }
-
-  // UI SDK reads direction from the dir attribute PreviewWrapper sets.
-  if (base === "ui-sdk") {
-    return children
   }
 
   if (base === "aria") {
