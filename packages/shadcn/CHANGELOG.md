@@ -1,5 +1,25 @@
 # shadcn
 
+## 4.24.0
+
+### Minor Changes
+
+- [#12942](https://github.com/shadcn-ui/ui/pull/12942) [`05e7346`](https://github.com/shadcn-ui/ui/commit/05e734641b76aec67a1bed32b0ef9fee28a02047) Thanks [@shadcn](https://github.com/shadcn)! - Add UI SDK as a base option (`ui-sdk`) for `init`, `add` and presets.
+
+### Patch Changes
+
+- Updated dependencies [[`05e7346`](https://github.com/shadcn-ui/ui/commit/05e734641b76aec67a1bed32b0ef9fee28a02047)]:
+  - @shadcn/registry@0.3.0
+
+## 4.23.1
+
+### Patch Changes
+
+- [#12845](https://github.com/shadcn-ui/ui/pull/12845) [`d4f8278`](https://github.com/shadcn-ui/ui/commit/d4f82786710ce67a28733c015894782be71c3a4b) Thanks [@shadcn](https://github.com/shadcn)! - Upgrade ts-morph to v28 to resolve the minimatch advisory (GHSA-g3hv-75wg-m249).
+
+- Updated dependencies [[`d4f8278`](https://github.com/shadcn-ui/ui/commit/d4f82786710ce67a28733c015894782be71c3a4b)]:
+  - @shadcn/registry@0.2.2
+
 ## 4.23.0
 
 ### Minor Changes

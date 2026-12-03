@@ -26,7 +26,7 @@ Trigger phrases: "build me a design system using <preset>", "apply this DESIGN.m
 | DESIGN.md | Required                            | A path, URL or pasted content. Copy it into the new app root as `DESIGN.md`.                                                             |
 | Template  | `vite`                              | Use `next` when the user says Next.js, App Router or SSR.                                                                                |
 | App name  | Derived from the brand in DESIGN.md | Kebab-case.                                                                                                                              |
-| Base      | `base`                              | Pass `--base` when no preset code is given. Use `radix` only when the user asks. `info --json` after init decides `render` vs `asChild`. |
+| Base      | `base`                              | Pass `--base` without a preset code. Use `radix` or `ui-sdk` only when the user asks. `info --json` decides `render` vs `asChild`.       |
 
 If the DESIGN.md path can't be read (macOS privacy blocks `~/Downloads` and `~/Desktop` for some hosts), ask the user to copy it into the working directory. Don't guess its contents.
 
@@ -44,6 +44,12 @@ Without one, pick the style whose geometry is closest to the DESIGN.md and pass 
 
 ```bash
 npx shadcn@latest init --base base --preset <style> --template vite --name <app> --no-monorepo -y
+```
+
+When the user asks for UI SDK, pass `--base ui-sdk`, with or without a preset code. Then read [rules/ui-sdk.md](./rules/ui-sdk.md) before writing any code:
+
+```bash
+npx shadcn@latest init --base ui-sdk --preset <style> --template vite --name <app> --no-monorepo -y
 ```
 
 Then:
@@ -83,8 +89,8 @@ Count the component files on disk. Never quote a component count from memory.
 
 Then wire up the providers in the app root:
 
-- Wrap the app in `TooltipProvider`.
-- Base UI: wrap the app in `Toaster` from the `toast` component and call `toast.add({ title, description, type })`. Radix: render `<Toaster />` from `sonner`.
+- Wrap the app in `TooltipProvider`. UI SDK has none and needs none.
+- Base UI: wrap the app in `Toaster` from the `toast` component and call `toast.add({ title, description, type })`. UI SDK: wrap the app in `Toaster` from the `toast` component and call `toast(title, { description })` or `toast.success(title)`. Radix: render `<Toaster />` from `sonner`.
 
 Then typecheck the app sources. In Vite apps, the root `tsc --noEmit` checks nothing because the root tsconfig only has project references:
 
@@ -124,7 +130,7 @@ Extract into a working table before editing anything:
 
 ## Step 4: Map Tokens to the Theme
 
-Edit only `tailwindCssFile`. Keep hex values when the DESIGN.md gives hex. Don't convert them to OKLCH.
+Edit only `tailwindCssFile`. Keep hex values when the DESIGN.md gives hex. Don't convert them to OKLCH. In a UI SDK project its first line is `@layer ui-sdk;`. Keep it above every `@import`, or UI SDK's runtime styles start beating your classes.
 
 ### Role mapping
 
@@ -208,7 +214,7 @@ Override Tailwind's shadow scale in `@theme`, not `@theme inline`. Copy multi-la
 
 ### Fonts
 
-Brand fonts are usually licensed. Use the substitutes the DESIGN.md names, installed from Fontsource with the project's package manager, and import every face you reference at the top of the CSS file:
+Brand fonts are usually licensed. Use the substitutes the DESIGN.md names, installed from Fontsource with the project's package manager, and import every face you reference at the top of the CSS file (below `@layer ui-sdk;` in a UI SDK project):
 
 ```bash
 npm install @fontsource-variable/inter @fontsource-variable/cormorant-garamond @fontsource-variable/jetbrains-mono
@@ -347,10 +353,13 @@ Copy the helpers from `assets/showcase/` (`preview-states.css`, `state-matrix.ts
 | `Sidebar`           | Default sidebar is `fixed` and escapes the preview frame.                   | `<SidebarProvider className="min-h-0">` + `<Sidebar collapsible="none">`.   |
 | `MessageFooter`     | Placed beside `MessageContent`, it becomes a squeezed flex column.          | Put it inside `MessageContent`.                                             |
 | `Select` (base)     | `SelectValue` shows the raw value.                                          | Pass `items` to `Select`.                                                   |
+| `Slider` (ui-sdk)   | A number `defaultValue` renders two stacked thumbs.                         | Pass an array: `defaultValue={[50]}`.                                       |
+| `Calendar` (ui-sdk) | No `selected` or `onSelect`; values are ISO date strings, not `Date`.       | `value` + `onValueChange`, `todayDate()` from `@ui-sdk/react/date`.         |
+| Popups (ui-sdk)     | Rendered in place, so a wrapper's `*:w-full` stretches the open popup.      | `*:not-[[popover]]:w-full`. Don't fix stacking with `z-50`.                 |
 | `Resizable`         | react-resizable-panels v4 dropped `direction` and numeric sizes.            | `orientation="horizontal"`, `defaultSize="40%"`.                            |
-| `DirectionProvider` | Provider alone doesn't flip layout.                                         | Also set `dir="rtl"` on the wrapper.                                        |
+| `DirectionProvider` | Provider alone doesn't flip layout. UI SDK has no provider.                 | Also set `dir="rtl"` on the wrapper. UI SDK: `dir` alone.                   |
 | `NavigationMenu`    | The content is clipped by the example frame.                                | Leave bottom padding in that frame.                                         |
-| Header nav links    | `Button` renders a `<button>`.                                              | Base: `nativeButton={false} render={<a href="#…" />}`. Radix: `asChild`.    |
+| Header nav links    | `Button` renders a `<button>`.                                              | `render={<a href="#…" />}`, plus `nativeButton={false}` in Base. Radix: `asChild`. |
 
 ### Coverage check
 
@@ -359,7 +368,7 @@ node <skill-dir>/scripts/showcase-coverage.mjs src/components/ui src   # Vite.
 node <skill-dir>/scripts/showcase-coverage.mjs components/ui app      # Next.js.
 ```
 
-It lists every component file that no showcase file imports. Fix the list until it's empty. `add --all` installs both `toast` and `sonner` in Base UI projects; show `sonner` in Feedback next to `toast` so the list can reach zero.
+It lists every component file that no showcase file imports. Fix the list until it's empty. `add --all` installs both `toast` and `sonner` in Base UI projects; show `sonner` in Feedback next to `toast` so the list can reach zero. UI SDK projects get `toast` only.
 
 ---
 

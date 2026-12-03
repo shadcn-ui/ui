@@ -1,8 +1,20 @@
+import { decodePreset } from "shadcn/preset"
 import { describe, expect, it } from "vitest"
 
 import { DEFAULT_CONFIG } from "@/registry/config"
 
-import { buildPresetUrlUpdate } from "./search-params"
+import { buildPresetUrlUpdate, DEFAULT_PRESET_CODE } from "./search-params"
+
+describe("DEFAULT_PRESET_CODE", () => {
+  it("decodes to the default config", () => {
+    const decoded = decodePreset(DEFAULT_PRESET_CODE)
+
+    expect(decoded?.style).toBe(DEFAULT_CONFIG.style)
+    expect(decoded?.style).toBe("rhea")
+    expect(decoded?.theme).toBe(DEFAULT_CONFIG.theme)
+    expect(decoded?.font).toBe(DEFAULT_CONFIG.font)
+  })
+})
 
 describe("buildPresetUrlUpdate", () => {
   it("encodes design system params into preset and clears individual keys", () => {

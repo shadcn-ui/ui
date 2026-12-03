@@ -8,6 +8,7 @@ import {
   buildThemeForPreset,
   DEFAULT_CONFIG,
   designSystemConfigSchema,
+  getCssLayerStatements,
   parseRegistryBaseParts,
   POINTER_CURSOR_SELECTOR,
   PRESETS,
@@ -17,6 +18,22 @@ import {
 const legacyPublicSchemaStyles = ["default", "new-york"] as const
 
 describe("buildRegistryBase", () => {
+  it("declares the ui-sdk layer and installs ui-sdk for the ui-sdk base", () => {
+    const result = buildRegistryBase({ ...DEFAULT_CONFIG, base: "ui-sdk" })
+
+    expect(result.config.style).toBe("ui-sdk-rhea")
+    expect(result.dependencies).toContain("@ui-sdk/react")
+    expect(result.dependencies).toContain("@ui-sdk/core")
+    expect(Object.keys(result.css ?? {})[0]).toBe("@layer ui-sdk")
+    expect(getCssLayerStatements(result.css)).toEqual(["@layer ui-sdk;"])
+  })
+
+  it("does not declare extra layers for other bases", () => {
+    const result = buildRegistryBase(DEFAULT_CONFIG)
+
+    expect(getCssLayerStatements(result.css)).toEqual([])
+  })
+
   it("seeds a font-heading fallback when heading inherits the body font", () => {
     const result = buildRegistryBase(DEFAULT_CONFIG)
 

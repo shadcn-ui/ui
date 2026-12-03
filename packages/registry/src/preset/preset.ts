@@ -10,7 +10,7 @@
 //   4. Stay under 53 bits total (JS safe integer limit).
 
 // Value arrays — order matters for backward compat. Never reorder, only append.
-export const PRESET_BASES = ["radix", "base", "aria"] as const
+export const PRESET_BASES = ["radix", "base", "aria", "ui-sdk"] as const
 
 export type PresetBase = (typeof PRESET_BASES)[number]
 
