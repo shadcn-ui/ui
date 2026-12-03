@@ -5,10 +5,14 @@ import { createServer } from "node:http"
 import { createRequire } from "node:module"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { pathToFileURL } from "node:url"
+import { fileURLToPath, pathToFileURL } from "node:url"
 import { promisify } from "node:util"
 
 const exec = promisify(execFile)
+if (process.argv[2] === "--env-probe") {
+  await probeEnvironment(process.argv[3])
+  process.exit(0)
+}
 const [artifactArg, manager = "npm"] = process.argv.slice(2)
 assert(
   artifactArg,
@@ -107,18 +111,6 @@ try {
 
   const require = createRequire(path.join(cwd, "package.json"))
   const cli = require.resolve("shadcn")
-  const cliRequire = createRequire(cli)
-  const registryLoader = cliRequire.resolve(
-    "@shadcn/registry/internal/env-loader"
-  )
-  const registryRequire = createRequire(registryLoader)
-  assert.equal(
-    registryRequire("@dotenvx/dotenvx/package.json").version,
-    "3.0.0-rc2"
-  )
-  assert.equal(typeof registryRequire("@dotenvx/dotenvx").config, "function")
-  console.log("PASS: installed dotenvx 3.0.0-rc2 native addon loads")
-
   // Exercise the package-manager-created CLI shim, not only a direct JS entry.
   const shim = path.join(
     cwd,
@@ -144,41 +136,14 @@ try {
   assert.equal(version.stdout.trim(), manifest.version)
   console.log(`PASS: installed CLI shim reports ${version.stdout.trim()}`)
 
-  const files = [
-    ".env.local",
-    ".env.development.local",
-    ".env.development",
-    ".env",
-  ]
-  for (const [index, file] of files.entries()) {
-    await writeFile(
-      path.join(cwd, file),
-      `SHADCN_INSTALL_TEST_PRIORITY=${index}\nSHADCN_INSTALL_TEST_EXISTING=file\nSHADCN_INSTALL_TEST_FILE_${index}=loaded\n`
-    )
-  }
-  const { loadEnvFiles } = await import(pathToFileURL(registryLoader).href)
-  const before = process.env.SHADCN_INSTALL_TEST_PRIORITY
-  const target = { SHADCN_INSTALL_TEST_EXISTING: "process" }
-  assert.equal(await loadEnvFiles(cwd, { processEnv: target }), target)
-  assert.equal(target.SHADCN_INSTALL_TEST_PRIORITY, "0")
-  assert.equal(target.SHADCN_INSTALL_TEST_EXISTING, "process")
-  for (let index = 0; index < files.length; index++)
-    assert.equal(target[`SHADCN_INSTALL_TEST_FILE_${index}`], "loaded")
-  assert.equal(process.env.SHADCN_INSTALL_TEST_PRIORITY, before)
-  await writeFile(
-    path.join(cwd, ".env.local"),
-    "SHADCN_INSTALL_TEST_URL=https://${SHADCN_INSTALL_TEST_HOST}/registry\n"
+  // Windows locks loaded .node files. Exit the probe process before cleanup.
+  const probe = spawnSync(
+    process.execPath,
+    [fileURLToPath(import.meta.url), "--env-probe", cwd],
+    { cwd, env: cleanEnv, stdio: "inherit", timeout: 30_000 }
   )
-  const expanded = await loadEnvFiles(cwd, {
-    processEnv: { SHADCN_INSTALL_TEST_HOST: "example.test" },
-  })
-  assert.equal(
-    expanded.SHADCN_INSTALL_TEST_URL,
-    "https://example.test/registry"
-  )
-  console.log(
-    "PASS: all four env files, precedence, existing values, isolated processEnv, expansion"
-  )
+  assert.ifError(probe.error)
+  assert.equal(probe.status, 0, "Installed env-loader checks must pass")
 
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
   await writeFile(
@@ -236,4 +201,56 @@ try {
   server.closeAllConnections()
   await new Promise((resolve) => server.close(resolve))
   await rm(cwd, { recursive: true, force: true })
+}
+
+async function probeEnvironment(cwd) {
+  const require = createRequire(path.join(cwd, "package.json"))
+  const cli = require.resolve("shadcn")
+  const cliRequire = createRequire(cli)
+  const registryLoader = cliRequire.resolve(
+    "@shadcn/registry/internal/env-loader"
+  )
+  const registryRequire = createRequire(registryLoader)
+  assert.equal(
+    registryRequire("@dotenvx/dotenvx/package.json").version,
+    "3.0.0-rc2"
+  )
+  assert.equal(typeof registryRequire("@dotenvx/dotenvx").config, "function")
+  console.log("PASS: installed dotenvx 3.0.0-rc2 native addon loads")
+
+  const files = [
+    ".env.local",
+    ".env.development.local",
+    ".env.development",
+    ".env",
+  ]
+  for (const [index, file] of files.entries()) {
+    await writeFile(
+      path.join(cwd, file),
+      `SHADCN_INSTALL_TEST_PRIORITY=${index}\nSHADCN_INSTALL_TEST_EXISTING=file\nSHADCN_INSTALL_TEST_FILE_${index}=loaded\n`
+    )
+  }
+  const { loadEnvFiles } = await import(pathToFileURL(registryLoader).href)
+  const before = process.env.SHADCN_INSTALL_TEST_PRIORITY
+  const target = { SHADCN_INSTALL_TEST_EXISTING: "process" }
+  assert.equal(await loadEnvFiles(cwd, { processEnv: target }), target)
+  assert.equal(target.SHADCN_INSTALL_TEST_PRIORITY, "0")
+  assert.equal(target.SHADCN_INSTALL_TEST_EXISTING, "process")
+  for (let index = 0; index < files.length; index++)
+    assert.equal(target[`SHADCN_INSTALL_TEST_FILE_${index}`], "loaded")
+  assert.equal(process.env.SHADCN_INSTALL_TEST_PRIORITY, before)
+  await writeFile(
+    path.join(cwd, ".env.local"),
+    "SHADCN_INSTALL_TEST_URL=https://${SHADCN_INSTALL_TEST_HOST}/registry\n"
+  )
+  const expanded = await loadEnvFiles(cwd, {
+    processEnv: { SHADCN_INSTALL_TEST_HOST: "example.test" },
+  })
+  assert.equal(
+    expanded.SHADCN_INSTALL_TEST_URL,
+    "https://example.test/registry"
+  )
+  console.log(
+    "PASS: all four env files, precedence, existing values, isolated processEnv, expansion"
+  )
 }
