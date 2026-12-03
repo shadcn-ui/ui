@@ -692,7 +692,7 @@ const BaseGrid = React.memo(function BaseGrid({
       value={base}
       onValueChange={handleBaseChange}
       aria-label="Base"
-      className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+      className="grid grid-cols-2 gap-2"
     >
       {BASES.map((item) => (
         <FieldLabel
@@ -704,17 +704,34 @@ const BaseGrid = React.memo(function BaseGrid({
             orientation="horizontal"
             className="w-full rounded-md transition-colors duration-150 hover:bg-neutral-700/45"
           >
-            <FieldContent className="flex flex-row items-center gap-2 py-1">
-              <div
-                className="size-4 shrink-0 text-neutral-100 [&_svg]:size-4 *:[svg]:text-neutral-100!"
-                dangerouslySetInnerHTML={{
-                  __html: item.meta?.logo ?? "",
-                }}
-              />
-              <FieldTitle className="whitespace-nowrap">
-                {item.title}
-              </FieldTitle>
-            </FieldContent>
+            {item.name === "ui-sdk" ? (
+              <FieldContent className="flex flex-row items-center gap-2 py-1">
+                {/* The UI SDK logo is a wordmark, so it replaces the title. */}
+                <div
+                  aria-hidden="true"
+                  className="flex h-4 shrink-0 items-center text-neutral-100 [&_svg]:h-3.5 [&_svg]:w-auto *:[svg]:text-neutral-100!"
+                  dangerouslySetInnerHTML={{
+                    __html: item.meta?.logo ?? "",
+                  }}
+                />
+                <FieldTitle className="sr-only">{item.title}</FieldTitle>
+                <span className="ml-auto rounded-full border border-blue-400/40 bg-blue-500/15 px-1.5 py-px text-[0.625rem] leading-none font-medium text-blue-300">
+                  Beta
+                </span>
+              </FieldContent>
+            ) : (
+              <FieldContent className="flex flex-row items-center gap-2 py-1">
+                <div
+                  className="size-4 shrink-0 text-neutral-100 [&_svg]:size-4 *:[svg]:text-neutral-100!"
+                  dangerouslySetInnerHTML={{
+                    __html: item.meta?.logo ?? "",
+                  }}
+                />
+                <FieldTitle className="whitespace-nowrap">
+                  {item.title}
+                </FieldTitle>
+              </FieldContent>
+            )}
             <RadioGroupItem
               value={item.name}
               id={`base-${item.name}`}
