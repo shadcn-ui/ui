@@ -843,7 +843,6 @@ describe("MessageScroller", () => {
     })
   })
 
-
   it("holds the reader's position when a row above the last row grows while following", async () => {
     const rendered = await renderTestScroller({
       autoScroll: true,
