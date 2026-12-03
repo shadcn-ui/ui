@@ -1640,7 +1640,7 @@ async function buildRtlStyles(targetStyleNames?: Set<string>) {
 
           return formatGeneratedSource(
             rewriteStyleDirectionImports(
-              await transformDirection(content, true),
+              await transformDirection(content, true, { style: styleName }),
               styleName
             ),
             targetPath

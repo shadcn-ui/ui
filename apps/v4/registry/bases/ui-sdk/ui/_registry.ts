@@ -12,8 +12,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/accordion",
-        api: "https://ui-sdk.dev/docs/react/components/accordion",
+        docs: "https://ui-sdk.dev/docs/react/components/accordion",
       },
     },
   },
@@ -28,7 +27,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert",
+        docs: "https://ui.shadcn.com/docs/components/base/alert",
       },
     },
   },
@@ -44,8 +43,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert-dialog",
-        api: "https://ui-sdk.dev/docs/react/components/alert-dialog",
+        docs: "https://ui-sdk.dev/docs/react/components/alert-dialog",
       },
     },
   },
@@ -60,7 +58,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/aspect-ratio",
+        docs: "https://ui.shadcn.com/docs/components/base/aspect-ratio",
       },
     },
   },
@@ -75,8 +73,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/avatar",
-        api: "https://ui-sdk.dev/docs/react/components/avatar",
+        docs: "https://ui-sdk.dev/docs/react/components/avatar",
       },
     },
   },
@@ -91,7 +88,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/badge",
+        docs: "https://ui.shadcn.com/docs/components/base/badge",
       },
     },
   },
@@ -106,7 +103,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/breadcrumb",
+        docs: "https://ui.shadcn.com/docs/components/base/breadcrumb",
       },
     },
   },
@@ -140,7 +137,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/button-group",
+        docs: "https://ui.shadcn.com/docs/components/base/button-group",
       },
     },
   },
@@ -156,8 +153,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/calendar",
-        api: "https://ui-sdk.dev/docs/react/components/calendar",
+        docs: "https://ui-sdk.dev/docs/react/components/calendar",
       },
     },
   },
@@ -172,7 +168,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/card",
+        docs: "https://ui.shadcn.com/docs/components/base/card",
       },
     },
   },
@@ -188,8 +184,7 @@ export const ui: Registry["items"] = [
     registryDependencies: ["button"],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/carousel",
-        api: "https://ui-sdk.dev/docs/react/components/carousel",
+        docs: "https://ui-sdk.dev/docs/react/components/carousel",
       },
     },
   },
@@ -206,7 +201,7 @@ export const ui: Registry["items"] = [
     dependencies: ["recharts@3.8.0"],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/chart",
+        docs: "https://ui.shadcn.com/docs/components/base/chart",
       },
     },
   },
@@ -221,8 +216,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/checkbox",
-        api: "https://ui-sdk.dev/docs/react/components/checkbox",
+        docs: "https://ui-sdk.dev/docs/react/components/checkbox",
       },
     },
   },
@@ -237,8 +231,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/collapsible",
-        api: "https://ui-sdk.dev/docs/react/components/collapsible",
+        docs: "https://ui-sdk.dev/docs/react/components/collapsible",
       },
     },
   },
@@ -254,8 +247,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/combobox",
-        api: "https://ui-sdk.dev/docs/react/components/combobox",
+        docs: "https://ui-sdk.dev/docs/react/components/combobox",
       },
     },
   },
@@ -271,8 +263,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/command",
-        api: "https://ui-sdk.dev/docs/react/components/command",
+        docs: "https://ui-sdk.dev/docs/react/components/command",
       },
     },
   },
@@ -287,8 +278,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/context-menu",
-        api: "https://ui-sdk.dev/docs/react/components/menu",
+        docs: "https://ui-sdk.dev/docs/react/components/menu",
       },
     },
   },
@@ -322,8 +312,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/drawer",
-        api: "https://ui-sdk.dev/docs/react/components/drawer",
+        docs: "https://ui-sdk.dev/docs/react/components/drawer",
       },
     },
   },
@@ -356,7 +345,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/empty",
+        docs: "https://ui.shadcn.com/docs/components/base/empty",
       },
     },
   },
@@ -372,8 +361,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/field",
-        api: "https://ui-sdk.dev/docs/react/components/field",
+        docs: "https://ui.shadcn.com/docs/components/base/field",
       },
     },
   },
@@ -392,8 +380,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/hover-card",
-        api: "https://ui-sdk.dev/docs/react/components/hover-card",
+        docs: "https://ui-sdk.dev/docs/react/components/hover-card",
       },
     },
   },
@@ -408,8 +395,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/input",
-        api: "https://ui-sdk.dev/docs/react/components/input",
+        docs: "https://ui-sdk.dev/docs/react/components/input",
       },
     },
   },
@@ -425,7 +411,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-group",
+        docs: "https://ui.shadcn.com/docs/components/base/input-group",
       },
     },
   },
@@ -440,8 +426,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-otp",
-        api: "https://ui-sdk.dev/docs/react/components/otp-input",
+        docs: "https://ui-sdk.dev/docs/react/components/otp-input",
       },
     },
   },
@@ -457,7 +442,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/item",
+        docs: "https://ui.shadcn.com/docs/components/base/item",
       },
     },
   },
@@ -472,8 +457,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/label",
-        api: "https://ui-sdk.dev/docs/react/components/label",
+        docs: "https://ui.shadcn.com/docs/components/base/label",
       },
     },
   },
@@ -489,8 +473,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/menubar",
-        api: "https://ui-sdk.dev/docs/react/components/menubar",
+        docs: "https://ui-sdk.dev/docs/react/components/menubar",
       },
     },
   },
@@ -505,8 +488,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/navigation-menu",
-        api: "https://ui-sdk.dev/docs/react/components/navigation-menu",
+        docs: "https://ui-sdk.dev/docs/react/components/navigation-menu",
       },
     },
   },
@@ -522,8 +504,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/pagination",
-        api: "https://ui-sdk.dev/docs/react/components/pagination",
+        docs: "https://ui.shadcn.com/docs/components/base/pagination",
       },
     },
   },
@@ -538,8 +519,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/popover",
-        api: "https://ui-sdk.dev/docs/react/components/popover",
+        docs: "https://ui-sdk.dev/docs/react/components/popover",
       },
     },
   },
@@ -554,8 +534,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/progress",
-        api: "https://ui-sdk.dev/docs/react/components/progress",
+        docs: "https://ui-sdk.dev/docs/react/components/progress",
       },
     },
   },
@@ -570,8 +549,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/radio-group",
-        api: "https://ui-sdk.dev/docs/react/components/radio",
+        docs: "https://ui-sdk.dev/docs/react/components/radio",
       },
     },
   },
@@ -586,8 +564,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/resizable",
-        api: "https://ui-sdk.dev/docs/react/components/resizable",
+        docs: "https://ui-sdk.dev/docs/react/components/resizable",
       },
     },
   },
@@ -602,8 +579,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/scroll-area",
-        api: "https://ui-sdk.dev/docs/react/components/scroll-area",
+        docs: "https://ui-sdk.dev/docs/react/components/scroll-area",
       },
     },
   },
@@ -636,8 +612,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/separator",
-        api: "https://ui-sdk.dev/docs/react/components/separator",
+        docs: "https://ui-sdk.dev/docs/react/components/separator",
       },
     },
   },
@@ -653,8 +628,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/sheet",
-        api: "https://ui-sdk.dev/docs/react/components/dialog",
+        docs: "https://ui-sdk.dev/docs/react/components/dialog",
       },
     },
   },
@@ -678,7 +652,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/sidebar",
+        docs: "https://ui.shadcn.com/docs/components/base/sidebar",
       },
     },
   },
@@ -693,7 +667,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/skeleton",
+        docs: "https://ui.shadcn.com/docs/components/base/skeleton",
       },
     },
   },
@@ -708,8 +682,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/slider",
-        api: "https://ui-sdk.dev/docs/react/components/slider",
+        docs: "https://ui-sdk.dev/docs/react/components/slider",
       },
     },
   },
@@ -724,7 +697,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/spinner",
+        docs: "https://ui.shadcn.com/docs/components/base/spinner",
       },
     },
   },
@@ -739,8 +712,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/switch",
-        api: "https://ui-sdk.dev/docs/react/components/switch",
+        docs: "https://ui-sdk.dev/docs/react/components/switch",
       },
     },
   },
@@ -755,7 +727,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/table",
+        docs: "https://ui.shadcn.com/docs/components/base/table",
       },
     },
   },
@@ -788,8 +760,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/textarea",
-        api: "https://ui-sdk.dev/docs/react/components/textarea",
+        docs: "https://ui.shadcn.com/docs/components/base/textarea",
       },
     },
   },
@@ -805,8 +776,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/toast",
-        api: "https://ui-sdk.dev/docs/react/components/toast",
+        docs: "https://ui-sdk.dev/docs/react/components/toast",
       },
     },
   },
@@ -821,8 +791,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle",
-        api: "https://ui-sdk.dev/docs/react/components/toggle",
+        docs: "https://ui-sdk.dev/docs/react/components/toggle",
       },
     },
   },
@@ -838,8 +807,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle-group",
-        api: "https://ui-sdk.dev/docs/react/components/toggle",
+        docs: "https://ui-sdk.dev/docs/react/components/toggle",
       },
     },
   },
@@ -872,7 +840,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/kbd",
+        docs: "https://ui.shadcn.com/docs/components/base/kbd",
       },
     },
   },
@@ -887,7 +855,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/native-select",
+        docs: "https://ui.shadcn.com/docs/components/base/native-select",
       },
     },
   },
@@ -937,7 +905,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/questionnaire",
+        docs: "https://ui.shadcn.com/docs/components/base/questionnaire",
       },
     },
   },
@@ -963,7 +931,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/trace",
+        docs: "https://ui.shadcn.com/docs/components/base/trace",
       },
     },
   },
@@ -979,7 +947,7 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/code-block",
+        docs: "https://ui.shadcn.com/docs/components/base/code-block",
       },
     },
   },

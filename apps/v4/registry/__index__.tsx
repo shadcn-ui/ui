@@ -11172,10 +11172,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/accordion",
-          api: "https://ui-sdk.dev/docs/react/components/accordion",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/accordion" },
       },
     },
     alert: {
@@ -11193,7 +11190,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/alert" },
       },
     },
     "alert-dialog": {
@@ -11212,8 +11209,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert-dialog",
-          api: "https://ui-sdk.dev/docs/react/components/alert-dialog",
+          docs: "https://ui-sdk.dev/docs/react/components/alert-dialog",
         },
       },
     },
@@ -11233,7 +11229,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/aspect-ratio",
+          docs: "https://ui.shadcn.com/docs/components/base/aspect-ratio",
         },
       },
     },
@@ -11252,10 +11248,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/avatar",
-          api: "https://ui-sdk.dev/docs/react/components/avatar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/avatar" },
       },
     },
     badge: {
@@ -11273,7 +11266,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/badge" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/badge" },
       },
     },
     breadcrumb: {
@@ -11292,7 +11285,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/breadcrumb",
+          docs: "https://ui.shadcn.com/docs/components/base/breadcrumb",
         },
       },
     },
@@ -11335,7 +11328,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/button-group",
+          docs: "https://ui.shadcn.com/docs/components/base/button-group",
         },
       },
     },
@@ -11354,10 +11347,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/calendar",
-          api: "https://ui-sdk.dev/docs/react/components/calendar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/calendar" },
       },
     },
     card: {
@@ -11375,7 +11365,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/card" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/card" },
       },
     },
     carousel: {
@@ -11393,10 +11383,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/carousel",
-          api: "https://ui-sdk.dev/docs/react/components/carousel",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/carousel" },
       },
     },
     chart: {
@@ -11414,7 +11401,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/chart" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/chart" },
       },
     },
     checkbox: {
@@ -11432,10 +11419,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/checkbox",
-          api: "https://ui-sdk.dev/docs/react/components/checkbox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/checkbox" },
       },
     },
     collapsible: {
@@ -11453,10 +11437,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/collapsible",
-          api: "https://ui-sdk.dev/docs/react/components/collapsible",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/collapsible" },
       },
     },
     combobox: {
@@ -11474,10 +11455,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/combobox",
-          api: "https://ui-sdk.dev/docs/react/components/combobox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/combobox" },
       },
     },
     command: {
@@ -11495,10 +11473,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/command",
-          api: "https://ui-sdk.dev/docs/react/components/command",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/command" },
       },
     },
     "context-menu": {
@@ -11516,10 +11491,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/context-menu",
-          api: "https://ui-sdk.dev/docs/react/components/menu",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menu" },
       },
     },
     dialog: {
@@ -11560,10 +11532,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/drawer",
-          api: "https://ui-sdk.dev/docs/react/components/drawer",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/drawer" },
       },
     },
     "dropdown-menu": {
@@ -11604,7 +11573,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/empty" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/empty" },
       },
     },
     field: {
@@ -11622,10 +11591,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/field",
-          api: "https://ui-sdk.dev/docs/react/components/field",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/field" },
       },
     },
     "hover-card": {
@@ -11643,10 +11609,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/hover-card",
-          api: "https://ui-sdk.dev/docs/react/components/hover-card",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/hover-card" },
       },
     },
     input: {
@@ -11664,10 +11627,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input",
-          api: "https://ui-sdk.dev/docs/react/components/input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/input" },
       },
     },
     "input-group": {
@@ -11686,7 +11646,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-group",
+          docs: "https://ui.shadcn.com/docs/components/base/input-group",
         },
       },
     },
@@ -11705,10 +11665,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-otp",
-          api: "https://ui-sdk.dev/docs/react/components/otp-input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/otp-input" },
       },
     },
     item: {
@@ -11726,7 +11683,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/item" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/item" },
       },
     },
     label: {
@@ -11744,10 +11701,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/label",
-          api: "https://ui-sdk.dev/docs/react/components/label",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/label" },
       },
     },
     menubar: {
@@ -11765,10 +11719,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/menubar",
-          api: "https://ui-sdk.dev/docs/react/components/menubar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menubar" },
       },
     },
     "navigation-menu": {
@@ -11787,8 +11738,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/navigation-menu",
-          api: "https://ui-sdk.dev/docs/react/components/navigation-menu",
+          docs: "https://ui-sdk.dev/docs/react/components/navigation-menu",
         },
       },
     },
@@ -11808,8 +11758,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/pagination",
-          api: "https://ui-sdk.dev/docs/react/components/pagination",
+          docs: "https://ui.shadcn.com/docs/components/base/pagination",
         },
       },
     },
@@ -11828,10 +11777,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/popover",
-          api: "https://ui-sdk.dev/docs/react/components/popover",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/popover" },
       },
     },
     progress: {
@@ -11849,10 +11795,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/progress",
-          api: "https://ui-sdk.dev/docs/react/components/progress",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/progress" },
       },
     },
     "radio-group": {
@@ -11870,10 +11813,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/radio-group",
-          api: "https://ui-sdk.dev/docs/react/components/radio",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/radio" },
       },
     },
     resizable: {
@@ -11891,10 +11831,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/resizable",
-          api: "https://ui-sdk.dev/docs/react/components/resizable",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/resizable" },
       },
     },
     "scroll-area": {
@@ -11912,10 +11849,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/scroll-area",
-          api: "https://ui-sdk.dev/docs/react/components/scroll-area",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/scroll-area" },
       },
     },
     select: {
@@ -11956,10 +11890,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/separator",
-          api: "https://ui-sdk.dev/docs/react/components/separator",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/separator" },
       },
     },
     sheet: {
@@ -11977,10 +11908,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/sheet",
-          api: "https://ui-sdk.dev/docs/react/components/dialog",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/dialog" },
       },
     },
     sidebar: {
@@ -12006,7 +11934,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/sidebar" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/sidebar" },
       },
     },
     skeleton: {
@@ -12024,9 +11952,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/skeleton",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/skeleton" },
       },
     },
     slider: {
@@ -12044,10 +11970,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/slider",
-          api: "https://ui-sdk.dev/docs/react/components/slider",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/slider" },
       },
     },
     spinner: {
@@ -12065,7 +11988,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/spinner" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/spinner" },
       },
     },
     switch: {
@@ -12083,10 +12006,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/switch",
-          api: "https://ui-sdk.dev/docs/react/components/switch",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/switch" },
       },
     },
     table: {
@@ -12104,7 +12024,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/table" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/table" },
       },
     },
     tabs: {
@@ -12145,10 +12065,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/textarea",
-          api: "https://ui-sdk.dev/docs/react/components/textarea",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/textarea" },
       },
     },
     toast: {
@@ -12166,10 +12083,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toast",
-          api: "https://ui-sdk.dev/docs/react/components/toast",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toast" },
       },
     },
     toggle: {
@@ -12187,10 +12101,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     "toggle-group": {
@@ -12208,10 +12119,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle-group",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     tooltip: {
@@ -12252,7 +12160,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/kbd" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/kbd" },
       },
     },
     "native-select": {
@@ -12271,7 +12179,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/native-select",
+          docs: "https://ui.shadcn.com/docs/components/base/native-select",
         },
       },
     },
@@ -12339,7 +12247,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/questionnaire",
+          docs: "https://ui.shadcn.com/docs/components/base/questionnaire",
         },
       },
     },
@@ -12374,7 +12282,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/trace" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/trace" },
       },
     },
     "code-block": {
@@ -12393,7 +12301,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/code-block",
+          docs: "https://ui.shadcn.com/docs/components/base/code-block",
         },
       },
     },
@@ -41879,10 +41787,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/accordion",
-          api: "https://ui-sdk.dev/docs/react/components/accordion",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/accordion" },
       },
     },
     alert: {
@@ -41900,7 +41805,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/alert" },
       },
     },
     "alert-dialog": {
@@ -41919,8 +41824,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert-dialog",
-          api: "https://ui-sdk.dev/docs/react/components/alert-dialog",
+          docs: "https://ui-sdk.dev/docs/react/components/alert-dialog",
         },
       },
     },
@@ -41940,7 +41844,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/aspect-ratio",
+          docs: "https://ui.shadcn.com/docs/components/base/aspect-ratio",
         },
       },
     },
@@ -41959,10 +41863,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/avatar",
-          api: "https://ui-sdk.dev/docs/react/components/avatar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/avatar" },
       },
     },
     badge: {
@@ -41980,7 +41881,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/badge" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/badge" },
       },
     },
     breadcrumb: {
@@ -41999,7 +41900,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/breadcrumb",
+          docs: "https://ui.shadcn.com/docs/components/base/breadcrumb",
         },
       },
     },
@@ -42042,7 +41943,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/button-group",
+          docs: "https://ui.shadcn.com/docs/components/base/button-group",
         },
       },
     },
@@ -42061,10 +41962,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/calendar",
-          api: "https://ui-sdk.dev/docs/react/components/calendar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/calendar" },
       },
     },
     card: {
@@ -42082,7 +41980,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/card" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/card" },
       },
     },
     carousel: {
@@ -42100,10 +41998,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/carousel",
-          api: "https://ui-sdk.dev/docs/react/components/carousel",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/carousel" },
       },
     },
     chart: {
@@ -42121,7 +42016,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/chart" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/chart" },
       },
     },
     checkbox: {
@@ -42139,10 +42034,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/checkbox",
-          api: "https://ui-sdk.dev/docs/react/components/checkbox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/checkbox" },
       },
     },
     collapsible: {
@@ -42160,10 +42052,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/collapsible",
-          api: "https://ui-sdk.dev/docs/react/components/collapsible",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/collapsible" },
       },
     },
     combobox: {
@@ -42181,10 +42070,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/combobox",
-          api: "https://ui-sdk.dev/docs/react/components/combobox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/combobox" },
       },
     },
     command: {
@@ -42202,10 +42088,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/command",
-          api: "https://ui-sdk.dev/docs/react/components/command",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/command" },
       },
     },
     "context-menu": {
@@ -42223,10 +42106,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/context-menu",
-          api: "https://ui-sdk.dev/docs/react/components/menu",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menu" },
       },
     },
     dialog: {
@@ -42267,10 +42147,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/drawer",
-          api: "https://ui-sdk.dev/docs/react/components/drawer",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/drawer" },
       },
     },
     "dropdown-menu": {
@@ -42311,7 +42188,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/empty" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/empty" },
       },
     },
     field: {
@@ -42329,10 +42206,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/field",
-          api: "https://ui-sdk.dev/docs/react/components/field",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/field" },
       },
     },
     "hover-card": {
@@ -42350,10 +42224,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/hover-card",
-          api: "https://ui-sdk.dev/docs/react/components/hover-card",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/hover-card" },
       },
     },
     input: {
@@ -42371,10 +42242,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input",
-          api: "https://ui-sdk.dev/docs/react/components/input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/input" },
       },
     },
     "input-group": {
@@ -42393,7 +42261,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-group",
+          docs: "https://ui.shadcn.com/docs/components/base/input-group",
         },
       },
     },
@@ -42412,10 +42280,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-otp",
-          api: "https://ui-sdk.dev/docs/react/components/otp-input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/otp-input" },
       },
     },
     item: {
@@ -42433,7 +42298,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/item" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/item" },
       },
     },
     label: {
@@ -42451,10 +42316,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/label",
-          api: "https://ui-sdk.dev/docs/react/components/label",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/label" },
       },
     },
     menubar: {
@@ -42472,10 +42334,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/menubar",
-          api: "https://ui-sdk.dev/docs/react/components/menubar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menubar" },
       },
     },
     "navigation-menu": {
@@ -42494,8 +42353,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/navigation-menu",
-          api: "https://ui-sdk.dev/docs/react/components/navigation-menu",
+          docs: "https://ui-sdk.dev/docs/react/components/navigation-menu",
         },
       },
     },
@@ -42515,8 +42373,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/pagination",
-          api: "https://ui-sdk.dev/docs/react/components/pagination",
+          docs: "https://ui.shadcn.com/docs/components/base/pagination",
         },
       },
     },
@@ -42535,10 +42392,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/popover",
-          api: "https://ui-sdk.dev/docs/react/components/popover",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/popover" },
       },
     },
     progress: {
@@ -42556,10 +42410,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/progress",
-          api: "https://ui-sdk.dev/docs/react/components/progress",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/progress" },
       },
     },
     "radio-group": {
@@ -42577,10 +42428,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/radio-group",
-          api: "https://ui-sdk.dev/docs/react/components/radio",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/radio" },
       },
     },
     resizable: {
@@ -42598,10 +42446,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/resizable",
-          api: "https://ui-sdk.dev/docs/react/components/resizable",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/resizable" },
       },
     },
     "scroll-area": {
@@ -42619,10 +42464,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/scroll-area",
-          api: "https://ui-sdk.dev/docs/react/components/scroll-area",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/scroll-area" },
       },
     },
     select: {
@@ -42663,10 +42505,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/separator",
-          api: "https://ui-sdk.dev/docs/react/components/separator",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/separator" },
       },
     },
     sheet: {
@@ -42684,10 +42523,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/sheet",
-          api: "https://ui-sdk.dev/docs/react/components/dialog",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/dialog" },
       },
     },
     sidebar: {
@@ -42713,7 +42549,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/sidebar" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/sidebar" },
       },
     },
     skeleton: {
@@ -42731,9 +42567,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/skeleton",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/skeleton" },
       },
     },
     slider: {
@@ -42751,10 +42585,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/slider",
-          api: "https://ui-sdk.dev/docs/react/components/slider",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/slider" },
       },
     },
     spinner: {
@@ -42772,7 +42603,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/spinner" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/spinner" },
       },
     },
     switch: {
@@ -42790,10 +42621,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/switch",
-          api: "https://ui-sdk.dev/docs/react/components/switch",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/switch" },
       },
     },
     table: {
@@ -42811,7 +42639,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/table" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/table" },
       },
     },
     tabs: {
@@ -42852,10 +42680,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/textarea",
-          api: "https://ui-sdk.dev/docs/react/components/textarea",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/textarea" },
       },
     },
     toast: {
@@ -42873,10 +42698,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toast",
-          api: "https://ui-sdk.dev/docs/react/components/toast",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toast" },
       },
     },
     toggle: {
@@ -42894,10 +42716,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     "toggle-group": {
@@ -42915,10 +42734,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle-group",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     tooltip: {
@@ -42959,7 +42775,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/kbd" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/kbd" },
       },
     },
     "native-select": {
@@ -42978,7 +42794,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/native-select",
+          docs: "https://ui.shadcn.com/docs/components/base/native-select",
         },
       },
     },
@@ -43046,7 +42862,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/questionnaire",
+          docs: "https://ui.shadcn.com/docs/components/base/questionnaire",
         },
       },
     },
@@ -43081,7 +42897,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/trace" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/trace" },
       },
     },
     "code-block": {
@@ -43100,7 +42916,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/code-block",
+          docs: "https://ui.shadcn.com/docs/components/base/code-block",
         },
       },
     },
@@ -43137,10 +42953,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/accordion",
-          api: "https://ui-sdk.dev/docs/react/components/accordion",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/accordion" },
       },
     },
     alert: {
@@ -43158,7 +42971,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/alert" },
       },
     },
     "alert-dialog": {
@@ -43177,8 +42990,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert-dialog",
-          api: "https://ui-sdk.dev/docs/react/components/alert-dialog",
+          docs: "https://ui-sdk.dev/docs/react/components/alert-dialog",
         },
       },
     },
@@ -43198,7 +43010,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/aspect-ratio",
+          docs: "https://ui.shadcn.com/docs/components/base/aspect-ratio",
         },
       },
     },
@@ -43217,10 +43029,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/avatar",
-          api: "https://ui-sdk.dev/docs/react/components/avatar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/avatar" },
       },
     },
     badge: {
@@ -43238,7 +43047,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/badge" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/badge" },
       },
     },
     breadcrumb: {
@@ -43257,7 +43066,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/breadcrumb",
+          docs: "https://ui.shadcn.com/docs/components/base/breadcrumb",
         },
       },
     },
@@ -43300,7 +43109,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/button-group",
+          docs: "https://ui.shadcn.com/docs/components/base/button-group",
         },
       },
     },
@@ -43319,10 +43128,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/calendar",
-          api: "https://ui-sdk.dev/docs/react/components/calendar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/calendar" },
       },
     },
     card: {
@@ -43340,7 +43146,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/card" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/card" },
       },
     },
     carousel: {
@@ -43358,10 +43164,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/carousel",
-          api: "https://ui-sdk.dev/docs/react/components/carousel",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/carousel" },
       },
     },
     chart: {
@@ -43379,7 +43182,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/chart" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/chart" },
       },
     },
     checkbox: {
@@ -43397,10 +43200,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/checkbox",
-          api: "https://ui-sdk.dev/docs/react/components/checkbox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/checkbox" },
       },
     },
     collapsible: {
@@ -43418,10 +43218,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/collapsible",
-          api: "https://ui-sdk.dev/docs/react/components/collapsible",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/collapsible" },
       },
     },
     combobox: {
@@ -43439,10 +43236,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/combobox",
-          api: "https://ui-sdk.dev/docs/react/components/combobox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/combobox" },
       },
     },
     command: {
@@ -43460,10 +43254,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/command",
-          api: "https://ui-sdk.dev/docs/react/components/command",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/command" },
       },
     },
     "context-menu": {
@@ -43481,10 +43272,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/context-menu",
-          api: "https://ui-sdk.dev/docs/react/components/menu",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menu" },
       },
     },
     dialog: {
@@ -43525,10 +43313,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/drawer",
-          api: "https://ui-sdk.dev/docs/react/components/drawer",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/drawer" },
       },
     },
     "dropdown-menu": {
@@ -43569,7 +43354,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/empty" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/empty" },
       },
     },
     field: {
@@ -43587,10 +43372,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/field",
-          api: "https://ui-sdk.dev/docs/react/components/field",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/field" },
       },
     },
     "hover-card": {
@@ -43608,10 +43390,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/hover-card",
-          api: "https://ui-sdk.dev/docs/react/components/hover-card",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/hover-card" },
       },
     },
     input: {
@@ -43629,10 +43408,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input",
-          api: "https://ui-sdk.dev/docs/react/components/input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/input" },
       },
     },
     "input-group": {
@@ -43651,7 +43427,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-group",
+          docs: "https://ui.shadcn.com/docs/components/base/input-group",
         },
       },
     },
@@ -43670,10 +43446,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-otp",
-          api: "https://ui-sdk.dev/docs/react/components/otp-input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/otp-input" },
       },
     },
     item: {
@@ -43691,7 +43464,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/item" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/item" },
       },
     },
     label: {
@@ -43709,10 +43482,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/label",
-          api: "https://ui-sdk.dev/docs/react/components/label",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/label" },
       },
     },
     menubar: {
@@ -43730,10 +43500,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/menubar",
-          api: "https://ui-sdk.dev/docs/react/components/menubar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menubar" },
       },
     },
     "navigation-menu": {
@@ -43752,8 +43519,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/navigation-menu",
-          api: "https://ui-sdk.dev/docs/react/components/navigation-menu",
+          docs: "https://ui-sdk.dev/docs/react/components/navigation-menu",
         },
       },
     },
@@ -43773,8 +43539,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/pagination",
-          api: "https://ui-sdk.dev/docs/react/components/pagination",
+          docs: "https://ui.shadcn.com/docs/components/base/pagination",
         },
       },
     },
@@ -43793,10 +43558,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/popover",
-          api: "https://ui-sdk.dev/docs/react/components/popover",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/popover" },
       },
     },
     progress: {
@@ -43814,10 +43576,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/progress",
-          api: "https://ui-sdk.dev/docs/react/components/progress",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/progress" },
       },
     },
     "radio-group": {
@@ -43835,10 +43594,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/radio-group",
-          api: "https://ui-sdk.dev/docs/react/components/radio",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/radio" },
       },
     },
     resizable: {
@@ -43856,10 +43612,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/resizable",
-          api: "https://ui-sdk.dev/docs/react/components/resizable",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/resizable" },
       },
     },
     "scroll-area": {
@@ -43877,10 +43630,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/scroll-area",
-          api: "https://ui-sdk.dev/docs/react/components/scroll-area",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/scroll-area" },
       },
     },
     select: {
@@ -43921,10 +43671,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/separator",
-          api: "https://ui-sdk.dev/docs/react/components/separator",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/separator" },
       },
     },
     sheet: {
@@ -43942,10 +43689,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/sheet",
-          api: "https://ui-sdk.dev/docs/react/components/dialog",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/dialog" },
       },
     },
     sidebar: {
@@ -43971,7 +43715,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/sidebar" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/sidebar" },
       },
     },
     skeleton: {
@@ -43989,9 +43733,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/skeleton",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/skeleton" },
       },
     },
     slider: {
@@ -44009,10 +43751,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/slider",
-          api: "https://ui-sdk.dev/docs/react/components/slider",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/slider" },
       },
     },
     spinner: {
@@ -44030,7 +43769,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/spinner" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/spinner" },
       },
     },
     switch: {
@@ -44048,10 +43787,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/switch",
-          api: "https://ui-sdk.dev/docs/react/components/switch",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/switch" },
       },
     },
     table: {
@@ -44069,7 +43805,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/table" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/table" },
       },
     },
     tabs: {
@@ -44110,10 +43846,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/textarea",
-          api: "https://ui-sdk.dev/docs/react/components/textarea",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/textarea" },
       },
     },
     toast: {
@@ -44131,10 +43864,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toast",
-          api: "https://ui-sdk.dev/docs/react/components/toast",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toast" },
       },
     },
     toggle: {
@@ -44152,10 +43882,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     "toggle-group": {
@@ -44173,10 +43900,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle-group",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     tooltip: {
@@ -44217,7 +43941,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/kbd" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/kbd" },
       },
     },
     "native-select": {
@@ -44236,7 +43960,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/native-select",
+          docs: "https://ui.shadcn.com/docs/components/base/native-select",
         },
       },
     },
@@ -44304,7 +44028,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/questionnaire",
+          docs: "https://ui.shadcn.com/docs/components/base/questionnaire",
         },
       },
     },
@@ -44339,7 +44063,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/trace" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/trace" },
       },
     },
     "code-block": {
@@ -44358,7 +44082,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/code-block",
+          docs: "https://ui.shadcn.com/docs/components/base/code-block",
         },
       },
     },
@@ -44395,10 +44119,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/accordion",
-          api: "https://ui-sdk.dev/docs/react/components/accordion",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/accordion" },
       },
     },
     alert: {
@@ -44416,7 +44137,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/alert" },
       },
     },
     "alert-dialog": {
@@ -44435,8 +44156,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert-dialog",
-          api: "https://ui-sdk.dev/docs/react/components/alert-dialog",
+          docs: "https://ui-sdk.dev/docs/react/components/alert-dialog",
         },
       },
     },
@@ -44456,7 +44176,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/aspect-ratio",
+          docs: "https://ui.shadcn.com/docs/components/base/aspect-ratio",
         },
       },
     },
@@ -44475,10 +44195,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/avatar",
-          api: "https://ui-sdk.dev/docs/react/components/avatar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/avatar" },
       },
     },
     badge: {
@@ -44496,7 +44213,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/badge" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/badge" },
       },
     },
     breadcrumb: {
@@ -44515,7 +44232,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/breadcrumb",
+          docs: "https://ui.shadcn.com/docs/components/base/breadcrumb",
         },
       },
     },
@@ -44558,7 +44275,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/button-group",
+          docs: "https://ui.shadcn.com/docs/components/base/button-group",
         },
       },
     },
@@ -44577,10 +44294,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/calendar",
-          api: "https://ui-sdk.dev/docs/react/components/calendar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/calendar" },
       },
     },
     card: {
@@ -44598,7 +44312,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/card" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/card" },
       },
     },
     carousel: {
@@ -44616,10 +44330,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/carousel",
-          api: "https://ui-sdk.dev/docs/react/components/carousel",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/carousel" },
       },
     },
     chart: {
@@ -44637,7 +44348,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/chart" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/chart" },
       },
     },
     checkbox: {
@@ -44655,10 +44366,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/checkbox",
-          api: "https://ui-sdk.dev/docs/react/components/checkbox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/checkbox" },
       },
     },
     collapsible: {
@@ -44676,10 +44384,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/collapsible",
-          api: "https://ui-sdk.dev/docs/react/components/collapsible",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/collapsible" },
       },
     },
     combobox: {
@@ -44697,10 +44402,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/combobox",
-          api: "https://ui-sdk.dev/docs/react/components/combobox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/combobox" },
       },
     },
     command: {
@@ -44718,10 +44420,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/command",
-          api: "https://ui-sdk.dev/docs/react/components/command",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/command" },
       },
     },
     "context-menu": {
@@ -44739,10 +44438,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/context-menu",
-          api: "https://ui-sdk.dev/docs/react/components/menu",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menu" },
       },
     },
     dialog: {
@@ -44783,10 +44479,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/drawer",
-          api: "https://ui-sdk.dev/docs/react/components/drawer",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/drawer" },
       },
     },
     "dropdown-menu": {
@@ -44827,7 +44520,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/empty" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/empty" },
       },
     },
     field: {
@@ -44845,10 +44538,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/field",
-          api: "https://ui-sdk.dev/docs/react/components/field",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/field" },
       },
     },
     "hover-card": {
@@ -44866,10 +44556,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/hover-card",
-          api: "https://ui-sdk.dev/docs/react/components/hover-card",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/hover-card" },
       },
     },
     input: {
@@ -44887,10 +44574,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input",
-          api: "https://ui-sdk.dev/docs/react/components/input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/input" },
       },
     },
     "input-group": {
@@ -44909,7 +44593,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-group",
+          docs: "https://ui.shadcn.com/docs/components/base/input-group",
         },
       },
     },
@@ -44928,10 +44612,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-otp",
-          api: "https://ui-sdk.dev/docs/react/components/otp-input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/otp-input" },
       },
     },
     item: {
@@ -44949,7 +44630,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/item" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/item" },
       },
     },
     label: {
@@ -44967,10 +44648,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/label",
-          api: "https://ui-sdk.dev/docs/react/components/label",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/label" },
       },
     },
     menubar: {
@@ -44988,10 +44666,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/menubar",
-          api: "https://ui-sdk.dev/docs/react/components/menubar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menubar" },
       },
     },
     "navigation-menu": {
@@ -45010,8 +44685,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/navigation-menu",
-          api: "https://ui-sdk.dev/docs/react/components/navigation-menu",
+          docs: "https://ui-sdk.dev/docs/react/components/navigation-menu",
         },
       },
     },
@@ -45031,8 +44705,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/pagination",
-          api: "https://ui-sdk.dev/docs/react/components/pagination",
+          docs: "https://ui.shadcn.com/docs/components/base/pagination",
         },
       },
     },
@@ -45051,10 +44724,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/popover",
-          api: "https://ui-sdk.dev/docs/react/components/popover",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/popover" },
       },
     },
     progress: {
@@ -45072,10 +44742,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/progress",
-          api: "https://ui-sdk.dev/docs/react/components/progress",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/progress" },
       },
     },
     "radio-group": {
@@ -45093,10 +44760,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/radio-group",
-          api: "https://ui-sdk.dev/docs/react/components/radio",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/radio" },
       },
     },
     resizable: {
@@ -45114,10 +44778,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/resizable",
-          api: "https://ui-sdk.dev/docs/react/components/resizable",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/resizable" },
       },
     },
     "scroll-area": {
@@ -45135,10 +44796,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/scroll-area",
-          api: "https://ui-sdk.dev/docs/react/components/scroll-area",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/scroll-area" },
       },
     },
     select: {
@@ -45179,10 +44837,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/separator",
-          api: "https://ui-sdk.dev/docs/react/components/separator",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/separator" },
       },
     },
     sheet: {
@@ -45200,10 +44855,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/sheet",
-          api: "https://ui-sdk.dev/docs/react/components/dialog",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/dialog" },
       },
     },
     sidebar: {
@@ -45229,7 +44881,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/sidebar" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/sidebar" },
       },
     },
     skeleton: {
@@ -45247,9 +44899,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/skeleton",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/skeleton" },
       },
     },
     slider: {
@@ -45267,10 +44917,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/slider",
-          api: "https://ui-sdk.dev/docs/react/components/slider",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/slider" },
       },
     },
     spinner: {
@@ -45288,7 +44935,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/spinner" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/spinner" },
       },
     },
     switch: {
@@ -45306,10 +44953,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/switch",
-          api: "https://ui-sdk.dev/docs/react/components/switch",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/switch" },
       },
     },
     table: {
@@ -45327,7 +44971,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/table" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/table" },
       },
     },
     tabs: {
@@ -45368,10 +45012,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/textarea",
-          api: "https://ui-sdk.dev/docs/react/components/textarea",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/textarea" },
       },
     },
     toast: {
@@ -45389,10 +45030,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toast",
-          api: "https://ui-sdk.dev/docs/react/components/toast",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toast" },
       },
     },
     toggle: {
@@ -45410,10 +45048,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     "toggle-group": {
@@ -45431,10 +45066,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle-group",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     tooltip: {
@@ -45475,7 +45107,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/kbd" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/kbd" },
       },
     },
     "native-select": {
@@ -45494,7 +45126,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/native-select",
+          docs: "https://ui.shadcn.com/docs/components/base/native-select",
         },
       },
     },
@@ -45562,7 +45194,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/questionnaire",
+          docs: "https://ui.shadcn.com/docs/components/base/questionnaire",
         },
       },
     },
@@ -45597,7 +45229,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/trace" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/trace" },
       },
     },
     "code-block": {
@@ -45616,7 +45248,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/code-block",
+          docs: "https://ui.shadcn.com/docs/components/base/code-block",
         },
       },
     },
@@ -45653,10 +45285,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/accordion",
-          api: "https://ui-sdk.dev/docs/react/components/accordion",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/accordion" },
       },
     },
     alert: {
@@ -45674,7 +45303,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/alert" },
       },
     },
     "alert-dialog": {
@@ -45693,8 +45322,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert-dialog",
-          api: "https://ui-sdk.dev/docs/react/components/alert-dialog",
+          docs: "https://ui-sdk.dev/docs/react/components/alert-dialog",
         },
       },
     },
@@ -45714,7 +45342,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/aspect-ratio",
+          docs: "https://ui.shadcn.com/docs/components/base/aspect-ratio",
         },
       },
     },
@@ -45733,10 +45361,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/avatar",
-          api: "https://ui-sdk.dev/docs/react/components/avatar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/avatar" },
       },
     },
     badge: {
@@ -45754,7 +45379,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/badge" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/badge" },
       },
     },
     breadcrumb: {
@@ -45773,7 +45398,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/breadcrumb",
+          docs: "https://ui.shadcn.com/docs/components/base/breadcrumb",
         },
       },
     },
@@ -45816,7 +45441,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/button-group",
+          docs: "https://ui.shadcn.com/docs/components/base/button-group",
         },
       },
     },
@@ -45835,10 +45460,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/calendar",
-          api: "https://ui-sdk.dev/docs/react/components/calendar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/calendar" },
       },
     },
     card: {
@@ -45856,7 +45478,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/card" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/card" },
       },
     },
     carousel: {
@@ -45874,10 +45496,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/carousel",
-          api: "https://ui-sdk.dev/docs/react/components/carousel",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/carousel" },
       },
     },
     chart: {
@@ -45895,7 +45514,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/chart" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/chart" },
       },
     },
     checkbox: {
@@ -45913,10 +45532,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/checkbox",
-          api: "https://ui-sdk.dev/docs/react/components/checkbox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/checkbox" },
       },
     },
     collapsible: {
@@ -45934,10 +45550,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/collapsible",
-          api: "https://ui-sdk.dev/docs/react/components/collapsible",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/collapsible" },
       },
     },
     combobox: {
@@ -45955,10 +45568,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/combobox",
-          api: "https://ui-sdk.dev/docs/react/components/combobox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/combobox" },
       },
     },
     command: {
@@ -45976,10 +45586,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/command",
-          api: "https://ui-sdk.dev/docs/react/components/command",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/command" },
       },
     },
     "context-menu": {
@@ -45997,10 +45604,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/context-menu",
-          api: "https://ui-sdk.dev/docs/react/components/menu",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menu" },
       },
     },
     dialog: {
@@ -46041,10 +45645,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/drawer",
-          api: "https://ui-sdk.dev/docs/react/components/drawer",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/drawer" },
       },
     },
     "dropdown-menu": {
@@ -46085,7 +45686,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/empty" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/empty" },
       },
     },
     field: {
@@ -46103,10 +45704,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/field",
-          api: "https://ui-sdk.dev/docs/react/components/field",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/field" },
       },
     },
     "hover-card": {
@@ -46124,10 +45722,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/hover-card",
-          api: "https://ui-sdk.dev/docs/react/components/hover-card",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/hover-card" },
       },
     },
     input: {
@@ -46145,10 +45740,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input",
-          api: "https://ui-sdk.dev/docs/react/components/input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/input" },
       },
     },
     "input-group": {
@@ -46167,7 +45759,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-group",
+          docs: "https://ui.shadcn.com/docs/components/base/input-group",
         },
       },
     },
@@ -46186,10 +45778,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-otp",
-          api: "https://ui-sdk.dev/docs/react/components/otp-input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/otp-input" },
       },
     },
     item: {
@@ -46207,7 +45796,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/item" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/item" },
       },
     },
     label: {
@@ -46225,10 +45814,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/label",
-          api: "https://ui-sdk.dev/docs/react/components/label",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/label" },
       },
     },
     menubar: {
@@ -46246,10 +45832,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/menubar",
-          api: "https://ui-sdk.dev/docs/react/components/menubar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menubar" },
       },
     },
     "navigation-menu": {
@@ -46268,8 +45851,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/navigation-menu",
-          api: "https://ui-sdk.dev/docs/react/components/navigation-menu",
+          docs: "https://ui-sdk.dev/docs/react/components/navigation-menu",
         },
       },
     },
@@ -46289,8 +45871,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/pagination",
-          api: "https://ui-sdk.dev/docs/react/components/pagination",
+          docs: "https://ui.shadcn.com/docs/components/base/pagination",
         },
       },
     },
@@ -46309,10 +45890,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/popover",
-          api: "https://ui-sdk.dev/docs/react/components/popover",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/popover" },
       },
     },
     progress: {
@@ -46330,10 +45908,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/progress",
-          api: "https://ui-sdk.dev/docs/react/components/progress",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/progress" },
       },
     },
     "radio-group": {
@@ -46351,10 +45926,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/radio-group",
-          api: "https://ui-sdk.dev/docs/react/components/radio",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/radio" },
       },
     },
     resizable: {
@@ -46372,10 +45944,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/resizable",
-          api: "https://ui-sdk.dev/docs/react/components/resizable",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/resizable" },
       },
     },
     "scroll-area": {
@@ -46393,10 +45962,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/scroll-area",
-          api: "https://ui-sdk.dev/docs/react/components/scroll-area",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/scroll-area" },
       },
     },
     select: {
@@ -46437,10 +46003,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/separator",
-          api: "https://ui-sdk.dev/docs/react/components/separator",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/separator" },
       },
     },
     sheet: {
@@ -46458,10 +46021,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/sheet",
-          api: "https://ui-sdk.dev/docs/react/components/dialog",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/dialog" },
       },
     },
     sidebar: {
@@ -46487,7 +46047,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/sidebar" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/sidebar" },
       },
     },
     skeleton: {
@@ -46505,9 +46065,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/skeleton",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/skeleton" },
       },
     },
     slider: {
@@ -46525,10 +46083,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/slider",
-          api: "https://ui-sdk.dev/docs/react/components/slider",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/slider" },
       },
     },
     spinner: {
@@ -46546,7 +46101,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/spinner" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/spinner" },
       },
     },
     switch: {
@@ -46564,10 +46119,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/switch",
-          api: "https://ui-sdk.dev/docs/react/components/switch",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/switch" },
       },
     },
     table: {
@@ -46585,7 +46137,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/table" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/table" },
       },
     },
     tabs: {
@@ -46626,10 +46178,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/textarea",
-          api: "https://ui-sdk.dev/docs/react/components/textarea",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/textarea" },
       },
     },
     toast: {
@@ -46647,10 +46196,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toast",
-          api: "https://ui-sdk.dev/docs/react/components/toast",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toast" },
       },
     },
     toggle: {
@@ -46668,10 +46214,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     "toggle-group": {
@@ -46689,10 +46232,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle-group",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     tooltip: {
@@ -46733,7 +46273,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/kbd" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/kbd" },
       },
     },
     "native-select": {
@@ -46752,7 +46292,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/native-select",
+          docs: "https://ui.shadcn.com/docs/components/base/native-select",
         },
       },
     },
@@ -46820,7 +46360,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/questionnaire",
+          docs: "https://ui.shadcn.com/docs/components/base/questionnaire",
         },
       },
     },
@@ -46855,7 +46395,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/trace" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/trace" },
       },
     },
     "code-block": {
@@ -46874,7 +46414,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/code-block",
+          docs: "https://ui.shadcn.com/docs/components/base/code-block",
         },
       },
     },
@@ -46911,10 +46451,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/accordion",
-          api: "https://ui-sdk.dev/docs/react/components/accordion",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/accordion" },
       },
     },
     alert: {
@@ -46932,7 +46469,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/alert" },
       },
     },
     "alert-dialog": {
@@ -46951,8 +46488,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert-dialog",
-          api: "https://ui-sdk.dev/docs/react/components/alert-dialog",
+          docs: "https://ui-sdk.dev/docs/react/components/alert-dialog",
         },
       },
     },
@@ -46972,7 +46508,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/aspect-ratio",
+          docs: "https://ui.shadcn.com/docs/components/base/aspect-ratio",
         },
       },
     },
@@ -46991,10 +46527,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/avatar",
-          api: "https://ui-sdk.dev/docs/react/components/avatar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/avatar" },
       },
     },
     badge: {
@@ -47012,7 +46545,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/badge" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/badge" },
       },
     },
     breadcrumb: {
@@ -47031,7 +46564,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/breadcrumb",
+          docs: "https://ui.shadcn.com/docs/components/base/breadcrumb",
         },
       },
     },
@@ -47074,7 +46607,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/button-group",
+          docs: "https://ui.shadcn.com/docs/components/base/button-group",
         },
       },
     },
@@ -47093,10 +46626,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/calendar",
-          api: "https://ui-sdk.dev/docs/react/components/calendar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/calendar" },
       },
     },
     card: {
@@ -47114,7 +46644,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/card" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/card" },
       },
     },
     carousel: {
@@ -47132,10 +46662,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/carousel",
-          api: "https://ui-sdk.dev/docs/react/components/carousel",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/carousel" },
       },
     },
     chart: {
@@ -47153,7 +46680,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/chart" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/chart" },
       },
     },
     checkbox: {
@@ -47171,10 +46698,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/checkbox",
-          api: "https://ui-sdk.dev/docs/react/components/checkbox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/checkbox" },
       },
     },
     collapsible: {
@@ -47192,10 +46716,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/collapsible",
-          api: "https://ui-sdk.dev/docs/react/components/collapsible",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/collapsible" },
       },
     },
     combobox: {
@@ -47213,10 +46734,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/combobox",
-          api: "https://ui-sdk.dev/docs/react/components/combobox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/combobox" },
       },
     },
     command: {
@@ -47234,10 +46752,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/command",
-          api: "https://ui-sdk.dev/docs/react/components/command",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/command" },
       },
     },
     "context-menu": {
@@ -47255,10 +46770,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/context-menu",
-          api: "https://ui-sdk.dev/docs/react/components/menu",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menu" },
       },
     },
     dialog: {
@@ -47299,10 +46811,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/drawer",
-          api: "https://ui-sdk.dev/docs/react/components/drawer",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/drawer" },
       },
     },
     "dropdown-menu": {
@@ -47343,7 +46852,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/empty" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/empty" },
       },
     },
     field: {
@@ -47361,10 +46870,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/field",
-          api: "https://ui-sdk.dev/docs/react/components/field",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/field" },
       },
     },
     "hover-card": {
@@ -47382,10 +46888,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/hover-card",
-          api: "https://ui-sdk.dev/docs/react/components/hover-card",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/hover-card" },
       },
     },
     input: {
@@ -47403,10 +46906,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input",
-          api: "https://ui-sdk.dev/docs/react/components/input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/input" },
       },
     },
     "input-group": {
@@ -47425,7 +46925,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-group",
+          docs: "https://ui.shadcn.com/docs/components/base/input-group",
         },
       },
     },
@@ -47444,10 +46944,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-otp",
-          api: "https://ui-sdk.dev/docs/react/components/otp-input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/otp-input" },
       },
     },
     item: {
@@ -47465,7 +46962,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/item" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/item" },
       },
     },
     label: {
@@ -47483,10 +46980,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/label",
-          api: "https://ui-sdk.dev/docs/react/components/label",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/label" },
       },
     },
     menubar: {
@@ -47504,10 +46998,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/menubar",
-          api: "https://ui-sdk.dev/docs/react/components/menubar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menubar" },
       },
     },
     "navigation-menu": {
@@ -47526,8 +47017,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/navigation-menu",
-          api: "https://ui-sdk.dev/docs/react/components/navigation-menu",
+          docs: "https://ui-sdk.dev/docs/react/components/navigation-menu",
         },
       },
     },
@@ -47547,8 +47037,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/pagination",
-          api: "https://ui-sdk.dev/docs/react/components/pagination",
+          docs: "https://ui.shadcn.com/docs/components/base/pagination",
         },
       },
     },
@@ -47567,10 +47056,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/popover",
-          api: "https://ui-sdk.dev/docs/react/components/popover",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/popover" },
       },
     },
     progress: {
@@ -47588,10 +47074,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/progress",
-          api: "https://ui-sdk.dev/docs/react/components/progress",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/progress" },
       },
     },
     "radio-group": {
@@ -47609,10 +47092,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/radio-group",
-          api: "https://ui-sdk.dev/docs/react/components/radio",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/radio" },
       },
     },
     resizable: {
@@ -47630,10 +47110,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/resizable",
-          api: "https://ui-sdk.dev/docs/react/components/resizable",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/resizable" },
       },
     },
     "scroll-area": {
@@ -47651,10 +47128,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/scroll-area",
-          api: "https://ui-sdk.dev/docs/react/components/scroll-area",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/scroll-area" },
       },
     },
     select: {
@@ -47695,10 +47169,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/separator",
-          api: "https://ui-sdk.dev/docs/react/components/separator",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/separator" },
       },
     },
     sheet: {
@@ -47716,10 +47187,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/sheet",
-          api: "https://ui-sdk.dev/docs/react/components/dialog",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/dialog" },
       },
     },
     sidebar: {
@@ -47745,7 +47213,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/sidebar" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/sidebar" },
       },
     },
     skeleton: {
@@ -47763,9 +47231,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/skeleton",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/skeleton" },
       },
     },
     slider: {
@@ -47783,10 +47249,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/slider",
-          api: "https://ui-sdk.dev/docs/react/components/slider",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/slider" },
       },
     },
     spinner: {
@@ -47804,7 +47267,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/spinner" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/spinner" },
       },
     },
     switch: {
@@ -47822,10 +47285,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/switch",
-          api: "https://ui-sdk.dev/docs/react/components/switch",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/switch" },
       },
     },
     table: {
@@ -47843,7 +47303,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/table" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/table" },
       },
     },
     tabs: {
@@ -47884,10 +47344,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/textarea",
-          api: "https://ui-sdk.dev/docs/react/components/textarea",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/textarea" },
       },
     },
     toast: {
@@ -47905,10 +47362,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toast",
-          api: "https://ui-sdk.dev/docs/react/components/toast",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toast" },
       },
     },
     toggle: {
@@ -47926,10 +47380,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     "toggle-group": {
@@ -47947,10 +47398,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle-group",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     tooltip: {
@@ -47991,7 +47439,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/kbd" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/kbd" },
       },
     },
     "native-select": {
@@ -48010,7 +47458,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/native-select",
+          docs: "https://ui.shadcn.com/docs/components/base/native-select",
         },
       },
     },
@@ -48078,7 +47526,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/questionnaire",
+          docs: "https://ui.shadcn.com/docs/components/base/questionnaire",
         },
       },
     },
@@ -48113,7 +47561,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/trace" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/trace" },
       },
     },
     "code-block": {
@@ -48132,7 +47580,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/code-block",
+          docs: "https://ui.shadcn.com/docs/components/base/code-block",
         },
       },
     },
@@ -48169,10 +47617,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/accordion",
-          api: "https://ui-sdk.dev/docs/react/components/accordion",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/accordion" },
       },
     },
     alert: {
@@ -48190,7 +47635,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/alert" },
       },
     },
     "alert-dialog": {
@@ -48209,8 +47654,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert-dialog",
-          api: "https://ui-sdk.dev/docs/react/components/alert-dialog",
+          docs: "https://ui-sdk.dev/docs/react/components/alert-dialog",
         },
       },
     },
@@ -48230,7 +47674,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/aspect-ratio",
+          docs: "https://ui.shadcn.com/docs/components/base/aspect-ratio",
         },
       },
     },
@@ -48249,10 +47693,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/avatar",
-          api: "https://ui-sdk.dev/docs/react/components/avatar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/avatar" },
       },
     },
     badge: {
@@ -48270,7 +47711,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/badge" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/badge" },
       },
     },
     breadcrumb: {
@@ -48289,7 +47730,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/breadcrumb",
+          docs: "https://ui.shadcn.com/docs/components/base/breadcrumb",
         },
       },
     },
@@ -48332,7 +47773,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/button-group",
+          docs: "https://ui.shadcn.com/docs/components/base/button-group",
         },
       },
     },
@@ -48351,10 +47792,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/calendar",
-          api: "https://ui-sdk.dev/docs/react/components/calendar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/calendar" },
       },
     },
     card: {
@@ -48372,7 +47810,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/card" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/card" },
       },
     },
     carousel: {
@@ -48390,10 +47828,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/carousel",
-          api: "https://ui-sdk.dev/docs/react/components/carousel",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/carousel" },
       },
     },
     chart: {
@@ -48411,7 +47846,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/chart" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/chart" },
       },
     },
     checkbox: {
@@ -48429,10 +47864,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/checkbox",
-          api: "https://ui-sdk.dev/docs/react/components/checkbox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/checkbox" },
       },
     },
     collapsible: {
@@ -48450,10 +47882,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/collapsible",
-          api: "https://ui-sdk.dev/docs/react/components/collapsible",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/collapsible" },
       },
     },
     combobox: {
@@ -48471,10 +47900,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/combobox",
-          api: "https://ui-sdk.dev/docs/react/components/combobox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/combobox" },
       },
     },
     command: {
@@ -48492,10 +47918,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/command",
-          api: "https://ui-sdk.dev/docs/react/components/command",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/command" },
       },
     },
     "context-menu": {
@@ -48513,10 +47936,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/context-menu",
-          api: "https://ui-sdk.dev/docs/react/components/menu",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menu" },
       },
     },
     dialog: {
@@ -48557,10 +47977,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/drawer",
-          api: "https://ui-sdk.dev/docs/react/components/drawer",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/drawer" },
       },
     },
     "dropdown-menu": {
@@ -48601,7 +48018,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/empty" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/empty" },
       },
     },
     field: {
@@ -48619,10 +48036,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/field",
-          api: "https://ui-sdk.dev/docs/react/components/field",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/field" },
       },
     },
     "hover-card": {
@@ -48640,10 +48054,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/hover-card",
-          api: "https://ui-sdk.dev/docs/react/components/hover-card",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/hover-card" },
       },
     },
     input: {
@@ -48661,10 +48072,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input",
-          api: "https://ui-sdk.dev/docs/react/components/input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/input" },
       },
     },
     "input-group": {
@@ -48683,7 +48091,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-group",
+          docs: "https://ui.shadcn.com/docs/components/base/input-group",
         },
       },
     },
@@ -48702,10 +48110,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-otp",
-          api: "https://ui-sdk.dev/docs/react/components/otp-input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/otp-input" },
       },
     },
     item: {
@@ -48723,7 +48128,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/item" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/item" },
       },
     },
     label: {
@@ -48741,10 +48146,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/label",
-          api: "https://ui-sdk.dev/docs/react/components/label",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/label" },
       },
     },
     menubar: {
@@ -48762,10 +48164,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/menubar",
-          api: "https://ui-sdk.dev/docs/react/components/menubar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menubar" },
       },
     },
     "navigation-menu": {
@@ -48784,8 +48183,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/navigation-menu",
-          api: "https://ui-sdk.dev/docs/react/components/navigation-menu",
+          docs: "https://ui-sdk.dev/docs/react/components/navigation-menu",
         },
       },
     },
@@ -48805,8 +48203,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/pagination",
-          api: "https://ui-sdk.dev/docs/react/components/pagination",
+          docs: "https://ui.shadcn.com/docs/components/base/pagination",
         },
       },
     },
@@ -48825,10 +48222,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/popover",
-          api: "https://ui-sdk.dev/docs/react/components/popover",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/popover" },
       },
     },
     progress: {
@@ -48846,10 +48240,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/progress",
-          api: "https://ui-sdk.dev/docs/react/components/progress",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/progress" },
       },
     },
     "radio-group": {
@@ -48867,10 +48258,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/radio-group",
-          api: "https://ui-sdk.dev/docs/react/components/radio",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/radio" },
       },
     },
     resizable: {
@@ -48888,10 +48276,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/resizable",
-          api: "https://ui-sdk.dev/docs/react/components/resizable",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/resizable" },
       },
     },
     "scroll-area": {
@@ -48909,10 +48294,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/scroll-area",
-          api: "https://ui-sdk.dev/docs/react/components/scroll-area",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/scroll-area" },
       },
     },
     select: {
@@ -48953,10 +48335,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/separator",
-          api: "https://ui-sdk.dev/docs/react/components/separator",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/separator" },
       },
     },
     sheet: {
@@ -48974,10 +48353,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/sheet",
-          api: "https://ui-sdk.dev/docs/react/components/dialog",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/dialog" },
       },
     },
     sidebar: {
@@ -49003,7 +48379,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/sidebar" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/sidebar" },
       },
     },
     skeleton: {
@@ -49021,9 +48397,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/skeleton",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/skeleton" },
       },
     },
     slider: {
@@ -49041,10 +48415,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/slider",
-          api: "https://ui-sdk.dev/docs/react/components/slider",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/slider" },
       },
     },
     spinner: {
@@ -49062,7 +48433,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/spinner" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/spinner" },
       },
     },
     switch: {
@@ -49080,10 +48451,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/switch",
-          api: "https://ui-sdk.dev/docs/react/components/switch",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/switch" },
       },
     },
     table: {
@@ -49101,7 +48469,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/table" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/table" },
       },
     },
     tabs: {
@@ -49142,10 +48510,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/textarea",
-          api: "https://ui-sdk.dev/docs/react/components/textarea",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/textarea" },
       },
     },
     toast: {
@@ -49163,10 +48528,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toast",
-          api: "https://ui-sdk.dev/docs/react/components/toast",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toast" },
       },
     },
     toggle: {
@@ -49184,10 +48546,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     "toggle-group": {
@@ -49205,10 +48564,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle-group",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     tooltip: {
@@ -49249,7 +48605,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/kbd" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/kbd" },
       },
     },
     "native-select": {
@@ -49268,7 +48624,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/native-select",
+          docs: "https://ui.shadcn.com/docs/components/base/native-select",
         },
       },
     },
@@ -49336,7 +48692,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/questionnaire",
+          docs: "https://ui.shadcn.com/docs/components/base/questionnaire",
         },
       },
     },
@@ -49371,7 +48727,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/trace" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/trace" },
       },
     },
     "code-block": {
@@ -49390,7 +48746,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/code-block",
+          docs: "https://ui.shadcn.com/docs/components/base/code-block",
         },
       },
     },
@@ -49427,10 +48783,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/accordion",
-          api: "https://ui-sdk.dev/docs/react/components/accordion",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/accordion" },
       },
     },
     alert: {
@@ -49448,7 +48801,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/alert" },
       },
     },
     "alert-dialog": {
@@ -49467,8 +48820,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/alert-dialog",
-          api: "https://ui-sdk.dev/docs/react/components/alert-dialog",
+          docs: "https://ui-sdk.dev/docs/react/components/alert-dialog",
         },
       },
     },
@@ -49488,7 +48840,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/aspect-ratio",
+          docs: "https://ui.shadcn.com/docs/components/base/aspect-ratio",
         },
       },
     },
@@ -49507,10 +48859,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/avatar",
-          api: "https://ui-sdk.dev/docs/react/components/avatar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/avatar" },
       },
     },
     badge: {
@@ -49528,7 +48877,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/badge" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/badge" },
       },
     },
     breadcrumb: {
@@ -49547,7 +48896,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/breadcrumb",
+          docs: "https://ui.shadcn.com/docs/components/base/breadcrumb",
         },
       },
     },
@@ -49590,7 +48939,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/button-group",
+          docs: "https://ui.shadcn.com/docs/components/base/button-group",
         },
       },
     },
@@ -49609,10 +48958,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/calendar",
-          api: "https://ui-sdk.dev/docs/react/components/calendar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/calendar" },
       },
     },
     card: {
@@ -49630,7 +48976,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/card" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/card" },
       },
     },
     carousel: {
@@ -49648,10 +48994,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/carousel",
-          api: "https://ui-sdk.dev/docs/react/components/carousel",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/carousel" },
       },
     },
     chart: {
@@ -49669,7 +49012,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/chart" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/chart" },
       },
     },
     checkbox: {
@@ -49687,10 +49030,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/checkbox",
-          api: "https://ui-sdk.dev/docs/react/components/checkbox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/checkbox" },
       },
     },
     collapsible: {
@@ -49708,10 +49048,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/collapsible",
-          api: "https://ui-sdk.dev/docs/react/components/collapsible",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/collapsible" },
       },
     },
     combobox: {
@@ -49729,10 +49066,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/combobox",
-          api: "https://ui-sdk.dev/docs/react/components/combobox",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/combobox" },
       },
     },
     command: {
@@ -49750,10 +49084,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/command",
-          api: "https://ui-sdk.dev/docs/react/components/command",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/command" },
       },
     },
     "context-menu": {
@@ -49771,10 +49102,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/context-menu",
-          api: "https://ui-sdk.dev/docs/react/components/menu",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menu" },
       },
     },
     dialog: {
@@ -49815,10 +49143,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/drawer",
-          api: "https://ui-sdk.dev/docs/react/components/drawer",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/drawer" },
       },
     },
     "dropdown-menu": {
@@ -49859,7 +49184,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/empty" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/empty" },
       },
     },
     field: {
@@ -49877,10 +49202,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/field",
-          api: "https://ui-sdk.dev/docs/react/components/field",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/field" },
       },
     },
     "hover-card": {
@@ -49898,10 +49220,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/hover-card",
-          api: "https://ui-sdk.dev/docs/react/components/hover-card",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/hover-card" },
       },
     },
     input: {
@@ -49919,10 +49238,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input",
-          api: "https://ui-sdk.dev/docs/react/components/input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/input" },
       },
     },
     "input-group": {
@@ -49941,7 +49257,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-group",
+          docs: "https://ui.shadcn.com/docs/components/base/input-group",
         },
       },
     },
@@ -49960,10 +49276,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/input-otp",
-          api: "https://ui-sdk.dev/docs/react/components/otp-input",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/otp-input" },
       },
     },
     item: {
@@ -49981,7 +49294,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/item" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/item" },
       },
     },
     label: {
@@ -49999,10 +49312,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/label",
-          api: "https://ui-sdk.dev/docs/react/components/label",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/label" },
       },
     },
     menubar: {
@@ -50020,10 +49330,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/menubar",
-          api: "https://ui-sdk.dev/docs/react/components/menubar",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/menubar" },
       },
     },
     "navigation-menu": {
@@ -50042,8 +49349,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/navigation-menu",
-          api: "https://ui-sdk.dev/docs/react/components/navigation-menu",
+          docs: "https://ui-sdk.dev/docs/react/components/navigation-menu",
         },
       },
     },
@@ -50063,8 +49369,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/pagination",
-          api: "https://ui-sdk.dev/docs/react/components/pagination",
+          docs: "https://ui.shadcn.com/docs/components/base/pagination",
         },
       },
     },
@@ -50083,10 +49388,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/popover",
-          api: "https://ui-sdk.dev/docs/react/components/popover",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/popover" },
       },
     },
     progress: {
@@ -50104,10 +49406,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/progress",
-          api: "https://ui-sdk.dev/docs/react/components/progress",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/progress" },
       },
     },
     "radio-group": {
@@ -50125,10 +49424,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/radio-group",
-          api: "https://ui-sdk.dev/docs/react/components/radio",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/radio" },
       },
     },
     resizable: {
@@ -50146,10 +49442,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/resizable",
-          api: "https://ui-sdk.dev/docs/react/components/resizable",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/resizable" },
       },
     },
     "scroll-area": {
@@ -50167,10 +49460,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/scroll-area",
-          api: "https://ui-sdk.dev/docs/react/components/scroll-area",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/scroll-area" },
       },
     },
     select: {
@@ -50211,10 +49501,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/separator",
-          api: "https://ui-sdk.dev/docs/react/components/separator",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/separator" },
       },
     },
     sheet: {
@@ -50232,10 +49519,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/sheet",
-          api: "https://ui-sdk.dev/docs/react/components/dialog",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/dialog" },
       },
     },
     sidebar: {
@@ -50261,7 +49545,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/sidebar" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/sidebar" },
       },
     },
     skeleton: {
@@ -50279,9 +49563,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/skeleton",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/skeleton" },
       },
     },
     slider: {
@@ -50299,10 +49581,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/slider",
-          api: "https://ui-sdk.dev/docs/react/components/slider",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/slider" },
       },
     },
     spinner: {
@@ -50320,7 +49599,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/spinner" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/spinner" },
       },
     },
     switch: {
@@ -50338,10 +49617,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/switch",
-          api: "https://ui-sdk.dev/docs/react/components/switch",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/switch" },
       },
     },
     table: {
@@ -50359,7 +49635,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/table" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/table" },
       },
     },
     tabs: {
@@ -50400,10 +49676,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/textarea",
-          api: "https://ui-sdk.dev/docs/react/components/textarea",
-        },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/textarea" },
       },
     },
     toast: {
@@ -50421,10 +49694,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toast",
-          api: "https://ui-sdk.dev/docs/react/components/toast",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toast" },
       },
     },
     toggle: {
@@ -50442,10 +49712,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     "toggle-group": {
@@ -50463,10 +49730,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/toggle-group",
-          api: "https://ui-sdk.dev/docs/react/components/toggle",
-        },
+        links: { docs: "https://ui-sdk.dev/docs/react/components/toggle" },
       },
     },
     tooltip: {
@@ -50507,7 +49771,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/kbd" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/kbd" },
       },
     },
     "native-select": {
@@ -50526,7 +49790,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/native-select",
+          docs: "https://ui.shadcn.com/docs/components/base/native-select",
         },
       },
     },
@@ -50594,7 +49858,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/questionnaire",
+          docs: "https://ui.shadcn.com/docs/components/base/questionnaire",
         },
       },
     },
@@ -50629,7 +49893,7 @@ export const Index: Record<string, Record<string, any>> = {
       ],
       categories: undefined,
       meta: {
-        links: { docs: "https://ui.shadcn.com/docs/components/ui-sdk/trace" },
+        links: { docs: "https://ui.shadcn.com/docs/components/base/trace" },
       },
     },
     "code-block": {
@@ -50648,7 +49912,7 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: {
         links: {
-          docs: "https://ui.shadcn.com/docs/components/ui-sdk/code-block",
+          docs: "https://ui.shadcn.com/docs/components/base/code-block",
         },
       },
     },
