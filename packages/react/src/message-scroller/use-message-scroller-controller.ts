@@ -2,11 +2,13 @@ import * as React from "react"
 
 import {
   getContentBottom,
+  getElementScrollTop,
   getElementTop,
   getElementViewportTop,
   getFirstVisibleMessageItem,
   getFlexGap,
   getLastScrollAnchor,
+  getMaxScrollTop,
   getMessageScrollerItems,
   getMessageScrollerScrollable,
   getMessageScrollerVisibilityState,
@@ -20,6 +22,7 @@ import {
   DEFAULT_SCROLL_PREVIOUS_ITEM_PEEK,
   EMPTY_MESSAGE_SCROLLER_VISIBILITY_STATE,
   SCROLL_POSITION_EPSILON,
+  USER_ACTIVATION_RESIZE_WINDOW,
 } from "./types"
 import type {
   MessageScrollerContextValue,
@@ -104,6 +107,12 @@ function useMessageScrollerController({
   } = refs
 
   const previousDefaultScrollPositionRef = React.useRef(defaultScrollPosition)
+  const userActivationRef = React.useRef<{
+    element: HTMLElement
+    time: number
+  } | null>(null)
+  const revealTargetRef = React.useRef<HTMLElement | null>(null)
+  const revealScrollTopRef = React.useRef(0)
 
   if (previousDefaultScrollPositionRef.current !== defaultScrollPosition) {
     previousDefaultScrollPositionRef.current = defaultScrollPosition
@@ -161,6 +170,7 @@ function useMessageScrollerController({
         autoScrollRef.current &&
         !scrollable.end &&
         spacerHeightRef.current === 0 &&
+        revealTargetRef.current === null &&
         modeRef.current !== "settling-jump" &&
         modeRef.current !== "anchored-to-message"
       ) {
@@ -578,9 +588,56 @@ function useMessageScrollerController({
     return false
   }, [scrollToEnd, setTailSpacerHeight])
 
+  // Scrolls the activated element toward the top as far as the content allows,
+  // re-run on each resize so an animated expansion keeps it there.
+  const revealActivatedElement = React.useCallback(() => {
+    const element = revealTargetRef.current
+    const viewport = viewportRef.current
+
+    if (!element || !viewport || !element.isConnected) {
+      revealTargetRef.current = null
+      return false
+    }
+
+    viewport.scrollTop = Math.min(
+      getElementScrollTop({
+        align: "start",
+        element,
+        scrollMargin: scrollMarginRef.current,
+        spacer: spacerRef.current,
+        viewport,
+      }),
+      getMaxScrollTop(viewport)
+    )
+    revealScrollTopRef.current = viewport.scrollTop
+    scheduleStateCommit()
+    scheduleVisibilitySync()
+
+    return true
+  }, [scheduleStateCommit, scheduleVisibilitySync])
+
   const handleResize = React.useCallback(() => {
     if (modeRef.current === "following-bottom" && autoScrollRef.current) {
+      const activation = userActivationRef.current
+      userActivationRef.current = null
+
+      // Growth the reader just caused (e.g. expanding a row) releases follow
+      // and brings the row they activated to the top instead of the end.
+      if (
+        activation &&
+        performance.now() - activation.time <= USER_ACTIVATION_RESIZE_WINDOW
+      ) {
+        modeRef.current = "free-scrolling"
+        revealTargetRef.current = activation.element
+        revealActivatedElement()
+        return
+      }
+
       scrollToEnd({ behavior: "auto" })
+      return
+    }
+
+    if (revealActivatedElement()) {
       return
     }
 
@@ -618,6 +675,7 @@ function useMessageScrollerController({
   }, [
     drainReleasedSpacer,
     reanchorToAnchoredMessage,
+    revealActivatedElement,
     scheduleStateCommit,
     scheduleVisibilitySync,
     scrollToEnd,
@@ -713,6 +771,22 @@ function useMessageScrollerController({
     [schedulePendingScrollToMessageFlush, scheduleVisibilitySync]
   )
 
+  const userActivationIntent = React.useCallback(
+    (target: EventTarget | null) => {
+      const element =
+        target instanceof Element
+          ? target.closest<HTMLElement>('button, [role="button"], summary')
+          : null
+
+      revealTargetRef.current = null
+      userActivationRef.current =
+        element && modeRef.current === "following-bottom"
+          ? { element, time: performance.now() }
+          : null
+    },
+    []
+  )
+
   const userScrollIntent = React.useCallback(() => {
     if (
       modeRef.current === "following-bottom" ||
@@ -750,6 +824,17 @@ function useMessageScrollerController({
   )
 
   const syncAfterScroll = React.useCallback(() => {
+    const viewport = viewportRef.current
+
+    if (
+      revealTargetRef.current &&
+      viewport &&
+      Math.abs(viewport.scrollTop - revealScrollTopRef.current) >
+        SCROLL_POSITION_EPSILON
+    ) {
+      revealTargetRef.current = null
+    }
+
     // A released spacer can be stranded if the stream ends before the reply
     // drains it (no more resizes to drive the drain). Let a scroll to the real
     // bottom - contentBottom plus the remaining spacer - finish the job: the
@@ -782,6 +867,7 @@ function useMessageScrollerController({
       stateStore,
       syncAfterScroll,
       unobserveVisibility,
+      userActivationIntent,
       userScrollIntent,
       viewportRef,
       visibilityStore,
@@ -801,6 +887,7 @@ function useMessageScrollerController({
       stateStore,
       syncAfterScroll,
       unobserveVisibility,
+      userActivationIntent,
       userScrollIntent,
       visibilityStore,
     ]

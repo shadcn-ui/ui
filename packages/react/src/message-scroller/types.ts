@@ -21,6 +21,10 @@ const SCROLL_POSITION_EPSILON = 0.5
 // before clearing.
 const AUTOSCROLLING_CLEAR_DELAY = 180
 
+// How long (ms) after the reader activates something in the viewport a resize
+// is attributed to that activation and releases follow-bottom.
+const USER_ACTIVATION_RESIZE_WINDOW = 500
+
 // Viewport keys that count as deliberate scroll intent and release follow-bottom.
 const USER_SCROLL_KEYS = new Set([
   "ArrowDown",
@@ -184,6 +188,7 @@ type MessageScrollerContextValue = {
   stateStore: MessageScrollerStore<MessageScrollerScrollable>
   syncAfterScroll: () => void
   unobserveVisibility: () => void
+  userActivationIntent: (target: EventTarget | null) => void
   userScrollIntent: () => void
   viewportRef: React.RefObject<HTMLDivElement | null>
   visibilityStore: MessageScrollerVisibilityStore
@@ -215,6 +220,7 @@ export {
   EMPTY_MESSAGE_SCROLLER_VISIBILITY_STATE,
   EMPTY_VISIBLE_MESSAGE_IDS,
   SCROLL_POSITION_EPSILON,
+  USER_ACTIVATION_RESIZE_WINDOW,
   USER_SCROLL_KEYS,
 }
 
