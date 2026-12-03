@@ -1,3 +1,4 @@
+import { rawConfigSchema } from "shadcn/schema"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { DEFAULT_CONFIG } from "@/registry/config"
@@ -205,6 +206,9 @@ describe("buildV0Payload", () => {
       const globalsCss = payload.files?.find(
         (file) => file.target === "app/globals.css"
       )
+      const componentsJson = payload.files?.find(
+        (file) => file.target === "components.json"
+      )
 
       expect(buttonFiles).toHaveLength(1)
       expect(buttonFiles?.[0]?.content).toContain(itemName)
@@ -213,6 +217,10 @@ describe("buildV0Payload", () => {
         '@import "@base-ripple/react/styles.css";'
       )
       expect(payload.dependencies).toContain("@base-ripple/react")
+      expect(
+        rawConfigSchema.parse(JSON.parse(componentsJson?.content ?? "{}"))
+          .buttonFeedback
+      ).toBe(feedback)
     }
   )
 })

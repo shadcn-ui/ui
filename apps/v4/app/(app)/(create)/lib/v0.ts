@@ -305,6 +305,7 @@ function buildComponentsJson(designSystemConfig: DesignSystemConfig) {
       },
       aliases: ALIASES,
       iconLibrary: designSystemConfig.iconLibrary,
+      buttonFeedback: designSystemConfig.buttonFeedback,
     },
     null,
     2
