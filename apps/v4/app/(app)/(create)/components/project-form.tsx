@@ -692,16 +692,13 @@ const BaseGrid = React.memo(function BaseGrid({
       value={base}
       onValueChange={handleBaseChange}
       aria-label="Base"
-      className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+      className="grid grid-cols-2 gap-2"
     >
       {BASES.map((item) => (
         <FieldLabel
           key={item.name}
           htmlFor={`base-${item.name}`}
-          className={cn(
-            "block w-full",
-            item.name === "ui-sdk" && "sm:col-span-3"
-          )}
+          className="block w-full"
         >
           <Field
             orientation="horizontal"
@@ -718,7 +715,7 @@ const BaseGrid = React.memo(function BaseGrid({
                   }}
                 />
                 <FieldTitle className="sr-only">{item.title}</FieldTitle>
-                <span className="ml-auto rounded-full border border-neutral-600 px-1.5 py-px text-[0.625rem] leading-none font-medium text-neutral-300">
+                <span className="ml-auto rounded-full border border-blue-400/40 bg-blue-500/15 px-1.5 py-px text-[0.625rem] leading-none font-medium text-blue-300">
                   Beta
                 </span>
               </FieldContent>
