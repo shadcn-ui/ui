@@ -594,6 +594,7 @@ function DisclosureThread({
             <MessageScrollerItem messageId="trace">
               <button
                 type="button"
+                aria-expanded={open}
                 style={{ height: 40 }}
                 onClick={() => setOpen((value) => !value)}
                 onKeyDown={(event) => {
@@ -712,6 +713,58 @@ test("re-arms autoScroll after an expanded row is read to the end", async () => 
   reply.style.height = `${ITEM_HEIGHT}px`
   reply.style.flex = "none"
   content.insertBefore(reply, content.lastElementChild)
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+})
+
+test("keeps following streamed growth after clicking a non-disclosure button", async () => {
+  const initial = createItems(6)
+
+  await renderThread({ autoScroll: true, items: initial })
+
+  const viewport = getViewport()
+  const copy = document.createElement("button")
+  copy.textContent = "Copy"
+  document.querySelector('[data-message-id="m5"]')!.appendChild(copy)
+
+  copy.click()
+
+  flushSync(() => {
+    root!.render(
+      <Thread
+        autoScroll
+        items={initial.map((item, index) =>
+          index === initial.length - 1 ? { ...item, height: 240 } : item
+        )}
+      />
+    )
+  })
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+})
+
+test("re-arms autoScroll on a scroll toward the end after a short expansion", async () => {
+  await renderDisclosureThread({ autoScroll: true, outputHeight: 60 })
+
+  const viewport = getViewport()
+  const trigger = viewport.querySelector("button") as HTMLButtonElement
+
+  trigger.click()
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+
+  // Already at the end, so the wheel moves nothing and fires no scroll event.
+  viewport.dispatchEvent(
+    new WheelEvent("wheel", { bubbles: true, deltaY: 100 })
+  )
+  await settle()
+
+  const streamed = document.createElement("div")
+  streamed.style.height = `${VIEWPORT_HEIGHT}px`
+  document.querySelector('[data-message-id="trace"]')!.appendChild(streamed)
   await settle()
 
   expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)

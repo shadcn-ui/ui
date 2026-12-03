@@ -20,6 +20,7 @@ import {
   DEFAULT_SCROLL_EDGE_THRESHOLD,
   DEFAULT_SCROLL_MARGIN,
   DEFAULT_SCROLL_PREVIOUS_ITEM_PEEK,
+  DISCLOSURE_SELECTOR,
   EMPTY_MESSAGE_SCROLLER_VISIBILITY_STATE,
   SCROLL_POSITION_EPSILON,
   USER_ACTIVATION_RESIZE_WINDOW,
@@ -28,6 +29,7 @@ import type {
   MessageScrollerContextValue,
   MessageScrollerProviderProps,
   MessageScrollerRegisterMessage,
+  MessageScrollerScrollIntentDirection,
   MessageScrollerScrollable,
 } from "./types"
 import { useMessageScrollerCommands } from "./use-message-scroller-commands"
@@ -52,6 +54,18 @@ function useElementRef(
     },
     [elementRef, onMount]
   )
+}
+
+// Whether an activated disclosure control is now open. Collapsing a row, or a
+// resize unrelated to the click, keeps following the end.
+function isExpandedDisclosure(element: HTMLElement) {
+  if (element.localName === "summary") {
+    return element.parentElement instanceof HTMLDetailsElement
+      ? element.parentElement.open
+      : false
+  }
+
+  return element.getAttribute("aria-expanded") === "true"
 }
 
 // Orchestrator hook. Decides when to scroll and delegates the moves to
@@ -625,7 +639,8 @@ function useMessageScrollerController({
       // and brings the row they activated to the top instead of the end.
       if (
         activation &&
-        performance.now() - activation.time <= USER_ACTIVATION_RESIZE_WINDOW
+        performance.now() - activation.time <= USER_ACTIVATION_RESIZE_WINDOW &&
+        isExpandedDisclosure(activation.element)
       ) {
         modeRef.current = "free-scrolling"
         revealTargetRef.current = activation.element
@@ -775,7 +790,7 @@ function useMessageScrollerController({
     (target: EventTarget | null) => {
       const element =
         target instanceof Element
-          ? target.closest<HTMLElement>('button, [role="button"], summary')
+          ? target.closest<HTMLElement>(DISCLOSURE_SELECTOR)
           : null
 
       revealTargetRef.current = null
@@ -787,18 +802,32 @@ function useMessageScrollerController({
     []
   )
 
-  const userScrollIntent = React.useCallback(() => {
-    if (
-      modeRef.current === "following-bottom" ||
-      modeRef.current === "anchored-to-message" ||
-      modeRef.current === "settling-jump"
-    ) {
-      // A deliberate gesture releases auto-follow, turn-anchoring, and an in-flight
-      // programmatic jump so re-pinning (and re-arming) never fights the reader.
-      streamingTurnRef.current = null
-      modeRef.current = "free-scrolling"
-    }
-  }, [])
+  const userScrollIntent = React.useCallback(
+    (direction?: MessageScrollerScrollIntentDirection) => {
+      if (
+        modeRef.current === "following-bottom" ||
+        modeRef.current === "anchored-to-message" ||
+        modeRef.current === "settling-jump"
+      ) {
+        // A deliberate gesture releases auto-follow, turn-anchoring, and an in-flight
+        // programmatic jump so re-pinning (and re-arming) never fights the reader.
+        streamingTurnRef.current = null
+        modeRef.current = "free-scrolling"
+      }
+
+      if (revealTargetRef.current) {
+        // Any gesture ends the reveal hold. One toward the end re-arms follow
+        // when the view is already there: a short expansion leaves it at the
+        // end, where the gesture moves nothing and no scroll event follows.
+        revealTargetRef.current = null
+
+        if (direction === "end") {
+          commitScrollState()
+        }
+      }
+    },
+    [commitScrollState]
+  )
 
   const mirrorStateAttributes = React.useCallback(
     () => writeStateAttributes(stateStore.getSnapshot()),

@@ -177,7 +177,9 @@ function MessageScrollerViewport({
   }
 
   function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
-    userScrollIntent()
+    userScrollIntent(
+      event.deltaY > 0 ? "end" : event.deltaY < 0 ? "start" : undefined
+    )
     onWheel?.(event)
   }
 
@@ -192,8 +194,12 @@ function MessageScrollerViewport({
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (USER_SCROLL_KEYS.has(event.key)) {
-      userScrollIntent()
+    const direction = USER_SCROLL_KEYS.get(event.key)
+
+    if (direction) {
+      userScrollIntent(
+        event.key === " " && event.shiftKey ? "start" : direction
+      )
     } else if (event.key === "Enter") {
       userActivationIntent(event.target)
     }
