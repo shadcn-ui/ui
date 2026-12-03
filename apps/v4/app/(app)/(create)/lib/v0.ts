@@ -16,6 +16,7 @@ import { Project, ScriptKind, type SourceFile } from "ts-morph"
 import {
   buildRegistryBase,
   getBodyFont,
+  getCssLayerStatements,
   getHeadingFont,
   getInheritedHeadingFontValue,
   type DesignSystemConfig,
@@ -267,11 +268,15 @@ function buildGlobalsCss(
 }
   `
 
+  const layerStatements = getCssLayerStatements(registryBase.css)
+
   return registryItemFileSchema.parse({
     path: "app/globals.css",
     type: "registry:file",
     target: "app/globals.css",
-    content,
+    content: layerStatements.length
+      ? `${layerStatements.join("\n")}\n\n${content}`
+      : content,
   })
 }
 

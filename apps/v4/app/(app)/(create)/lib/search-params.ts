@@ -40,8 +40,12 @@ import { FONTS } from "@/app/(app)/(create)/lib/fonts"
 import { getPresetCode } from "@/app/(app)/(create)/lib/preset-code"
 import { resolvePresetOverrides } from "@/app/(app)/(create)/lib/preset-query"
 
+// Preset code for DEFAULT_CONFIG. Used when the URL has no ?preset so the
+// default style in /create follows DEFAULT_CONFIG instead of a hardcoded code.
+export const DEFAULT_PRESET_CODE = getPresetCode(DEFAULT_CONFIG)
+
 const designSystemSearchParams = {
-  preset: parseAsString.withDefault("b0"),
+  preset: parseAsString.withDefault(DEFAULT_PRESET_CODE),
   base: parseAsStringLiteral<BaseName>(BASES.map((b) => b.name)).withDefault(
     DEFAULT_CONFIG.base
   ),
