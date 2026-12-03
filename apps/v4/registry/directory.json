@@ -974,6 +974,13 @@
     "logo": "<svg width='40' height='40' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='1.5' y='1.5' width='37' height='37' rx='11' fill='#4B3DF5'/><rect x='1.5' y='1.5' width='37' height='37' rx='11' fill='url(#dg_sheen)' fill-opacity='0.55'/><rect x='2' y='2' width='36' height='36' rx='10.5' stroke='#fff' stroke-opacity='0.12'/><path d='M11 21.2L17.4 27.4' stroke='#fff' stroke-opacity='0.94' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M17.4 27.4L29 12.4' stroke='#15E0A0' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><defs><linearGradient id='dg_sheen' x1='2' y1='2' x2='38' y2='38' gradientUnits='userSpaceOnUse'><stop stop-color='#6A5FF6'/><stop offset='1' stop-color='#3A2DE0'/></linearGradient></defs></svg>"
   },
   {
+    "name": "@deliverwebsite",
+    "homepage": "https://ui.deliverwebsite.com",
+    "url": "https://ui.deliverwebsite.com/r/{name}.json",
+    "description": "Landing page templates and sections for real industries, from logistics to clinics, in Next.js and Tailwind.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect x='10' y='12' width='76' height='72' rx='12' transform='rotate(-6 48 48)' fill='var(--foreground)'/><circle cx='43' cy='58' r='14' fill='none' stroke='var(--background)' stroke-width='9'/><rect x='53' y='20' width='9' height='53' rx='2' fill='var(--background)'/></svg>"
+  },
+  {
     "name": "@delta",
     "homepage": "https://deltacomponents.dev",
     "url": "https://deltacomponents.dev/r/{name}.json",
@@ -1110,6 +1117,14 @@
     "url": "https://dotquilt.dev/r/{name}.json",
     "description": "Skeleton loaders that hold the shape of your content, then hand over to it: stat, chart, member, table and chat blocks built on Card and Table, server-rendered and accessible.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><rect width='28' height='28' rx='7.5' fill='var(--foreground)'/><circle cx='10' cy='10' r='2.9' fill='var(--background)'/><circle cx='18' cy='10' r='2.9' fill='var(--background)'/><circle cx='10' cy='18' r='2.9' fill='var(--background)'/><circle cx='18' cy='18' r='2.9' fill='#8dc4c5'/></svg>"
+  },
+  {
+    "name": "@dots-engine",
+    "homepage": "https://dotsengine.dev",
+    "url": "https://dotsengine.dev/r/{name}.json",
+    "description": "Free dot matrix loaders for React and AI interfaces: 34 patterns, 7 layouts and 9 dot shapes on one engine, with canvas, SVG, DOM and WebGL renderers.",
+    "author": "Dobroslav Radosavljevič",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><circle cx='100.21' cy='44.62' r='6.66' fill='#f09646'/><circle cx='128' cy='44.62' r='5.95' fill='#ee8e42'/><circle cx='155.79' cy='44.62' r='4.81' fill='#eb803a'/><circle cx='72.41' cy='72.41' r='8.76' fill='#f5ac54'/><circle cx='100.21' cy='72.41' r='8.76' fill='#f5ac54'/><circle cx='128' cy='72.41' r='7.65' fill='#f3a04d'/><circle cx='155.79' cy='72.41' r='6.05' fill='#ee8f42'/><circle cx='183.59' cy='72.41' r='4.4' fill='#ea7b36'/><circle cx='44.62' cy='100.21' r='8.96' fill='#f6ae55'/><circle cx='72.41' cy='100.21' r='10.86' fill='#fac060'/><circle cx='100.21' cy='100.21' r='10.86' fill='#fac060'/><circle cx='128' cy='100.21' r='8.96' fill='#f6ae55'/><circle cx='155.79' cy='100.21' r='6.9' fill='#f19848'/><circle cx='183.59' cy='100.21' r='4.96' fill='#eb823b'/><circle cx='211.38' cy='100.21' r='3.28' fill='#e66c2d'/><circle cx='44.62' cy='128' r='9.18' fill='#f6b056'/><circle cx='72.41' cy='128' r='11.37' fill='#fcc563'/><circle cx='100.21' cy='128' r='11.37' fill='#fcc563'/><circle cx='128' cy='128' r='9.18' fill='#f6b056'/><circle cx='155.79' cy='128' r='7.02' fill='#f19a49'/><circle cx='183.59' cy='128' r='5.04' fill='#ec833b'/><circle cx='211.38' cy='128' r='3.34' fill='#e66d2e'/><circle cx='44.62' cy='155.79' r='8.11' fill='#f4a550'/><circle cx='72.41' cy='155.79' r='9.41' fill='#f7b257'/><circle cx='100.21' cy='155.79' r='9.41' fill='#f7b257'/><circle cx='128' cy='155.79' r='8.11' fill='#f4a550'/><circle cx='155.79' cy='155.79' r='6.36' fill='#ef9344'/><circle cx='183.59' cy='155.79' r='4.61' fill='#ea7e38'/><circle cx='211.38' cy='155.79' r='3.06' fill='#e5682b'/><circle cx='72.41' cy='183.59' r='7.28' fill='#f29d4a'/><circle cx='100.21' cy='183.59' r='7.28' fill='#f29d4a'/><circle cx='128' cy='183.59' r='6.47' fill='#f09445'/><circle cx='155.79' cy='183.59' r='5.21' fill='#ec853c'/><circle cx='183.59' cy='183.59' r='3.81' fill='#e87332'/><circle cx='100.21' cy='211.38' r='5.29' fill='#ec863d'/><circle cx='128' cy='211.38' r='4.76' fill='#eb8039'/><circle cx='155.79' cy='211.38' r='3.87' fill='#e87432'/></svg>"
   },
   {
     "name": "@dresscode",
@@ -1548,6 +1563,13 @@
     "url": "https://geturui.com/r/{name}.json",
     "description": "Animated React components, blocks, charts and AI-chat UI built with Tailwind CSS v4 and Motion. Free MIT library with an MCP server so coding agents can install them.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='#c8f031'/><path d='M9.5 11l5.5 5-5.5 5' fill='none' stroke='#0e0e0f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M17.5 21.5h6' fill='none' stroke='#0e0e0f' stroke-width='3' stroke-linecap='round'/></svg>"
+  },
+  {
+    "name": "@ghost-ui",
+    "homepage": "https://ghost-ui.com",
+    "url": "https://ghost-ui.com/r/{name}.json",
+    "description": "Ghost UI offers 100+ React components for calm, welcoming interfaces. The design gives people room to think and makes important actions easy to spot. Recurring patterns such as file uploads, signature fields, and editable grids come as complete components you can reuse.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><path d='M25 100V50a35 35 0 0 1 70 0v50L80 90 60 100 40 90 25 100Z' fill='none' stroke='var(--foreground)' stroke-width='6' stroke-linejoin='round'/><path d='M45 50v10 M75 50v10' fill='none' stroke='var(--foreground)' stroke-width='5' stroke-linecap='round'/></svg>"
   },
   {
     "name": "@glass-ui",
@@ -2379,6 +2401,14 @@
     "url": "https://motion-primitives.com/c/{name}.json",
     "description": "Beautifully designed motions components. Easy copy-paste. Customizable. Open Source. Built for engineers and designers.",
     "logo": "<svg role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70' aria-label='MP Logo' width='70' height='70' fill='none'><path stroke='currentColor' stroke-linecap='round' stroke-width='3' d='M51.883 26.495c-7.277-4.124-18.08-7.004-26.519-7.425-2.357-.118-4.407-.244-6.364 1.06M59.642 51c-10.47-7.25-26.594-13.426-39.514-15.664-3.61-.625-6.744-1.202-9.991.263'/></svg>"
+  },
+  {
+    "name": "@motionkit",
+    "homepage": "https://reactmotionkit.com",
+    "url": "https://reactmotionkit.com/r/{name}.json",
+    "description": "Animated components for product UI: forms, tables, overlays, effects and sections that read your shadcn theme. 39 free components under MIT; Pro with a license.",
+    "author": "Leonardo Cahuas",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path fill-rule='evenodd' d='M48 0a48 48 0 1 0 0 96a48 48 0 1 0 0-96ZM28.8 28.8a16 16 0 1 0 0 32a16 16 0 1 0 0-32ZM67.2 28.8a16 16 0 1 0 0 32a16 16 0 1 0 0-32ZM28.8 36.8a8 8 0 1 0 0 16a8 8 0 1 0 0-16ZM67.2 36.8a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z'/></svg>"
   },
   {
     "name": "@motiq",
@@ -3216,6 +3246,13 @@
     "description": "Canvas effects for React, copied into your project as source. Starts with ordered dither: fire, lightning, sonar rings, a light beam, a sloshing fluid, rain and snow.",
     "author": "Piergiorgio Gonni",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='var(--foreground)'><path d='M18 12H26V14H28V16H26V18H24V20H22V22H20V24H18V26H16V28H14V20H6V18H4V16H6V14H8V12H10V10H12V8H14V6H16V4H18V12Z'/></svg>"
+  },
+  {
+    "name": "@sentry",
+    "homepage": "https://github.com/getsentry/sentry/tree/master/static/packages/scraps",
+    "url": "https://scraps.sentry.dev/r/{name}.json",
+    "description": "Sentry's Scraps design system for shadcn/ui.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 227'><path fill='var(--foreground)' d='M148.368 12.403a23.935 23.935 0 0 0-41.003 0L73.64 70.165c52.426 26.174 87.05 78.177 90.975 136.642h-23.679c-3.918-50.113-34.061-94.41-79.238-116.448l-31.213 53.97a81.6 81.6 0 0 1 47.307 62.375h-54.38a3.895 3.895 0 0 1-3.178-5.69l15.069-25.626a55 55 0 0 0-17.221-9.738L3.167 191.277a23.27 23.27 0 0 0 8.662 31.982a23.9 23.9 0 0 0 11.583 3.075h74.471a99.43 99.43 0 0 0-41.003-88.72l11.84-20.5c35.679 24.504 55.754 66.038 52.79 109.22h63.094c2.99-65.43-29.047-127.512-84.107-162.986l23.935-41.002a3.947 3.947 0 0 1 5.382-1.384c2.716 1.486 103.993 178.208 105.89 180.258a3.895 3.895 0 0 1-3.486 5.792h-24.396q.46 9.789 0 19.528h24.499A23.53 23.53 0 0 0 256 202.91a23 23 0 0 0-3.178-11.685z'/></svg>"
   },
   {
     "name": "@sevenui",
