@@ -118,10 +118,9 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/button",
+        docs: "https://ui-sdk.dev/docs/react/components/button",
         examples:
           "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/button-example.tsx",
-        api: "https://ui-sdk.dev/docs/react/components/button",
       },
     },
   },
@@ -294,10 +293,9 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/dialog",
+        docs: "https://ui-sdk.dev/docs/react/components/dialog",
         examples:
           "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dialog-example.tsx",
-        api: "https://ui-sdk.dev/docs/react/components/dialog",
       },
     },
   },
@@ -327,10 +325,9 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/dropdown-menu",
+        docs: "https://ui-sdk.dev/docs/react/components/menu",
         examples:
           "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dropdown-menu-example.tsx",
-        api: "https://ui-sdk.dev/docs/react/components/menu",
       },
     },
   },
@@ -594,10 +591,9 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/select",
+        docs: "https://ui-sdk.dev/docs/react/components/select",
         examples:
           "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/select-example.tsx",
-        api: "https://ui-sdk.dev/docs/react/components/select",
       },
     },
   },
@@ -742,10 +738,9 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/tabs",
+        docs: "https://ui-sdk.dev/docs/react/components/tabs",
         examples:
           "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tabs-example.tsx",
-        api: "https://ui-sdk.dev/docs/react/components/tabs",
       },
     },
   },
@@ -822,10 +817,9 @@ export const ui: Registry["items"] = [
     ],
     meta: {
       links: {
-        docs: "https://ui.shadcn.com/docs/components/ui-sdk/tooltip",
+        docs: "https://ui-sdk.dev/docs/react/components/tooltip",
         examples:
           "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tooltip-example.tsx",
-        api: "https://ui-sdk.dev/docs/react/components/tooltip",
       },
     },
   },

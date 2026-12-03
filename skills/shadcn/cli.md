@@ -180,7 +180,7 @@ button
   examples  https://raw.githubusercontent.com/.../examples/button-example.tsx
 ```
 
-Some components include an `api` link to the underlying library (e.g. `cmdk` for the command component). In a `ui-sdk` project the `api` link points to ui-sdk.dev, and the same pages ship in `node_modules/@ui-sdk/react/docs/`.
+Some components include an `api` link to the underlying library (e.g. `cmdk` for the command component). In a `ui-sdk` project the `docs` link points to ui-sdk.dev (or to the Base UI page for shadcn-only components), and the same UI SDK pages ship in `node_modules/@ui-sdk/react/docs/`.
 
 ### `diff` — Check for updates
 

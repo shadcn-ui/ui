@@ -275,9 +275,8 @@
           "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/button-example.tsx"
         },
         "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/button",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/button-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/button"
+          "docs": "https://ui-sdk.dev/docs/react/components/button",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/button-example.tsx"
         }
       }
     }
@@ -662,9 +661,8 @@
           "api": "https://www.radix-ui.com/docs/primitives/components/dialog.md"
         },
         "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/dialog",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dialog-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/dialog"
+          "docs": "https://ui-sdk.dev/docs/react/components/dialog",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dialog-example.tsx"
         }
       }
     }
@@ -756,9 +754,8 @@
           "api": "https://www.radix-ui.com/docs/primitives/components/dropdown-menu.md"
         },
         "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/dropdown-menu",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dropdown-menu-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/menu"
+          "docs": "https://ui-sdk.dev/docs/react/components/menu",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dropdown-menu-example.tsx"
         }
       }
     }
@@ -1432,9 +1429,8 @@
           "api": "https://www.radix-ui.com/docs/primitives/components/select.md"
         },
         "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/select",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/select-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/select"
+          "docs": "https://ui-sdk.dev/docs/react/components/select",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/select-example.tsx"
         }
       }
     }
@@ -1751,9 +1747,8 @@
           "api": "https://www.radix-ui.com/docs/primitives/components/tabs.md"
         },
         "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/tabs",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tabs-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/tabs"
+          "docs": "https://ui-sdk.dev/docs/react/components/tabs",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tabs-example.tsx"
         }
       }
     }
@@ -1905,9 +1900,8 @@
           "api": "https://www.radix-ui.com/docs/primitives/components/tooltip.md"
         },
         "ui-sdk": {
-          "docs": "https://ui.shadcn.com/docs/components/ui-sdk/tooltip",
-          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tooltip-example.tsx",
-          "api": "https://ui-sdk.dev/docs/react/components/tooltip"
+          "docs": "https://ui-sdk.dev/docs/react/components/tooltip",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tooltip-example.tsx"
         }
       }
     }
