@@ -98,12 +98,15 @@ function hasWordmark(base: (typeof BASES)[number]) {
   return base.name === "ui-sdk" && !!base.meta?.logo
 }
 
+// Sized to the cap height (0.7em) of the surrounding text so it scales with
+// the label: text-sm on the trigger card, text-base in the touch menu. The
+// important modifier beats the picker item's default svg size-4.
 function BaseWordmark({ base }: { base: (typeof BASES)[number] }) {
   return (
-    <span className="flex h-5 items-center">
+    <span className="flex h-lh items-center">
       <span
         aria-hidden="true"
-        className="flex h-3.5 items-center *:[svg]:h-3.5 *:[svg]:w-auto"
+        className="flex items-center *:[svg]:h-[0.7em]! *:[svg]:w-auto!"
         dangerouslySetInnerHTML={{ __html: base.meta?.logo ?? "" }}
       />
       <span className="sr-only">{base.title}</span>
