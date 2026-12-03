@@ -1105,6 +1105,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><circle cx='22' cy='9' r='4.6'/><circle cx='35' cy='9' r='4.6'/><circle cx='48' cy='9' r='4.6'/><circle cx='61' cy='9' r='4.6'/><circle cx='22' cy='22' r='4.6'/><circle cx='74' cy='22' r='4.6'/><circle cx='22' cy='35' r='4.6'/><circle cx='74' cy='35' r='4.6'/><circle cx='22' cy='48' r='4.6'/><circle cx='74' cy='48' r='4.6'/><circle cx='22' cy='61' r='4.6'/><circle cx='74' cy='61' r='4.6'/><circle cx='22' cy='74' r='4.6'/><circle cx='74' cy='74' r='4.6'/><circle cx='22' cy='87' r='4.6'/><circle cx='35' cy='87' r='4.6'/><circle cx='48' cy='87' r='4.6'/><circle cx='61' cy='87' r='4.6'/></svg>"
   },
   {
+    "name": "@dotquilt",
+    "homepage": "https://dotquilt.dev",
+    "url": "https://dotquilt.dev/r/{name}.json",
+    "description": "Skeleton loaders that hold the shape of your content, then hand over to it: stat, chart, member, table and chat blocks built on Card and Table, server-rendered and accessible.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><rect width='28' height='28' rx='7.5' fill='var(--foreground)'/><circle cx='10' cy='10' r='2.9' fill='var(--background)'/><circle cx='18' cy='10' r='2.9' fill='var(--background)'/><circle cx='10' cy='18' r='2.9' fill='var(--background)'/><circle cx='18' cy='18' r='2.9' fill='#8dc4c5'/></svg>"
+  },
+  {
     "name": "@dresscode",
     "homepage": "https://dresscodeui.com",
     "url": "https://dresscodeui.com/r/dresscode/{name}.json",
