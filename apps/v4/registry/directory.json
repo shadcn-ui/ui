@@ -1385,6 +1385,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 13a6 6 0 1 0 12 0 4 4 0 1 0-8 0 2 2 0 0 0 4 0'/><circle cx='10' cy='13' r='8'/><path d='M2 21h12c4.4 0 8-3.6 8-8V7a2 2 0 1 0-4 0v6'/><path d='M18 3 19.1 5.2'/><path d='M22 3 20.9 5.2'/></svg>"
   },
   {
+    "name": "@filtersui",
+    "homepage": "https://filtersui.com",
+    "url": "https://filtersui.com/r/{name}.json",
+    "description": "Filter components for search pages: price range with a histogram, date range, chips, colour swatches, sentence search, filter pills, a filter panel and more. Free and MIT licensed.",
+    "author": "Eugen Eşanu",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='var(--foreground)'><rect x='10' y='28' width='44' height='8' rx='4' opacity='0.3'/><rect x='10' y='28' width='25' height='8' rx='4'/><circle cx='35' cy='32' r='9.5'/></svg>"
+  },
+  {
     "name": "@flagcn",
     "homepage": "https://flagcn.dev",
     "url": "https://flagcn.dev/r/{name}.json",
