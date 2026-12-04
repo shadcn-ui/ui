@@ -119,9 +119,15 @@ function SelectItem({
       )}
       {...props}
     >
-      <SelectPrimitive.SelectItemText className="cn-select-item-text shrink-0 whitespace-nowrap">
-        {children}
-      </SelectPrimitive.SelectItemText>
+      {typeof children === "string" ? (
+        <SelectPrimitive.SelectItemText className="cn-select-item-text shrink-0 whitespace-nowrap">
+          {children}
+        </SelectPrimitive.SelectItemText>
+      ) : (
+        <span className="cn-select-item-text shrink-0 whitespace-nowrap">
+          {children}
+        </span>
+      )}
       <SelectPrimitive.SelectItemIndicator className="cn-select-item-indicator">
         <IconPlaceholder
           lucide="CheckIcon"
