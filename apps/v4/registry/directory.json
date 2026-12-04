@@ -1045,6 +1045,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 75 111' fill='var(--foreground)'><path d='M42.3447 55.2821V102.404L31.8417 110.282H30.3447V55.2821A7.5 7.5 0 0 0 42.3447 55.2821ZM8.3661 8.94717C9.37902 2.10251 16.8316 -2.10005 23.2694 1.08097L23.911 1.42374L25.8446 2.55753C35.5377 8.31711 45.4047 15.3513 53.6034 22.8603C62.1498 30.6882 69.7215 39.7797 72.6288 49.1103C74.136 53.9493 74.4864 59.1978 72.6903 64.3416C70.8867 69.5049 67.2099 73.7292 62.1726 77.0301C57.5103 80.0856 51.4284 82.5183 43.8447 84.3399V68.8182C48.2679 67.5225 51.5724 66.0447 53.952 64.4853C56.8683 62.5743 58.0452 60.7869 58.5312 59.3964C59.0232 57.9861 59.1009 56.1291 58.3056 53.5752C56.6052 48.1173 51.456 41.2377 43.4697 33.9228C37.3743 28.3403 30.0984 22.9315 22.6395 18.1933L18.1513 72.8319C22.0425 72.5685 25.5978 72.2133 28.8417 71.7948V86.9151C24.2037 87.4587 19.1872 87.8637 13.7802 88.1103C7.74687 88.3848 2.23938 83.3451 2.77625 76.7871L8.28699 9.63858L8.3661 8.94717Z'/><circle cx='36.3447' cy='46.2821' r='6'/></svg>"
   },
   {
+    "name": "@dimah-s3",
+    "homepage": "https://s3.dimah.dev",
+    "url": "https://s3.dimah.dev/r/{name}.json",
+    "description": "File upload components for your own S3-compatible bucket: dropzone, upload field, avatar upload, attachments, file browser, and share links, on headless React hooks. Free and MIT licensed.",
+    "author": "dimah",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 13v8'/><path d='M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242'/><path d='m8 17 4-4 4 4'/></svg>"
+  },
+  {
     "name": "@ding",
     "homepage": "https://ding.yusufcengiz.dev",
     "url": "https://ding.yusufcengiz.dev/r/{name}.json",
@@ -2083,6 +2091,14 @@
     "url": "https://kokonutui.com/r/{name}.json",
     "description": "Collection of stunning components built with Tailwind CSS, shadcn/ui and Motion to use on your websites.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' viewBox='0 0 32 32'><style>@media (prefers-color-scheme:dark){.theme-primary{fill:#fff}.theme-accent{fill:#3bb44b}}@media (prefers-color-scheme:light){.theme-primary{fill:#0c0c0c;fill-opacity:.82}.theme-primary-solid{fill:#111}.theme-accent{fill:#2cd242}}</style><path fill-rule='evenodd' d='M12.365 24.14c2.241 3.92 8.445 5.557 12.328 3.294 3.191-1.86 4.616-6.231 3.776-9.905-.36-1.575-1.362-2.916-2.594-3.947q-.284-.236-.572-.454c.471.51.895 1.085 1.257 1.72 2.407 4.208 1.211 9.455-2.671 11.718-3.883 2.263-8.982.686-11.389-3.523a9.4 9.4 0 0 1-1.162-3.416c-.058 1.597.264 3.18 1.027 4.514' class='theme-primary' clip-rule='evenodd'/><path d='M25.917 19.269c0 3.325-2.67 6.021-5.964 6.021s-5.965-2.696-5.965-6.021c0-3.326 2.67-6.022 5.965-6.022s5.964 2.696 5.964 6.022' class='theme-primary-solid theme-primary'/><path d='M10.51 17.52c-.09-.678-4.815-10.356 0-12.346 4.814-1.99 7.648-2.36 7.648-2.36s3.006-.452 5.171-2.532-.961 7.967-2.165 10.047-3.7 1.81-5.127 3.211c-1.427 1.402-2.728 3.98-2.728 3.98s-.665-2.025-.665-3.98c0-1.954 4.775-7.371 4.775-7.371 2.095-1.447-3.433 1.55-5.394 5.472-1.573 3.144-1.54 5.461-1.512 5.907.013.107.007.102 0 0zM10.994 20.294c-.425.057-6.499 3.084-7.747 0s-1.48-4.9-1.48-4.9-.285-1.925-1.59-3.312 5 .616 6.305 1.387 1.135 2.37 2.015 3.284 2.497 1.748 2.497 1.748-1.27.426-2.497.426-4.626-3.06-4.626-3.06c-.908-1.341.973 2.2 3.434 3.456 1.973 1.008 3.427.987 3.707.969.067-.009.064-.005 0 0z' class='theme-accent'/></svg>"
+  },
+  {
+    "name": "@kosh",
+    "homepage": "https://koshui.dev",
+    "url": "https://koshui.dev/r/{name}.json",
+    "description": "Expressive data components for React: numbers, chips, rings, rankings, gauges and charts that animate from the old value to the new one, with a motion switch on every component.",
+    "author": "Richabh",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='var(--foreground)'><path transform='translate(-.5 -.5)' d='M2 1.5 14.2 6.6a.7.7 0 0 1-.06 1.32L9.2 9.4a.7.7 0 0 0-.46.46l-1.5 4.9a.7.7 0 0 1-1.32.05z'/></svg>"
   },
   {
     "name": "@krave-docs",
@@ -4279,6 +4295,13 @@
     "url": "https://shadcn-heatmap.pages.dev/r/{name}.json",
     "description": "Beautiful, accessible heatmap components for React: GitHub-style calendar, weekday x hour matrix, date x hour, and status timeline. Built with shadcn/ui conventions.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.15'/><rect x='12' y='2' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.35'/><rect x='22' y='2' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.75'/><rect x='2' y='12' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.55'/><rect x='12' y='12' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='1'/><rect x='22' y='12' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.35'/><rect x='2' y='22' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.9'/><rect x='12' y='22' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.15'/><rect x='22' y='22' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.55'/></svg>"
+  },
+  {
+    "name": "@wingtics",
+    "homepage": "https://wingtics.com",
+    "url": "https://wingtics.com/r/{name}.json",
+    "description": "Provider-agnostic analytics dashboard widgets for shadcn/ui: charts, KPI cards and funnels that read from Plausible, GA4, Vercel, Umami or PostHog through one interface.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g transform='translate(6.95 2) scale(0.5833)' fill='var(--foreground)'><path d='m0 17.8433 30.9054-17.8433-.8189 12.6994-26.32053 15.1961z'/><path d='m3.76562 27.8951 21.73568-12.5492-.8189 12.6994-17.15081 9.902z' opacity='.62'/><path d='m7.5293 37.9477 12.566-7.255-.8189 12.6994-7.9811 4.6079z' opacity='.38'/></g></svg>"
   },
   {
     "name": "@wisty",
