@@ -153,6 +153,7 @@ export async function promptForBase() {
     choices: [
       { title: "Base UI (Recommended)", value: "base" },
       { title: "React Aria", value: "aria" },
+      { title: "UI SDK", value: "ui-sdk" },
       { title: "Radix UI", value: "radix" },
     ],
   })

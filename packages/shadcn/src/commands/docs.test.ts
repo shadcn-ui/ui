@@ -15,7 +15,7 @@ vi.mock(
 describe("resolveDocsBase", () => {
   it("accepts aria explicitly", () => {
     expect(resolveDocsBase("aria", undefined)).toBe("aria")
-    expect(docs.helpInformation()).toContain("base, radix, or aria")
+    expect(docs.helpInformation()).toContain("base, radix, aria, or ui-sdk")
   })
 
   it("infers aria from the project style", () => {
