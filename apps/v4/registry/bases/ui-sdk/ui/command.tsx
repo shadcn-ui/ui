@@ -116,7 +116,7 @@ function CommandEmpty({
 }: React.ComponentProps<typeof CommandPrimitive.CommandEmpty>) {
   return (
     <CommandPrimitive.CommandEmpty
-      className={cn("cn-command-empty", className)}
+      className={cn("cn-command-empty not-data-empty:py-0", className)}
       {...props}
     />
   )
