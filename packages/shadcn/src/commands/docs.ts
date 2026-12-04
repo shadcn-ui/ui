@@ -25,7 +25,7 @@ export const docs = new Command()
   )
   .option(
     "-b, --base <base>",
-    "the base to use: base, radix, or aria. defaults to project base."
+    "the base to use: base, radix, aria, or ui-sdk. defaults to project base."
   )
   .option("--json", "output as JSON.", false)
   .action(async (components, opts) => {
