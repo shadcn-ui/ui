@@ -25,7 +25,7 @@ function AlertDialogOverlay({
   return (
     <AlertDialogPrimitive.AlertDialogBackdrop
       className={cn(
-        "cn-alert-dialog-overlay fixed inset-0 isolate z-50",
+        "cn-alert-dialog-overlay fixed inset-0 isolate z-50 data-closed:fill-mode-forwards",
         className
       )}
       {...props}
@@ -46,7 +46,7 @@ function AlertDialogContent({
       <AlertDialogPrimitive.AlertDialogContent
         data-size={size}
         className={cn(
-          "cn-alert-dialog-content group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none",
+          "cn-alert-dialog-content group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none data-closed:fill-mode-forwards",
           className
         )}
         {...props}
