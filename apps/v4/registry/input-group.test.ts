@@ -18,12 +18,13 @@ function getInputGroupRule(css: string) {
 }
 
 describe("ui-sdk input-group", () => {
-  it("ignores clicks inside in-place [popover] popups in InputGroupAddon", () => {
+  it("ignores clicks inside descendant [popover] popups in InputGroupAddon", () => {
     const file = resolve(registryDir, "bases/ui-sdk/ui/input-group.tsx")
     const source = readFileSync(file, "utf-8")
 
-    expect(source).toContain('closest("button, [popover]")')
-    expect(source).not.toContain('closest("button")')
+    expect(source).toContain('closest("[popover]")')
+    expect(source).toContain("e.currentTarget.contains(popover)")
+    expect(source).not.toContain('closest("button, [popover]")')
   })
 
   it.each(styleFiles.map((file) => [relative(appDir, file), file]))(
