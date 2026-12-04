@@ -559,7 +559,9 @@ describe("add command", () => {
         await expect(runAdd(["toast"], cwd)).rejects.toThrow("process.exit:1")
 
         expect(logger.warn).toHaveBeenCalledWith(
-          expect.stringContaining("only available for Base UI projects")
+          expect.stringContaining(
+            "only available for Base UI and UI SDK projects"
+          )
         )
         expect(runInit).not.toHaveBeenCalled()
       })
@@ -580,7 +582,9 @@ describe("add command", () => {
         )
 
         expect(logger.warn).toHaveBeenCalledWith(
-          expect.stringContaining("only available for Base UI projects")
+          expect.stringContaining(
+            "only available for Base UI and UI SDK projects"
+          )
         )
         expect(createProject).not.toHaveBeenCalled()
         expect(runInit).not.toHaveBeenCalled()
@@ -788,7 +792,9 @@ describe("add command", () => {
         await expect(runAdd(["toast"], cwd)).rejects.toThrow("process.exit:1")
 
         expect(logger.warn).toHaveBeenCalledWith(
-          expect.stringContaining("only available for Base UI projects")
+          expect.stringContaining(
+            "only available for Base UI and UI SDK projects"
+          )
         )
         expect(addComponents).not.toHaveBeenCalled()
       })
@@ -804,7 +810,9 @@ describe("add command", () => {
           await expect(runAdd(["toast"], cwd)).rejects.toThrow("process.exit:1")
 
           expect(logger.warn).toHaveBeenCalledWith(
-            expect.stringContaining("only available for Base UI projects")
+            expect.stringContaining(
+              "only available for Base UI and UI SDK projects"
+            )
           )
           expect(addComponents).not.toHaveBeenCalled()
         })

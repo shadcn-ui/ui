@@ -137,8 +137,16 @@
     @apply [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-2xl!;
   }
 
+  .cn-button-group-orientation-horizontal-ui-sdk {
+    @apply [&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-r-2xl!;
+  }
+
   .cn-button-group-orientation-vertical {
     @apply [&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-2xl!;
+  }
+
+  .cn-button-group-orientation-vertical-ui-sdk {
+    @apply [&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-b-2xl!;
   }
 
   .cn-button-group-text {
@@ -654,12 +662,20 @@
     @apply data-focused:bg-muted data-focused:text-foreground data-focused:*:[svg]:text-foreground;
   }
 
+  .cn-command-item-ui-sdk {
+    @apply data-highlighted:bg-muted data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground;
+  }
+
   .cn-command-shortcut {
     @apply text-muted-foreground group-data-selected/command-item:text-foreground ml-auto text-xs tracking-widest;
   }
 
   .cn-command-shortcut-aria {
     @apply group-data-focused/command-item:text-foreground;
+  }
+
+  .cn-command-shortcut-ui-sdk {
+    @apply group-data-highlighted/command-item:text-foreground;
   }
 
   /* MARK: Context Menu */
@@ -860,7 +876,7 @@
   }
 
   .cn-item-size-xs {
-    @apply gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0;
+    @apply gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0 in-data-[slot=menu-content]:p-0;
   }
 
   .cn-item-media {
