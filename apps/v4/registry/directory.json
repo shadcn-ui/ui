@@ -1045,6 +1045,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 75 111' fill='var(--foreground)'><path d='M42.3447 55.2821V102.404L31.8417 110.282H30.3447V55.2821A7.5 7.5 0 0 0 42.3447 55.2821ZM8.3661 8.94717C9.37902 2.10251 16.8316 -2.10005 23.2694 1.08097L23.911 1.42374L25.8446 2.55753C35.5377 8.31711 45.4047 15.3513 53.6034 22.8603C62.1498 30.6882 69.7215 39.7797 72.6288 49.1103C74.136 53.9493 74.4864 59.1978 72.6903 64.3416C70.8867 69.5049 67.2099 73.7292 62.1726 77.0301C57.5103 80.0856 51.4284 82.5183 43.8447 84.3399V68.8182C48.2679 67.5225 51.5724 66.0447 53.952 64.4853C56.8683 62.5743 58.0452 60.7869 58.5312 59.3964C59.0232 57.9861 59.1009 56.1291 58.3056 53.5752C56.6052 48.1173 51.456 41.2377 43.4697 33.9228C37.3743 28.3403 30.0984 22.9315 22.6395 18.1933L18.1513 72.8319C22.0425 72.5685 25.5978 72.2133 28.8417 71.7948V86.9151C24.2037 87.4587 19.1872 87.8637 13.7802 88.1103C7.74687 88.3848 2.23938 83.3451 2.77625 76.7871L8.28699 9.63858L8.3661 8.94717Z'/><circle cx='36.3447' cy='46.2821' r='6'/></svg>"
   },
   {
+    "name": "@dimah-s3",
+    "homepage": "https://s3.dimah.dev",
+    "url": "https://s3.dimah.dev/r/{name}.json",
+    "description": "File upload components for your own S3-compatible bucket: dropzone, upload field, avatar upload, attachments, file browser, and share links, on headless React hooks. Free and MIT licensed.",
+    "author": "dimah",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 13v8'/><path d='M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242'/><path d='m8 17 4-4 4 4'/></svg>"
+  },
+  {
     "name": "@ding",
     "homepage": "https://ding.yusufcengiz.dev",
     "url": "https://ding.yusufcengiz.dev/r/{name}.json",
