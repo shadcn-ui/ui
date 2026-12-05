@@ -23,6 +23,22 @@ describe("getPackageManager", () => {
 
     expect(await getPackageManager(getFixturesDir("next"))).toBe("pnpm")
   })
+
+  it("prefers a node lockfile next to deno.lock", async () => {
+    expect(await getPackageManager(getFixturesDir("project-deno"))).toBe("deno")
+
+    expect(await getPackageManager(getFixturesDir("project-deno-pnpm"))).toBe(
+      "pnpm"
+    )
+
+    expect(await getPackageManager(getFixturesDir("project-deno-npm"))).toBe(
+      "npm"
+    )
+
+    expect(await getPackageManager(getFixturesDir("project-deno-yarn"))).toBe(
+      "yarn"
+    )
+  })
 })
 
 describe("getPackageManagerFromUserAgent", () => {
