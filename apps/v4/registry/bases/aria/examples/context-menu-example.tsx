@@ -54,7 +54,7 @@ function ContextMenuBasic() {
         <Pressable>
           <div
             role="button"
-            className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
+            className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm"
           >
             Right click here
           </div>
@@ -78,7 +78,7 @@ function ContextMenuWithIcons() {
         <Pressable>
           <div
             role="button"
-            className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
+            className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm"
           >
             Right click here
           </div>
@@ -142,7 +142,7 @@ function ContextMenuWithShortcuts() {
         <Pressable>
           <div
             role="button"
-            className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
+            className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm"
           >
             Right click here
           </div>
@@ -186,7 +186,7 @@ function ContextMenuWithSubmenu() {
         <Pressable>
           <div
             role="button"
-            className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
+            className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm"
           >
             Right click here
           </div>
@@ -233,7 +233,7 @@ function ContextMenuWithGroups() {
         <Pressable>
           <div
             role="button"
-            className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
+            className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm"
           >
             Right click here
           </div>
@@ -305,7 +305,7 @@ function ContextMenuWithCheckboxes() {
         <Pressable>
           <div
             role="button"
-            className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
+            className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm"
           >
             Right click here
           </div>
@@ -340,7 +340,7 @@ function ContextMenuWithRadio() {
         <Pressable>
           <div
             role="button"
-            className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
+            className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm"
           >
             Right click here
           </div>
@@ -395,7 +395,7 @@ function ContextMenuWithDestructive() {
         <Pressable>
           <div
             role="button"
-            className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
+            className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm"
           >
             Right click here
           </div>
@@ -470,7 +470,7 @@ function ContextMenuWithSides() {
             <Pressable>
               <div
                 role="button"
-                className="flex aspect-[2/0.5] items-center justify-center rounded-lg border p-4 text-sm capitalize"
+                className="flex aspect-2/0.5 items-center justify-center rounded-lg border p-4 text-sm capitalize"
               >
                 {label}
               </div>
@@ -505,7 +505,7 @@ function ContextMenuInDialog() {
             <Pressable>
               <div
                 role="button"
-                className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
+                className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm"
               >
                 Right click here
               </div>
@@ -591,7 +591,7 @@ function ContextMenuWithInset() {
         <Pressable>
           <div
             role="button"
-            className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
+            className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm"
           >
             Right click here
           </div>

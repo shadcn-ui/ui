@@ -32,6 +32,8 @@
     "v4:build": "pnpm --filter=v4 build",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
+    "tailwint": "tailwint --ignore \"apps/v4/.source/**\" --ignore \"apps/v4/styles/**\" --ignore \"**/__index__.tsx\" --ignore \"**/__components__/**\" --ignore \"apps/v4/registry/styles/**\" --ignore \"packages/**/fixtures/**\" --ignore \"packages/tests/**\" --ignore \"packages/react/**\" --ignore \"packages/shadcn/**\" --ignore \"templates/**\" --ignore \"skills/**\" --timeout 120000",
+    "tailwint:fix": "pnpm tailwint --fix",
     "preview": "turbo run preview",
     "typecheck": "turbo run typecheck",
     "format:write": "turbo run format:write",
@@ -80,12 +82,14 @@
     "vitest": "^3.2.7"
   },
   "devDependencies": {
+    "@tailwindcss/language-server": "^0.16.0",
     "@types/hast": "^3.0.4",
     "@types/node": "^20.11.27",
     "@types/react": "^18.2.65",
     "@types/react-dom": "^18.2.22",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "start-server-and-test": "^2.0.12",
+    "tailwint": "^1.1.16",
     "typescript": "^5.5.3"
   },
   "pnpm": {

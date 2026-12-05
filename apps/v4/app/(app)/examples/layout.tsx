@@ -70,7 +70,7 @@ export default function ExamplesLayout({
       </PageNav>
       <div className="container-wrapper flex flex-1 flex-col section-soft pb-6">
         <div className="container flex flex-1 scroll-mt-20 flex-col theme-container">
-          <div className="flex flex-col overflow-hidden rounded-lg border bg-background bg-clip-padding has-[[data-slot=rtl-components]]:overflow-visible has-[[data-slot=rtl-components]]:border-0 has-[[data-slot=rtl-components]]:bg-transparent md:flex-1 xl:rounded-xl">
+          <div className="flex flex-col overflow-hidden rounded-lg border bg-background bg-clip-padding has-data-[slot=rtl-components]:overflow-visible has-data-[slot=rtl-components]:border-0 has-data-[slot=rtl-components]:bg-transparent md:flex-1 xl:rounded-xl">
             {children}
           </div>
         </div>

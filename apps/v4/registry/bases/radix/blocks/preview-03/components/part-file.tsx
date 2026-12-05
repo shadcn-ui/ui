@@ -57,7 +57,7 @@ export function PartFile({
         orientation="vertical"
         className={cn("group/file w-full max-w-72", className)}
       >
-        <AttachmentMedia variant="image" className="aspect-[4/3] w-full">
+        <AttachmentMedia variant="image" className="aspect-4/3 w-full">
           <img src={part.url} alt={filename} />
         </AttachmentMedia>
         <AttachmentContent className="flex items-center gap-2">
