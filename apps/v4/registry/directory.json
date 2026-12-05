@@ -3202,7 +3202,7 @@
     "name": "@sans",
     "homepage": "https://sans.sansorigin.com",
     "url": "https://sans.sansorigin.com/r/{name}.json",
-    "description": "UI components and effects from sans's personal site, including a reverse-engineered Claude Code CLI terminal spinner.",
+    "description": "Interactive UI components and effects from sans's personal site.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 640 640'><path fill='var(--foreground)' d='M0 0h640v640H0z'/><path fill='var(--background)' d='M201.481 201.481H438.518V248.889H248.889V296.296H438.518V438.518H201.481V391.111H391.111V343.704H201.481Z'/></svg>"
   },
   {
