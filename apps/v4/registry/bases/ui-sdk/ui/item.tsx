@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import {
   mergeProps,
@@ -9,17 +11,25 @@ import { cn } from "cn"
 
 import { Separator } from "@/registry/bases/ui-sdk/ui/separator"
 
-function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
+const ItemGroupContext = React.createContext(false)
+
+function ItemGroup({
+  className,
+  role = "list",
+  ...props
+}: React.ComponentProps<"div">) {
   return (
-    <div
-      role="list"
-      data-slot="item-group"
-      className={cn(
-        "cn-item-group group/item-group flex w-full flex-col",
-        className
-      )}
-      {...props}
-    />
+    <ItemGroupContext.Provider value={role === "list"}>
+      <div
+        role={role}
+        data-slot="item-group"
+        className={cn(
+          "cn-item-group group/item-group flex w-full flex-col",
+          className
+        )}
+        {...props}
+      />
+    </ItemGroupContext.Provider>
   )
 }
 
@@ -27,10 +37,12 @@ function ItemSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof Separator>) {
+  const inList = React.useContext(ItemGroupContext)
   return (
     <Separator
       data-slot="item-separator"
       orientation="horizontal"
+      aria-hidden={inList || undefined}
       className={cn("cn-item-separator", className)}
       {...props}
     />
@@ -68,16 +80,30 @@ function Item({
 }: React.ComponentProps<"div"> & { render?: RenderProp } & VariantProps<
     typeof itemVariants
   >) {
-  return renderElement(
+  const inList = React.useContext(ItemGroupContext)
+  const item = renderElement(
     "div",
     mergeProps(
       { "data-slot": "item", "data-variant": variant, "data-size": size },
       {
+        role: inList && !render ? "listitem" : undefined,
         className: cn(itemVariants({ variant, size, className })),
       },
       props
     ),
     render
+  )
+
+  return (
+    <ItemGroupContext.Provider value={false}>
+      {inList && render ? (
+        <div role="listitem" className="contents">
+          {item}
+        </div>
+      ) : (
+        item
+      )}
+    </ItemGroupContext.Provider>
   )
 }
 

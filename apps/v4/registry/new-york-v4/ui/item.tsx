@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -5,14 +7,22 @@ import { Slot } from "radix-ui"
 
 import { Separator } from "@/registry/new-york-v4/ui/separator"
 
-function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
+const ItemGroupContext = React.createContext(false)
+
+function ItemGroup({
+  className,
+  role = "list",
+  ...props
+}: React.ComponentProps<"div">) {
   return (
-    <div
-      role="list"
-      data-slot="item-group"
-      className={cn("group/item-group flex flex-col", className)}
-      {...props}
-    />
+    <ItemGroupContext.Provider value={role === "list"}>
+      <div
+        role={role}
+        data-slot="item-group"
+        className={cn("group/item-group flex flex-col", className)}
+        {...props}
+      />
+    </ItemGroupContext.Provider>
   )
 }
 
@@ -20,10 +30,12 @@ function ItemSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof Separator>) {
+  const inList = React.useContext(ItemGroupContext)
   return (
     <Separator
       data-slot="item-separator"
       orientation="horizontal"
+      aria-hidden={inList || undefined}
       className={cn("my-0", className)}
       {...props}
     />
@@ -59,15 +71,29 @@ function Item({
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof itemVariants> & { asChild?: boolean }) {
+  const inList = React.useContext(ItemGroupContext)
   const Comp = asChild ? Slot.Root : "div"
-  return (
+  const item = (
     <Comp
       data-slot="item"
       data-variant={variant}
       data-size={size}
+      role={inList && !asChild ? "listitem" : undefined}
       className={cn(itemVariants({ variant, size, className }))}
       {...props}
     />
+  )
+
+  return (
+    <ItemGroupContext.Provider value={false}>
+      {inList && asChild ? (
+        <div role="listitem" className="contents">
+          {item}
+        </div>
+      ) : (
+        item
+      )}
+    </ItemGroupContext.Provider>
   )
 }
 

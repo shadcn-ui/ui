@@ -204,6 +204,8 @@ A container that groups related items together with consistent styling.
 </ItemGroup>
 ```
 
+`ItemGroup` renders with `role="list"`. Each `Item` inside it gets `role="listitem"`, so screen readers announce the number of items. When an `Item` renders a link or custom element via `render`, it is wrapped in a `role="listitem"` element instead, so the link keeps its role. An `ItemSeparator` inside the group is hidden from assistive technology. Pass a different `role` to `ItemGroup` to opt out.
+
 ### ItemSeparator
 
 A separator between items in a group.
