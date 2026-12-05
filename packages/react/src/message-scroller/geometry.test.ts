@@ -320,7 +320,7 @@ describe("getContentBottom", () => {
 })
 
 describe("getNewScrollAnchor / getLastScrollAnchor", () => {
-  it("finds the first anchor at or after the previous item count", () => {
+  it("finds the first anchor the content did not have before", () => {
     const items = createItems([
       { id: "a", anchor: true },
       { id: "b" },
@@ -328,18 +328,29 @@ describe("getNewScrollAnchor / getLastScrollAnchor", () => {
       { id: "d", anchor: true },
     ])
 
-    // Starting from index 1 skips the anchor at index 0.
-    expect(getNewScrollAnchor(items, 1)).toBe(items[2])
+    // "a" was there before; "c" is the first new anchor.
+    expect(getNewScrollAnchor(items, new Set(["a", "b"]))).toBe(items[2])
   })
 
-  it("returns null when no anchor exists after the boundary", () => {
+  it("finds a new anchor inserted before rows the content already had", () => {
+    const items = createItems([
+      { id: "a" },
+      { id: "b", anchor: true },
+      { id: "c" },
+      { id: "actions" },
+    ])
+
+    expect(getNewScrollAnchor(items, new Set(["a", "actions"]))).toBe(items[1])
+  })
+
+  it("returns null when every anchor was there before", () => {
     const items = createItems([
       { id: "a", anchor: true },
       { id: "b" },
       { id: "c" },
     ])
 
-    expect(getNewScrollAnchor(items, 1)).toBeNull()
+    expect(getNewScrollAnchor(items, new Set(["a"]))).toBeNull()
   })
 
   it("finds the last anchor scanning from the end", () => {
