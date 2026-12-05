@@ -548,15 +548,14 @@ function SidebarMenuButton({
     }
   }
 
+  // UI SDK keeps closed content mounted and sets its `hidden` attribute itself,
+  // so a `hidden` prop would override that. Use `disabled` on the root instead.
+  const { hidden = state !== "collapsed" || isMobile, ...content } = tooltip
+
   return (
-    <Tooltip>
+    <Tooltip disabled={hidden}>
       {comp}
-      <TooltipContent
-        side="right"
-        align="center"
-        hidden={state !== "collapsed" || isMobile}
-        {...tooltip}
-      />
+      <TooltipContent side="right" align="center" {...content} />
     </Tooltip>
   )
 }
