@@ -39,7 +39,7 @@ function ContextMenuContent({
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "cn-context-menu-content cn-menu-target cn-menu-translucent max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",
+        "cn-context-menu-content cn-menu-target cn-menu-translucent max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto transition-none outline-none",
         className
       )}
       {...props}
@@ -146,7 +146,7 @@ function ContextMenuSubContent({
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "cn-context-menu-content cn-context-menu-subcontent cn-menu-target cn-menu-translucent max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",
+        "cn-context-menu-content cn-context-menu-subcontent cn-menu-target cn-menu-translucent max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto transition-none outline-none",
         className
       )}
       {...props}

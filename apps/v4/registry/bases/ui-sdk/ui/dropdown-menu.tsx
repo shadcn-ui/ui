@@ -33,7 +33,7 @@ function DropdownMenuContent({
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "cn-dropdown-menu-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden",
+        "cn-dropdown-menu-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto transition-none outline-none data-closed:overflow-hidden",
         className
       )}
       {...props}
@@ -140,7 +140,7 @@ function DropdownMenuSubContent({
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "cn-dropdown-menu-content cn-dropdown-menu-sub-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-auto origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden",
+        "cn-dropdown-menu-content cn-dropdown-menu-sub-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-auto origin-(--transform-origin) overflow-x-hidden overflow-y-auto transition-none outline-none data-closed:overflow-hidden",
         className
       )}
       {...props}
