@@ -99,6 +99,7 @@ function Item({
     />
   )
 
+  // Link does not forward `role`, so a link item always needs the wrapper.
   return (
     <ItemGroupContext.Provider value={false}>
       {inList && isLink ? (

@@ -77,6 +77,8 @@ function Item({
   VariantProps<typeof itemVariants> & { asChild?: boolean }) {
   const inList = React.useContext(ItemGroupContext)
   const Comp = asChild ? Slot.Root : "div"
+  // An explicit role="listitem" lands on the child, so it needs no wrapper.
+  const wrap = inList && asChild && props.role !== "listitem"
   const item = (
     <Comp
       data-slot="item"
@@ -90,7 +92,7 @@ function Item({
 
   return (
     <ItemGroupContext.Provider value={false}>
-      {inList && asChild ? (
+      {wrap ? (
         <div role="listitem" className="contents">
           {item}
         </div>

@@ -76,6 +76,9 @@ function Item({
   ...props
 }: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants>) {
   const inList = React.useContext(ItemGroupContext)
+  // An explicit role="listitem" lands on the rendered element, so it needs no
+  // wrapper.
+  const wrap = inList && !!render && props.role !== "listitem"
   const item = useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
@@ -95,7 +98,7 @@ function Item({
 
   return (
     <ItemGroupContext.Provider value={false}>
-      {inList && render ? (
+      {wrap ? (
         <div role="listitem" className="contents">
           {item}
         </div>
