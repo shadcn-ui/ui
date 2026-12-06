@@ -90,7 +90,7 @@
     "@babel/parser": "^7.28.0",
     "@babel/plugin-transform-typescript": "^7.28.0",
     "@babel/preset-typescript": "^7.27.1",
-    "@dotenvx/dotenvx": "^1.48.4",
+    "@dotenvx/dotenvx": "3.0.0-rc2",
     "@modelcontextprotocol/server": "^2.3.1",
     "@shadcn/registry": "workspace:*",
     "@types/validate-npm-package-name": "^4.0.2",
