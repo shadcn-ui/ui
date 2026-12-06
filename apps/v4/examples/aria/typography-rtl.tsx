@@ -144,13 +144,13 @@ export function TypographyRtl() {
       <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight text-balance">
         {t.title}
       </h1>
-      <p className="text-xl leading-7 text-muted-foreground [&:not(:first-child)]:mt-6">
+      <p className="text-xl leading-7 text-muted-foreground not-first:mt-6">
         {t.leadParagraph}
       </p>
       <h2 className="mt-10 scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight transition-colors first:mt-0">
         {t.kingsPlan}
       </h2>
-      <p className="leading-7 [&:not(:first-child)]:mt-6">
+      <p className="leading-7 not-first:mt-6">
         {t.kingThought}{" "}
         <a
           href="#"
@@ -166,24 +166,22 @@ export function TypographyRtl() {
       <h3 className="mt-8 scroll-m-20 text-2xl font-semibold tracking-tight">
         {t.jokeTax}
       </h3>
-      <p className="leading-7 [&:not(:first-child)]:mt-6">
-        {t.subjectsNotAmused}
-      </p>
+      <p className="leading-7 not-first:mt-6">{t.subjectsNotAmused}</p>
       <ul className="my-6 ms-6 list-disc [&>li]:mt-2">
         <li>{t.level1}</li>
         <li>{t.level2}</li>
         <li>{t.level3}</li>
       </ul>
-      <p className="leading-7 [&:not(:first-child)]:mt-6">{t.stoppedTelling}</p>
+      <p className="leading-7 not-first:mt-6">{t.stoppedTelling}</p>
       <h3 className="mt-8 scroll-m-20 text-2xl font-semibold tracking-tight">
         {t.jokestersRevolt}
       </h3>
-      <p className="leading-7 [&:not(:first-child)]:mt-6">{t.sneaking}</p>
-      <p className="leading-7 [&:not(:first-child)]:mt-6">{t.discovered}</p>
+      <p className="leading-7 not-first:mt-6">{t.sneaking}</p>
+      <p className="leading-7 not-first:mt-6">{t.discovered}</p>
       <h3 className="mt-8 scroll-m-20 text-2xl font-semibold tracking-tight">
         {t.peoplesRebellion}
       </h3>
-      <p className="leading-7 [&:not(:first-child)]:mt-6">{t.uplifted}</p>
+      <p className="leading-7 not-first:mt-6">{t.uplifted}</p>
       <div className="my-6 w-full overflow-y-auto">
         <table className="w-full">
           <thead>
@@ -212,8 +210,8 @@ export function TypographyRtl() {
           </tbody>
         </table>
       </div>
-      <p className="leading-7 [&:not(:first-child)]:mt-6">{t.realized}</p>
-      <p className="leading-7 [&:not(:first-child)]:mt-6">{t.moral}</p>
+      <p className="leading-7 not-first:mt-6">{t.realized}</p>
+      <p className="leading-7 not-first:mt-6">{t.moral}</p>
     </div>
   )
 }

@@ -55,7 +55,7 @@ function ContextMenuBasic() {
   return (
     <Example title="Basic">
       <ContextMenu>
-        <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+        <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent>
@@ -74,7 +74,7 @@ function ContextMenuWithIcons() {
   return (
     <Example title="With Icons">
       <ContextMenu>
-        <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+        <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent>
@@ -133,7 +133,7 @@ function ContextMenuWithShortcuts() {
   return (
     <Example title="With Shortcuts">
       <ContextMenu>
-        <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+        <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent>
@@ -172,7 +172,7 @@ function ContextMenuWithSubmenu() {
   return (
     <Example title="With Submenu">
       <ContextMenu>
-        <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+        <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent>
@@ -214,7 +214,7 @@ function ContextMenuWithGroups() {
   return (
     <Example title="With Groups, Labels & Separators">
       <ContextMenu>
-        <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+        <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent>
@@ -279,7 +279,7 @@ function ContextMenuWithCheckboxes() {
   return (
     <Example title="With Checkboxes">
       <ContextMenu>
-        <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+        <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent>
@@ -316,7 +316,7 @@ function ContextMenuWithRadio() {
   return (
     <Example title="With Radio Group">
       <ContextMenu>
-        <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+        <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent>
@@ -350,7 +350,7 @@ function ContextMenuWithDestructive() {
   return (
     <Example title="With Destructive Items">
       <ContextMenu>
-        <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+        <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent>
@@ -410,7 +410,7 @@ function ContextMenuWithSides() {
     <Example title="With Sides">
       <div className="grid grid-cols-2 gap-6">
         <ContextMenu>
-          <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+          <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
             Right click (top)
           </ContextMenuTrigger>
           <ContextMenuContent side="top">
@@ -422,7 +422,7 @@ function ContextMenuWithSides() {
           </ContextMenuContent>
         </ContextMenu>
         <ContextMenu>
-          <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+          <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
             Right click (right)
           </ContextMenuTrigger>
           <ContextMenuContent side="right">
@@ -434,7 +434,7 @@ function ContextMenuWithSides() {
           </ContextMenuContent>
         </ContextMenu>
         <ContextMenu>
-          <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+          <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
             Right click (bottom)
           </ContextMenuTrigger>
           <ContextMenuContent side="bottom">
@@ -446,7 +446,7 @@ function ContextMenuWithSides() {
           </ContextMenuContent>
         </ContextMenu>
         <ContextMenu>
-          <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+          <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
             Right click (left)
           </ContextMenuTrigger>
           <ContextMenuContent side="left">
@@ -477,7 +477,7 @@ function ContextMenuInDialog() {
             </DialogDescription>
           </DialogHeader>
           <ContextMenu>
-            <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+            <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
               Right click here
             </ContextMenuTrigger>
             <ContextMenuContent>
@@ -557,7 +557,7 @@ function ContextMenuWithInset() {
   return (
     <Example title="With Inset">
       <ContextMenu>
-        <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
+        <ContextMenuTrigger className="flex aspect-2/0.5 w-full items-center justify-center rounded-lg border text-sm">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent className="w-44">

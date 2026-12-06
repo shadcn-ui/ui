@@ -40,7 +40,7 @@ export function ChartTooltipDemo() {
         />
       </div>
       <div className="items-end">
-        <div className="absolute top-[0px] left-[122px] z-10 text-sm font-medium">
+        <div className="absolute top-0 left-[122px] z-10 text-sm font-medium">
           Name
         </div>
         <svg

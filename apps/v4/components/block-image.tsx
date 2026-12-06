@@ -10,7 +10,7 @@ export function BlockImage({
   return (
     <div
       className={cn(
-        "relative aspect-[1440/900] w-full overflow-hidden rounded-lg",
+        "relative aspect-1440/900 w-full overflow-hidden rounded-lg",
         className
       )}
     >
