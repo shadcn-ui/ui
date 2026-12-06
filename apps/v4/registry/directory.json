@@ -3112,6 +3112,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 6V26' stroke='#f1a128'/><path d='M13 6H17A6.5 6.5 0 0 1 17 19H13' stroke='var(--foreground)'/><path d='M17.5 19L23.5 26' stroke='var(--foreground)'/></svg>"
   },
   {
+    "name": "@remixcn",
+    "homepage": "https://remixcn.com/",
+    "url": "https://remixcn.com/r/{name}.json",
+    "description": "shadcn components for Remix 3.3: the shadcn/ui catalog, recipes, AI Elements patterns and Sidebar blocks. Source you own that needs only remix, with no React or Tailwind.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='var(--foreground)'><defs><mask id='remixcn-mark-cut'><rect width='256' height='256' fill='#fff'/><path d='M114 44 L93 98 M148 44 L130 92' stroke='#000' stroke-width='13' stroke-linecap='round'/></mask></defs><g mask='url(#remixcn-mark-cut)'><path transform='skewX(-14) translate(44 4)' fill-rule='evenodd' d='M44 58 H158 C196 58 214 82 214 108 C214 132 200 148 178 154 L216 198 H168 L134 158 H88 V198 H44 Z M88 92 V126 H152 C164 126 170 119 170 109 C170 99 164 92 152 92 Z'/></g></svg>"
+  },
+  {
     "name": "@remocn",
     "homepage": "https://www.remocn.dev/",
     "url": "https://www.remocn.dev/r/{name}.json",
