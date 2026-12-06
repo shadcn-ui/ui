@@ -52,6 +52,7 @@ type TestScrollerOptions = {
   >["preserveScrollOnPrepend"]
   restoreMessageId?: string
   restoreMessageOptions?: TestScrollToMessageOptions
+  rootRef?: React.Ref<HTMLDivElement>
   scrollMargin?: React.ComponentProps<
     typeof MessageScrollerProvider
   >["scrollMargin"]
@@ -1590,6 +1591,57 @@ describe("MessageScroller", () => {
 
     expect(rendered.stateRenderCount()).toBe(renderCount)
   })
+
+  it("composes a caller ref on the root element", async () => {
+    const rootRef = React.createRef<HTMLDivElement>()
+    const rendered = await renderTestScroller({
+      autoScroll: true,
+      defaultScrollPosition: "end",
+      messages: [
+        { id: "message-1", height: 80 },
+        { id: "message-2", height: 80 },
+        { id: "message-3", height: 80 },
+      ],
+      rootRef,
+    })
+
+    expect(rootRef.current).toBe(rendered.scroller())
+    expect(rendered.scroller().getAttribute("data-scrollable")).toBe("start")
+    expect(rendered.viewport().getAttribute("data-scrollable")).toBe("start")
+
+    await rendered.rerender(
+      [
+        { id: "message-1", height: 80 },
+        { id: "message-2", height: 80 },
+        { id: "message-3", height: 140 },
+      ],
+      { autoScroll: true, rootRef }
+    )
+    await triggerResize(rendered.content())
+
+    expect(rendered.scroller().hasAttribute("data-autoscrolling")).toBe(true)
+    expect(rendered.viewport().hasAttribute("data-autoscrolling")).toBe(true)
+
+    await act(async () => {
+      rendered.root.unmount()
+    })
+
+    expect(rootRef.current).toBeNull()
+  })
+
+  it("keeps root state attributes when ref is undefined", async () => {
+    const rendered = await renderTestScroller({
+      defaultScrollPosition: "end",
+      messages: [
+        { id: "message-1", height: 80 },
+        { id: "message-2", height: 80 },
+      ],
+      rootRef: undefined,
+    })
+
+    expect(rendered.scroller().getAttribute("data-scrollable")).toBe("start")
+    expect(rendered.viewport().getAttribute("data-scrollable")).toBe("start")
+  })
 })
 
 function PendingScrollTree({
@@ -1881,6 +1933,7 @@ function TestScroller({
   preserveScrollOnPrepend,
   restoreMessageId,
   restoreMessageOptions,
+  rootRef,
   scrollMargin,
   stateRef,
   stateRenderCountRef,
@@ -1897,7 +1950,7 @@ function TestScroller({
       defaultScrollPosition={defaultScrollPosition}
       scrollMargin={scrollMargin}
     >
-      <MessageScroller data-testid="scroller">
+      <MessageScroller data-testid="scroller" ref={rootRef}>
         {restoreMessageId ? (
           <RestoreMessageTarget
             messageId={restoreMessageId}
