@@ -6,6 +6,7 @@ import {
   parseApplyOnlyParts,
   resolveApplyInitUrl,
   resolveApplyOnly,
+  shouldInstallApplyStyleIndex,
   validateApplyOnlyPreset,
 } from "./apply"
 
@@ -182,5 +183,26 @@ describe("validateApplyOnlyPreset", () => {
     expect(() =>
       validateApplyOnlyPreset({ preset: "a0", only: ["theme"] })
     ).not.toThrow()
+  })
+})
+
+describe("shouldInstallApplyStyleIndex", () => {
+  it("installs the style index when applying a whole preset", () => {
+    expect(shouldInstallApplyStyleIndex({ installStyleIndex: true })).toBe(true)
+  })
+
+  it("skips the style index when only parts of a preset are applied", () => {
+    expect(
+      shouldInstallApplyStyleIndex({ installStyleIndex: true, only: ["theme"] })
+    ).toBe(false)
+    expect(
+      shouldInstallApplyStyleIndex({ installStyleIndex: true, only: ["font"] })
+    ).toBe(false)
+  })
+
+  it("never installs it when the preset opts out", () => {
+    expect(shouldInstallApplyStyleIndex({ installStyleIndex: false })).toBe(
+      false
+    )
   })
 })

@@ -240,7 +240,10 @@ export const apply = new Command()
             silent: options.silent,
             isNewProject: false,
             cssVariables: true,
-            installStyleIndex,
+            installStyleIndex: shouldInstallApplyStyleIndex({
+              installStyleIndex,
+              only,
+            }),
             registryBaseConfig: applyRegistryBaseConfig,
             existingConfig,
             components: [cleanUrl, ...reinstallComponents],
@@ -356,6 +359,17 @@ export function parseApplyOnlyParts(value: string) {
   }
 
   return Array.from(new Set(parts.map((part) => aliases[part])))
+}
+
+// The style index brings the base dependencies and lib/utils with it, so it
+// is only installed when applying a whole preset. With --only, a preset that
+// does not declare `extends: "none"` (e.g. a registry:theme URL) would
+// otherwise bump dependencies and rewrite lib/utils.
+export function shouldInstallApplyStyleIndex(options: {
+  installStyleIndex: boolean
+  only?: ApplyOnlyValue[]
+}) {
+  return options.installStyleIndex && !options.only?.length
 }
 
 export function validateApplyOnlyPreset(options: {
