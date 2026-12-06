@@ -23,6 +23,9 @@ export type TransformOpts = {
   transformJsx?: boolean
   isRemote?: boolean
   supportedFontMarkers?: string[]
+  // The project's aliases.utils module defines its own `cn` (see
+  // project-cn.ts), so `cn` is imported from there instead of the package.
+  hasProjectCn?: boolean
 }
 
 export type Transformer = (
