@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
@@ -6,17 +8,25 @@ import { cn } from "cn"
 
 import { Separator } from "@/registry/bases/base/ui/separator"
 
-function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
+const ItemGroupContext = React.createContext(false)
+
+function ItemGroup({
+  className,
+  role = "list",
+  ...props
+}: React.ComponentProps<"div">) {
   return (
-    <div
-      role="list"
-      data-slot="item-group"
-      className={cn(
-        "cn-item-group group/item-group flex w-full flex-col",
-        className
-      )}
-      {...props}
-    />
+    <ItemGroupContext.Provider value={role === "list"}>
+      <div
+        role={role}
+        data-slot="item-group"
+        className={cn(
+          "cn-item-group group/item-group flex w-full flex-col",
+          className
+        )}
+        {...props}
+      />
+    </ItemGroupContext.Provider>
   )
 }
 
@@ -24,10 +34,12 @@ function ItemSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof Separator>) {
+  const inList = React.useContext(ItemGroupContext)
   return (
     <Separator
       data-slot="item-separator"
       orientation="horizontal"
+      aria-hidden={inList || undefined}
       className={cn("cn-item-separator", className)}
       {...props}
     />
@@ -63,10 +75,15 @@ function Item({
   render,
   ...props
 }: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants>) {
-  return useRender({
+  const inList = React.useContext(ItemGroupContext)
+  // An explicit role="listitem" lands on the rendered element, so it needs no
+  // wrapper.
+  const wrap = inList && !!render && props.role !== "listitem"
+  const item = useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
       {
+        role: inList && !render ? "listitem" : undefined,
         className: cn(itemVariants({ variant, size, className })),
       },
       props
@@ -78,6 +95,18 @@ function Item({
       size,
     },
   })
+
+  return (
+    <ItemGroupContext.Provider value={false}>
+      {wrap ? (
+        <div role="listitem" className="contents">
+          {item}
+        </div>
+      ) : (
+        item
+      )}
+    </ItemGroupContext.Provider>
+  )
 }
 
 const itemMediaVariants = cva(
