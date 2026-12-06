@@ -53,7 +53,12 @@ function InputGroupAddon({
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
       onClick={(e) => {
-        if ((e.target as HTMLElement).closest("button")) {
+        const target = e.target as HTMLElement
+        const popover = target.closest("[popover]")
+        if (
+          target.closest("button") ||
+          (popover && e.currentTarget.contains(popover))
+        ) {
           return
         }
         e.currentTarget.parentElement?.querySelector("input")?.focus()
