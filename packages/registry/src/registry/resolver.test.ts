@@ -7,6 +7,7 @@ import { http, HttpResponse } from "msw"
 import { setupServer } from "msw/node"
 import {
   afterAll,
+  afterEach,
   beforeAll,
   beforeEach,
   describe,
@@ -2578,5 +2579,193 @@ describe("resolveRegistryTree - last wins behavior", async () => {
       "--foreground": "#000000", // From base (not overridden)
       "--primary": "#0066cc", // From override (new property)
     })
+  })
+})
+
+describe("resolveRegistryTree - per-registry aliases", () => {
+  const server = setupServer(
+    http.get("https://acme.example.com/r/dialog.json", () => {
+      return HttpResponse.json({
+        name: "dialog",
+        type: "registry:ui",
+        registryDependencies: [
+          "@acme/dialog-overlay",
+          "https://shadcn.example.com/r/button.json",
+        ],
+        files: [
+          {
+            path: "ui/dialog.tsx",
+            type: "registry:ui",
+            content: "export function Dialog() {}",
+          },
+        ],
+      })
+    }),
+    http.get("https://acme.example.com/r/dialog-overlay.json", () => {
+      return HttpResponse.json({
+        name: "dialog-overlay",
+        type: "registry:ui",
+        files: [
+          {
+            path: "ui/dialog-overlay.tsx",
+            type: "registry:ui",
+            content: "export function DialogOverlay() {}",
+          },
+        ],
+      })
+    }),
+    http.get("https://acme.example.com/r/button.json", () => {
+      return HttpResponse.json({
+        name: "button",
+        type: "registry:ui",
+        files: [
+          {
+            path: "ui/button.tsx",
+            type: "registry:ui",
+            content: "export function AcmeButton() {}",
+          },
+        ],
+      })
+    }),
+    http.get("https://shadcn.example.com/r/button.json", () => {
+      return HttpResponse.json({
+        name: "button",
+        type: "registry:ui",
+        files: [
+          {
+            path: "ui/button.tsx",
+            type: "registry:ui",
+            content: "export function ShadcnButton() {}",
+          },
+        ],
+      })
+    })
+  )
+
+  beforeAll(() => server.listen())
+  afterEach(() => server.resetHandlers())
+  afterAll(() => server.close())
+
+  it("tags direct and transitive files from registries with custom aliases while keeping non-aliased deps untagged", async () => {
+    const cwd = process.cwd()
+    const config = createConfig({
+      style: "new-york",
+      aliases: {
+        components: "@/components",
+        utils: "@/lib/utils",
+        ui: "@/components/ui",
+        lib: "@/lib",
+        hooks: "@/hooks",
+      },
+      resolvedPaths: {
+        cwd,
+        components: path.join(cwd, "src/components"),
+        ui: path.join(cwd, "src/components/ui"),
+        lib: path.join(cwd, "src/lib"),
+        hooks: path.join(cwd, "src/hooks"),
+        utils: path.join(cwd, "src/lib/utils"),
+      },
+      registries: {
+        "@acme": {
+          url: "https://acme.example.com/r/{name}.json",
+          aliases: {
+            ui: "@/vendor/acme/ui",
+          },
+        },
+      },
+      resolvedRegistryPaths: {
+        "@acme": {
+          components: path.join(cwd, "src/components"),
+          ui: path.join(cwd, "src/vendor/acme/ui"),
+          lib: path.join(cwd, "src/lib"),
+          hooks: path.join(cwd, "src/hooks"),
+          utils: path.join(cwd, "src/lib/utils"),
+        },
+      },
+    })
+
+    const result = await resolveRegistryTree(["@acme/dialog"], config, {
+      useCache: false,
+    })
+
+    expect(result?.files).toEqual([
+      {
+        path: "ui/dialog-overlay.tsx",
+        type: "registry:ui",
+        content: "export function DialogOverlay() {}",
+        registry: "@acme",
+      },
+      {
+        path: "ui/button.tsx",
+        type: "registry:ui",
+        content: "export function ShadcnButton() {}",
+      },
+      {
+        path: "ui/dialog.tsx",
+        type: "registry:ui",
+        content: "export function Dialog() {}",
+        registry: "@acme",
+      },
+    ])
+  })
+
+  it("preserves both files when installing same-named components from different registries with distinct aliases", async () => {
+    const cwd = process.cwd()
+    const config = createConfig({
+      style: "new-york",
+      aliases: {
+        components: "@/components",
+        utils: "@/lib/utils",
+        ui: "@/components/ui",
+        lib: "@/lib",
+        hooks: "@/hooks",
+      },
+      resolvedPaths: {
+        cwd,
+        components: path.join(cwd, "src/components"),
+        ui: path.join(cwd, "src/components/ui"),
+        lib: path.join(cwd, "src/lib"),
+        hooks: path.join(cwd, "src/hooks"),
+        utils: path.join(cwd, "src/lib/utils"),
+      },
+      registries: {
+        "@acme": {
+          url: "https://acme.example.com/r/{name}.json",
+          aliases: {
+            ui: "@/vendor/acme/ui",
+          },
+        },
+      },
+      resolvedRegistryPaths: {
+        "@acme": {
+          components: path.join(cwd, "src/components"),
+          ui: path.join(cwd, "src/vendor/acme/ui"),
+          lib: path.join(cwd, "src/lib"),
+          hooks: path.join(cwd, "src/hooks"),
+          utils: path.join(cwd, "src/lib/utils"),
+        },
+      },
+    })
+
+    const result = await resolveRegistryTree(
+      ["https://shadcn.example.com/r/button.json", "@acme/button"],
+      config,
+      { useCache: false }
+    )
+
+    expect(result?.files).toHaveLength(2)
+    expect(result?.files).toEqual([
+      {
+        path: "ui/button.tsx",
+        type: "registry:ui",
+        content: "export function ShadcnButton() {}",
+      },
+      {
+        path: "ui/button.tsx",
+        type: "registry:ui",
+        content: "export function AcmeButton() {}",
+        registry: "@acme",
+      },
+    ])
   })
 })
