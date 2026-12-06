@@ -27,6 +27,21 @@ type MessageScrollerRefs = {
   defaultScrollPositionAppliedRef: React.RefObject<boolean>
   firstItemRef: React.RefObject<HTMLElement | null>
   itemCountRef: React.RefObject<number>
+  // The last row and its height at the last observation, so the next growth
+  // can be attributed: growth in the last row is the live end streaming in,
+  // growth anywhere else is an existing row changing size above it. Identity
+  // matters — a new last row (append, replace) has no comparable height.
+  lastGrowthRef: React.RefObject<{
+    element: HTMLElement
+    height: number
+  } | null>
+  // The message row the reader last pressed or focused inside the viewport.
+  // While set, in-place growth of that row holds the reader's position
+  // instead of following the live end, so expanding a row (e.g. a trace
+  // collapsible) never yanks the trigger out of view. Cleared when a row is
+  // added or removed, when the reader scrolls back to the bottom, or when a
+  // scroll command runs.
+  interactionPauseRef: React.RefObject<HTMLElement | null>
   lastScrollTopRef: React.RefObject<number>
   messageElementsRef: React.RefObject<Map<string, HTMLElement>>
   modeRef: React.RefObject<MessageScrollerMode>
@@ -79,6 +94,11 @@ function useMessageScrollerRefs({
   const defaultScrollPositionAppliedRef = React.useRef(false)
   const scrollEdgeThresholdRef = React.useRef(scrollEdgeThreshold)
   const itemCountRef = React.useRef(0)
+  const lastGrowthRef = React.useRef<{
+    element: HTMLElement
+    height: number
+  } | null>(null)
+  const interactionPauseRef = React.useRef<HTMLElement | null>(null)
   const firstItemRef = React.useRef<HTMLElement | null>(null)
   // The scrollTop seen by the previous state commit, so follow-release can tell
   // a reader scrolling up from content growing past the live edge.
@@ -157,6 +177,8 @@ function useMessageScrollerRefs({
     defaultScrollPositionAppliedRef,
     firstItemRef,
     itemCountRef,
+    lastGrowthRef,
+    interactionPauseRef,
     lastScrollTopRef,
     messageElementsRef,
     modeRef,
