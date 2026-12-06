@@ -2639,6 +2639,33 @@ describe("resolveRegistryTree - per-registry aliases", () => {
           },
         ],
       })
+    }),
+    http.get("https://shared.example.com/r/combo.json", () => {
+      return HttpResponse.json({
+        name: "combo",
+        type: "registry:component",
+        registryDependencies: ["@ns1/shared-dep", "@ns2/shared-dep"],
+        files: [
+          {
+            path: "components/combo.tsx",
+            type: "registry:component",
+            content: "export function Combo() {}",
+          },
+        ],
+      })
+    }),
+    http.get("https://shared.example.com/r/shared-dep.json", () => {
+      return HttpResponse.json({
+        name: "shared-dep",
+        type: "registry:ui",
+        files: [
+          {
+            path: "ui/shared-dep.tsx",
+            type: "registry:ui",
+            content: "export function SharedDep() {}",
+          },
+        ],
+      })
     })
   )
 
@@ -2765,6 +2792,84 @@ describe("resolveRegistryTree - per-registry aliases", () => {
         type: "registry:ui",
         content: "export function AcmeButton() {}",
         registry: "@acme",
+      },
+    ])
+  })
+
+  it("keeps files from two dependency namespaces that share an endpoint URL with different aliases", async () => {
+    const cwd = process.cwd()
+    const config = createConfig({
+      style: "new-york",
+      aliases: {
+        components: "@/components",
+        utils: "@/lib/utils",
+        ui: "@/components/ui",
+        lib: "@/lib",
+        hooks: "@/hooks",
+      },
+      resolvedPaths: {
+        cwd,
+        components: path.join(cwd, "src/components"),
+        ui: path.join(cwd, "src/components/ui"),
+        lib: path.join(cwd, "src/lib"),
+        hooks: path.join(cwd, "src/hooks"),
+        utils: path.join(cwd, "src/lib/utils"),
+      },
+      registries: {
+        "@ns1": {
+          url: "https://shared.example.com/r/{name}.json",
+          aliases: {
+            ui: "@/vendor/ns1/ui",
+          },
+        },
+        "@ns2": {
+          url: "https://shared.example.com/r/{name}.json",
+          aliases: {
+            ui: "@/vendor/ns2/ui",
+          },
+        },
+      },
+      resolvedRegistryPaths: {
+        "@ns1": {
+          components: path.join(cwd, "src/components"),
+          ui: path.join(cwd, "src/vendor/ns1/ui"),
+          lib: path.join(cwd, "src/lib"),
+          hooks: path.join(cwd, "src/hooks"),
+          utils: path.join(cwd, "src/lib/utils"),
+        },
+        "@ns2": {
+          components: path.join(cwd, "src/components"),
+          ui: path.join(cwd, "src/vendor/ns2/ui"),
+          lib: path.join(cwd, "src/lib"),
+          hooks: path.join(cwd, "src/hooks"),
+          utils: path.join(cwd, "src/lib/utils"),
+        },
+      },
+    })
+
+    const result = await resolveRegistryTree(
+      ["https://shared.example.com/r/combo.json"],
+      config,
+      { useCache: false }
+    )
+
+    expect(result?.files).toEqual([
+      {
+        path: "ui/shared-dep.tsx",
+        type: "registry:ui",
+        content: "export function SharedDep() {}",
+        registry: "@ns1",
+      },
+      {
+        path: "ui/shared-dep.tsx",
+        type: "registry:ui",
+        content: "export function SharedDep() {}",
+        registry: "@ns2",
+      },
+      {
+        path: "components/combo.tsx",
+        type: "registry:component",
+        content: "export function Combo() {}",
       },
     ])
   })

@@ -149,6 +149,7 @@ const registryItemWithSourceSchema = registryItemCommonSchema
 
 type DependencyEntry = {
   dep: string
+  originalDep?: string
   registry?: string
 }
 
@@ -162,6 +163,7 @@ function resolveDependencyEntries(
 
   return resolvedDeps.map((dep, index) => ({
     dep,
+    originalDep: deps[index],
     registry: parseRegistryAndItemFromString(deps[index]).registry ?? undefined,
   }))
 }
@@ -430,11 +432,13 @@ async function resolveDependenciesRecursively(
   const items: z.infer<typeof registryItemWithSourceSchema>[] = []
   const registryNames: string[] = []
 
-  for (const { dep, registry } of dependencies) {
-    const visitKey =
-      registry && hasRegistryAliases(config, registry)
-        ? `${registry}::${dep}`
-        : dep
+  for (const { dep, originalDep, registry } of dependencies) {
+    const hasCustomAliases =
+      Boolean(registry) && hasRegistryAliases(config, registry)
+    const visitKey = hasCustomAliases ? `${registry}::${dep}` : dep
+    const itemSource = hasCustomAliases
+      ? (originalDep ?? `${registry}::${dep}`)
+      : dep
 
     if (visited.has(visitKey)) {
       continue
@@ -448,7 +452,7 @@ async function resolveDependenciesRecursively(
       if (item) {
         items.push({
           ...item,
-          _source: dep,
+          _source: itemSource,
           ...(registry ? { _registry: registry } : {}),
         })
         if (item.registryDependencies) {
@@ -474,7 +478,7 @@ async function resolveDependenciesRecursively(
       if (item) {
         items.push({
           ...item,
-          _source: dep,
+          _source: itemSource,
           ...(registry ? { _registry: registry } : {}),
         })
         if (item.registryDependencies) {
@@ -509,6 +513,9 @@ async function resolveDependenciesRecursively(
       if (item) {
         items.push({
           ...item,
+          ...(itemRegistry && hasRegistryAliases(config, itemRegistry)
+            ? { _source: itemSource }
+            : {}),
           ...(itemRegistry ? { _registry: itemRegistry } : {}),
         })
         if (item.registryDependencies) {

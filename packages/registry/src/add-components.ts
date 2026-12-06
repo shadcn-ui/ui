@@ -237,10 +237,29 @@ async function addWorkspaceComponents(
       "components"
     )
   }
+  const withRegistryOverrides = (target: Config): Config => {
+    if (!config.resolvedRegistryPaths || target === config) {
+      return target
+    }
+
+    return {
+      ...target,
+      registries: {
+        ...target.registries,
+        ...config.registries,
+      },
+      resolvedRegistryPaths: {
+        ...target.resolvedRegistryPaths,
+        ...config.resolvedRegistryPaths,
+      },
+    }
+  }
   const getTargetConfigForKey = (configKey: TargetAliasKey) => {
-    return configKey && workspaceConfig[configKey]
-      ? workspaceConfig[configKey]
-      : config
+    const target =
+      configKey && workspaceConfig[configKey]
+        ? workspaceConfig[configKey]
+        : config
+    return withRegistryOverrides(target)
   }
   const resolveTargetConfigForFile = async (
     file: ResolvedFile,
@@ -281,17 +300,7 @@ async function addWorkspaceComponents(
           return config
         }
 
-        return {
-          ...matchingWorkspaceConfig,
-          registries: {
-            ...matchingWorkspaceConfig.registries,
-            ...config.registries,
-          },
-          resolvedRegistryPaths: {
-            ...matchingWorkspaceConfig.resolvedRegistryPaths,
-            ...config.resolvedRegistryPaths,
-          },
-        }
+        return withRegistryOverrides(matchingWorkspaceConfig)
       }
     }
 
