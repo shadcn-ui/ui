@@ -125,11 +125,8 @@ function MessageScroller({ children, ref, ...props }: MessageScrollerProps) {
   const { setRootElement } = useMessageScrollerContext()
   const pendingDefaultScroll = usePendingDefaultScroll()
 
-  const setRootRef = React.useCallback(
-    (element: HTMLDivElement | null) => {
-      setRootElement(element)
-      composeRefs(ref)?.(element)
-    },
+  const setRootRef = React.useMemo(
+    () => composeRefs(setRootElement, ref),
     [ref, setRootElement]
   )
 

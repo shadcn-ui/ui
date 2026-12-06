@@ -1642,6 +1642,46 @@ describe("MessageScroller", () => {
     expect(rendered.scroller().getAttribute("data-scrollable")).toBe("start")
     expect(rendered.viewport().getAttribute("data-scrollable")).toBe("start")
   })
+
+  it("invokes React 19 cleanup functions returned from a root callback ref", async () => {
+    const firstCleanup = vi.fn()
+    const firstRef = vi.fn((_element: HTMLDivElement | null) => firstCleanup)
+    const secondCleanup = vi.fn()
+    const secondRef = vi.fn((_element: HTMLDivElement | null) => secondCleanup)
+
+    const messages = [
+      { id: "message-1", height: 80 },
+      { id: "message-2", height: 80 },
+    ]
+    const rendered = await renderTestScroller({
+      defaultScrollPosition: "end",
+      messages,
+      rootRef: firstRef,
+    })
+
+    expect(firstRef).toHaveBeenCalledTimes(1)
+    expect(firstRef).toHaveBeenCalledWith(rendered.scroller())
+    expect(firstCleanup).not.toHaveBeenCalled()
+    expect(rendered.scroller().getAttribute("data-scrollable")).toBe("start")
+
+    // Replacing the callback ref should invoke the previous cleanup instead of calling it with null.
+    await rendered.rerender(messages, { rootRef: secondRef })
+
+    expect(firstCleanup).toHaveBeenCalledTimes(1)
+    expect(firstRef).toHaveBeenCalledTimes(1)
+    expect(secondRef).toHaveBeenCalledTimes(1)
+    expect(secondRef).toHaveBeenCalledWith(rendered.scroller())
+    expect(secondCleanup).not.toHaveBeenCalled()
+    expect(rendered.scroller().getAttribute("data-scrollable")).toBe("start")
+
+    // Unmounting should invoke the latest cleanup instead of calling the callback ref with null.
+    await act(async () => {
+      rendered.root.unmount()
+    })
+
+    expect(secondCleanup).toHaveBeenCalledTimes(1)
+    expect(secondRef).toHaveBeenCalledTimes(1)
+  })
 })
 
 function PendingScrollTree({
