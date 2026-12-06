@@ -3967,6 +3967,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='1.8'><rect x='1.5' y='1.5' width='21' height='21' rx='4.5'/></svg>"
   },
   {
+    "name": "@twe",
+    "homepage": "https://techwithemma.com/ui",
+    "url": "https://techwithemma.com/r/{name}.json",
+    "description": "Blocks, pages and templates for SaaS and AI products, built on shadcn/ui. Free and Pro.",
+    "author": "TechWithEmma",
+    "logo": "<svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill='currentColor' fill-rule='evenodd' d='M6 0h12a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6Zm0 6v3.5h4.25V18h3.5V9.5H18V6H6Z'/></svg>"
+  },
+  {
     "name": "@tween-ui",
     "homepage": "https://tween-ui.staticmania.com",
     "url": "https://tween-ui.staticmania.com/r/{name}.json",
