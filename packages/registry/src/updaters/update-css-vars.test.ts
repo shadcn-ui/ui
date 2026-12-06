@@ -1225,3 +1225,29 @@ describe("isColorValue", () => {
     expect(isColorValue(value)).toBe(expected)
   })
 })
+
+describe("transformCssVars with an empty stylesheet", () => {
+  it("writes the v3 base layer", async () => {
+    const css = await transformCssVars(
+      "",
+      { light: { primary: "0 0% 100%" } },
+      { tailwind: { cssVariables: true } } as Config,
+      { tailwindVersion: "v3" }
+    )
+
+    expect(css).toContain("@layer base")
+    expect(css).toContain("--primary: 0 0% 100%")
+  })
+
+  it("adds the v4 dark variant instead of failing", async () => {
+    const css = await transformCssVars(
+      "",
+      { light: { primary: "oklch(0.5 0.2 260)" } },
+      { tailwind: { cssVariables: true } } as Config,
+      { tailwindVersion: "v4" }
+    )
+
+    expect(css).toContain("@custom-variant dark (&:is(.dark *));")
+    expect(css).toContain("--primary: oklch(0.5 0.2 260)")
+  })
+})
