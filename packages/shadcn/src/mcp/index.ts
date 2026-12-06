@@ -23,11 +23,19 @@ import {
   npxShadcn,
 } from "./utils"
 
+export type CreateServerOptions = {
+  /**
+   * The project directory. Tools read components.json and detect the package
+   * manager from here. Defaults to `process.cwd()`.
+   */
+  cwd?: string
+}
+
 /**
  * Create a new shadcn MCP server with every tool registered. Each
  * connection should get its own instance.
  */
-export function createServer() {
+export function createServer(options: CreateServerOptions = {}) {
   const server = new McpServer(
     {
       name: "shadcn",
@@ -44,7 +52,7 @@ export function createServer() {
     }
   )
 
-  registerTools(server)
+  registerTools(server, options.cwd)
 
   return server
 }
@@ -144,7 +152,7 @@ const offsetField = z
   .optional()
   .describe("Number of items to skip for pagination")
 
-function registerTools(server: McpServer) {
+function registerTools(server: McpServer, cwd?: string) {
   server.registerTool(
     "get_project_registries",
     {
@@ -153,7 +161,7 @@ function registerTools(server: McpServer) {
       inputSchema: z.object({}),
     },
     registryTool(async () => {
-      const config = await getMcpConfig(process.cwd())
+      const config = await getMcpConfig(cwd)
 
       if (!config?.registries) {
         return textResult(dedent`No components.json found or no registries configured.
@@ -170,12 +178,14 @@ function registerTools(server: McpServer) {
           .join("\n")}
 
         You can view the items in a registry by running:
-        \`${await npxShadcn("view @name-of-registry")}\`
+        \`${await npxShadcn("view @name-of-registry", cwd)}\`
 
         For example: \`${await npxShadcn(
-          "view @shadcn"
+          "view @shadcn",
+          cwd
         )}\` or \`${await npxShadcn(
-          "view @shadcn @acme"
+          "view @shadcn @acme",
+          cwd
         )}\` to view multiple registries.
         `)
     })
@@ -199,7 +209,7 @@ function registerTools(server: McpServer) {
         return errorResult(unknownTypesMessage)
       }
 
-      const config = await getMcpConfig(process.cwd())
+      const config = await getMcpConfig(cwd)
 
       const listAll = !args.registries?.length
       const registries = resolveSearchRegistries(args.registries ?? [], config)
@@ -228,8 +238,10 @@ function registerTools(server: McpServer) {
       }
 
       return textResult(
-        (await formatSearchResultsWithPagination(results, { registries })) +
-          skippedNote
+        (await formatSearchResultsWithPagination(results, {
+          registries,
+          cwd,
+        })) + skippedNote
       )
     })
   )
@@ -257,7 +269,7 @@ function registerTools(server: McpServer) {
         return errorResult(unknownTypesMessage)
       }
 
-      const config = await getMcpConfig(process.cwd())
+      const config = await getMcpConfig(cwd)
 
       // When registries are omitted, search every configured registry and
       // tolerate individual failures.
@@ -294,6 +306,7 @@ function registerTools(server: McpServer) {
         (await formatSearchResultsWithPagination(results, {
           query: args.query,
           registries,
+          cwd,
         })) + skippedNote
       )
     })
@@ -314,7 +327,7 @@ function registerTools(server: McpServer) {
     },
     registryTool(async (args) => {
       const registryItems = await getRegistryItems(args.items, {
-        config: await getMcpConfig(process.cwd()),
+        config: await getMcpConfig(cwd),
         useCache: false,
       })
 
@@ -347,7 +360,7 @@ function registerTools(server: McpServer) {
       }),
     },
     registryTool(async (args) => {
-      const config = await getMcpConfig()
+      const config = await getMcpConfig(cwd)
 
       const searchAll = !args.registries?.length
       const registries = resolveSearchRegistries(args.registries ?? [], config)
@@ -400,7 +413,7 @@ function registerTools(server: McpServer) {
       }),
     },
     registryTool(async (args) =>
-      textResult(await npxShadcn(`add ${args.items.join(" ")}`))
+      textResult(await npxShadcn(`add ${args.items.join(" ")}`, cwd))
     )
   )
 
