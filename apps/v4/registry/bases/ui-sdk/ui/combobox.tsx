@@ -182,7 +182,7 @@ function ComboboxList({
   return (
     <ComboboxPrimitive.ComboboxList
       className={cn(
-        "cn-combobox-list overflow-y-auto overscroll-contain",
+        "cn-combobox-list overflow-y-auto overscroll-contain [--available-height:inherit]",
         className
       )}
       {...props}
