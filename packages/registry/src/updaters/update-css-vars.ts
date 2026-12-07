@@ -534,8 +534,11 @@ function addCustomVariant({ params }: { params: string }) {
         if (importNodes.length > 0) {
           const lastImport = importNodes[importNodes.length - 1]
           root.insertAfter(lastImport, variantNode)
-        } else {
+        } else if (root.nodes.length > 0) {
           root.insertAfter(root.nodes[0], variantNode)
+        } else {
+          // Empty stylesheet: nothing to insert after.
+          root.append(variantNode)
         }
 
         root.insertBefore(variantNode, postcss.comment({ text: "---break---" }))

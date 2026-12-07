@@ -5,6 +5,7 @@ import { transformMenu as transformMenuText } from "@shadcn/registry/internal/tr
 import { fromTextTransformer } from "../utils/transformers/source-file"
 
 export { createStyleMap } from "../styles/create-style-map"
+export { cssVarsToCss, type CssVarsToCssOptions } from "./css-vars-to-css"
 export { transformStyle } from "../styles/transform"
 export { transformRenderSourceFile as transformRender } from "../utils/transformers/transform-render"
 export { transformDirection } from "@shadcn/registry/internal/transformers/transform-rtl"
