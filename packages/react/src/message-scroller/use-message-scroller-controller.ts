@@ -78,6 +78,8 @@ function useMessageScrollerController({
     defaultScrollPositionAppliedRef,
     firstItemRef,
     itemCountRef,
+    lastGrowthRef,
+    interactionPauseRef,
     lastScrollTopRef,
     messageElementsRef,
     modeRef,
@@ -243,6 +245,89 @@ function useMessageScrollerController({
       )
     })
   }, [visibilityStore])
+  // Snapshot the last row's height so the next growth can be attributed:
+  // growth in the last row is the live end streaming in, growth anywhere
+  // else is an existing row changing size above it.
+  const recordGrowthGeometry = React.useCallback(() => {
+    const content = contentRef.current
+
+    if (!content) {
+      lastGrowthRef.current = null
+      return
+    }
+
+    const items = getMessageScrollerItems(content, spacerRef.current)
+    const lastItem = items[items.length - 1]
+
+    lastGrowthRef.current = lastItem
+    ? {
+      element: lastItem,
+      height: lastItem.getBoundingClientRect().height,
+    }
+      : null
+  }, [])
+
+  // Decides whether in-place growth should hold the reader's position
+  // instead of following the live end. Holds when the growth is above the
+  // live end (the last row did not grow), and when the reader pressed or
+  // focused the growing last row itself — expanding a row the reader is
+  // looking at must not scroll its trigger out of view. Streaming into the
+  // last row with no such interaction still follows.
+  const shouldHoldOnGrowth = React.useCallback(() => {
+    const content = contentRef.current
+
+    if (!content) {
+      return false
+    }
+
+    const items = getMessageScrollerItems(content, spacerRef.current)
+    const lastItem = items[items.length - 1]
+
+    if (!lastItem) {
+      return false
+    }
+
+    const previous = lastGrowthRef.current
+
+    // A new last row (append, replace) has no comparable height: fall back
+    // to following, the previous behavior.
+    if (previous === null || previous.element !== lastItem) {
+      return false
+    }
+
+    const lastItemGrew =
+      lastItem.getBoundingClientRect().height >
+      previous.height + SCROLL_POSITION_EPSILON
+
+    if (!lastItemGrew) {
+      return true
+    }
+
+    const pausedItem = interactionPauseRef.current
+
+    return (
+      pausedItem !== null &&
+      pausedItem.isConnected &&
+      pausedItem === lastItem
+      )
+  }, [])
+
+  // Records the row the reader pressed or focused inside the viewport, so
+  // growth of that row holds instead of following. A press or focus outside
+  // any row (empty space, scrollbar) clears the pause.
+  const pauseFollowOnInteraction = React.useCallback(
+    (target: EventTarget | null) => {
+      const item =
+        target instanceof HTMLElement
+      ? target.closest("[data-message-id]")
+        : null
+
+      interactionPauseRef.current =
+        item instanceof HTMLElement ? item : null
+    },
+    []
+    )
+  
 
   const {
     flushPendingScrollToMessage,
@@ -287,6 +372,16 @@ function useMessageScrollerController({
     return true
   }, [scheduleStateCommit, scheduleVisibilitySync])
 
+  // Holds the first visible row where it is, compensating scrollTop for any
+  // growth above it. A no-op where the anchor did not move (e.g. the growth
+  // is below the row being read), which is exactly the expanding-row case:
+  // the trigger stays where the reader clicked it.
+  const holdReaderPosition = React.useCallback(() => {
+    restorePrependedAnchor()
+    commitScrollState()
+    scheduleVisibilitySync()
+  }, [commitScrollState, restorePrependedAnchor, scheduleVisibilitySync])
+  
   const capturePrependAnchor = React.useCallback(() => {
     const content = contentRef.current
     const viewport = viewportRef.current
@@ -396,6 +491,13 @@ function useMessageScrollerController({
     itemCountRef.current = items.length
     firstItemRef.current = items[0] ?? null
 
+    // A row arriving or leaving is new content at the live end, not the
+    // in-place growth the interaction pause guards: incoming replies stay
+    // available, so the pause ends here.
+    if (items.length !== previousItemCount) {
+      interactionPauseRef.current = null
+    }
+
     // Reconcile the scroll position with the new content. Every path re-captures
     // the prepend anchor afterward, so each branch just returns.
     //
@@ -481,9 +583,16 @@ function useMessageScrollerController({
       }
 
       // Appends with no new anchor (and content-only updates) fall through here:
-      // keep following the end if we still are, otherwise just recommit state.
+      // keep following the end if we still are — unless the growth is in-place
+      // (an existing row changing size, or a row the reader just opened), in
+      // which case hold the reader's position instead of scrolling its trigger
+      // out of view. Otherwise just recommit state.
       if (modeRef.current === "following-bottom" && autoScrollRef.current) {
-        scrollToEnd({ behavior: "auto" })
+        if (shouldHoldOnGrowth()) {
+          holdReaderPosition()
+        } else {
+          scrollToEnd({ behavior: "auto" })
+        }
       } else {
         commitScrollState()
         scheduleVisibilitySync()
@@ -492,15 +601,19 @@ function useMessageScrollerController({
 
     reconcileScrollPosition()
     capturePrependAnchor()
+    recordGrowthGeometry()
   }, [
     applyDefaultScrollPosition,
     capturePrependAnchor,
     commitScrollState,
     flushPendingScrollToMessage,
+    holdReaderPosition,
+    recordGrowthGeometry,
     restorePrependedAnchor,
     scheduleVisibilitySync,
     scrollToElement,
     scrollToEnd,
+    shouldHoldOnGrowth,
   ])
 
   // A manual scroll during an anchored streaming turn releases the anchor
@@ -580,7 +693,17 @@ function useMessageScrollerController({
 
   const handleResize = React.useCallback(() => {
     if (modeRef.current === "following-bottom" && autoScrollRef.current) {
-      scrollToEnd({ behavior: "auto" })
+      // In-place growth must not yank the reader: hold the position when an
+      // existing row grew above the live end, or when the reader just opened
+      // the growing last row. Anything else is the live end streaming in.
+      if (shouldHoldOnGrowth()) {
+        holdReaderPosition()
+      } else {
+        scrollToEnd({ behavior: "auto" })
+      }
+
+      recordGrowthGeometry()
+      capturePrependAnchor()
       return
     }
 
@@ -604,23 +727,30 @@ function useMessageScrollerController({
         scrollToEnd({ behavior: "auto" })
       }
 
-      return
+      recordGrowthGeometry()
+        return
     }
 
     // Drain a stranded spacer as the reply grows below it. Early return when
     // it hit zero so the following hand-off owns the frame.
     if (drainReleasedSpacer()) {
-      return
+      recordGrowthGeometry()
+        return
     }
 
     scheduleStateCommit()
     scheduleVisibilitySync()
+    recordGrowthGeometry()
   }, [
+    capturePrependAnchor,
     drainReleasedSpacer,
+    holdReaderPosition,
     reanchorToAnchoredMessage,
+    recordGrowthGeometry,
     scheduleStateCommit,
     scheduleVisibilitySync,
     scrollToEnd,
+    shouldHoldOnGrowth,
   ])
 
   const observeVisibility = React.useCallback(() => {
@@ -714,6 +844,9 @@ function useMessageScrollerController({
   )
 
   const userScrollIntent = React.useCallback(() => {
+    // The reader took over scrolling, so the interaction pause ends with it.
+    interactionPauseRef.current = null
+
     if (
       modeRef.current === "following-bottom" ||
       modeRef.current === "anchored-to-message" ||
@@ -755,6 +888,26 @@ function useMessageScrollerController({
     // bottom - contentBottom plus the remaining spacer - finish the job: the
     // reader reclaims the dead space and following re-arms once it hits zero.
     drainReleasedSpacer()
+    // Scrolling back to the live end resumes following: the interaction pause
+    // ends once the reader is caught up again.
+    const viewport = viewportRef.current
+    const content = contentRef.current
+
+    if (viewport && content) {
+      const distanceToBottom =
+        getContentBottom({
+          content,
+          spacer: spacerRef.current,
+          viewport,
+        }) -
+        viewport.scrollTop -
+        viewport.clientHeight
+
+      if (distanceToBottom <= scrollEdgeThresholdRef.current) {
+        interactionPauseRef.current = null
+      }
+    }
+
     commitScrollState()
     scheduleVisibilitySync()
     capturePrependAnchor()
@@ -770,6 +923,7 @@ function useMessageScrollerController({
       handleContentChange,
       handleResize,
       observeVisibility,
+      pauseFollowOnInteraction,
       pendingDefaultScrollStore,
       preserveScrollOnPrependRef,
       scrollToEnd,
@@ -790,6 +944,7 @@ function useMessageScrollerController({
       handleContentChange,
       handleResize,
       observeVisibility,
+      pauseFollowOnInteraction,
       pendingDefaultScrollStore,
       scrollToEnd,
       scrollToMessage,

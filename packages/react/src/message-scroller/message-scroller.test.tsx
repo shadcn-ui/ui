@@ -843,6 +843,137 @@ describe("MessageScroller", () => {
     })
   })
 
+  it("holds the reader's position when a row above the last row grows while following", async () => {
+    const rendered = await renderTestScroller({
+      autoScroll: true,
+      defaultScrollPosition: "end",
+      messages: [
+        { id: "message-1", height: 80 },
+        { id: "message-2", height: 80 },
+        { id: "message-3", height: 80 },
+        ],
+    })
+
+    expect(rendered.viewport().scrollTop).toBe(140)
+
+    // A row above the live end grows in place (a collapsible opening, late
+    // content settling). The reader's position must not move.
+    rendered.message("message-2").dataset.testHeight = "200"
+    await triggerResize(rendered.content())
+
+    expect(rendered.viewport().scrollTop).toBe(140)
+    expect(rendered.message("message-2").getBoundingClientRect().top).toBe(-60)
+  })
+
+  it("holds the last row in place when the reader pressed it before it grew", async () => {
+    const rendered = await renderTestScroller({
+      autoScroll: true,
+      defaultScrollPosition: "end",
+      messages: [
+        { id: "message-1", height: 80 },
+        { id: "message-2", height: 80 },
+        { id: "message-3", height: 80 },
+        ],
+    })
+
+    expect(rendered.viewport().scrollTop).toBe(140)
+    
+    // The reader presses the last row (opening its trace) before it grows.
+    await act(async () => {
+      rendered
+      .message("message-3")
+      .dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }))
+      await flushAnimationFrames()
+    })
+    
+    // The row grows in place across several resizes (a height-animated
+    // collapsible): every frame must hold, not just the first.
+    rendered.message("message-3").dataset.testHeight = "140"
+    await triggerResize(rendered.content())
+    expect(rendered.viewport().scrollTop).toBe(140)
+
+    rendered.message("message-3").dataset.testHeight = "200"
+    await triggerResize(rendered.content())
+    expect(rendered.viewport().scrollTop).toBe(140)
+
+    // ...and the row stays where the reader pressed it.
+    expect(rendered.message("message-3").getBoundingClientRect().top).toBe(20)
+  })
+
+  it("resumes following for new rows after the interaction pause", async () => {
+    const rendered = await renderTestScroller({
+      autoScroll: true,
+      defaultScrollPosition: "end",
+      messages: [
+        { id: "message-1", height: 80 },
+        { id: "message-2", height: 80 },
+        { id: "message-3", height: 80 },
+        ],
+    })
+
+    await act(async () => {
+      rendered
+      .message("message-3")
+      .dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }))
+      await flushAnimationFrames()
+    })
+
+    rendered.message("message-3").dataset.testHeight = "200"
+    await triggerResize(rendered.content())
+    expect(rendered.viewport().scrollTop).toBe(140)
+
+    // A new row arrives: the pause ends and the new content follows.
+    await rendered.rerender(
+      [
+        { id: "message-1", height: 80 },
+        { id: "message-2", height: 80 },
+        { id: "message-3", height: 200 },
+        { id: "message-4", height: 40 },
+        ],
+      { autoScroll: true }
+      )
+
+    expect(rendered.viewport().scrollTop).toBe(300)
+    expect(rendered.state().end).toBe(false)
+  })
+
+  it("resumes following once the reader scrolls back to the bottom", async () => {
+    const rendered = await renderTestScroller({
+      autoScroll: true,
+      defaultScrollPosition: "end",
+      messages: [
+        { id: "message-1", height: 80 },
+        { id: "message-2", height: 80 },
+        { id: "message-3", height: 80 },
+        ],
+    })
+
+    await act(async () => {
+      rendered
+      .message("message-3")
+      .dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }))
+      await flushAnimationFrames()
+    })
+
+    rendered.message("message-3").dataset.testHeight = "200"
+    await triggerResize(rendered.content())
+    expect(rendered.viewport().scrollTop).toBe(140)
+
+    // The reader scrolls back to the bottom: the pause ends.
+    await act(async () => {
+      rendered.viewport().scrollTop = 260
+      rendered.viewport().dispatchEvent(new Event("scroll", { bubbles: true }))
+      await flushAnimationFrames()
+    })
+
+    // Further growth of the last row follows again.
+    rendered.message("message-3").dataset.testHeight = "260"
+    await triggerResize(rendered.content())
+
+    expect(rendered.viewport().scrollTop).toBe(320)
+    expect(rendered.state().end).toBe(false)
+  })
+
   it("does not follow viewport resize while resting at the end without autoScroll", async () => {
     const rendered = await renderTestScroller({
       defaultScrollPosition: "end",

@@ -283,6 +283,73 @@ test("keeps auto-scroll pinned when the final message grows", async () => {
   expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
 })
 
+test("holds the reader's position when a visible row above the last row grows", async () => {
+  const initial = createItems(8)
+
+  await renderThread({ autoScroll: true, items: initial })
+
+  const viewport = getViewport()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+  expect(getScrollTop(viewport)).toBe(440)
+
+  const offsetBefore = viewportOffsetOf("m6", viewport)
+  expect(offsetBefore).toBe(40)
+
+  // m6 grows in place (a collapsible opening above the live end). The row
+  // must stay where it is instead of scrolling out of view.
+  flushSync(() => {
+    root!.render(
+      <Thread
+        autoScroll
+        items={initial.map((item, index) =>
+          index === 6 ? { ...item, height: 240 } : item
+          )}
+    />
+      )
+  })
+  await settle()
+
+  expect(getScrollTop(viewport)).toBe(440)
+  expect(viewportOffsetOf("m6", viewport).toBe(offsetBefore)
+         })
+
+test("holds the trigger in view when the last row expands after a press", async () => {
+  const initial = createItems(6)
+
+  await renderThread({ autoScroll: true, items: initial})
+
+  const viewport = getViewport()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+
+  const scrollTopBefore = getScrollTop(viewport)
+  const offsetBefore = viewportOffsetOf("m5", viewport)
+
+  // The reader presses the last row (opening its trace row).
+  const lastRow = document.querySelector(
+    '[data-message-id="m5"]'
+    ) as HTMLElement
+  lastRow.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true}))
+
+  // The row grows in place. The trigger must stay where it was pressed
+  // instead of scrolling out of view above the viewport.
+  flushSync(() => {
+    root!.render(
+      <Thread
+        autoScroll
+        items={initial.map((item, index) =>
+          index === initial.length - 1 ? { ...item, height: 320 } : item
+          )}
+    />
+      )
+  })
+  await settle()
+
+  expect(getScrollTop(viewport)).toBe(scrollTopBefore)
+  expect(viewportOffsetOf("m5", viewport).toBe(offsetBefore)
+         })
+
 test("keeps the end pinned when bulk appending anchored turns with autoScroll", async () => {
   const initial = createItems(6)
 
