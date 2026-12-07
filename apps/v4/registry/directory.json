@@ -3350,6 +3350,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-map-icon lucide-map fill-none!'><path d='M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z'/><path d='M15 5.764v15'/><path d='M9 3.236v15'/></svg>"
   },
   {
+    "name": "@shadcn-opentui",
+    "homepage": "https://opentui.canadian-ai.app",
+    "url": "https://opentui.canadian-ai.app/r/{name}.json",
+    "description": "Terminal components for shadcn/ui: an interactive terminal with commands, history and themes, plus a CLI plugin framework for Ink apps.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke='var(--foreground)' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'><rect x='8' y='16' width='80' height='64' rx='10'/><path d='M26 38l12 10-12 10M46 60h22'/></svg>"
+  },
+  {
     "name": "@shadcn-space",
     "homepage": "https://shadcnspace.com",
     "url": "https://shadcnspace.com/r/{name}.json",
@@ -4196,6 +4203,13 @@
     "url": "https://vadivam.praveenjuge.com/r/{name}.json",
     "description": "Pixel-perfect 24px outline icons as copy-in React components, with shared size, color, and stroke props.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M20 5v10a3 3 0 0 1-3 3h-3.5c1-1.5 1.5-3.3 1.5-5.5a5.5 5.5 0 0 0-11 0c0 3 1.6 5.5 4 5.5a2.5 2.5 0 0 0 0-5c-1.6 0-2.8.6-3.7 1.6'/></svg>"
+  },
+  {
+    "name": "@vector-ui",
+    "homepage": "https://vector-ui.com",
+    "url": "https://vector-ui.com/r/{name}.json",
+    "description": "Motion-driven React components and animated SVG icons for shadcn/ui.",
+    "logo": "<svg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_23_4)\"><path d=\"M25.3894 51.9928C39.7449 52.33 51.6556 40.966 51.9928 26.6106C52.33 12.2551 40.966 0.344373 26.6106 0.00716877C12.2551 -0.330035 0.344379 11.034 0.00717449 25.3894C-0.33003 39.7449 11.034 51.6556 25.3894 51.9928Z\" fill=\"url(#paint0_radial_23_4)\"/></g><defs><radialGradient id=\"paint0_radial_23_4\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(40.0381 45.8351) rotate(-127.225) scale(50.5223 74.9928)\"><stop offset=\"0.26\" stop-color=\"#090909\"/><stop offset=\"0.649038\" stop-color=\"#AC0003\"/><stop offset=\"1\" stop-color=\"#FF6565\"/></radialGradient><clipPath id=\"clip0_23_4\"><rect width=\"52\" height=\"52\" fill=\"white\"/></clipPath></defs></svg>"
   },
   {
     "name": "@vectorstudio-ir",
