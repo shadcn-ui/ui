@@ -20,6 +20,7 @@ async function runLocalCliDryRun({
   namespace,
   item,
   registryUrl,
+  style = DEFAULT_STYLE,
   cliPath,
   timeoutMs = 60_000,
   killGraceMs = 5_000,
@@ -27,6 +28,7 @@ async function runLocalCliDryRun({
   namespace: string
   item: string
   registryUrl: string
+  style?: string
   cliPath: string
   timeoutMs?: number
   killGraceMs?: number
@@ -44,7 +46,7 @@ async function runLocalCliDryRun({
         JSON.stringify(
           {
             $schema: "https://ui.shadcn.com/schema.json",
-            style: DEFAULT_STYLE,
+            style,
             rsc: true,
             tsx: true,
             tailwind: {

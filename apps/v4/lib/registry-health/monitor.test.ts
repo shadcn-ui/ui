@@ -699,6 +699,7 @@ describe("runRegistryMonitor", () => {
       namespace: "@acme",
       item: "button",
       registryUrl: DIRECTORY[0].url,
+      style: "radix-vega",
     })
     expect(result.run.totals.dryRuns).toBe(1)
     expect(result.state.registries["@acme"].recentDryRuns).toHaveLength(1)
@@ -842,6 +843,7 @@ describe("runRegistryMonitor", () => {
       namespace: "@acme",
       item: "tooltip",
       registryUrl: DIRECTORY[0].url,
+      style: "radix-vega",
     })
   })
 
@@ -1001,24 +1003,40 @@ describe("runRegistryMonitor", () => {
     expect(maximumActive).toBe(4)
   })
 
-  it("resolves {style} urls with the default style", async () => {
-    const fetchJson = vi.fn(async () => createSuccessfulFetch())
-    await runRegistryMonitor({
-      directory: [
-        {
-          ...DIRECTORY[0],
-          url: "https://acme.example.com/r/{style}/{name}.json",
-        },
-      ],
-      mode: "daily",
-      now: NOW,
-      previousState: createState(createEntryState({ itemNames: ["button"] })),
-      fetchJson,
-      runDryRun: vi.fn(),
-    })
+  it.each([
+    { style: undefined, expectedStyle: "radix-vega" },
+    { style: "base-vega", expectedStyle: "base-vega" },
+  ])(
+    "checks a registry using $expectedStyle",
+    async ({ style, expectedStyle }) => {
+      const fetchJson = vi.fn(async () => createSuccessfulFetch())
+      const runDryRun = vi.fn(async () => ({ success: true, durationMs: 250 }))
+      const entry = {
+        ...DIRECTORY[0],
+        url: "https://acme.example.com/r/{style}/{name}.json",
+        style,
+      }
 
-    expect(fetchJson).toHaveBeenCalledWith(
-      "https://acme.example.com/r/radix-vega/button.json"
-    )
-  })
+      await runRegistryMonitor({
+        directory: [entry],
+        mode: "all",
+        now: NOW,
+        fetchJson,
+        runDryRun,
+      })
+
+      expect(fetchJson).toHaveBeenCalledWith(
+        `https://acme.example.com/r/${expectedStyle}/registry.json`
+      )
+      expect(fetchJson).toHaveBeenCalledWith(
+        `https://acme.example.com/r/${expectedStyle}/item-0.json`
+      )
+      expect(runDryRun).toHaveBeenCalledWith({
+        namespace: "@acme",
+        item: "item-0",
+        registryUrl: entry.url,
+        style: expectedStyle,
+      })
+    }
+  )
 })
