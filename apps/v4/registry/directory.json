@@ -450,6 +450,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='var(--foreground)'><path fill-rule='evenodd' d='M2.6 5h18.8A1.6 1.6 0 0 1 23 6.6v10.8a1.6 1.6 0 0 1-1.6 1.6H2.6A1.6 1.6 0 0 1 1 17.4V6.6A1.6 1.6 0 0 1 2.6 5ZM2.4 12.6h19.2v4.5a.5.5 0 0 1-.5.5H2.9a.5.5 0 0 1-.5-.5ZM4.4 14.6h3v1.2h-3ZM8.4 14.6h3v1.2h-3ZM12.4 14.6h3v1.2h-3ZM16.4 14.6h3v1.2h-3Z'/></svg>"
   },
   {
+    "name": "@critui",
+    "homepage": "https://critui.com",
+    "url": "https://critui.com/r/{name}.json",
+    "description": "React components for game interfaces: HUD bars, inventory slots, player and server rows, each in five switchable game styles. MIT licensed, built for shadcn/ui.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='4' fill='#0d0f12'/><path d='M44 20H24v24h20' fill='none' stroke='#b5f23d' stroke-width='7'/></svg>"
+  },
+  {
     "name": "@crucible",
     "homepage": "https://crucibleui.com",
     "url": "https://crucibleui.com/r/{name}.json",
@@ -1550,6 +1557,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><g><g><path d='M561.27,349.76v-54.72H342.36c-11.96,0-23.77,3.15-33.89,9.51c-21.73,14.52-29.14,36.49-31.32,44.1H561.27z' /><path d='M275.43,358.4s-2.88,38.88,13.68,56.88l65.52,102.96s67.52,41.04,145-5.76s61.64-136.08,61.64-136.08H423.03l-0.72,54.72l74.16,0.72s0,29.52-61.2,48.24c0,0-73.44,14.4-99.36-72c0,0,5.04-37.44-21.6-45.36c-26.64-7.92-38.88-4.32-38.88-4.32z' /></g><path d='M444.63,562.16h-61.92l79.92,130.32s29.52-45.36,12.96-79.2l-30.96-51.12z' /><path d='M471.99,698.24l115.92-186.48V295.04h55.44v229.68l-85.68,138.96s-35.28,61.2-85.68,34.56z' /><path d='M669.27,480.08V295.04h55.44v78.48s2.16,24.48-19.44,51.84l-36,54.72z' /></g></svg>"
   },
   {
+    "name": "@garage",
+    "homepage": "https://ui.bryangarage.dev",
+    "url": "https://ui.bryangarage.dev/r/{name}.json",
+    "description": "One-file React charts for AI answers: the value asked about in the accent, the limit it is near, the gap drawn. MIT, zero dependencies.",
+    "author": "Bryan Oh",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='var(--foreground)' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'><path transform='translate(2 0) skewX(-10)' d='M5 25L7 17Q8 14 9.8 17L11.6 24.5Q12.4 27 13.6 24.5L15.8 12Q16.8 8.8 18.4 12L20 24.5Q20.8 27 22 24.5L24.6 7.5Q25.6 4.2 27.2 7.6L28 13'/></svg>"
+  },
+  {
     "name": "@gauge-ui",
     "homepage": "https://www.gauge-ui.dev",
     "url": "https://www.gauge-ui.dev/r/{name}.json",
@@ -2427,6 +2442,13 @@
     "logo": "<svg role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70' aria-label='MP Logo' width='70' height='70' fill='none'><path stroke='currentColor' stroke-linecap='round' stroke-width='3' d='M51.883 26.495c-7.277-4.124-18.08-7.004-26.519-7.425-2.357-.118-4.407-.244-6.364 1.06M59.642 51c-10.47-7.25-26.594-13.426-39.514-15.664-3.61-.625-6.744-1.202-9.991.263'/></svg>"
   },
   {
+    "name": "@motion3d",
+    "homepage": "https://motion3d.dev/free/",
+    "url": "https://motion3d.dev/r/{name}.json",
+    "description": "Free MIT Three.js, WebGL2 & GLSL shader blocks and tactile UI components with clamped DPR and zero external CDN dependencies.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'><path d='M13 48.5V15.5L32 34.5L51 15.5V48.5' stroke='var(--foreground)' stroke-width='5.2' stroke-linecap='square' stroke-linejoin='miter'/><path d='M51 38L40.5 48.5H51V38Z' fill='var(--foreground)'/></svg>"
+  },
+  {
     "name": "@motionkit",
     "homepage": "https://reactmotionkit.com",
     "url": "https://reactmotionkit.com/r/{name}.json",
@@ -2902,6 +2924,13 @@
     "logo": "<svg width='142' height='183' viewBox='0 0 142 183' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M15.2064 180.083L42.174 153.149L69.5072 125.849L69.862 125.494L70.3635 125.483L78.0303 125.317H78.0312C85.7118 125.157 88.5765 124.815 94.003 123.399L94.5365 123.258L94.5395 123.257C103.166 120.989 113.098 115.162 120.204 108.182L120.54 107.849L120.541 107.848C135.619 92.8027 141.526 73.2859 137.398 51.9169L137.298 51.4119C135.855 44.2949 132.025 35.3652 127.809 29.3779L127.608 29.0949L127.607 29.0937C124.909 25.3219 119.092 19.2102 115.617 16.4485C105.997 8.98633 94.9963 4.66338 82.8733 3.62622L82.295 3.57934L82.292 3.5791C79.8227 3.38418 62.0647 3.24976 39.8237 3.24976H2.80725V147.144L14.7057 135.217L28.405 121.518L28.2073 76.3719L28.0073 30.6719L28.0018 29.4162H53.9905C80.7573 29.4162 82.1783 29.4669 87.8193 31.3472L87.8218 31.3479L87.8238 31.3487C93.027 33.1059 97.0828 35.5327 101.114 39.3222L101.115 39.3234L101.116 39.3247C105.58 43.5467 108.758 48.7357 110.652 54.8639L110.653 54.8684C111.077 56.2607 111.331 57.1967 111.464 58.5802C111.592 59.9097 111.607 61.6499 111.607 64.6592C111.639 70.1252 111.588 71.4352 110.957 73.6892L110.823 74.1542C107.224 86.6017 97.5303 95.6487 84.5165 98.7817L84.51 98.7832L84.503 98.7847L84.3335 98.8217C82.6505 99.1737 79.6405 99.3334 73.387 99.4574L72.0462 99.4829H72.0448L62.5187 99.6412L48.7433 113.481C42.919 119.356 33.8113 128.513 25.8964 136.478L18.5446 143.88L18.5429 143.882L2.80725 159.683V180.083H15.2064Z' fill='white' stroke='black' stroke-width='5'/></svg>"
   },
   {
+    "name": "@pixikit",
+    "homepage": "https://pixikit.com",
+    "url": "https://pixikit.com/r/{name}.json",
+    "description": "Animated components, effects and blocks for shadcn/ui, light and dark, styled with Tailwind CSS or plain CSS.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='2' y='2' width='9' height='9' rx='2.5' fill='var(--foreground)'/><rect x='13' y='2' width='9' height='9' rx='2.5' fill='var(--foreground)' fill-opacity='.8'/><rect x='2' y='13' width='9' height='9' rx='2.5' fill='var(--foreground)' fill-opacity='.8'/><rect x='13' y='13' width='9' height='9' rx='2.5' fill='var(--foreground)' fill-opacity='.3'/></svg>"
+  },
+  {
     "name": "@plate",
     "homepage": "https://platejs.org",
     "url": "https://platejs.org/r/{name}.json",
@@ -3126,6 +3155,13 @@
     "description": "Original, animated React components with a purpose: lock-dial codes, crumple-to-delete, live visitor maps, heatmaps, profile decks and more. MIT.",
     "author": "Shubham Tambe",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 6V26' stroke='#f1a128'/><path d='M13 6H17A6.5 6.5 0 0 1 17 19H13' stroke='var(--foreground)'/><path d='M17.5 19L23.5 26' stroke='var(--foreground)'/></svg>"
+  },
+  {
+    "name": "@remixcn",
+    "homepage": "https://remixcn.com/",
+    "url": "https://remixcn.com/r/{name}.json",
+    "description": "shadcn components for Remix 3.3: the shadcn/ui catalog, recipes, AI Elements patterns and Sidebar blocks. Source you own that needs only remix, with no React or Tailwind.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='var(--foreground)'><defs><mask id='remixcn-mark-cut'><rect width='256' height='256' fill='#fff'/><path d='M114 44 L93 98 M148 44 L130 92' stroke='#000' stroke-width='13' stroke-linecap='round'/></mask></defs><g mask='url(#remixcn-mark-cut)'><path transform='skewX(-14) translate(44 4)' fill-rule='evenodd' d='M44 58 H158 C196 58 214 82 214 108 C214 132 200 148 178 154 L216 198 H168 L134 158 H88 V198 H44 Z M88 92 V126 H152 C164 126 170 119 170 109 C170 99 164 92 152 92 Z'/></g></svg>"
   },
   {
     "name": "@remocn",
@@ -3981,6 +4017,14 @@
     "url": "https://turnui.xyz/r/{name}.json",
     "description": "Minimal, accessible components for AI apps: chat, agents and tool use. Streaming-first, built on Base UI and Tailwind.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='1.8'><rect x='1.5' y='1.5' width='21' height='21' rx='4.5'/></svg>"
+  },
+  {
+    "name": "@twe",
+    "homepage": "https://techwithemma.com/ui",
+    "url": "https://techwithemma.com/r/{name}.json",
+    "description": "Blocks, pages and templates for SaaS and AI products, built on shadcn/ui. Free and Pro.",
+    "author": "TechWithEmma",
+    "logo": "<svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill='currentColor' fill-rule='evenodd' d='M6 0h12a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6Zm0 6v3.5h4.25V18h3.5V9.5H18V6H6Z'/></svg>"
   },
   {
     "name": "@tween-ui",
