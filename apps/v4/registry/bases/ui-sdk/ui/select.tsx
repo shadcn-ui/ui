@@ -120,7 +120,8 @@ function SelectItem({
       {...props}
     >
       <SelectPrimitive.SelectItemText className="cn-select-item-text shrink-0 whitespace-nowrap">
-        {children}
+        {/* SelectItemText renders text only. Pass anything else as a function so it renders as written. */}
+        {typeof children === "string" ? children : () => children}
       </SelectPrimitive.SelectItemText>
       <SelectPrimitive.SelectItemIndicator className="cn-select-item-indicator">
         <IconPlaceholder
