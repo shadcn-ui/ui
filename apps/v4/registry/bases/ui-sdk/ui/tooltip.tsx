@@ -38,7 +38,7 @@ function TooltipContent({
       align={align}
       alignOffset={alignOffset}
       className={cn(
-        "cn-tooltip-content w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background",
+        "cn-tooltip-content w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background data-starting-style:opacity-0 data-closed:fill-mode-forwards",
         className
       )}
       {...props}
