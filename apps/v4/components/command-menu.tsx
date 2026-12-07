@@ -39,6 +39,28 @@ import { Separator } from "@/registry/new-york-v4/ui/separator"
 import { Spinner } from "@/registry/new-york-v4/ui/spinner"
 import { STYLES } from "@/registry/styles"
 
+// Component docs pages that are compositions or deprecated, with no registry
+// item to install. The command menu must not offer `shadcn add` for them.
+// Entries are either `<name>` (all bases) or `<base>/<name>` (one base).
+const NON_INSTALLABLE_COMPONENT_PAGES = new Set([
+  "data-table",
+  "date-picker",
+  "typography",
+  // Deprecated in favor of sonner. Base UI still ships a toast component.
+  "radix/toast",
+  "aria/toast",
+])
+
+function isInstallableComponentPage(url: string) {
+  const [base, name] = url.split("/").slice(-2)
+  return (
+    url.includes("/components/") &&
+    !!name &&
+    !NON_INSTALLABLE_COMPONENT_PAGES.has(name) &&
+    !NON_INSTALLABLE_COMPONENT_PAGES.has(`${base}/${name}`)
+  )
+}
+
 export function CommandMenu({
   tree,
   colors,
@@ -278,7 +300,12 @@ export function CommandMenu({
                   item.name?.toString() ? `${group.name} ${item.name}` : ""
                 }
                 keywords={isComponent ? ["component"] : undefined}
-                onHighlight={() => handlePageHighlight(isComponent, item)}
+                onHighlight={() =>
+                  handlePageHighlight(
+                    isInstallableComponentPage(item.url),
+                    item
+                  )
+                }
                 onSelect={() => {
                   runCommand(() => router.push(item.url))
                 }}
