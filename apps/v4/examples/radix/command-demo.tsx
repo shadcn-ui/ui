@@ -20,7 +20,7 @@ import {
 
 export function CommandDemo() {
   return (
-    <Command className="max-w-sm rounded-lg border">
+    <Command label="Search commands" className="max-w-sm rounded-lg border">
       <CommandInput placeholder="Type a command or search..." />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
