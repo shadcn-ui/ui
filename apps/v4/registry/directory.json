@@ -4603,8 +4603,8 @@
   },
   {
     "name": "@shadcn-opentui",
-    "homepage": "https://opentui.vercel.app",
-    "url": "https://opentui.vercel.app/r/{name}.json",
+    "homepage": "https://opentui.canadian-ai.app",
+    "url": "https://opentui.canadian-ai.app/r/{name}.json",
     "description": "Terminal components for shadcn/ui: an interactive terminal with commands, history and themes, plus a CLI plugin framework for Ink apps.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke='var(--foreground)' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'><rect x='8' y='16' width='80' height='64' rx='10'/><path d='M26 38l12 10-12 10M46 60h22'/></svg>"
   }
