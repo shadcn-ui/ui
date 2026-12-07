@@ -68,7 +68,7 @@
     "@babel/parser": "^7.28.0",
     "@babel/plugin-transform-typescript": "^7.28.0",
     "@babel/preset-typescript": "^7.27.1",
-    "@dotenvx/dotenvx": "^1.48.4",
+    "@dotenvx/dotenvx": "3.0.0-rc2",
     "cn": "^0.2.4",
     "code-block-writer": "^13.0.3",
     "deepmerge": "^4.3.1",
