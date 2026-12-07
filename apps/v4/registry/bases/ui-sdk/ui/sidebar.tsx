@@ -521,6 +521,7 @@ function SidebarMenuButton({
     tooltip?: string | React.ComponentProps<typeof TooltipContent>
   } & VariantProps<typeof sidebarMenuButtonVariants>) {
   const { isMobile, state } = useSidebar()
+  const [open, setOpen] = React.useState(false)
   const comp = renderElement(
     "button",
     mergeProps(
@@ -548,15 +549,17 @@ function SidebarMenuButton({
     }
   }
 
+  // UI SDK keeps closed content mounted and sets its `hidden` attribute itself,
+  // so a `hidden` prop would override that. Use `disabled` on the root instead.
+  // `disabled` only blocks new opens, so also close a tooltip that is open
+  // when the sidebar expands.
+  const { hidden = state !== "collapsed" || isMobile, ...content } = tooltip
+  if (hidden && open) setOpen(false)
+
   return (
-    <Tooltip>
+    <Tooltip disabled={hidden} open={open} onOpenChange={setOpen}>
       {comp}
-      <TooltipContent
-        side="right"
-        align="center"
-        hidden={state !== "collapsed" || isMobile}
-        {...tooltip}
-      />
+      <TooltipContent side="right" align="center" {...content} />
     </Tooltip>
   )
 }
