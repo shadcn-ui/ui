@@ -450,6 +450,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='var(--foreground)'><path fill-rule='evenodd' d='M2.6 5h18.8A1.6 1.6 0 0 1 23 6.6v10.8a1.6 1.6 0 0 1-1.6 1.6H2.6A1.6 1.6 0 0 1 1 17.4V6.6A1.6 1.6 0 0 1 2.6 5ZM2.4 12.6h19.2v4.5a.5.5 0 0 1-.5.5H2.9a.5.5 0 0 1-.5-.5ZM4.4 14.6h3v1.2h-3ZM8.4 14.6h3v1.2h-3ZM12.4 14.6h3v1.2h-3ZM16.4 14.6h3v1.2h-3Z'/></svg>"
   },
   {
+    "name": "@critui",
+    "homepage": "https://critui.com",
+    "url": "https://critui.com/r/{name}.json",
+    "description": "React components for game interfaces: HUD bars, inventory slots, player and server rows, each in five switchable game styles. MIT licensed, built for shadcn/ui.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='4' fill='#0d0f12'/><path d='M44 20H24v24h20' fill='none' stroke='#b5f23d' stroke-width='7'/></svg>"
+  },
+  {
     "name": "@crucible",
     "homepage": "https://crucibleui.com",
     "url": "https://crucibleui.com/r/{name}.json",
@@ -1045,6 +1052,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 75 111' fill='var(--foreground)'><path d='M42.3447 55.2821V102.404L31.8417 110.282H30.3447V55.2821A7.5 7.5 0 0 0 42.3447 55.2821ZM8.3661 8.94717C9.37902 2.10251 16.8316 -2.10005 23.2694 1.08097L23.911 1.42374L25.8446 2.55753C35.5377 8.31711 45.4047 15.3513 53.6034 22.8603C62.1498 30.6882 69.7215 39.7797 72.6288 49.1103C74.136 53.9493 74.4864 59.1978 72.6903 64.3416C70.8867 69.5049 67.2099 73.7292 62.1726 77.0301C57.5103 80.0856 51.4284 82.5183 43.8447 84.3399V68.8182C48.2679 67.5225 51.5724 66.0447 53.952 64.4853C56.8683 62.5743 58.0452 60.7869 58.5312 59.3964C59.0232 57.9861 59.1009 56.1291 58.3056 53.5752C56.6052 48.1173 51.456 41.2377 43.4697 33.9228C37.3743 28.3403 30.0984 22.9315 22.6395 18.1933L18.1513 72.8319C22.0425 72.5685 25.5978 72.2133 28.8417 71.7948V86.9151C24.2037 87.4587 19.1872 87.8637 13.7802 88.1103C7.74687 88.3848 2.23938 83.3451 2.77625 76.7871L8.28699 9.63858L8.3661 8.94717Z'/><circle cx='36.3447' cy='46.2821' r='6'/></svg>"
   },
   {
+    "name": "@dimah-s3",
+    "homepage": "https://s3.dimah.dev",
+    "url": "https://s3.dimah.dev/r/{name}.json",
+    "description": "File upload components for your own S3-compatible bucket: dropzone, upload field, avatar upload, attachments, file browser, and share links, on headless React hooks. Free and MIT licensed.",
+    "author": "dimah",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 13v8'/><path d='M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242'/><path d='m8 17 4-4 4 4'/></svg>"
+  },
+  {
     "name": "@ding",
     "homepage": "https://ding.yusufcengiz.dev",
     "url": "https://ding.yusufcengiz.dev/r/{name}.json",
@@ -1540,6 +1555,14 @@
     "url": "https://www.gammaui.com/r/{name}.json",
     "description": "Beautifully designed landing page components built with React & Tailwind CSS & Motion.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><g><g><path d='M561.27,349.76v-54.72H342.36c-11.96,0-23.77,3.15-33.89,9.51c-21.73,14.52-29.14,36.49-31.32,44.1H561.27z' /><path d='M275.43,358.4s-2.88,38.88,13.68,56.88l65.52,102.96s67.52,41.04,145-5.76s61.64-136.08,61.64-136.08H423.03l-0.72,54.72l74.16,0.72s0,29.52-61.2,48.24c0,0-73.44,14.4-99.36-72c0,0,5.04-37.44-21.6-45.36c-26.64-7.92-38.88-4.32-38.88-4.32z' /></g><path d='M444.63,562.16h-61.92l79.92,130.32s29.52-45.36,12.96-79.2l-30.96-51.12z' /><path d='M471.99,698.24l115.92-186.48V295.04h55.44v229.68l-85.68,138.96s-35.28,61.2-85.68,34.56z' /><path d='M669.27,480.08V295.04h55.44v78.48s2.16,24.48-19.44,51.84l-36,54.72z' /></g></svg>"
+  },
+  {
+    "name": "@garage",
+    "homepage": "https://ui.bryangarage.dev",
+    "url": "https://ui.bryangarage.dev/r/{name}.json",
+    "description": "One-file React charts for AI answers: the value asked about in the accent, the limit it is near, the gap drawn. MIT, zero dependencies.",
+    "author": "Bryan Oh",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='var(--foreground)' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'><path transform='translate(2 0) skewX(-10)' d='M5 25L7 17Q8 14 9.8 17L11.6 24.5Q12.4 27 13.6 24.5L15.8 12Q16.8 8.8 18.4 12L20 24.5Q20.8 27 22 24.5L24.6 7.5Q25.6 4.2 27.2 7.6L28 13'/></svg>"
   },
   {
     "name": "@gauge-ui",
@@ -2085,6 +2108,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' viewBox='0 0 32 32'><style>@media (prefers-color-scheme:dark){.theme-primary{fill:#fff}.theme-accent{fill:#3bb44b}}@media (prefers-color-scheme:light){.theme-primary{fill:#0c0c0c;fill-opacity:.82}.theme-primary-solid{fill:#111}.theme-accent{fill:#2cd242}}</style><path fill-rule='evenodd' d='M12.365 24.14c2.241 3.92 8.445 5.557 12.328 3.294 3.191-1.86 4.616-6.231 3.776-9.905-.36-1.575-1.362-2.916-2.594-3.947q-.284-.236-.572-.454c.471.51.895 1.085 1.257 1.72 2.407 4.208 1.211 9.455-2.671 11.718-3.883 2.263-8.982.686-11.389-3.523a9.4 9.4 0 0 1-1.162-3.416c-.058 1.597.264 3.18 1.027 4.514' class='theme-primary' clip-rule='evenodd'/><path d='M25.917 19.269c0 3.325-2.67 6.021-5.964 6.021s-5.965-2.696-5.965-6.021c0-3.326 2.67-6.022 5.965-6.022s5.964 2.696 5.964 6.022' class='theme-primary-solid theme-primary'/><path d='M10.51 17.52c-.09-.678-4.815-10.356 0-12.346 4.814-1.99 7.648-2.36 7.648-2.36s3.006-.452 5.171-2.532-.961 7.967-2.165 10.047-3.7 1.81-5.127 3.211c-1.427 1.402-2.728 3.98-2.728 3.98s-.665-2.025-.665-3.98c0-1.954 4.775-7.371 4.775-7.371 2.095-1.447-3.433 1.55-5.394 5.472-1.573 3.144-1.54 5.461-1.512 5.907.013.107.007.102 0 0zM10.994 20.294c-.425.057-6.499 3.084-7.747 0s-1.48-4.9-1.48-4.9-.285-1.925-1.59-3.312 5 .616 6.305 1.387 1.135 2.37 2.015 3.284 2.497 1.748 2.497 1.748-1.27.426-2.497.426-4.626-3.06-4.626-3.06c-.908-1.341.973 2.2 3.434 3.456 1.973 1.008 3.427.987 3.707.969.067-.009.064-.005 0 0z' class='theme-accent'/></svg>"
   },
   {
+    "name": "@kosh",
+    "homepage": "https://koshui.dev",
+    "url": "https://koshui.dev/r/{name}.json",
+    "description": "Expressive data components for React: numbers, chips, rings, rankings, gauges and charts that animate from the old value to the new one, with a motion switch on every component.",
+    "author": "Richabh",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='var(--foreground)'><path transform='translate(-.5 -.5)' d='M2 1.5 14.2 6.6a.7.7 0 0 1-.06 1.32L9.2 9.4a.7.7 0 0 0-.46.46l-1.5 4.9a.7.7 0 0 1-1.32.05z'/></svg>"
+  },
+  {
     "name": "@krave-docs",
     "homepage": "https://computer-vision-mediapipe.vercel.app",
     "url": "https://computer-vision-mediapipe.vercel.app/r/{name}.json",
@@ -2409,6 +2440,13 @@
     "url": "https://motion-primitives.com/c/{name}.json",
     "description": "Beautifully designed motions components. Easy copy-paste. Customizable. Open Source. Built for engineers and designers.",
     "logo": "<svg role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70' aria-label='MP Logo' width='70' height='70' fill='none'><path stroke='currentColor' stroke-linecap='round' stroke-width='3' d='M51.883 26.495c-7.277-4.124-18.08-7.004-26.519-7.425-2.357-.118-4.407-.244-6.364 1.06M59.642 51c-10.47-7.25-26.594-13.426-39.514-15.664-3.61-.625-6.744-1.202-9.991.263'/></svg>"
+  },
+  {
+    "name": "@motion3d",
+    "homepage": "https://motion3d.dev/free/",
+    "url": "https://motion3d.dev/r/{name}.json",
+    "description": "Free MIT Three.js, WebGL2 & GLSL shader blocks and tactile UI components with clamped DPR and zero external CDN dependencies.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'><path d='M13 48.5V15.5L32 34.5L51 15.5V48.5' stroke='var(--foreground)' stroke-width='5.2' stroke-linecap='square' stroke-linejoin='miter'/><path d='M51 38L40.5 48.5H51V38Z' fill='var(--foreground)'/></svg>"
   },
   {
     "name": "@motionkit",
@@ -2886,6 +2924,13 @@
     "logo": "<svg width='142' height='183' viewBox='0 0 142 183' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M15.2064 180.083L42.174 153.149L69.5072 125.849L69.862 125.494L70.3635 125.483L78.0303 125.317H78.0312C85.7118 125.157 88.5765 124.815 94.003 123.399L94.5365 123.258L94.5395 123.257C103.166 120.989 113.098 115.162 120.204 108.182L120.54 107.849L120.541 107.848C135.619 92.8027 141.526 73.2859 137.398 51.9169L137.298 51.4119C135.855 44.2949 132.025 35.3652 127.809 29.3779L127.608 29.0949L127.607 29.0937C124.909 25.3219 119.092 19.2102 115.617 16.4485C105.997 8.98633 94.9963 4.66338 82.8733 3.62622L82.295 3.57934L82.292 3.5791C79.8227 3.38418 62.0647 3.24976 39.8237 3.24976H2.80725V147.144L14.7057 135.217L28.405 121.518L28.2073 76.3719L28.0073 30.6719L28.0018 29.4162H53.9905C80.7573 29.4162 82.1783 29.4669 87.8193 31.3472L87.8218 31.3479L87.8238 31.3487C93.027 33.1059 97.0828 35.5327 101.114 39.3222L101.115 39.3234L101.116 39.3247C105.58 43.5467 108.758 48.7357 110.652 54.8639L110.653 54.8684C111.077 56.2607 111.331 57.1967 111.464 58.5802C111.592 59.9097 111.607 61.6499 111.607 64.6592C111.639 70.1252 111.588 71.4352 110.957 73.6892L110.823 74.1542C107.224 86.6017 97.5303 95.6487 84.5165 98.7817L84.51 98.7832L84.503 98.7847L84.3335 98.8217C82.6505 99.1737 79.6405 99.3334 73.387 99.4574L72.0462 99.4829H72.0448L62.5187 99.6412L48.7433 113.481C42.919 119.356 33.8113 128.513 25.8964 136.478L18.5446 143.88L18.5429 143.882L2.80725 159.683V180.083H15.2064Z' fill='white' stroke='black' stroke-width='5'/></svg>"
   },
   {
+    "name": "@pixikit",
+    "homepage": "https://pixikit.com",
+    "url": "https://pixikit.com/r/{name}.json",
+    "description": "Animated components, effects and blocks for shadcn/ui, light and dark, styled with Tailwind CSS or plain CSS.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='2' y='2' width='9' height='9' rx='2.5' fill='var(--foreground)'/><rect x='13' y='2' width='9' height='9' rx='2.5' fill='var(--foreground)' fill-opacity='.8'/><rect x='2' y='13' width='9' height='9' rx='2.5' fill='var(--foreground)' fill-opacity='.8'/><rect x='13' y='13' width='9' height='9' rx='2.5' fill='var(--foreground)' fill-opacity='.3'/></svg>"
+  },
+  {
     "name": "@plate",
     "homepage": "https://platejs.org",
     "url": "https://platejs.org/r/{name}.json",
@@ -3112,6 +3157,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 6V26' stroke='#f1a128'/><path d='M13 6H17A6.5 6.5 0 0 1 17 19H13' stroke='var(--foreground)'/><path d='M17.5 19L23.5 26' stroke='var(--foreground)'/></svg>"
   },
   {
+    "name": "@remixcn",
+    "homepage": "https://remixcn.com/",
+    "url": "https://remixcn.com/r/{name}.json",
+    "description": "shadcn components for Remix 3.3: the shadcn/ui catalog, recipes, AI Elements patterns and Sidebar blocks. Source you own that needs only remix, with no React or Tailwind.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='var(--foreground)'><defs><mask id='remixcn-mark-cut'><rect width='256' height='256' fill='#fff'/><path d='M114 44 L93 98 M148 44 L130 92' stroke='#000' stroke-width='13' stroke-linecap='round'/></mask></defs><g mask='url(#remixcn-mark-cut)'><path transform='skewX(-14) translate(44 4)' fill-rule='evenodd' d='M44 58 H158 C196 58 214 82 214 108 C214 132 200 148 178 154 L216 198 H168 L134 158 H88 V198 H44 Z M88 92 V126 H152 C164 126 170 119 170 109 C170 99 164 92 152 92 Z'/></g></svg>"
+  },
+  {
     "name": "@remocn",
     "homepage": "https://www.remocn.dev/",
     "url": "https://www.remocn.dev/r/{name}.json",
@@ -3296,6 +3348,13 @@
     "url": "http://shadcn-map.vercel.app/r/{name}.json",
     "description": "A map component for shadcn/ui. Built with Leaflet and React Leaflet.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-map-icon lucide-map fill-none!'><path d='M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z'/><path d='M15 5.764v15'/><path d='M9 3.236v15'/></svg>"
+  },
+  {
+    "name": "@shadcn-opentui",
+    "homepage": "https://opentui.canadian-ai.app",
+    "url": "https://opentui.canadian-ai.app/r/{name}.json",
+    "description": "Terminal components for shadcn/ui: an interactive terminal with commands, history and themes, plus a CLI plugin framework for Ink apps.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke='var(--foreground)' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'><rect x='8' y='16' width='80' height='64' rx='10'/><path d='M26 38l12 10-12 10M46 60h22'/></svg>"
   },
   {
     "name": "@shadcn-space",
@@ -3967,6 +4026,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='1.8'><rect x='1.5' y='1.5' width='21' height='21' rx='4.5'/></svg>"
   },
   {
+    "name": "@twe",
+    "homepage": "https://techwithemma.com/ui",
+    "url": "https://techwithemma.com/r/{name}.json",
+    "description": "Blocks, pages and templates for SaaS and AI products, built on shadcn/ui. Free and Pro.",
+    "author": "TechWithEmma",
+    "logo": "<svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill='currentColor' fill-rule='evenodd' d='M6 0h12a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6Zm0 6v3.5h4.25V18h3.5V9.5H18V6H6Z'/></svg>"
+  },
+  {
     "name": "@tween-ui",
     "homepage": "https://tween-ui.staticmania.com",
     "url": "https://tween-ui.staticmania.com/r/{name}.json",
@@ -4138,6 +4205,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M20 5v10a3 3 0 0 1-3 3h-3.5c1-1.5 1.5-3.3 1.5-5.5a5.5 5.5 0 0 0-11 0c0 3 1.6 5.5 4 5.5a2.5 2.5 0 0 0 0-5c-1.6 0-2.8.6-3.7 1.6'/></svg>"
   },
   {
+    "name": "@vector-ui",
+    "homepage": "https://vector-ui.com",
+    "url": "https://vector-ui.com/r/{name}.json",
+    "description": "Motion-driven React components and animated SVG icons for shadcn/ui.",
+    "logo": "<svg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g clip-path=\"url(#clip0_23_4)\"><path d=\"M25.3894 51.9928C39.7449 52.33 51.6556 40.966 51.9928 26.6106C52.33 12.2551 40.966 0.344373 26.6106 0.00716877C12.2551 -0.330035 0.344379 11.034 0.00717449 25.3894C-0.33003 39.7449 11.034 51.6556 25.3894 51.9928Z\" fill=\"url(#paint0_radial_23_4)\"/></g><defs><radialGradient id=\"paint0_radial_23_4\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(40.0381 45.8351) rotate(-127.225) scale(50.5223 74.9928)\"><stop offset=\"0.26\" stop-color=\"#090909\"/><stop offset=\"0.649038\" stop-color=\"#AC0003\"/><stop offset=\"1\" stop-color=\"#FF6565\"/></radialGradient><clipPath id=\"clip0_23_4\"><rect width=\"52\" height=\"52\" fill=\"white\"/></clipPath></defs></svg>"
+  },
+  {
     "name": "@vectorstudio-ir",
     "homepage": "https://github.com/vectorstudio-ir/ui",
     "url": "https://raw.githubusercontent.com/vectorstudio-ir/ui/develop/public/r/{name}.json",
@@ -4279,6 +4353,13 @@
     "url": "https://shadcn-heatmap.pages.dev/r/{name}.json",
     "description": "Beautiful, accessible heatmap components for React: GitHub-style calendar, weekday x hour matrix, date x hour, and status timeline. Built with shadcn/ui conventions.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.15'/><rect x='12' y='2' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.35'/><rect x='22' y='2' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.75'/><rect x='2' y='12' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.55'/><rect x='12' y='12' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='1'/><rect x='22' y='12' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.35'/><rect x='2' y='22' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.9'/><rect x='12' y='22' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.15'/><rect x='22' y='22' width='8' height='8' rx='1.5' fill='var(--foreground)' opacity='0.55'/></svg>"
+  },
+  {
+    "name": "@wingtics",
+    "homepage": "https://wingtics.com",
+    "url": "https://wingtics.com/r/{name}.json",
+    "description": "Provider-agnostic analytics dashboard widgets for shadcn/ui: charts, KPI cards and funnels that read from Plausible, GA4, Vercel, Umami or PostHog through one interface.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g transform='translate(6.95 2) scale(0.5833)' fill='var(--foreground)'><path d='m0 17.8433 30.9054-17.8433-.8189 12.6994-26.32053 15.1961z'/><path d='m3.76562 27.8951 21.73568-12.5492-.8189 12.6994-17.15081 9.902z' opacity='.62'/><path d='m7.5293 37.9477 12.566-7.255-.8189 12.6994-7.9811 4.6079z' opacity='.38'/></g></svg>"
   },
   {
     "name": "@wisty",
