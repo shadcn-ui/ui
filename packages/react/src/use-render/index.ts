@@ -195,11 +195,33 @@ function composeRefs<T>(
   }
 
   return (value) => {
+    const cleanups: Array<() => void> = []
+    let hasCleanup = false
+
     for (const ref of validRefs) {
       if (typeof ref === "function") {
-        ref(value)
+        const cleanup = ref(value)
+        if (value !== null && typeof cleanup === "function") {
+          hasCleanup = true
+          cleanups.push(cleanup)
+        } else {
+          cleanups.push(() => {
+            ref(null)
+          })
+        }
       } else if (ref) {
         ref.current = value
+        cleanups.push(() => {
+          ref.current = null
+        })
+      }
+    }
+
+    if (hasCleanup) {
+      return () => {
+        for (const cleanup of cleanups) {
+          cleanup()
+        }
       }
     }
   }
