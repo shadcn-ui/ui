@@ -53,7 +53,14 @@ function InputGroupAddon({
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
       onClick={(e) => {
-        if ((e.target as HTMLElement).closest("button")) {
+        const target = e.target as HTMLElement
+        if (target.closest("button")) {
+          return
+        }
+        // Popups render in place, so clicks inside one opened from this
+        // addon bubble here. Leave them to the popup.
+        const popup = target.closest("[popover]")
+        if (popup && e.currentTarget.contains(popup)) {
           return
         }
         e.currentTarget.parentElement?.querySelector("input")?.focus()
