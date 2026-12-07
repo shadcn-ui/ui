@@ -161,6 +161,13 @@ export default async function Page(props: {
                   className="mb-4"
                 />
               )}
+            {params.slug?.[0] === "ai-elements" && (
+              <p className="mb-4 text-sm text-muted-foreground">
+                These previews and their source use the{" "}
+                <code>base-rhea</code> base. Component pages use the{" "}
+                <code>base-nova</code> base.
+              </p>
+            )}
             <MDX components={mdxComponents} />
           </div>
           <div className="hidden h-16 w-full items-center gap-2 px-4 sm:flex sm:px-0">
