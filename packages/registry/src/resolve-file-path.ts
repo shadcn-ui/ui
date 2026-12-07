@@ -1,12 +1,12 @@
 import path from "path"
-import { Config } from "@/src/get-config"
+import { Config, resolveConfigForRegistry } from "@/src/get-config"
 import { ProjectInfo } from "@/src/get-project-info"
 import { registryItemFileSchema } from "@/src/registry/schema"
 import { isTargetAliasKey } from "@/src/target-aliases"
 import { z } from "zod"
 
 export function resolveFilePath(
-  file: z.infer<typeof registryItemFileSchema>,
+  file: z.infer<typeof registryItemFileSchema> & { registry?: string },
   config: Config,
   options: {
     isSrcDir?: boolean
@@ -16,10 +16,12 @@ export function resolveFilePath(
     fileIndex?: number
   }
 ) {
+  const effectiveConfig = resolveConfigForRegistry(config, file.registry)
+
   if (options.path) {
     const resolvedPath = path.isAbsolute(options.path)
       ? options.path
-      : path.join(config.resolvedPaths.cwd, options.path)
+      : path.join(effectiveConfig.resolvedPaths.cwd, options.path)
 
     // A file when its last segment has a dot before the last character, e.g.
     // "button.tsx" or ".env". A regex for this is quadratic on long paths.
@@ -45,11 +47,14 @@ export function resolveFilePath(
 
   if (file.target) {
     if (file.target.startsWith("~/")) {
-      return path.join(config.resolvedPaths.cwd, file.target.replace("~/", ""))
+      return path.join(
+        effectiveConfig.resolvedPaths.cwd,
+        file.target.replace("~/", "")
+      )
     }
 
     let target = file.target
-    const aliasTarget = resolveAliasTarget(target, config)
+    const aliasTarget = resolveAliasTarget(target, effectiveConfig)
 
     if (aliasTarget?.resolvedPath) {
       return aliasTarget.resolvedPath
@@ -67,11 +72,15 @@ export function resolveFilePath(
     }
 
     return options.isSrcDir
-      ? path.join(config.resolvedPaths.cwd, "src", target.replace("src/", ""))
-      : path.join(config.resolvedPaths.cwd, target.replace("src/", ""))
+      ? path.join(
+          effectiveConfig.resolvedPaths.cwd,
+          "src",
+          target.replace("src/", "")
+        )
+      : path.join(effectiveConfig.resolvedPaths.cwd, target.replace("src/", ""))
   }
 
-  const targetDir = resolveFileTargetDirectory(file, config)
+  const targetDir = resolveFileTargetDirectory(file, effectiveConfig)
 
   const relativePath = resolveNestedFilePath(file.path, targetDir)
   return path.join(targetDir, relativePath)

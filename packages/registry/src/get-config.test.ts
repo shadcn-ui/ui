@@ -12,6 +12,8 @@ import {
   getConfig,
   getRawConfig,
   getWorkspaceConfig,
+  hasRegistryAliases,
+  resolveConfigForRegistry,
 } from "./get-config"
 
 const tempDirs: string[] = []
@@ -995,5 +997,240 @@ describe("createConfig", () => {
     expect(config1.resolvedPaths).not.toBe(config2.resolvedPaths)
     expect(config1.tailwind).not.toBe(config2.tailwind)
     expect(config1.aliases).not.toBe(config2.aliases)
+  })
+})
+
+describe("per-registry aliases", () => {
+  it("resolves per-registry aliases with tsconfig paths and inherits omitted aliases", async () => {
+    const tempDir = await createTempDir({
+      "tsconfig.json": JSON.stringify({
+        compilerOptions: {
+          baseUrl: ".",
+          paths: {
+            "@/*": ["./src/*"],
+            "@vendor/*": ["./vendor/*"],
+          },
+        },
+      }),
+      "components.json": JSON.stringify({
+        style: "new-york",
+        rsc: true,
+        tsx: true,
+        tailwind: {
+          config: "",
+          css: "src/app/globals.css",
+          baseColor: "neutral",
+          cssVariables: true,
+        },
+        aliases: {
+          components: "@/components",
+          utils: "@/lib/utils",
+          ui: "@/components/ui",
+          lib: "@/lib",
+          hooks: "@/hooks",
+        },
+        registries: {
+          "@acme": {
+            url: "https://acme.com/r/{name}.json",
+            aliases: {
+              components: "@/vendor/acme",
+              ui: "@/vendor/acme/ui",
+            },
+          },
+          "@external": {
+            url: "https://external.com/r/{name}.json",
+            aliases: {
+              components: "@vendor/external",
+              ui: "@vendor/external/ui",
+              lib: "@vendor/external/lib",
+              hooks: "@vendor/external/hooks",
+            },
+          },
+          "@plain": "https://plain.com/r/{name}.json",
+        },
+      }),
+    })
+
+    const config = await getConfig(tempDir)
+    expect(config).not.toBeNull()
+    expect(config?.resolvedRegistryPaths).toEqual({
+      "@acme": {
+        components: path.resolve(tempDir, "src/vendor/acme"),
+        ui: path.resolve(tempDir, "src/vendor/acme/ui"),
+        lib: path.resolve(tempDir, "src/lib"),
+        hooks: path.resolve(tempDir, "src/hooks"),
+        utils: path.resolve(tempDir, "src/lib/utils"),
+      },
+      "@external": {
+        components: path.resolve(tempDir, "vendor/external"),
+        ui: path.resolve(tempDir, "vendor/external/ui"),
+        lib: path.resolve(tempDir, "vendor/external/lib"),
+        hooks: path.resolve(tempDir, "vendor/external/hooks"),
+        utils: path.resolve(tempDir, "src/lib/utils"),
+      },
+    })
+
+    expect(hasRegistryAliases(config!, "@acme")).toBe(true)
+    expect(hasRegistryAliases(config!, "@plain")).toBe(false)
+    expect(hasRegistryAliases(config!, "@shadcn")).toBe(false)
+
+    const acmeConfig = resolveConfigForRegistry(config!, "@acme")
+    expect(acmeConfig.aliases).toEqual({
+      components: "@/vendor/acme",
+      ui: "@/vendor/acme/ui",
+      lib: "@/lib",
+      hooks: "@/hooks",
+      utils: "@/lib/utils",
+    })
+    expect(acmeConfig.resolvedPaths.ui).toBe(
+      path.resolve(tempDir, "src/vendor/acme/ui")
+    )
+    expect(acmeConfig.resolvedPaths.lib).toBe(path.resolve(tempDir, "src/lib"))
+
+    expect(resolveConfigForRegistry(config!, "@plain")).toBe(config)
+  })
+
+  it("derives ui from overridden components when top-level ui alias is omitted", async () => {
+    const tempDir = await createTempDir({
+      "tsconfig.json": JSON.stringify({
+        compilerOptions: {
+          baseUrl: ".",
+          paths: {
+            "@/*": ["./src/*"],
+          },
+        },
+      }),
+      "components.json": JSON.stringify({
+        style: "new-york",
+        rsc: true,
+        tsx: true,
+        tailwind: {
+          config: "",
+          css: "src/app/globals.css",
+          baseColor: "neutral",
+          cssVariables: true,
+        },
+        aliases: {
+          components: "@/components",
+          utils: "@/lib/utils",
+        },
+        registries: {
+          "@acme": {
+            url: "https://acme.com/r/{name}.json",
+            aliases: {
+              components: "@/vendor/acme",
+            },
+          },
+        },
+      }),
+    })
+
+    const config = await getConfig(tempDir)
+    expect(config?.resolvedRegistryPaths?.["@acme"]).toEqual({
+      components: path.resolve(tempDir, "src/vendor/acme"),
+      ui: path.resolve(tempDir, "src/vendor/acme/ui"),
+      lib: path.resolve(tempDir, "src/lib"),
+      hooks: path.resolve(tempDir, "src/hooks"),
+      utils: path.resolve(tempDir, "src/lib/utils"),
+    })
+  })
+
+  it("resolves per-registry aliases backed by package.json#imports", async () => {
+    const tempDir = await createTempDir({
+      "package.json": JSON.stringify({
+        name: "pkg-imports-test",
+        imports: {
+          "#components/*": "./src/components/*.tsx",
+          "#vendor/*": "./src/vendor/*.tsx",
+          "#lib/*": "./src/lib/*.ts",
+          "#hooks/*": "./src/hooks/*.ts",
+        },
+      }),
+      "tsconfig.json": JSON.stringify({
+        compilerOptions: {
+          moduleResolution: "bundler",
+          resolvePackageJsonImports: true,
+        },
+      }),
+      "components.json": JSON.stringify({
+        style: "new-york",
+        rsc: false,
+        tsx: true,
+        tailwind: {
+          config: "",
+          css: "src/index.css",
+          baseColor: "zinc",
+          cssVariables: true,
+        },
+        aliases: {
+          components: "#components",
+          ui: "#components/ui",
+          lib: "#lib",
+          hooks: "#hooks",
+          utils: "#lib/utils",
+        },
+        registries: {
+          "@acme": {
+            url: "https://acme.com/r/{name}.json",
+            aliases: {
+              components: "#vendor/acme",
+              ui: "#vendor/acme/ui",
+            },
+          },
+        },
+      }),
+    })
+
+    const config = await getConfig(tempDir)
+    expect(config?.resolvedRegistryPaths?.["@acme"]).toEqual({
+      components: path.resolve(tempDir, "src/vendor/acme"),
+      ui: path.resolve(tempDir, "src/vendor/acme/ui"),
+      lib: path.resolve(tempDir, "src/lib"),
+      hooks: path.resolve(tempDir, "src/hooks"),
+      utils: path.resolve(tempDir, "src/lib/utils.ts"),
+    })
+  })
+
+  it("throws an actionable error when a per-registry alias cannot be resolved", async () => {
+    const tempDir = await createTempDir({
+      "tsconfig.json": JSON.stringify({
+        compilerOptions: {
+          baseUrl: ".",
+          paths: {
+            "@/*": ["./src/*"],
+          },
+        },
+      }),
+      "components.json": JSON.stringify({
+        style: "new-york",
+        rsc: true,
+        tsx: true,
+        tailwind: {
+          config: "",
+          css: "src/app/globals.css",
+          baseColor: "neutral",
+          cssVariables: true,
+        },
+        aliases: {
+          components: "@/components",
+          utils: "@/lib/utils",
+        },
+        registries: {
+          "@acme": {
+            url: "https://acme.com/r/{name}.json",
+            aliases: {
+              ui: "#missing/ui",
+            },
+          },
+        },
+      }),
+    })
+
+    await expect(getConfig(tempDir)).rejects.toThrowError(
+      new RegExp(
+        "Could not resolve the following aliases for registry.*@acme.*ui",
+        "s"
+      )
+    )
   })
 })

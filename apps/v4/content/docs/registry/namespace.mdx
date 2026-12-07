@@ -223,6 +223,28 @@ For registries that require authentication or additional parameters, use the obj
 
 > **Note:** Environment variables in the format `${VAR_NAME}` are automatically expanded from your environment (process.env). This works in URLs, headers, and params. For example, `${REGISTRY_TOKEN}` will be replaced with the value of `process.env.REGISTRY_TOKEN`. See [Authentication & Security](#authentication--security) for more details on using environment variables.
 
+### Per-Registry Aliases
+
+You can override top-level `aliases` per registry to isolate items from a third-party or internal registry into its own directory:
+
+```json title="components.json"
+{
+  "registries": {
+    "@acme": {
+      "url": "https://registry.acme.com/{name}.json",
+      "aliases": {
+        "components": "@/vendor/acme",
+        "ui": "@/vendor/acme/ui",
+        "lib": "@/vendor/acme/lib",
+        "hooks": "@/vendor/acme/hooks"
+      }
+    }
+  }
+}
+```
+
+Any alias keys you omit (such as `utils`) inherit from the top-level `aliases` configuration. Files installed from `@acme` are placed at the overridden paths, existing files at those paths are respected unless `--overwrite` is passed, imports are rewritten automatically, and transitive dependencies from other registries (such as `@shadcn`) still install to their own configured paths.
+
 ---
 
 ### URL Pattern System

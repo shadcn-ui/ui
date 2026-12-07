@@ -9,13 +9,16 @@ import {
   mergeEnvContent,
   parseEnvContent,
 } from "@/src/env-helpers"
-import { Config } from "@/src/get-config"
+import { Config, resolveConfigForRegistry } from "@/src/get-config"
 import { getProjectInfo, ProjectInfo } from "@/src/get-project-info"
 import { highlighter } from "@/src/highlighter"
 import { logger } from "@/src/logger"
 import { resolvePackageImport } from "@/src/package-imports"
 import { getRegistryBaseColor } from "@/src/registry/api"
-import { RegistryItem } from "@/src/registry/schema"
+import {
+  RegistryItem,
+  registryResolvedItemsTreeSchema,
+} from "@/src/registry/schema"
 import { findCommonRoot, resolveFilePath } from "@/src/resolve-file-path"
 import {
   isLocalAliasImport,
@@ -36,6 +39,7 @@ import { transformRtl } from "@/src/transformers/transform-rtl"
 import { transformTwPrefixes } from "@/src/transformers/transform-tw-prefix"
 import prompts from "prompts"
 import { loadConfig, type ConfigLoaderSuccessResult } from "tsconfig-paths"
+import { z } from "zod"
 
 export {
   findCommonRoot,
@@ -47,8 +51,12 @@ export {
 const CODE_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx"]
 const NON_ALIAS_RESOLVED_PATH_KEYS = new Set(["tailwindConfig", "tailwindCss"])
 
+type UpdateFile = NonNullable<
+  z.infer<typeof registryResolvedItemsTreeSchema>["files"]
+>[number]
+
 export async function updateFiles(
-  files: RegistryItem["files"],
+  files: UpdateFile[] | RegistryItem["files"],
   config: Config,
   options: {
     overwrite?: boolean
@@ -59,7 +67,7 @@ export async function updateFiles(
     isRemote?: boolean
     isWorkspace?: boolean
     path?: string
-    plannedFiles?: RegistryItem["files"]
+    plannedFiles?: UpdateFile[] | RegistryItem["files"]
     supportedFontMarkers?: string[]
   }
 ) {
@@ -105,14 +113,17 @@ export async function updateFiles(
   let filesSkipped: string[] = []
   let envVarsAdded: string[] = []
   let envFile: string | null = null
+  const fileConfigByPath = new Map<string, Config>()
 
   for (let index = 0; index < files.length; index++) {
-    const file = files[index]
+    const file = files[index] as UpdateFile
     if (!file.content) {
       continue
     }
 
-    let filePath = resolveFilePath(file, config, {
+    const fileConfig = resolveConfigForRegistry(config, file.registry)
+
+    let filePath = resolveFilePath(file, fileConfig, {
       isSrcDir: projectInfo?.isSrcDir,
       framework: projectInfo?.framework.name,
       commonRoot: findCommonRoot(
@@ -141,6 +152,13 @@ export async function updateFiles(
       if (alternativeEnvFile) {
         filePath = alternativeEnvFile
       }
+    }
+
+    if (fileConfig !== config) {
+      fileConfigByPath.set(
+        path.relative(config.resolvedPaths.cwd, filePath),
+        fileConfig
+      )
     }
 
     const existingFile = existsSync(filePath)
@@ -174,7 +192,7 @@ export async function updateFiles(
             {
               filename: file.path,
               raw: file.content,
-              config,
+              config: fileConfig,
               baseColor,
               transformJsx: !config.tsx,
               isRemote: options.isRemote,
@@ -201,7 +219,8 @@ export async function updateFiles(
     // Exception: Don't skip .env files as we merge content instead of replacing
     if (existingFile && !isEnvFile(filePath)) {
       const resolvedContent = await rewriteResolvedImportsInContent({
-        config,
+        config: fileConfig,
+        baseConfig: config,
         content,
         filePaths: plannedFilePaths,
         projectInfo,
@@ -257,6 +276,12 @@ export async function updateFiles(
 
     if (_isNext16Middleware(filePath, projectInfo, config)) {
       filePath = filePath.replace(/middleware\.(ts|js)$/, "proxy.$1")
+      if (fileConfig !== config) {
+        fileConfigByPath.set(
+          path.relative(config.resolvedPaths.cwd, filePath),
+          fileConfig
+        )
+      }
     }
 
     if (!existsSync(targetDir)) {
@@ -297,7 +322,12 @@ export async function updateFiles(
   const allFiles = options.interactive
     ? [...filesCreated, ...filesUpdated, ...filesSkipped]
     : [...filesCreated, ...filesUpdated]
-  const updatedFiles = await resolveImports(allFiles, config, plannedFilePaths)
+  const updatedFiles = await resolveImports(
+    allFiles,
+    config,
+    plannedFilePaths,
+    fileConfigByPath
+  )
 
   filesUpdated.push(...updatedFiles)
 
@@ -380,7 +410,8 @@ export async function updateFiles(
 async function resolveImports(
   filePaths: string[],
   config: Config,
-  plannedFilePaths: string[] = filePaths
+  plannedFilePaths: string[] = filePaths,
+  fileConfigByPath?: Map<string, Config>
 ) {
   const projectInfo = await getProjectInfo(config.resolvedPaths.cwd)
   const tsConfig = loadConfig(config.resolvedPaths.cwd)
@@ -407,8 +438,10 @@ async function resolveImports(
     ) {
       continue
     }
+    const fileConfig = fileConfigByPath?.get(filepath) ?? config
     const rewrittenContent = await rewriteResolvedImportsInContent({
-      config,
+      config: fileConfig,
+      baseConfig: config,
       content,
       filePaths: plannedFilePaths,
       projectInfo,
@@ -428,7 +461,7 @@ async function resolveImports(
 }
 
 export function getPlannedFilePaths(
-  files: RegistryItem["files"],
+  files: UpdateFile[] | RegistryItem["files"],
   config: Config,
   options: {
     isSrcDir?: boolean
@@ -437,9 +470,10 @@ export function getPlannedFilePaths(
   }
 ) {
   return (files ?? [])
-    .filter((file): file is NonNullable<typeof file> => !!file?.content)
+    .filter((file): file is UpdateFile => !!file?.content)
     .map((file, index) => {
-      let filePath = resolveFilePath(file, config, {
+      const fileConfig = resolveConfigForRegistry(config, file.registry)
+      let filePath = resolveFilePath(file, fileConfig, {
         isSrcDir: options.isSrcDir,
         framework: options.framework,
         commonRoot: findCommonRoot(
@@ -470,6 +504,7 @@ export async function rewriteResolvedImportsInContent({
   resolvedPath,
   filePaths,
   config,
+  baseConfig,
   projectInfo,
   tsConfig,
 }: {
@@ -477,6 +512,7 @@ export async function rewriteResolvedImportsInContent({
   resolvedPath: string
   filePaths: string[]
   config: Config
+  baseConfig?: Config
   projectInfo: ProjectInfo | null
   tsConfig: ReturnType<typeof loadConfig>
   /** @deprecated Ignored: imports are no longer rewritten with ts-morph. */
@@ -492,7 +528,10 @@ export async function rewriteResolvedImportsInContent({
   }
 
   return rewriteImportDeclarationSources(content, async (moduleSpecifier) => {
-    if (!isLocalAliasImport(moduleSpecifier, projectInfo.aliasPrefix ?? null)) {
+    if (
+      !isLocalAliasImport(moduleSpecifier, projectInfo.aliasPrefix ?? null) &&
+      !isRegistryAliasOverrideImport(moduleSpecifier, config, baseConfig)
+    ) {
       return undefined
     }
 
@@ -500,7 +539,8 @@ export async function rewriteResolvedImportsInContent({
       moduleSpecifier,
       filePaths,
       config,
-      tsConfig
+      tsConfig,
+      baseConfig
     )
 
     if (!resolvedImportFilePath) {
@@ -512,7 +552,8 @@ export async function rewriteResolvedImportsInContent({
       config,
       projectInfo,
       resolvedPath,
-      tsConfig
+      tsConfig,
+      baseConfig
     )
 
     if (!newImport || newImport === moduleSpecifier) {
@@ -527,7 +568,8 @@ async function resolveImportFilePathForRewrite(
   moduleSpecifier: string,
   filePaths: string[],
   config: Config,
-  tsConfig: Pick<ConfigLoaderSuccessResult, "absoluteBaseUrl" | "paths">
+  tsConfig: Pick<ConfigLoaderSuccessResult, "absoluteBaseUrl" | "paths">,
+  baseConfig?: Config
 ) {
   const probableImportFilePath = (
     await resolveImportWithMetadata(moduleSpecifier, {
@@ -541,15 +583,174 @@ async function resolveImportFilePathForRewrite(
       ? resolveImportFromConfiguredAliases(moduleSpecifier, config)
       : null
 
-  if (!probableImportFilePath && !fallbackImportFilePath) {
+  const primaryProbablePath = probableImportFilePath ?? fallbackImportFilePath
+
+  if (!primaryProbablePath) {
     return null
   }
 
-  return resolveModuleByProbablePath(
-    probableImportFilePath ?? fallbackImportFilePath!,
+  const exactMatch = resolveExactModuleByProbablePath(
+    primaryProbablePath,
     filePaths,
     config
   )
+  if (exactMatch) {
+    return exactMatch
+  }
+
+  // If this file belongs to a registry with custom aliases, imports like
+  // `@/components/ui/button` were rewritten to the registry's overridden alias
+  // during transformImport. When the target does not exist under the registry's
+  // root (e.g. a shared @shadcn dependency on disk), fall back to the project's
+  // base alias root before doing a basename scan.
+  if (baseConfig && baseConfig !== config) {
+    const baseProbablePath = resolveFallbackProbablePathFromBaseConfig(
+      moduleSpecifier,
+      config,
+      baseConfig
+    )
+    if (baseProbablePath) {
+      const baseMatch = resolveExactModuleByProbablePath(
+        baseProbablePath,
+        filePaths,
+        baseConfig
+      )
+      if (baseMatch) {
+        return baseMatch
+      }
+    }
+  }
+
+  return resolveModuleByProbablePath(primaryProbablePath, filePaths, config)
+}
+
+function getEffectiveAliasValue(
+  aliases: Config["aliases"] | undefined,
+  key: "ui" | "components" | "hooks" | "lib" | "utils"
+) {
+  if (!aliases) {
+    return undefined
+  }
+  if (aliases[key]) {
+    return aliases[key]
+  }
+  if (key === "ui" && aliases.components) {
+    return `${aliases.components}/ui`
+  }
+  return undefined
+}
+
+function isRegistryAliasOverrideImport(
+  moduleSpecifier: string,
+  config: Config,
+  baseConfig?: Config
+) {
+  if (!baseConfig || baseConfig === config) {
+    return false
+  }
+
+  for (const key of ["ui", "components", "hooks", "lib", "utils"] as const) {
+    const alias = getEffectiveAliasValue(config.aliases, key)
+    const baseAlias = getEffectiveAliasValue(baseConfig.aliases, key)
+    if (!alias || alias === baseAlias) {
+      continue
+    }
+
+    if (moduleSpecifier === alias || moduleSpecifier.startsWith(`${alias}/`)) {
+      return true
+    }
+  }
+
+  return false
+}
+
+function resolveFallbackProbablePathFromBaseConfig(
+  moduleSpecifier: string,
+  config: Config,
+  baseConfig: Config
+) {
+  const overriddenEntries = (
+    ["ui", "components", "hooks", "lib", "utils"] as const
+  )
+    .map((key) => ({
+      key,
+      alias: getEffectiveAliasValue(config.aliases, key),
+      baseAlias: getEffectiveAliasValue(baseConfig.aliases, key),
+      baseRootPath: baseConfig.resolvedPaths?.[key],
+    }))
+    .filter(
+      (
+        entry
+      ): entry is {
+        key: "ui" | "components" | "hooks" | "lib" | "utils"
+        alias: string
+        baseAlias: string | undefined
+        baseRootPath: string
+      } =>
+        typeof entry.alias === "string" &&
+        entry.alias !== entry.baseAlias &&
+        typeof entry.baseRootPath === "string" &&
+        entry.baseRootPath.length > 0
+    )
+    .sort((a, b) => b.alias.length - a.alias.length)
+
+  for (const entry of overriddenEntries) {
+    if (moduleSpecifier === entry.alias) {
+      return entry.baseRootPath
+    }
+
+    if (moduleSpecifier.startsWith(`${entry.alias}/`)) {
+      return path.join(
+        entry.baseRootPath,
+        moduleSpecifier.slice(entry.alias.length + 1)
+      )
+    }
+  }
+
+  return null
+}
+
+function resolveExactModuleByProbablePath(
+  probableImportFilePath: string,
+  files: string[],
+  config: Config,
+  extensions: string[] = [".tsx", ".ts", ".js", ".jsx", ".css"]
+) {
+  const cwd = path.normalize(config.resolvedPaths.cwd)
+  const relativeFiles = files.map((f) => f.split(path.sep).join(path.posix.sep))
+  const fileSet = new Set(relativeFiles)
+
+  const extInPath = path.extname(probableImportFilePath)
+  const hasExt = extInPath !== ""
+  const absBase = hasExt
+    ? probableImportFilePath.slice(0, -extInPath.length)
+    : probableImportFilePath
+
+  const relBaseRaw = path.relative(cwd, absBase)
+  const relBase = relBaseRaw.split(path.sep).join(path.posix.sep)
+
+  const tryExts = hasExt ? [extInPath] : extensions
+  const candidates = new Set<string>()
+
+  for (const e of tryExts) {
+    const absCand = absBase + e
+    const relCand = path.posix.normalize(path.relative(cwd, absCand))
+    if (fileSet.has(relCand) || existsSync(absCand)) {
+      candidates.add(relCand)
+    }
+
+    const absIdx = path.join(absBase, `index${e}`)
+    const relIdx = path.posix.normalize(path.relative(cwd, absIdx))
+    if (fileSet.has(relIdx) || existsSync(absIdx)) {
+      candidates.add(relIdx)
+    }
+  }
+
+  if (candidates.size === 0) {
+    return null
+  }
+
+  return sortCandidates(Array.from(candidates), tryExts, relBase)[0]
 }
 
 /**
@@ -632,18 +833,87 @@ export function toAliasedImport(
   config: Config,
   projectInfo: ProjectInfo,
   importerPath?: string,
-  tsConfig?: Pick<ConfigLoaderSuccessResult, "absoluteBaseUrl" | "paths">
+  tsConfig?: Pick<ConfigLoaderSuccessResult, "absoluteBaseUrl" | "paths">,
+  baseConfig?: Config
 ): string | null {
   const abs = path.normalize(path.join(config.resolvedPaths.cwd, filePath))
 
-  // Find the longest matching alias root in resolvedPaths,
-  // e.g. key="ui", root="/…/components/ui" beats key="components"
-  const matches = Object.entries(config.resolvedPaths)
-    .filter(([key, root]) => {
-      if (!root || NON_ALIAS_RESOLVED_PATH_KEYS.has(key)) {
+  const rootConfig = baseConfig ?? config
+  const aliasCandidates: Array<{
+    aliasKey: string
+    root: string
+    aliasBase: string | null | undefined
+    priority: number
+  }> = []
+
+  for (const [key, root] of Object.entries(config.resolvedPaths)) {
+    if (!root || NON_ALIAS_RESOLVED_PATH_KEYS.has(key)) {
+      continue
+    }
+    aliasCandidates.push({
+      aliasKey: key,
+      root,
+      aliasBase:
+        key === "cwd"
+          ? projectInfo.aliasPrefix
+          : config.aliases?.[key as keyof typeof config.aliases],
+      priority: 0,
+    })
+  }
+
+  if (baseConfig && baseConfig !== config) {
+    for (const [key, root] of Object.entries(baseConfig.resolvedPaths)) {
+      if (!root || key === "cwd" || NON_ALIAS_RESOLVED_PATH_KEYS.has(key)) {
+        continue
+      }
+      aliasCandidates.push({
+        aliasKey: key,
+        root,
+        aliasBase: baseConfig.aliases?.[key as keyof typeof baseConfig.aliases],
+        priority: 1,
+      })
+    }
+  }
+
+  if (rootConfig.resolvedRegistryPaths) {
+    for (const [registryName, regResolvedPaths] of Object.entries(
+      rootConfig.resolvedRegistryPaths
+    )) {
+      const regEntry = rootConfig.registries?.[registryName]
+      const regAliases =
+        typeof regEntry === "object" && regEntry !== null
+          ? regEntry.aliases
+          : undefined
+
+      for (const [key, root] of Object.entries(regResolvedPaths)) {
+        if (!root) {
+          continue
+        }
+        const mergedAliases: Config["aliases"] = {
+          ...rootConfig.aliases,
+          ...(regAliases ?? {}),
+        }
+        aliasCandidates.push({
+          aliasKey: key,
+          root,
+          aliasBase: getEffectiveAliasValue(
+            mergedAliases,
+            key as "ui" | "components" | "hooks" | "lib" | "utils"
+          ),
+          priority: 2,
+        })
+      }
+    }
+  }
+
+  // Find the longest matching alias root across config, baseConfig, and
+  // configured registry aliases, e.g. key="ui", root="/…/vendor/acme/ui"
+  // beats key="components", root="/…/components".
+  const matches = aliasCandidates
+    .filter(({ aliasKey, root, aliasBase, priority }) => {
+      if (priority > 0 && !aliasBase) {
         return false
       }
-
       const normalizedRoot = path.normalize(root)
 
       if (abs === normalizedRoot) {
@@ -652,12 +922,15 @@ export function toAliasedImport(
         // resolve through a wildcard (e.g. `#lib/utils` via `#lib/*`) must
         // fall back to the directory alias so the wildcard's emit-mode
         // (preserve/strip extension) is honored.
-        const aliasValue = config.aliases[key as keyof typeof config.aliases]
-        if (typeof aliasValue !== "string" || !aliasValue.startsWith("#")) {
+        if (
+          aliasKey === "cwd" ||
+          typeof aliasBase !== "string" ||
+          !aliasBase.startsWith("#")
+        ) {
           return true
         }
         const resolved = resolvePackageImport(
-          aliasValue,
+          aliasBase,
           config.resolvedPaths.cwd
         )
         return resolved !== null && !resolved.matchedAlias.includes("*")
@@ -665,18 +938,18 @@ export function toAliasedImport(
 
       return abs.startsWith(path.normalize(root + path.sep))
     })
-    .sort((a, b) => b[1].length - a[1].length)
+    .sort((a, b) => b.root.length - a.root.length || a.priority - b.priority)
 
   if (matches.length === 0) {
     return null
   }
-  const [aliasKey, rootDir] = matches[0]
+  const { aliasKey, root: rootDir, aliasBase } = matches[0]
 
   // The `cwd` match covers every file, so make the path relative to the
   // directory the alias prefix points at (e.g. `@/*` -> `resources/js/*`).
   // A root of `cwd` keeps the old behavior of stripping `/src` below.
   const aliasRoot =
-    aliasKey === "cwd" ? getAliasRoot(config, projectInfo, tsConfig) : null
+    aliasKey === "cwd" ? getAliasRoot(rootConfig, projectInfo, tsConfig) : null
   const useAliasRoot =
     !!aliasRoot &&
     aliasRoot !== path.normalize(config.resolvedPaths.cwd) &&
@@ -685,10 +958,6 @@ export function toAliasedImport(
   let rel = path.relative(useAliasRoot ? aliasRoot! : rootDir, abs)
   rel = rel.split(path.sep).join("/")
 
-  const aliasBase =
-    aliasKey === "cwd"
-      ? projectInfo.aliasPrefix
-      : config.aliases[aliasKey as keyof typeof config.aliases]
   if (!aliasBase) {
     return null
   }

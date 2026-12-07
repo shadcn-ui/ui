@@ -1058,4 +1058,88 @@ export function ExampleCard() {
       expect(listedAsUpdated).toBe(!skipped)
     }
   )
+
+  it("preserves per-registry overrides on a workspace write group started by a shared dependency", async () => {
+    const uiConfig = createMockConfig({
+      resolvedPaths: {
+        cwd: "/repo/packages/ui",
+        tailwindConfig: "/repo/packages/ui/tailwind.config.ts",
+        tailwindCss: "/repo/packages/ui/src/globals.css",
+        utils: "/repo/packages/ui/src/lib/utils",
+        components: "/repo/packages/ui/src/components",
+        lib: "/repo/packages/ui/src/lib",
+        hooks: "/repo/packages/ui/src/hooks",
+        ui: "/repo/packages/ui/src/components/ui",
+      },
+    })
+    vi.mocked(getWorkspaceConfig).mockResolvedValue({
+      ui: uiConfig,
+    })
+    vi.mocked(resolveRegistryTree).mockResolvedValue({
+      files: [
+        {
+          path: "ui/button.tsx",
+          type: "registry:ui",
+          content: "export function Button() {}",
+        },
+        {
+          path: "ui/dialog.tsx",
+          type: "registry:ui",
+          content: "export function Dialog() {}",
+          registry: "@acme",
+        },
+      ],
+      dependencies: [],
+      devDependencies: [],
+    })
+    vi.mocked(findPackageRoot).mockResolvedValue("/repo/packages/ui")
+
+    const appConfig = createMockConfig({
+      resolvedPaths: {
+        ...createMockConfig().resolvedPaths,
+        cwd: "/repo/apps/web",
+      },
+      registries: {
+        "@acme": {
+          url: "https://acme.com/r/{name}.json",
+          aliases: {
+            ui: "@workspace/ui/vendor/acme",
+          },
+        },
+      },
+      resolvedRegistryPaths: {
+        "@acme": {
+          components: "/repo/apps/web/src/components",
+          ui: "/repo/packages/ui/src/vendor/acme",
+          lib: "/repo/apps/web/src/lib",
+          hooks: "/repo/apps/web/src/hooks",
+          utils: "/repo/packages/ui/src/lib/utils",
+        },
+      },
+    })
+
+    await addComponents(["@acme/dialog"], appConfig, { silent: true })
+
+    expect(updateFiles).toHaveBeenCalledTimes(1)
+    expect(updateFiles).toHaveBeenCalledWith(
+      [
+        expect.objectContaining({ path: "ui/button.tsx" }),
+        expect.objectContaining({ path: "ui/dialog.tsx", registry: "@acme" }),
+      ],
+      expect.objectContaining({
+        resolvedPaths: uiConfig.resolvedPaths,
+        registries: expect.objectContaining({
+          "@acme": expect.objectContaining({
+            aliases: { ui: "@workspace/ui/vendor/acme" },
+          }),
+        }),
+        resolvedRegistryPaths: expect.objectContaining({
+          "@acme": expect.objectContaining({
+            ui: "/repo/packages/ui/src/vendor/acme",
+          }),
+        }),
+      }),
+      expect.anything()
+    )
+  })
 })
