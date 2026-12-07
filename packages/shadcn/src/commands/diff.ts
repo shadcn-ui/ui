@@ -11,6 +11,7 @@ import {
 } from "@shadcn/registry/internal/get-monorepo-info"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
+import { hasProjectCn, isUtilsFile } from "@shadcn/registry/internal/project-cn"
 import {
   getItemTargetPath,
   getRegistryBaseColor,
@@ -180,6 +181,8 @@ async function diffComponent(
     return []
   }
 
+  const projectCn = await hasProjectCn(config)
+
   const changes = []
 
   for (const item of payload) {
@@ -212,6 +215,7 @@ async function diffComponent(
           config,
           baseColor,
           supportedFontMarkers,
+          hasProjectCn: projectCn && !isUtilsFile(filePath, config),
         },
         [
           transformImport,

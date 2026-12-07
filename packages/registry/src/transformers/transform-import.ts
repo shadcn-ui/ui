@@ -6,7 +6,7 @@ import { types as t } from "@babel/core"
 
 export const transformImport: Transformer = (
   code,
-  { config, isRemote, filename }
+  { config, isRemote, filename, hasProjectCn }
 ) => {
   const utilsAlias = config.aliases?.utils
   const workspaceAlias =
@@ -38,6 +38,17 @@ export const transformImport: Transformer = (
       isRemote
     )
     literals.setValue(specifier, updated)
+
+    // Replace `import { cn } from "cn"` when the project defines its own cn.
+    if (
+      hasProjectCn &&
+      config.aliases.utils &&
+      updated === "cn" &&
+      importsOnlyCn(code, importDeclaration)
+    ) {
+      literals.setValue(specifier, config.aliases.utils)
+      continue
+    }
 
     // Replace `import { cn } from "@/lib/utils"`
     if (utilsImport === updated || updated === "@/lib/utils") {
@@ -181,6 +192,17 @@ function isModuleIndicator(statement: t.Statement) {
 // starts at a root or a drive.
 function isExternalModuleNameRelative(name: string) {
   return /^\.\.?($|[\\/])|^[\\/]|^[a-zA-Z]:([\\/]|$)/.test(name)
+}
+
+// `import { cn } from "cn"`, and nothing else from the package: any other
+// binding still has to come from the package.
+function importsOnlyCn(code: string, declaration?: t.ImportDeclaration) {
+  return (
+    declaration?.importKind !== "type" &&
+    declaration?.specifiers.length === 1 &&
+    declaration.specifiers[0].type === "ImportSpecifier" &&
+    getImportedName(code, declaration.specifiers[0]) === "cn"
+  )
 }
 
 // ts-morph's ImportSpecifier#getName(): the imported name, as written.
