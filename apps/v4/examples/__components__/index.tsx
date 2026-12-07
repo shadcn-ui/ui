@@ -1791,6 +1791,17 @@ const shards: Record<
       "typography-table",
     ]),
   },
+  "ui-sdk": {
+    load: () => import("./ui-sdk"),
+    names: new Set([
+      "button-demo",
+      "dialog-demo",
+      "dropdown-menu-demo",
+      "select-demo",
+      "tabs-demo",
+      "tooltip-demo",
+    ]),
+  },
 }
 
 const cache = new Map<string, any>()

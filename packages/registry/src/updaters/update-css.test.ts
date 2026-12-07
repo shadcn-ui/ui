@@ -243,6 +243,52 @@ describe("transformCss", () => {
     `)
   })
 
+  it("should prepend a bodiless @layer statement before imports", async () => {
+    const input = `@import "tailwindcss";
+@import "tw-animate-css";
+
+@layer base {
+  body {
+    color: red;
+  }
+}`
+
+    const result = await transformCss(input, {
+      "@layer ui-sdk": {},
+      "@layer base": {
+        body: {
+          "@apply bg-background": {},
+        },
+      },
+    })
+
+    expect(result).toMatchInlineSnapshot(`
+      "@layer ui-sdk;
+
+      @import "tailwindcss";
+      @import "tw-animate-css";
+
+      @layer base {
+        body {
+          color: red;
+          @apply bg-background;
+        }
+      }"
+    `)
+  })
+
+  it("should not duplicate an existing @layer statement", async () => {
+    const input = `@layer ui-sdk;
+
+@import "tailwindcss";`
+
+    const result = await transformCss(input, {
+      "@layer ui-sdk": {},
+    })
+
+    expect(result).toBe(input)
+  })
+
   it("should handle direct string content", async () => {
     const input = `@tailwind base;
 @tailwind components;

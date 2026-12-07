@@ -18,6 +18,8 @@ import Root from "postcss/lib/root"
 import Rule from "postcss/lib/rule"
 import { z } from "zod"
 
+const TAILWIND_LAYERS = new Set(["theme", "base", "components", "utilities"])
+
 export async function updateCss(
   css: z.infer<typeof registryItemCssSchema> | undefined,
   config: Config,
@@ -146,6 +148,37 @@ function updateCssPlugin(css: z.infer<typeof registryItemCssSchema>) {
               } else {
                 importRule.raws.before = ""
                 root.prepend(importRule)
+              }
+            }
+          }
+          // A bodiless @layer statement declares layer order, so it has to
+          // come before @import "tailwindcss" to rank below Tailwind's layers.
+          // Tailwind's own layer names keep the default append behavior.
+          else if (
+            name === "layer" &&
+            params &&
+            !TAILWIND_LAYERS.has(params.trim()) &&
+            typeof properties === "object" &&
+            Object.keys(properties).length === 0
+          ) {
+            const existingLayer = root.nodes?.find(
+              (node): node is AtRule =>
+                node.type === "atrule" &&
+                node.name === "layer" &&
+                node.params === params &&
+                !node.nodes
+            )
+
+            if (!existingLayer) {
+              const layerRule = postcss.atRule({
+                name: "layer",
+                params,
+                raws: { semicolon: true, before: "" },
+              })
+              const firstNode = root.first
+              root.prepend(layerRule)
+              if (firstNode) {
+                firstNode.raws.before = "\n\n"
               }
             }
           }
