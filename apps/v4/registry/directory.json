@@ -355,6 +355,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect width='24' height='24' rx='6' fill='#0090ff'/><g fill='#ffffff'><path d='M11.5 11.5H6A5.5 5.5 0 0 1 11.5 6Z'/><rect x='12.5' y='6' width='5.5' height='5.5' rx='1'/><path d='M6 12.5H11.5V18H6Z'/><circle cx='15.25' cy='15.25' r='2.75'/></g></svg>"
   },
   {
+    "name": "@cartframe",
+    "homepage": "https://getcartframe.com",
+    "url": "https://getcartframe.com/r/{name}.json",
+    "description": "MIT-licensed React storefront components, ecommerce blocks and themes. Install editable product, catalog and cart interfaces via shadcn.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'><rect x='6' y='6' width='52' height='52' rx='11' fill='#22201d'/><rect x='17' y='20' width='30' height='25' rx='3' stroke='#f6efe3' stroke-width='3'/><path d='M17 27h30m-20 1v16' stroke='#f6efe3' stroke-width='3'/></svg>"
+  },
+  {
     "name": "@chartory",
     "homepage": "https://usechartory.com",
     "url": "https://usechartory.com/r/{name}.json",
