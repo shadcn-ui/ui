@@ -1653,6 +1653,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path fill-rule='evenodd' d='M20 8H76A12 12 0 0 1 88 20V76A12 12 0 0 1 76 88H20A12 12 0 0 1 8 76V20A12 12 0 0 1 20 8ZM26 26V70H42V26ZM50 26V44H70V26ZM50 52V70H70V52Z'/></svg>"
   },
   {
+    "name": "@gooee",
+    "homepage": "https://gooee.dev",
+    "url": "https://r.gooee.dev/{name}.json",
+    "description": "React and Vue components that move like liquid. Black, white and grey with one blue accent, accessible, and copied into your app so the code is yours.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='var(--foreground)'><rect x='24' y='19.5' width='26' height='14' rx='7' opacity='0.4'/><rect x='14' y='28.5' width='30' height='16' rx='8'/></svg>"
+  },
+  {
     "name": "@gooseui",
     "homepage": "https://gooseui.pro",
     "url": "https://gooseui.pro/r/{name}.json",
