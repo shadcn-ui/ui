@@ -84,7 +84,7 @@ function SelectContent({
       alignItemWithTrigger={alignItemWithTrigger}
       data-align-trigger={alignItemWithTrigger}
       className={cn(
-        "cn-select-content cn-menu-target cn-menu-translucent relative max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
+        "cn-select-content cn-menu-target cn-menu-translucent relative max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto transition-none data-[align-trigger=true]:animate-none",
         className
       )}
       {...props}
@@ -120,7 +120,8 @@ function SelectItem({
       {...props}
     >
       <SelectPrimitive.SelectItemText className="cn-select-item-text shrink-0 whitespace-nowrap">
-        {children}
+        {/* SelectItemText renders text only. Pass anything else as a function so it renders as written. */}
+        {typeof children === "string" ? children : () => children}
       </SelectPrimitive.SelectItemText>
       <SelectPrimitive.SelectItemIndicator className="cn-select-item-indicator">
         <IconPlaceholder
