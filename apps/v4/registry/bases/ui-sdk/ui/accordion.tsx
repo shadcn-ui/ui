@@ -85,7 +85,7 @@ function AccordionContent({
 }) {
   return (
     <AccordionPanelPrimitive
-      className="cn-accordion-content overflow-hidden"
+      className="cn-accordion-content overflow-hidden data-ending-style:h-0"
       {...props}
     >
       <div
