@@ -828,6 +828,35 @@ export { Spinner }`,
     `)
   })
 
+  test("imports RemixiconComponentType when an existing import aliases it", async () => {
+    expect(
+      await transformIconsIn(
+        `import * as React from "react"
+import { type RemixiconComponentType as IconType } from "@remixicon/react"
+import { IconPlaceholder } from "@/app/(create)/create/components/icon-placeholder"
+
+function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+  return <IconPlaceholder lucide="Loader2Icon" remixicon="RiLoaderLine" className={className} {...props} />
+}
+
+export type { IconType }
+export { Spinner }`,
+        "remixicon"
+      )
+    ).toMatchInlineSnapshot(`
+      "import * as React from "react"
+      import { type RemixiconComponentType as IconType, type RemixiconComponentType } from "@remixicon/react"
+      import { RiLoaderLine } from "@remixicon/react"
+
+      function Spinner({ className, ...props }: React.ComponentProps<RemixiconComponentType>) {
+        return <RiLoaderLine className={className} {...props} />
+      }
+
+      export type { IconType }
+      export { Spinner }"
+    `)
+  })
+
   test("only types the svg props of a function that renders a remixicon icon", async () => {
     expect(
       await transformIconsIn(

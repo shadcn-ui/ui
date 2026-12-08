@@ -191,7 +191,11 @@ function transformComponentType(
   ).filter((declaration) => declaration.source.value === libraryConfig.export)
   if (
     declarations.some((declaration) =>
-      getNamedImportNames(edited, declaration).includes(componentType)
+      declaration.specifiers.some(
+        (specifier) =>
+          specifier.type === "ImportSpecifier" &&
+          specifier.local.name === componentType
+      )
     )
   ) {
     return edited
