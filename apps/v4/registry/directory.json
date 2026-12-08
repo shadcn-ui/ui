@@ -2938,6 +2938,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-minus-icon lucide-minus'><path d='M5 12h14'/></svg>"
   },
   {
+    "name": "@playcn",
+    "homepage": "https://playcn.jhere.site",
+    "url": "https://playcn.jhere.site/r/{name}.json",
+    "description": "Copy-paste game and quiz components for React Native and Expo: playable, accessible, seeded and tested. Source you own, free and MIT.",
+    "author": "Jheremiah Figueroa",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='7' width='24' height='21' rx='7' fill='#D99E00'/><rect x='4' y='4' width='24' height='20' rx='7' fill='#FFC72C'/></svg>"
+  },
+  {
     "name": "@plopui",
     "homepage": "https://plopui.com",
     "url": "https://plopui.com/r/{name}.json",
