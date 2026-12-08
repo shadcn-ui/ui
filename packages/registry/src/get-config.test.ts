@@ -571,6 +571,57 @@ describe("getConfig", () => {
     )
   })
 
+  it("resolves aliases when tsconfig configures baseUrl without paths", async () => {
+    const cwd = await createTempDir({
+      "components.json": JSON.stringify(
+        {
+          $schema: "https://ui.shadcn.com/schema.json",
+          style: "new-york",
+          rsc: false,
+          tsx: true,
+          tailwind: {
+            config: "",
+            css: "src/index.css",
+            baseColor: "neutral",
+            cssVariables: true,
+            prefix: "",
+          },
+          iconLibrary: "lucide",
+          aliases: {
+            components: "components",
+            ui: "components/ui",
+            utils: "lib/utils",
+            lib: "lib",
+            hooks: "hooks",
+          },
+        },
+        null,
+        2
+      ),
+      "tsconfig.json": JSON.stringify(
+        {
+          compilerOptions: {
+            baseUrl: "./src",
+          },
+        },
+        null,
+        2
+      ),
+    })
+
+    const config = await getConfig(cwd)
+
+    expect(path.normalize(config?.resolvedPaths.components ?? "")).toBe(
+      path.resolve(cwd, "src/components")
+    )
+    expect(path.normalize(config?.resolvedPaths.ui ?? "")).toBe(
+      path.resolve(cwd, "src/components/ui")
+    )
+    expect(path.normalize(config?.resolvedPaths.utils ?? "")).toBe(
+      path.resolve(cwd, "src/lib/utils")
+    )
+  })
+
   it("get config", async () => {
     expect(await getConfig(getFixturesDir("config-none"))).toEqual(null)
 
