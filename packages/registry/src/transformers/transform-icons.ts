@@ -132,8 +132,8 @@ export const transformIcons: Transformer = (code, { config }) => {
 }
 
 // For a library with a componentType, such as remixicon, each
-// React.ComponentProps<"svg"> becomes React.ComponentProps<componentType>,
-// and the library's import gets the type, once icons have been transformed.
+// React.ComponentProps<"svg"> of a function that renders a transformed icon
+// becomes React.ComponentProps<componentType>, and the type is imported.
 function transformComponentType(
   code: string,
   transformedIcons: string[],
@@ -149,12 +149,30 @@ function transformComponentType(
     return code
   }
 
+  const contains = (outer: t.Node, inner: t.Node) =>
+    outer.start! <= inner.start! && inner.end! <= outer.end!
+  const functions = getDescendants(file, (node): node is t.Function =>
+    t.isFunction(node)
+  )
+  const icons = getDescendants(
+    file,
+    (node): node is t.JSXElement =>
+      node.type === "JSXElement" &&
+      transformedIcons.includes(getText(code, node.openingElement.name))
+  )
+  const rendersIcon = (typeRef: t.Node) => {
+    // The innermost function around the type is the one it types.
+    const owners = functions.filter((fn) => contains(fn, typeRef))
+    const owner = owners[owners.length - 1]
+    return !!owner && icons.some((icon) => contains(owner, icon))
+  }
+
   const typeRefs = getDescendants(
     file,
     (node): node is t.TSTypeReference =>
       node.type === "TSTypeReference" &&
       /^React\.ComponentProps<["']svg["']>$/.test(getText(code, node))
-  )
+  ).filter(rendersIcon)
   if (typeRefs.length === 0) {
     return code
   }
@@ -168,18 +186,42 @@ function transformComponentType(
     }))
   )
 
-  const declaration = getImportDeclarations(parseTransformInput(edited)!).find(
-    (declaration) =>
-      getText(edited, declaration.source) === `"${libraryConfig.export}"`
-  )
+  const declarations = getImportDeclarations(
+    parseTransformInput(edited)!
+  ).filter((declaration) => declaration.source.value === libraryConfig.export)
   if (
-    !declaration ||
-    getNamedImportNames(edited, declaration).includes(componentType)
+    declarations.some((declaration) =>
+      getNamedImportNames(edited, declaration).includes(componentType)
+    )
   ) {
     return edited
   }
 
-  return addNamedImport(edited, declaration, `type ${componentType}`)
+  // A namespace import takes no named import, and a type-only one no `type`.
+  const withNamedImports = declarations.filter((declaration) =>
+    declaration.specifiers.some(
+      (specifier) => specifier.type === "ImportSpecifier"
+    )
+  )
+  const valueImport = withNamedImports.find(
+    (declaration) => declaration.importKind !== "type"
+  )
+  if (valueImport) {
+    return addNamedImport(edited, valueImport, `type ${componentType}`)
+  }
+  const typeImport = withNamedImports.find(
+    (declaration) => declaration.importKind === "type"
+  )
+  if (typeImport) {
+    return addNamedImport(edited, typeImport, componentType)
+  }
+
+  return applyEdits(edited, [
+    getImportDeclarationInsertion(
+      edited,
+      `import type { ${componentType} } from "${libraryConfig.export}"`
+    ),
+  ])
 }
 
 // The placeholder's new text with the library's icon, or undefined when the

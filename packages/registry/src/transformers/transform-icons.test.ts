@@ -744,6 +744,122 @@ export function Component() {
       }"
     `)
   })
+
+  test("adds RemixiconComponentType next to a namespace import of remixicon", async () => {
+    expect(
+      await transformIconsIn(
+        `import * as React from "react"
+import * as Ri from "@remixicon/react"
+import { IconPlaceholder } from "@/app/(create)/create/components/icon-placeholder"
+
+function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+  return <IconPlaceholder lucide="Loader2Icon" remixicon="RiLoaderLine" className={className} {...props} />
+}
+
+export { Spinner, Ri }`,
+        "remixicon"
+      )
+    ).toMatchInlineSnapshot(`
+      "import * as React from "react"
+      import * as Ri from "@remixicon/react"
+      import { RiLoaderLine, type RemixiconComponentType } from "@remixicon/react"
+
+      function Spinner({ className, ...props }: React.ComponentProps<RemixiconComponentType>) {
+        return <RiLoaderLine className={className} {...props} />
+      }
+
+      export { Spinner, Ri }"
+    `)
+  })
+
+  test("adds RemixiconComponentType to a value import, not a type-only import of remixicon", async () => {
+    expect(
+      await transformIconsIn(
+        `import * as React from "react"
+import type { RemixiconComponentProps } from "@remixicon/react"
+import { IconPlaceholder } from "@/app/(create)/create/components/icon-placeholder"
+
+function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+  return <IconPlaceholder lucide="Loader2Icon" remixicon="RiLoaderLine" className={className} {...props} />
+}
+
+export type { RemixiconComponentProps }
+export { Spinner }`,
+        "remixicon"
+      )
+    ).toMatchInlineSnapshot(`
+      "import * as React from "react"
+      import type { RemixiconComponentProps } from "@remixicon/react"
+      import { RiLoaderLine, type RemixiconComponentType } from "@remixicon/react"
+
+      function Spinner({ className, ...props }: React.ComponentProps<RemixiconComponentType>) {
+        return <RiLoaderLine className={className} {...props} />
+      }
+
+      export type { RemixiconComponentProps }
+      export { Spinner }"
+    `)
+  })
+
+  test("does not import RemixiconComponentType again when a single-quoted import has it", async () => {
+    expect(
+      await transformIconsIn(
+        `import * as React from 'react'
+import { type RemixiconComponentType } from '@remixicon/react'
+import { IconPlaceholder } from '@/app/(create)/create/components/icon-placeholder'
+
+function Spinner({ className, ...props }: React.ComponentProps<'svg'>) {
+  return <IconPlaceholder lucide='Loader2Icon' remixicon='RiLoaderLine' className={className} {...props} />
+}
+
+export { Spinner }`,
+        "remixicon"
+      )
+    ).toMatchInlineSnapshot(`
+      "import * as React from 'react'
+      import { type RemixiconComponentType } from '@remixicon/react'
+      import { RiLoaderLine } from "@remixicon/react"
+
+      function Spinner({ className, ...props }: React.ComponentProps<RemixiconComponentType>) {
+        return <RiLoaderLine className={className} {...props} />
+      }
+
+      export { Spinner }"
+    `)
+  })
+
+  test("only types the svg props of a function that renders a remixicon icon", async () => {
+    expect(
+      await transformIconsIn(
+        `import * as React from "react"
+import { IconPlaceholder } from "@/app/(create)/create/components/icon-placeholder"
+
+function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+  return <IconPlaceholder lucide="Loader2Icon" remixicon="RiLoaderLine" className={className} {...props} />
+}
+
+function Logo(props: React.ComponentProps<"svg">) {
+  return <svg viewBox="0 0 24 24" {...props} />
+}
+
+export { Logo, Spinner }`,
+        "remixicon"
+      )
+    ).toMatchInlineSnapshot(`
+      "import * as React from "react"
+      import { RiLoaderLine, type RemixiconComponentType } from "@remixicon/react"
+
+      function Spinner({ className, ...props }: React.ComponentProps<RemixiconComponentType>) {
+        return <RiLoaderLine className={className} {...props} />
+      }
+
+      function Logo(props: React.ComponentProps<"svg">) {
+        return <svg viewBox="0 0 24 24" {...props} />
+      }
+
+      export { Logo, Spinner }"
+    `)
+  })
 })
 
 async function transformIconsIn(raw: string, iconLibrary?: string) {
