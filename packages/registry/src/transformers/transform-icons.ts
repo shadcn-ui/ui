@@ -209,6 +209,7 @@ function transformComponentType(
   if (valueImport) {
     return addNamedImport(edited, valueImport, `type ${componentType}`)
   }
+  // transformImports adds a value import first today; these keep a reorder of the pipeline safe.
   const typeImport = withNamedImports.find(
     (declaration) => declaration.importKind === "type"
   )
