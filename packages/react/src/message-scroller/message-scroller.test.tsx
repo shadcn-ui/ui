@@ -1052,6 +1052,42 @@ describe("MessageScroller", () => {
     expect(rendered.viewport().scrollTop).toBe(176)
   })
 
+  it("places a scroll anchor inserted before trailing rows near the top", async () => {
+    // A transcript can keep rows after its messages (actions, a composer), so a
+    // new turn and its placeholder are inserted above them, not appended.
+    const rendered = await renderTestScroller({
+      messages: [
+        { id: "message-1", height: 80 },
+        { id: "message-2", height: 80 },
+        { id: "message-3", height: 80 },
+        { id: "actions", height: 40 },
+      ],
+    })
+
+    await rendered.rerender([
+      { id: "message-1", height: 80 },
+      { id: "message-2", height: 80 },
+      { id: "message-3", height: 80 },
+      { id: "message-4", height: 40, scrollAnchor: true },
+      { id: "placeholder", height: 40 },
+      { id: "actions", height: 40 },
+    ])
+
+    expect(rendered.viewport().scrollTop).toBe(176)
+
+    // The reply replacing the placeholder leaves the anchored turn where it is.
+    await rendered.rerender([
+      { id: "message-1", height: 80 },
+      { id: "message-2", height: 80 },
+      { id: "message-3", height: 80 },
+      { id: "message-4", height: 40, scrollAnchor: true },
+      { id: "message-5", height: 40 },
+      { id: "actions", height: 40 },
+    ])
+
+    expect(rendered.viewport().scrollTop).toBe(176)
+  })
+
   it("anchors a replaced row when item count stays the same", async () => {
     const rendered = await renderTestScroller({
       messages: [

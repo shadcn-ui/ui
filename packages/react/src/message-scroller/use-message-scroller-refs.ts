@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import type { MessageScrollerItemKey } from "./geometry"
 import {
   areScrollStatesEqual,
   createMessageScrollerStore,
@@ -27,6 +28,7 @@ type MessageScrollerRefs = {
   defaultScrollPositionAppliedRef: React.RefObject<boolean>
   firstItemRef: React.RefObject<HTMLElement | null>
   itemCountRef: React.RefObject<number>
+  previousItemKeysRef: React.RefObject<Set<MessageScrollerItemKey>>
   lastScrollTopRef: React.RefObject<number>
   messageElementsRef: React.RefObject<Map<string, HTMLElement>>
   modeRef: React.RefObject<MessageScrollerMode>
@@ -79,6 +81,9 @@ function useMessageScrollerRefs({
   const defaultScrollPositionAppliedRef = React.useRef(false)
   const scrollEdgeThresholdRef = React.useRef(scrollEdgeThreshold)
   const itemCountRef = React.useRef(0)
+  // The item keys the content had at the last content change, so a new anchor
+  // is found wherever it was inserted, not only past the previous count.
+  const previousItemKeysRef = React.useRef(new Set<MessageScrollerItemKey>())
   const firstItemRef = React.useRef<HTMLElement | null>(null)
   // The scrollTop seen by the previous state commit, so follow-release can tell
   // a reader scrolling up from content growing past the live edge.
@@ -164,6 +169,7 @@ function useMessageScrollerRefs({
     pendingScrollToMessageRef,
     prependRestoreRef,
     preserveScrollOnPrependRef,
+    previousItemKeysRef,
     pendingDefaultScrollStore: pendingDefaultScrollStoreRef.current,
     rootRef,
     scrollEdgeThresholdRef,

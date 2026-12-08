@@ -6,6 +6,7 @@ import {
   getElementViewportTop,
   getFirstVisibleMessageItem,
   getFlexGap,
+  getItemKey,
   getLastScrollAnchor,
   getMessageScrollerItems,
   getMessageScrollerScrollable,
@@ -78,6 +79,7 @@ function useMessageScrollerController({
     defaultScrollPositionAppliedRef,
     firstItemRef,
     itemCountRef,
+    previousItemKeysRef,
     lastScrollTopRef,
     messageElementsRef,
     modeRef,
@@ -392,9 +394,11 @@ function useMessageScrollerController({
     const items = getMessageScrollerItems(content, spacerRef.current)
     const previousItemCount = itemCountRef.current
     const previousFirstItem = firstItemRef.current
+    const previousItemKeys = previousItemKeysRef.current
 
     itemCountRef.current = items.length
     firstItemRef.current = items[0] ?? null
+    previousItemKeysRef.current = new Set(items.map(getItemKey))
 
     // Reconcile the scroll position with the new content. Every path re-captures
     // the prepend anchor afterward, so each branch just returns.
@@ -437,7 +441,7 @@ function useMessageScrollerController({
       }
 
       if (items.length > previousItemCount) {
-        const anchor = getNewScrollAnchor(items, previousItemCount)
+        const anchor = getNewScrollAnchor(items, previousItemKeys)
 
         if (anchor) {
           // While the reader is following the live end, a batch of several
@@ -447,7 +451,7 @@ function useMessageScrollerController({
           if (
             autoScrollRef.current &&
             modeRef.current === "following-bottom" &&
-            hasMultipleNewScrollAnchors(items, previousItemCount)
+            hasMultipleNewScrollAnchors(items, previousItemKeys)
           ) {
             scrollToEnd({ behavior: "auto" })
             return
