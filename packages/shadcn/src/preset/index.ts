@@ -7,10 +7,14 @@ export {
   PRESET_THEMES,
   PRESET_ICON_LIBRARIES,
   PRESET_FONTS,
+  PRESET_FONT_HEADINGS,
   PRESET_RADII,
   PRESET_MENU_ACCENTS,
   PRESET_MENU_COLORS,
+  PRESET_CHART_COLORS,
+  V1_CHART_COLOR_MAP,
   DEFAULT_PRESET_CONFIG,
+  isPresetBase,
   toBase62,
   fromBase62,
   encodePreset,
@@ -19,5 +23,6 @@ export {
   isValidPreset,
   generateRandomConfig,
   generateRandomPreset,
+  type PresetBase,
   type PresetConfig,
-} from "./preset"
+} from "@shadcn/registry/internal/preset/preset"

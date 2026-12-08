@@ -1,7 +1,9 @@
 import { defineConfig } from "tsdown"
 
-export default defineConfig({
-  clean: true,
+export default defineConfig((options) => ({
+  // Wipe dist for production builds, but preserve it during `--watch` so the
+  // `dist/tailwind.css` artifact the app imports never vanishes at cold start.
+  clean: !options.watch,
   dts: true,
   entry: [
     "src/index.ts",
@@ -18,6 +20,11 @@ export default defineConfig({
   target: "esnext",
   outDir: "dist",
   treeshake: true,
+  // Bundle @antfu/ni and its dependency tinyexec to avoid
+  // module resolution failures with npx temporary installs.
+  deps: {
+    alwaysBundle: ["@antfu/ni", "tinyexec"],
+  },
   copy: [{ from: "src/tailwind.css", to: "dist" }],
   outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
-})
+}))

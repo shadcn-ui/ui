@@ -1,24 +1,24 @@
 import { existsSync } from "fs"
 import path from "path"
-import { SHADCN_URL } from "@/src/registry/constants"
-import { getBase, getConfig } from "@/src/utils/get-config"
+import { resolveProjectPreset } from "@/src/preset/resolve"
+import { handleError } from "@/src/utils/handle-error"
+import { getBase, getConfig } from "@shadcn/registry/internal/get-config"
 import {
   formatMonorepoMessage,
   getMonorepoTargets,
   isMonorepoRoot,
-} from "@/src/utils/get-monorepo-info"
+} from "@shadcn/registry/internal/get-monorepo-info"
 import {
   getProjectComponents,
   getProjectInfo,
   type ProjectInfo,
-} from "@/src/utils/get-project-info"
-import { handleError } from "@/src/utils/handle-error"
-import { highlighter } from "@/src/utils/highlighter"
-import { logger } from "@/src/utils/logger"
+} from "@shadcn/registry/internal/get-project-info"
+import { highlighter } from "@shadcn/registry/internal/highlighter"
+import { logger } from "@shadcn/registry/internal/logger"
+import { SHADCN_URL } from "@shadcn/registry/internal/registry/constants"
 import { Command } from "commander"
 
-const GITHUB_RAW_BASE =
-  "https://raw.githubusercontent.com/shadcn-ui/ui/refs/heads/main/apps/v4/registry/bases"
+const CODE_BASE = `${SHADCN_URL}/code/apps/v4/registry/bases`
 
 export const info = new Command()
   .name("info")
@@ -64,7 +64,7 @@ export const info = new Command()
       const config = await getConfig(cwd)
       const components = await getProjectComponents(cwd)
       const base = getBase(config?.style)
-      const data = collectInfo(projectInfo, config, components, base)
+      const data = await collectInfo(projectInfo, config, components, base)
 
       if (opts.json) {
         console.log(JSON.stringify(data, null, 2))
@@ -91,12 +91,18 @@ function getRegistries(
   return result
 }
 
-function collectInfo(
+export async function collectInfo(
   projectInfo: ProjectInfo | null,
   config: Awaited<ReturnType<typeof getConfig>>,
   components: string[],
   base: string
 ) {
+  const preset = config ? await resolveProjectPreset(config, projectInfo) : null
+
+  // UI SDK has no docs pages or examples of its own yet. Its components share
+  // the Base UI usage, so point at those, and `shadcn docs` links to ui-sdk.dev.
+  const docsBase = base === "ui-sdk" ? "base" : base
+
   return {
     project: projectInfo
       ? {
@@ -142,18 +148,19 @@ function collectInfo(
           registries: getRegistries(config.registries),
         }
       : null,
+    preset,
     components,
     links: {
       docs: `${SHADCN_URL}/docs`,
-      components: `${SHADCN_URL}/docs/components/${base}/[component].md`,
-      ui: `${GITHUB_RAW_BASE}/${base}/ui/[component].tsx`,
-      examples: `${GITHUB_RAW_BASE}/${base}/examples/[component]-example.tsx`,
-      schema: "https://ui.shadcn.com/schema.json",
+      components: `${SHADCN_URL}/docs/components/${docsBase}/[component].md`,
+      ui: `${CODE_BASE}/${base}/ui/[component].tsx`,
+      examples: `${CODE_BASE}/${docsBase}/examples/[component]-example.tsx`,
+      schema: `${SHADCN_URL}/schema.json`,
     },
   }
 }
 
-function printInfo(data: ReturnType<typeof collectInfo>) {
+export function printInfo(data: Awaited<ReturnType<typeof collectInfo>>) {
   // Project.
   logger.log(highlighter.info("Project"))
   if (data.project) {
@@ -186,6 +193,9 @@ function printInfo(data: ReturnType<typeof collectInfo>) {
       menuColor: data.config.menuColor ?? "-",
       menuAccent: data.config.menuAccent ?? "-",
     })
+
+    logger.break()
+    printPresetInfo(data.preset)
 
     // Aliases.
     logger.break()
@@ -239,8 +249,54 @@ function printInfo(data: ReturnType<typeof collectInfo>) {
   logger.break()
 }
 
+export function printPresetInfo(
+  preset: Awaited<ReturnType<typeof collectInfo>>["preset"],
+  options: {
+    fallbackNote?: string
+  } = {}
+) {
+  logger.log(highlighter.info("Preset"))
+  if (!preset?.code) {
+    printEntries({
+      code: "-",
+    })
+  } else {
+    const fallbacks = preset.fallbacks ?? []
+    const formatPresetValue = (key: string, value: string | undefined) => {
+      const suffix = fallbacks.includes(key) ? "*" : ""
+      return `${value ?? "-"}${suffix}`
+    }
+
+    printEntries({
+      code: preset.code,
+      version: preset.code[0],
+      style: preset.values?.style ?? "-",
+      baseColor: formatPresetValue("baseColor", preset.values?.baseColor),
+      theme: formatPresetValue("theme", preset.values?.theme),
+      chartColor: formatPresetValue("chartColor", preset.values?.chartColor),
+      iconLibrary: formatPresetValue("iconLibrary", preset.values?.iconLibrary),
+      font: formatPresetValue("font", preset.values?.font),
+      fontHeading: formatPresetValue("fontHeading", preset.values?.fontHeading),
+      radius: formatPresetValue("radius", preset.values?.radius),
+      menuAccent: formatPresetValue("menuAccent", preset.values?.menuAccent),
+      menuColor: formatPresetValue("menuColor", preset.values?.menuColor),
+      url: `${SHADCN_URL}/create?preset=${preset.code}`,
+    })
+
+    if (fallbacks.length > 0) {
+      logger.log("")
+      logger.log(
+        options.fallbackNote ??
+          "  * Uses preset defaults for values not available as options on shadcn/create."
+      )
+    }
+  }
+}
+
 function printEntries(entries: Record<string, string>) {
-  const maxKeyLength = Math.max(...Object.keys(entries).map((k) => k.length))
+  const maxKeyLength = Math.max(
+    ...Object.keys(entries).map((key) => key.length)
+  )
   for (const [key, value] of Object.entries(entries)) {
     logger.log(`  ${key.padEnd(maxKeyLength + 2)}${value}`)
   }
