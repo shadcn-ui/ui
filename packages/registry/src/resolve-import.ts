@@ -17,9 +17,10 @@ export type ResolvedImport = {
 type ResolveImportConfig = Pick<
   ConfigLoaderSuccessResult,
   "absoluteBaseUrl" | "paths"
-> & {
-  cwd?: string
-}
+> &
+  Partial<Pick<ConfigLoaderSuccessResult, "baseUrl" | "addMatchAll">> & {
+    cwd?: string
+  }
 
 export async function resolveImportWithMetadata(
   importPath: string,
@@ -88,7 +89,11 @@ function resolveFromTsconfigPaths(
   importPath: string,
   config: ResolveImportConfig
 ) {
-  if (!Object.keys(config.paths).length) {
+  if (
+    !Object.keys(config.paths).length &&
+    !config.baseUrl &&
+    config.addMatchAll !== true
+  ) {
     return null
   }
 

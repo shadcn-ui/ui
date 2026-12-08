@@ -143,7 +143,8 @@ async function resolveAliasPath(
   aliasKey: "components" | "utils" | "ui" | "lib" | "hooks",
   alias: string,
   cwd: string,
-  tsConfig: Pick<ConfigLoaderSuccessResult, "absoluteBaseUrl" | "paths">
+  tsConfig: Pick<ConfigLoaderSuccessResult, "absoluteBaseUrl" | "paths"> &
+    Partial<Pick<ConfigLoaderSuccessResult, "baseUrl" | "addMatchAll">>
 ) {
   const resolved = await resolveImportWithMetadata(alias, {
     ...tsConfig,
