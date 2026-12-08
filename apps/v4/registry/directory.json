@@ -428,9 +428,9 @@
   },
   {
     "name": "@cozy",
-    "homepage": "https://0xtrou.github.io/cozy-ui/",
-    "url": "https://0xtrou.github.io/cozy-ui/r/{name}.json",
-    "description": "Chunky, toy-like 3D React components you can press: 30 components including Calendar and Data Table, five palettes, a Liquid Glass material and springy motion. MIT.",
+    "homepage": "https://framework.solo.engineer/cozy-ui/",
+    "url": "https://framework.solo.engineer/cozy-ui/r/{name}.json",
+    "description": "Chunky, toy-like 3D React components you can press: 69 components including Calendar, Data Table, a Game Kit and WebGL/VR/AR spatial panels, five palettes, Liquid Glass, UI sound and springy motion. MIT.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='5' y='13' width='54' height='46' rx='15' fill='var(--foreground)' opacity='.45'/><rect x='5' y='5' width='54' height='46' rx='15' fill='var(--foreground)'/><path d='M40.2 21.5a11.2 11.2 0 1 0 0 15' fill='none' stroke='var(--background)' stroke-width='6' stroke-linecap='round'/></svg>"
   },
   {
