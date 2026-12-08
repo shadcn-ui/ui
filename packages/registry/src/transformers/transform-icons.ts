@@ -11,6 +11,7 @@ import {
   removeJsxAttributes,
 } from "@/src/codemod/jsx-attributes"
 import {
+  addNamedImport,
   getNamedImportNames,
   removeNamedImport,
 } from "@/src/codemod/named-imports"
@@ -112,14 +113,73 @@ export const transformIcons: Transformer = (code, { config }) => {
       (edit) => edit.end <= importEdit.start || edit.start >= importEdit.end
     )
   ) {
-    return applyEdits(code, [importEdit, ...jsxEdits])
+    return transformComponentType(
+      applyEdits(code, [importEdit, ...jsxEdits]),
+      transformedIcons,
+      libraryConfig
+    )
   }
 
   const jsxCode = applyEdits(code, jsxEdits)
-  return applyEditsInTurn(
-    jsxCode,
-    transformImports(jsxCode, transformedIcons, libraryConfig)
+  return transformComponentType(
+    applyEditsInTurn(
+      jsxCode,
+      transformImports(jsxCode, transformedIcons, libraryConfig)
+    ),
+    transformedIcons,
+    libraryConfig
   )
+}
+
+// For a library with a componentType, such as remixicon, each
+// React.ComponentProps<"svg"> becomes React.ComponentProps<componentType>,
+// and the library's import gets the type, once icons have been transformed.
+function transformComponentType(
+  code: string,
+  transformedIcons: string[],
+  libraryConfig: IconLibrary
+) {
+  if (transformedIcons.length === 0 || !("componentType" in libraryConfig)) {
+    return code
+  }
+  const { componentType } = libraryConfig
+
+  const file = parseTransformInput(code)
+  if (!file) {
+    return code
+  }
+
+  const typeRefs = getDescendants(
+    file,
+    (node): node is t.TSTypeReference =>
+      node.type === "TSTypeReference" &&
+      /^React\.ComponentProps<["']svg["']>$/.test(getText(code, node))
+  )
+  if (typeRefs.length === 0) {
+    return code
+  }
+
+  const edited = applyEdits(
+    code,
+    typeRefs.map((typeRef) => ({
+      start: typeRef.start!,
+      end: typeRef.end!,
+      text: `React.ComponentProps<${componentType}>`,
+    }))
+  )
+
+  const declaration = getImportDeclarations(parseTransformInput(edited)!).find(
+    (declaration) =>
+      getText(edited, declaration.source) === `"${libraryConfig.export}"`
+  )
+  if (
+    !declaration ||
+    getNamedImportNames(edited, declaration).includes(componentType)
+  ) {
+    return edited
+  }
+
+  return addNamedImport(edited, declaration, `type ${componentType}`)
 }
 
 // The placeholder's new text with the library's icon, or undefined when the

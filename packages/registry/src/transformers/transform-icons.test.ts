@@ -684,6 +684,66 @@ export function Component() {
       }"
     `)
   })
+
+  test("transforms React.ComponentProps<'svg'> to RemixiconComponentType for remixicon", async () => {
+    expect(
+      await transform(
+        {
+          filename: "test.tsx",
+          raw: `import * as React from "react"
+import { IconPlaceholder } from "@/app/(create)/create/components/icon-placeholder"
+
+function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+  return <IconPlaceholder lucide="Loader2Icon" remixicon="RiLoaderLine" className={className} {...props} />
+}
+
+export { Spinner }`,
+          config: {
+            ...testConfig,
+            iconLibrary: "remixicon",
+          },
+        },
+        [transformIcons]
+      )
+    ).toMatchInlineSnapshot(`
+      "import * as React from "react"
+      import { RiLoaderLine, type RemixiconComponentType } from "@remixicon/react"
+
+      function Spinner({ className, ...props }: React.ComponentProps<RemixiconComponentType>) {
+        return <RiLoaderLine className={className} {...props} />
+      }
+
+      export { Spinner }"
+    `)
+  })
+
+  test("does not import RemixiconComponentType when no React.ComponentProps<'svg'> is present", async () => {
+    expect(
+      await transform(
+        {
+          filename: "test.tsx",
+          raw: `import * as React from "react"
+import { IconPlaceholder } from "@/app/(create)/create/components/icon-placeholder"
+
+export function Component() {
+  return <IconPlaceholder lucide="CheckIcon" remixicon="RiCheckLine" className="size-4" />
+}`,
+          config: {
+            ...testConfig,
+            iconLibrary: "remixicon",
+          },
+        },
+        [transformIcons]
+      )
+    ).toMatchInlineSnapshot(`
+      "import * as React from "react"
+      import { RiCheckLine } from "@remixicon/react"
+
+      export function Component() {
+        return <RiCheckLine className="size-4" />
+      }"
+    `)
+  })
 })
 
 async function transformIconsIn(raw: string, iconLibrary?: string) {
@@ -830,9 +890,9 @@ describe("transformIcons characterization", () => {
       expect(await transformIconsIn(spinnerSource, "remixicon"))
         .toMatchInlineSnapshot(`
         "import { cn } from "cn"
-        import { RiLoaderLine } from "@remixicon/react"
+        import { RiLoaderLine, type RemixiconComponentType } from "@remixicon/react"
 
-        function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+        function Spinner({ className, ...props }: React.ComponentProps<RemixiconComponentType>) {
           return (
             <RiLoaderLine data-slot="spinner" role="status" aria-label="Loading" className={cn("size-4 animate-spin", className)} {...props} />
           )
