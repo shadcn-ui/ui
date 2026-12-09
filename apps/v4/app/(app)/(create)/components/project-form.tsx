@@ -188,11 +188,14 @@ export function ProjectForm({
     const monorepoFlag = isMonorepo ? " --monorepo" : ""
     const rtlFlag = params.rtl ? " --rtl" : ""
     const pointerFlag = params.pointer ? " --pointer" : ""
-    return `${presetFlag}${baseFlag}${templateFlag}${monorepoFlag}${rtlFlag}${pointerFlag}`
+    const buttonFeedbackFlag = ` --button-feedback ${params.buttonFeedback}`
+
+    return `${presetFlag}${baseFlag}${templateFlag}${monorepoFlag}${rtlFlag}${pointerFlag}${buttonFeedbackFlag}`
   }, [
     framework,
     isMonorepo,
     params.base,
+    params.buttonFeedback,
     params.pointer,
     params.rtl,
     presetCode,
@@ -278,10 +281,12 @@ export function ProjectForm({
       template: params.template,
       rtl: params.rtl,
       pointer: params.pointer,
+      buttonFeedback: params.buttonFeedback,
     }
   }, [
     params.base,
     params.baseColor,
+    params.buttonFeedback,
     params.chartColor,
     params.font,
     params.fontHeading,
