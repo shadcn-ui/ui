@@ -23,6 +23,21 @@ export type ImportResolutionMatch = {
   emitMode: ImportEmitMode
 }
 
+// Conditions that describe the file a runtime import resolves to. `types` and
+// `typings` only describe declarations, and TypeScript requires them to be
+// listed first, so they are visited last. The rest keep the order the package
+// authored them in, which is the order Node checks them in.
+const RUNTIME_CONDITIONS = new Set([
+  "import",
+  "module",
+  "browser",
+  "development",
+  "production",
+  "node",
+  "default",
+  "require",
+])
+
 export function resolveLocalPathTarget(target: unknown) {
   const queue = [target]
 
@@ -43,11 +58,28 @@ export function resolveLocalPathTarget(target: unknown) {
     }
 
     if (value && typeof value === "object") {
-      queue.unshift(...Object.values(value as Record<string, unknown>))
+      queue.unshift(...orderConditionValues(value as Record<string, unknown>))
     }
   }
 
   return null
+}
+
+function orderConditionValues(conditions: Record<string, unknown>) {
+  const keys = Object.keys(conditions)
+  const runtimeKeys = keys.filter((key) => RUNTIME_CONDITIONS.has(key))
+  const otherKeys = keys.filter(
+    (key) => !RUNTIME_CONDITIONS.has(key) && !isTypesCondition(key)
+  )
+  const typesKeys = keys.filter(isTypesCondition)
+
+  return [...runtimeKeys, ...otherKeys, ...typesKeys].map(
+    (key) => conditions[key]
+  )
+}
+
+function isTypesCondition(key: string) {
+  return key === "types" || key === "typings" || key.startsWith("types@")
 }
 
 export function getImportTargetEmitMode(target: string) {
