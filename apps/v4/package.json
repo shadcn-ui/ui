@@ -24,6 +24,7 @@
     "registry:health:publish": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/monitor-registries.mts --phase publish",
     "validate:registries": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/validate-registries.mts",
     "test:apps": "bun run ./scripts/build-test-app.mts",
+    "test:browser": "vitest run -c vitest.browser.config.ts",
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
@@ -116,10 +117,12 @@
     "@types/react-dom": "19.2.2",
     "@typescript-eslint/parser": "^8.31.0",
     "@vercel/blob": "^2.8.0",
+    "@vitest/browser": "^3.2.7",
     "agentation": "^2.2.1",
     "baseline-browser-mapping": "^2.11.0",
     "eslint": "^9",
     "eslint-config-next": "16.0.0",
+    "playwright": "^1.61.0",
     "prettier": "^3.4.2",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4.3.0",
