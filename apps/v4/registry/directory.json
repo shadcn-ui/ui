@@ -3544,6 +3544,13 @@
     "logo": "<svg width='55' height='55' viewBox='0 0 55 55' fill='none' xmlns='http://www.w3.org/2000/svg'><rect width='54.2938' height='54.0121' rx='27.006' fill='url(#paint0_radial_46_2)'/><defs><radialGradient id='paint0_radial_46_2' cx='0' cy='0' r='1' gradientTransform='matrix(54.2938 54.0121 -54.2938 54.0121 0 0)' gradientUnits='userSpaceOnUse'><stop offset='0.352001' stop-color='#090909'/><stop offset='0.591494' stop-color='#2770EA'/><stop offset='0.793825' stop-color='#06C4F8'/><stop offset='0.972489' stop-color='#0CBFF9'/></radialGradient></defs></svg>"
   },
   {
+    "name": "@skins",
+    "homepage": "https://skinsui.dev",
+    "url": "https://skinsui.dev/r/{name}.json",
+    "description": "React components for Tailwind CSS v4, each drawn in many skins such as glass, brutal, clay and pixel. Every skin of a component shares the same props, and one colour themes them all.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 26 26'><mask id='skins-ui-seam' maskUnits='userSpaceOnUse' x='3' y='3' width='26' height='26'><rect x='3' y='3' width='26' height='26' fill='#fff'/><path d='M29 11C18 11 14 21 3 21' fill='none' stroke='#000' stroke-width='2.25'/></mask><g mask='url(#skins-ui-seam)'><path d='M10 3H22A7 7 0 0 1 29 10V11C18 11 14 21 3 21V10A7 7 0 0 1 10 3Z' fill='#146BFF'/><path d='M29 11C18 11 14 21 3 21V22A7 7 0 0 0 10 29H22A7 7 0 0 0 29 22Z' fill='var(--foreground)'/></g></svg>"
+  },
+  {
     "name": "@skrewww",
     "homepage": "https://skrewww.com",
     "url": "https://skrewww.com/r/{name}.json",
