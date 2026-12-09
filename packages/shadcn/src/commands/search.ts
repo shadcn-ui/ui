@@ -1,5 +1,6 @@
 import path from "path"
 import { handleError } from "@/src/utils/handle-error"
+import { printJson } from "@/src/utils/print-json"
 import { ensureRegistriesInConfig } from "@/src/utils/registries"
 import { loadEnvFiles } from "@shadcn/registry/internal/env-loader"
 import { createConfig, getConfig } from "@shadcn/registry/internal/get-config"
@@ -216,7 +217,7 @@ export const search = new Command()
         results.errors?.length === registriesToSearch.length
 
       if (opts.json) {
-        console.log(JSON.stringify(results, null, 2))
+        await printJson(results)
       } else {
         printSearchResults(results, {
           query: options.query,
