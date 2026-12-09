@@ -335,6 +335,14 @@ The `SidebarContent` component is used to wrap the content of the sidebar. This 
 </Sidebar>
 ```
 
+Use the `elementType` prop to render it as a `nav`, so the sidebar is a navigation landmark for screen readers.
+
+```tsx showLineNumbers
+<SidebarContent elementType="nav" aria-label="Main">
+  <SidebarGroup />
+</SidebarContent>
+```
+
 ## SidebarGroup
 
 Use the `SidebarGroup` component to create a section within the sidebar.
