@@ -103,6 +103,7 @@ export async function updateFiles(
   let filesCreated: string[] = []
   let filesUpdated: string[] = []
   let filesSkipped: string[] = []
+  let filesSkippedUnsupported: string[] = []
   let envVarsAdded: string[] = []
   let envFile: string | null = null
 
@@ -124,6 +125,9 @@ export async function updateFiles(
     })
 
     if (!filePath) {
+      // A page file has no target when the project's framework has no page
+      // convention we know about. Say so instead of installing nothing.
+      filesSkippedUnsupported.push(file.path)
       continue
     }
 
@@ -306,9 +310,14 @@ export async function updateFiles(
     new Set(filesUpdated.filter((file) => !filesCreated.includes(file)))
   )
   filesSkipped = Array.from(new Set(filesSkipped))
+  filesSkippedUnsupported = Array.from(new Set(filesSkippedUnsupported))
 
   const hasUpdatedFiles = filesCreated.length || filesUpdated.length
-  if (!hasUpdatedFiles && !filesSkipped.length) {
+  if (
+    !hasUpdatedFiles &&
+    !filesSkipped.length &&
+    !filesSkippedUnsupported.length
+  ) {
     filesCreatedSpinner?.info("No files updated.")
   }
 
@@ -356,6 +365,25 @@ export async function updateFiles(
       for (const file of filesSkipped) {
         logger.log(`  - ${file}`)
       }
+    }
+  }
+
+  if (filesSkippedUnsupported.length) {
+    spinner(
+      `Skipped ${filesSkippedUnsupported.length} ${
+        filesSkippedUnsupported.length === 1 ? "file" : "files"
+      } (no install target in this project):`,
+      {
+        silent: options.silent,
+      }
+    )?.warn()
+    if (!options.silent) {
+      for (const file of filesSkippedUnsupported) {
+        logger.log(`  - ${file}`)
+      }
+      logger.log(
+        `  Page files are installed for Next.js, React Router and Laravel projects. Use ${highlighter.info("--path")} to choose where this one goes.`
+      )
     }
   }
 
