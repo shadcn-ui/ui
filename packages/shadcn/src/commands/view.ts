@@ -1,5 +1,6 @@
 import path from "path"
 import { handleError } from "@/src/utils/handle-error"
+import { printJson } from "@/src/utils/print-json"
 import { ensureRegistriesInConfig } from "@/src/utils/registries"
 import { loadEnvFiles } from "@shadcn/registry/internal/env-loader"
 import { getConfig } from "@shadcn/registry/internal/get-config"
@@ -68,7 +69,7 @@ export const view = new Command()
       validateRegistryConfigForItems(items, config)
 
       const payload = await getRegistryItems(items, { config })
-      console.log(JSON.stringify(payload, null, 2))
+      await printJson(payload)
       process.exit(0)
     } catch (error) {
       handleError(error)
