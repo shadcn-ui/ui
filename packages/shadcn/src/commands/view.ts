@@ -69,7 +69,6 @@ export const view = new Command()
 
       const payload = await getRegistryItems(items, { config })
       console.log(JSON.stringify(payload, null, 2))
-      process.exit(0)
     } catch (error) {
       handleError(error)
     } finally {
