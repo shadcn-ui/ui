@@ -89,6 +89,11 @@ export async function deduplicateFilesByTarget(
 
     if (resolvedPath) {
       targetMap.set(resolvedPath, file)
+    } else {
+      // Files with no resolved target (a page file in a project whose framework
+      // has no page convention) still have to reach updateFiles, which tells the
+      // user they were skipped. Dropping them here made `add` a silent no-op.
+      targetMap.set(`unresolved:${file.path}`, file)
     }
   })
 
