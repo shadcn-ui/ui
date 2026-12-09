@@ -3928,6 +3928,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='1.2'><path d='M15 6v2.5M8.6 8.6l1.8 1.8M6 15h2.5M8.6 21.4l1.8-1.8M15 24v-2.5'/><circle cx='15' cy='15' r='6'/></g><circle cx='20' cy='15' r='6.5' fill='currentColor'/></svg>"
   },
   {
+    "name": "@tuffui",
+    "homepage": "https://tuffui.com",
+    "url": "https://tuffui.com/r/{name}.json",
+    "description": "Free, open-source React components for AI-agent interfaces: chats, tool calls, approvals, plans, traces, memory and usage.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path d='M48 10L82 29L48 48L14 29Z'/><path d='M14 29L48 48V88L14 69Z' fill-opacity='.55'/><path d='M82 29L48 48V88L82 69Z' fill-opacity='.3'/></svg>"
+  },
+  {
     "name": "@tuiparts",
     "homepage": "https://tuiparts.sh",
     "url": "https://tuiparts.sh/r/{name}.json",
