@@ -323,6 +323,16 @@ The `SidebarContent` component is used to wrap the content of the sidebar. This 
 </Sidebar>
 ```
 
+Use the `asChild` prop to render it as a `nav`, so the sidebar is a navigation landmark for screen readers.
+
+```tsx showLineNumbers
+<SidebarContent asChild>
+  <nav aria-label="Main">
+    <SidebarGroup />
+  </nav>
+</SidebarContent>
+```
+
 ## SidebarGroup
 
 Use the `SidebarGroup` component to create a section within the sidebar.
