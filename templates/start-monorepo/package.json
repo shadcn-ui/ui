@@ -10,9 +10,9 @@
     "typecheck": "turbo typecheck"
   },
   "devDependencies": {
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "turbo": "^2.11.13",
+    "turbo": "^2.11.14",
     "typescript": "^6.0.2"
   },
   "packageManager": "pnpm@11.25.0",
