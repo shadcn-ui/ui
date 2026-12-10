@@ -57,6 +57,7 @@ afterEach(() => {
 
 function Thread({
   autoScroll,
+  contentMinHeight,
   defaultScrollPosition,
   items,
   scrollPreviousItemPeek,
@@ -65,6 +66,7 @@ function Thread({
   showVisibility = false,
 }: {
   autoScroll?: boolean
+  contentMinHeight?: string
   defaultScrollPosition?: React.ComponentProps<
     typeof MessageScrollerProvider
   >["defaultScrollPosition"]
@@ -86,7 +88,11 @@ function Thread({
           style={{ height: VIEWPORT_HEIGHT, overflowY: "auto" }}
         >
           <MessageScrollerContent
-            style={{ display: "flex", flexDirection: "column" }}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              minHeight: contentMinHeight,
+            }}
           >
             {items.map((item) => (
               <MessageScrollerItem
@@ -700,6 +706,75 @@ test("tracks visibility through memoized item components", async () => {
   expect(getVisibleIds().length).toBeGreaterThan(0)
   expect(getVisibleIds()).toContain("m0")
 })
+
+test.each(["reply shrink", "viewport growth"])(
+  "holds an anchored turn before paint during %s",
+  async (resize) => {
+    const peek = 32
+    const earlier = [
+      { id: "previous-a", height: 300 },
+      { id: "previous-b", height: 300 },
+    ]
+    container = document.createElement("div")
+    document.body.appendChild(container)
+    root = createRoot(container)
+
+    flushSync(() => {
+      root!.render(
+        <Thread
+          contentMinHeight="100%"
+          items={earlier}
+          scrollPreviousItemPeek={peek}
+        />
+      )
+    })
+    await settle()
+
+    flushSync(() => {
+      root!.render(
+        <Thread
+          contentMinHeight="100%"
+          scrollPreviousItemPeek={peek}
+          items={[
+            ...earlier,
+            { id: "turn", height: 50, scrollAnchor: true },
+            { id: "reply", height: 60 },
+          ]}
+        />
+      )
+    })
+    await settle()
+
+    const viewport = getViewport()
+    expect(viewportOffsetOf("turn", viewport)).toBe(peek)
+    if (resize === "reply shrink") {
+      const reply = viewport.querySelector<HTMLElement>(
+        '[data-message-id="reply"]'
+      )!
+      reply.style.height = "20px"
+    } else {
+      viewport.style.height = "260px"
+    }
+
+    const offsets = [viewportOffsetOf("turn", viewport)]
+    for (let frame = 0; frame < 4; frame++) {
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => resolve())
+      )
+      offsets.push(viewportOffsetOf("turn", viewport))
+    }
+
+    expect(offsets).toEqual(Array(offsets.length).fill(peek))
+
+    const content = viewport.querySelector<HTMLElement>('[role="log"]')!
+    const scrollTop = viewport.scrollTop
+    viewport.dispatchEvent(
+      new WheelEvent("wheel", { bubbles: true, deltaY: -5 })
+    )
+    expect(viewport.scrollTop).toBe(scrollTop)
+    expect(content.style.minHeight).toBe("100%")
+  }
+)
 
 test("an anchored turn holds at the top when content below it collapses", async () => {
   const peek = 32
