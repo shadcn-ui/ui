@@ -201,6 +201,14 @@
     "logo": "<svg role='img' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><title>Algolia</title><path d='M12 0C5.445 0 .103 5.285.01 11.817c-.097 6.634 5.285 12.131 11.92 12.17a11.91 11.91 0 0 0 5.775-1.443.281.281 0 0 0 .052-.457l-1.122-.994a.79.79 0 0 0-.833-.14 9.693 9.693 0 0 1-3.923.77c-5.36-.067-9.692-4.527-9.607-9.888.084-5.293 4.417-9.573 9.73-9.573h9.73v17.296l-5.522-4.907a.407.407 0 0 0-.596.063 4.52 4.52 0 0 1-3.934 1.793 4.538 4.538 0 0 1-4.192-4.168 4.53 4.53 0 0 1 4.512-4.872 4.532 4.532 0 0 1 4.509 4.126c.018.205.11.397.265.533l1.438 1.275a.28.28 0 0 0 .462-.158 6.82 6.82 0 0 0 .099-1.725c-.232-3.376-2.966-6.092-6.345-6.3-3.873-.24-7.11 2.79-7.214 6.588-.1 3.7 2.933 6.892 6.634 6.974a6.75 6.75 0 0 0 4.136-1.294l7.212 6.394a.48.48 0 0 0 .797-.36V.456A.456.456 0 0 0 23.54 0Z'/></svg>"
   },
   {
+    "name": "@alphenex",
+    "homepage": "https://alphenex.com/lab",
+    "url": "https://alphenex.com/r/{name}.json",
+    "description": "Free motion components for marketing sites: magnetic buttons, stacking cards, odometer pricing, velocity marquees and 3D reels. Plain React and CSS, MIT.",
+    "author": "Alphenex",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path fill-rule='evenodd' d='M48 8L88 88H68L60 70H36L28 88H8ZM42 56H54L48 42Z'/></svg>"
+  },
+  {
     "name": "@amap",
     "homepage": "https://map.ling.pub",
     "url": "https://map.ling.pub/r/{name}.json",
@@ -264,6 +272,14 @@
     "description": "Animated React components and website sections you install as source, themed with CSS variables for Next.js and Vite.",
     "author": "AlgorizeTech",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='none'><title>Avara UI Logo</title><g fill='#7957F5' stroke='#7957F5' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'><path d='M219 19 L188 39 171 57 160 73 132 123 122 147 89 208 25 337 9 375 5 399 6 436 12 457 19 471 32 487 49 499 72 504 86 503 105 495 119 484 137 460 210 313 262 203 266 200 270 204 293 254 323 255 343 262 357 270 387 299 405 335 411 366 411 394 405 428 392 455 368 484 380 495 408 507 431 508 452 503 466 495 481 480 498 452 505 430 507 412 505 374 489 328 419 183 400 138 361 63 335 35 320 24 291 12 273 9 254 9 Z'/><path d='M292 287 C280 287 269 295 261 307 C251 321 247 340 247 359 C247 384 256 407 271 427 C284 444 299 455 315 458 C333 461 350 451 363 434 C375 418 382 396 382 375 C382 350 372 326 356 307 C340 290 319 283 301 286 Z'/></g></svg>"
+  },
+  {
+    "name": "@axpatterns",
+    "homepage": "https://axpatterns.design/components",
+    "url": "https://axpatterns.design/r/{name}.json",
+    "description": "AI interaction patterns as React components - approval gate, citations, thinking steps, streaming, suggested prompts and AI errors - with every state, the wording and the accessibility rules built in. Plus build specs for 50 AI UX patterns.",
+    "author": "Abhi Chatterjee",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='var(--foreground)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17.5v5a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-5'/><path d='M16 20V6M10 12l6-6 6 6'/></svg>"
   },
   {
     "name": "@babelize",
@@ -1200,6 +1216,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 26 26'><path transform='translate(7.401 25.254) scale(0.03848 -0.03848)' d='M129 -9Q76 -9 44.0 32.5Q12 74 12 150Q12 216 35.5 281.0Q59 346 97.0 399.0Q135 452 180.5 484.0Q226 516 269 516Q316 516 336.5 493.5Q357 471 357 433Q357 388 325.5 343.5Q294 299 237.5 264.0Q181 229 105 212Q83 207 82 187Q81 180 81.0 172.5Q81 165 81 158Q81 101 100.5 72.0Q120 43 154 43Q192 43 227.5 78.0Q263 113 287 177Q290 186 299 186Q305 186 306.5 181.0Q308 176 306 169Q274 81 228.5 36.0Q183 -9 129 -9ZM92 250Q90 243 94.5 238.5Q99 234 106 236Q168 253 210.0 287.5Q252 322 273.5 365.0Q295 408 295 449Q295 491 262 491Q233 491 199.0 457.0Q165 423 136.0 368.0Q107 313 92 250Z' fill='var(--foreground)' stroke='var(--foreground)' stroke-width='36' stroke-linejoin='round'/><circle cx='24.3' cy='23.3' r='2.5' fill='#e0451f'/></svg>"
   },
   {
+    "name": "@ecommerceui",
+    "homepage": "https://ecommerceui.com",
+    "url": "https://ecommerceui.com/r/base/{name}.json",
+    "description": "Direct-response ecommerce components for shadcn/ui — bundle and tier selectors, subscribe-and-save, offer and upsell blocks, sticky add-to-cart, trust badges and checkout pieces built to convert.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='var(--foreground)' stroke-width='1.8' stroke-linejoin='round'><path d='m14 2 11 6v12l-11 6-11-6V8L14 2Z'/><path d='m3 8 11 6 11-6M14 14v12M8.5 5l11 6v6l-5.5 3'/></svg>"
+  },
+  {
     "name": "@effectcn",
     "homepage": "https://www.effectcn.com",
     "url": "https://www.effectcn.com/r/{name}.json",
@@ -2047,6 +2070,13 @@
     "url": "https://www.kibo-ui.com/r/{name}.json",
     "description": "Kibo UI is a custom registry of composable, accessible and open source components designed for use with shadcn/ui.",
     "logo": "<svg fill='none' viewBox='0 0 116 116' xmlns='http://www.w3.org/2000/svg'><title>Kibo UI</title><g fill='currentColor'><path clip-rule='evenodd' d='m29.3378 0h87.0002v87l-29.0002 29v-87h-87.000031zm-29.000031 95.7389v-37.7389h37.738831zm58.000031 20.2611h-37.249l37.249-37.2488z' fill-rule='evenodd'></path></g></svg>"
+  },
+  {
+    "name": "@kick-ui",
+    "homepage": "https://www.kickui.xyz",
+    "url": "https://www.kickui.xyz/r/{name}.json",
+    "description": "Animated React components for Web3 apps: order books, trading charts, swaps, vaults and wallet UI, plus full trading page templates. Free and MIT licensed.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='16 2 70 96' fill='none' stroke='var(--foreground)' stroke-linecap='round'><path d='M44 52 L74 20' stroke-width='20'/><path d='M30 14 V86' stroke-width='20.5'/><path d='M30 40 C30 54 40 58 50 60.5 C55 61.8 58 63.5 61 67 L72 82' stroke-width='20'/></svg>"
   },
   {
     "name": "@kind-ui",
@@ -3265,6 +3295,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 640 640'><path fill='var(--foreground)' d='M0 0h640v640H0z'/><path fill='var(--background)' d='M201.481 201.481H438.518V248.889H248.889V296.296H438.518V438.518H201.481V391.111H391.111V343.704H201.481Z'/></svg>"
   },
   {
+    "name": "@satin",
+    "homepage": "https://uisatin.dev",
+    "url": "https://uisatin.dev/r/{name}.json",
+    "description": "MIT-licensed React 19 design system on Radix: 94 components, 21 AI agent patterns and a shadcn-style registry. Light/dark mode, RTL, WCAG 2.2 AA support.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path transform='translate(0.4285 1.1429)' fill='var(--foreground)' d='M5.00001 4.92849C5.00001 4.57341 5.28779 4.28563 5.64287 4.28563H17.5C17.8551 4.28563 18.1429 4.57341 18.1429 4.92849V7.35706C18.1429 7.71213 17.8551 7.99991 17.5 7.99991H8.71429V8.99991H17.5C17.8551 8.99991 18.1429 9.2877 18.1429 9.64277V16.7856C18.1429 17.1407 17.8551 17.4285 17.5 17.4285H5.64287C5.28779 17.4285 5.00001 17.1407 5.00001 16.7856V14.3571C5.00001 14.002 5.28779 13.7142 5.64287 13.7142H14.4286V12.7142H5.64287C5.28779 12.7142 5.00001 12.4264 5.00001 12.0713V4.92849Z'/></svg>"
+  },
+  {
     "name": "@satoriui",
     "homepage": "https://satoriui.site",
     "url": "https://satoriui.site/r/{name}.json",
@@ -3544,6 +3581,13 @@
     "logo": "<svg width='87' height='85' viewBox='0 0 87 85' fill='none' xmlns='http://www.w3.org/2000/svg'><g filter='url(#filter0_diiiii_0_1)'><rect x='2' width='82.162' height='80.8452' rx='24' fill='url(#paint0_linear_0_1)'/><rect x='2.5' y='0.5' width='81.162' height='79.8452' rx='23.5' stroke='#FF4C00'/></g><g filter='url(#filter1_ddd_0_1)'><path d='M21.7408 16.4722C23.1704 15.9217 24.7852 16.5368 25.4862 17.8989L48.083 61.8032C48.7841 63.1653 50.3988 63.7804 51.8284 63.2299L71.9418 55.4851C74.2914 54.5804 74.5486 51.3584 72.3723 50.0924L59.1921 42.4252C58.4059 41.9678 57.4545 41.8918 56.6056 42.2187L21.4859 55.7419C19.5175 56.4998 17.4022 55.0434 17.4079 52.9341L17.4736 28.8198L17.4389 20.2003C17.4339 18.955 18.1987 17.8361 19.3608 17.3886L21.7408 16.4722Z' fill='white'/></g><defs><filter id='filter0_diiiii_0_1' x='-10' y='-2' width='96.1621' height='86.8447' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'><feFlood flood-opacity='0' result='BackgroundImageFix'/><feColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/><feOffset dy='2'/><feGaussianBlur stdDeviation='1'/><feComposite in2='hardAlpha' operator='out'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0'/><feBlend mode='normal' in2='BackgroundImageFix' result='effect1_dropShadow_0_1'/><feBlend mode='normal' in='SourceGraphic' in2='effect1_dropShadow_0_1' result='shape'/><feColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/><feOffset dy='2'/><feGaussianBlur stdDeviation='1'/><feComposite in2='hardAlpha' operator='arithmetic' k2='-1' k3='1'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0'/><feBlend mode='normal' in2='shape' result='effect2_innerShadow_0_1'/><feColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/><feOffset dx='3'/><feGaussianBlur stdDeviation='1'/><feComposite in2='hardAlpha' operator='arithmetic' k2='-1' k3='1'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0'/><feBlend mode='normal' in2='effect2_innerShadow_0_1' result='effect3_innerShadow_0_1'/><feColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/><feOffset dy='-2'/><feGaussianBlur stdDeviation='1'/><feComposite in2='hardAlpha' operator='arithmetic' k2='-1' k3='1'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0'/><feBlend mode='normal' in2='effect3_innerShadow_0_1' result='effect4_innerShadow_0_1'/><feColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/><feOffset dy='-2'/><feGaussianBlur stdDeviation='1'/><feComposite in2='hardAlpha' operator='arithmetic' k2='-1' k3='1'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0'/><feBlend mode='normal' in2='effect4_innerShadow_0_1' result='effect5_innerShadow_0_1'/><feColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/><feOffset dx='-12'/><feGaussianBlur stdDeviation='7.5'/><feComposite in2='hardAlpha' operator='arithmetic' k2='-1' k3='1'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0'/><feBlend mode='normal' in2='effect5_innerShadow_0_1' result='effect6_innerShadow_0_1'/></filter><filter id='filter1_ddd_0_1' x='4.40796' y='9.27148' width='82.4561' height='73.1592' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'><feFlood flood-opacity='0' result='BackgroundImageFix'/><feColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/><feMorphology radius='4' operator='erode' in='SourceAlpha' result='effect1_dropShadow_0_1'/><feOffset dy='2'/><feGaussianBlur stdDeviation='0.75'/><feComposite in2='hardAlpha' operator='out'/><feColorMatrix type='matrix' values='0 0 0 0 0.0313726 0 0 0 0 0.0313726 0 0 0 0 0.0313726 0 0 0 0.25 0'/><feBlend mode='normal' in2='BackgroundImageFix' result='effect1_dropShadow_0_1'/><feColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/><feMorphology radius='4' operator='erode' in='SourceAlpha' result='effect2_dropShadow_0_1'/><feOffset dy='6'/><feGaussianBlur stdDeviation='2'/><feComposite in2='hardAlpha' operator='out'/><feColorMatrix type='matrix' values='0 0 0 0 0.0313726 0 0 0 0 0.0313726 0 0 0 0 0.0313726 0 0 0 0.05 0'/><feBlend mode='normal' in2='effect1_dropShadow_0_1' result='effect2_dropShadow_0_1'/><feColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/><feOffset dy='6'/><feGaussianBlur stdDeviation='6.5'/><feComposite in2='hardAlpha' operator='out'/><feColorMatrix type='matrix' values='0 0 0 0 0.0313726 0 0 0 0 0.0313726 0 0 0 0 0.0313726 0 0 0 0.03 0'/><feBlend mode='normal' in2='effect2_dropShadow_0_1' result='effect3_dropShadow_0_1'/><feBlend mode='normal' in='SourceGraphic' in2='effect3_dropShadow_0_1' result='shape'/></filter><linearGradient id='paint0_linear_0_1' x1='43.081' y1='13.2945' x2='43.081' y2='80.8452' gradientUnits='userSpaceOnUse'><stop stop-color='#FF4C00'/><stop offset='1' stop-color='#FFB18F'/></linearGradient></defs></svg>"
   },
   {
+    "name": "@skins",
+    "homepage": "https://skinsui.dev",
+    "url": "https://skinsui.dev/r/{name}.json",
+    "description": "React components for Tailwind CSS v4, each drawn in many skins such as glass, brutal, clay and pixel. Every skin of a component shares the same props, and one colour themes them all.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 26 26'><mask id='skins-ui-seam' maskUnits='userSpaceOnUse' x='3' y='3' width='26' height='26'><rect x='3' y='3' width='26' height='26' fill='#fff'/><path d='M29 11C18 11 14 21 3 21' fill='none' stroke='#000' stroke-width='2.25'/></mask><g mask='url(#skins-ui-seam)'><path d='M10 3H22A7 7 0 0 1 29 10V11C18 11 14 21 3 21V10A7 7 0 0 1 10 3Z' fill='#146BFF'/><path d='M29 11C18 11 14 21 3 21V22A7 7 0 0 0 10 29H22A7 7 0 0 0 29 22Z' fill='var(--foreground)'/></g></svg>"
+  },
+  {
     "name": "@skiper-ui",
     "homepage": "https://skiper-ui.com/",
     "url": "https://skiper-ui.com/registry/{name}.json",
@@ -3584,6 +3628,13 @@
     "url": "https://snapcn.dev/r/{name}.json",
     "description": "Remotion video components for React: animation and motion graphics for product demo videos. Text reveals, karaoke captions, device mockups, logo stings and full scenes, owned as source.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 464 409' fill='currentColor' role='img' aria-label='snapcn'> <g transform='translate(0,409) scale(0.1,-0.1)'> <path d='M589 3805 c-167 -41 -305 -149 -380 -297 -60 -120 -59 -84 -59 -1239 0 -1004 1 -1059 19 -1112 48 -147 148 -226 331 -262 100 -20 127 -33 186 -87 53 -49 74 -109 74 -212 1 -121 42 -196 133 -244 l52 -27 980 -3 c883 -3 986 -1 1042 13 75 21 133 67 171 139 l27 51 3 315 c2 173 2 342 0 374 l-3 60 -31 -50 c-36 -59 -101 -115 -170 -146 l-49 -23 -810 -3 c-591 -2 -825 0 -865 8 -128 28 -258 121 -325 234 -65 110 -66 128 -63 826 l3 625 24 58 c44 111 147 210 270 259 l56 23 830 3 c809 2 831 2 895 -18 80 -25 149 -74 198 -142 l37 -52 3 334 c3 367 -3 418 -56 494 -30 44 -98 91 -152 106 -22 6 -457 10 -1175 9 -923 -1 -1151 -3 -1196 -14z M3800 2983 c-327 -196 -598 -361 -602 -367 -4 -6 -7 -254 -5 -550 l2 -540 145 -91 c80 -50 208 -130 285 -177 77 -47 283 -174 457 -282 174 -108 326 -196 337 -196 11 0 27 7 35 16 14 14 16 141 16 1254 0 781 -4 1248 -10 1264 -7 20 -16 26 -37 26 -18 -1 -232 -123 -623 -357z'/> </g> </svg>"
+  },
+  {
+    "name": "@sodium",
+    "homepage": "https://sodium-ui.dev",
+    "url": "https://sodium-ui.dev/r/react/{name}.json",
+    "description": "Copy-in React and Solid components, application blocks and motion effects on UI SDK. Monochrome, CSS-token styled, and operable by AI agents.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='var(--foreground)'><path d='M25.6 4A1.9 1.9 0 0 1 25.6 7.8H9.5A1.7 1.7 0 0 0 9.5 11.2H19.8A1.9 1.9 0 0 1 19.8 15H9.5A5.5 5.5 0 0 1 9.5 4H25.6Z'/><path d='M6.4 28A1.9 1.9 0 0 1 6.4 24.2H22.5A1.7 1.7 0 0 0 22.5 20.8H12.2A1.9 1.9 0 0 1 12.2 17H22.5A5.5 5.5 0 0 1 22.5 28H6.4Z'/><circle cx='25.6' cy='13.1' r='1.9'/></svg>"
   },
   {
     "name": "@solaceui",
@@ -3827,6 +3878,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256' fill='none'><rect width='256' height='256' rx='36.34' fill='url(#paint0_radial_778_219)'/><path d='M95.1844 111.183H74.0907C66.7166 111.183 60.7384 117.161 60.7382 124.535V178.72C60.7383 186.094 66.7165 192.072 74.0907 192.072H128.275C135.65 192.072 141.628 186.094 141.628 178.72V165.366H161.366V178.72C161.366 196.995 146.551 211.81 128.275 211.811H74.0907C55.8155 211.81 41.0001 196.996 40.9999 178.72V124.535C41.0001 106.26 55.8154 91.4445 74.0907 91.4443H95.1844V111.183ZM114.923 111.183V132.275C114.923 139.65 120.901 145.628 128.275 145.628H141.628V165.366H128.275C110 165.366 95.1847 150.551 95.1844 132.275V111.183H114.923ZM182.46 45C200.736 45.0003 215.551 59.8155 215.551 78.0908V132.275C215.55 150.551 200.735 165.366 182.46 165.366H161.366V145.628H182.46C189.834 145.628 195.812 139.65 195.812 132.275V78.0908C195.812 70.7165 189.834 64.7386 182.46 64.7383H128.275C120.901 64.7383 114.923 70.7165 114.923 78.0908V91.4443H95.1844V78.0908C95.1845 59.8153 110 45.0001 128.275 45H182.46ZM128.275 91.4443C146.551 91.4445 161.366 106.26 161.366 124.535V145.628H141.628V124.535C141.628 117.161 135.65 111.183 128.275 111.183H114.923V91.4443H128.275Z' fill='white'/><defs><radialGradient id='paint0_radial_778_219' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(234.5 14) rotate(112.372) scale(279.812)'><stop stop-color='#38332E'/><stop offset='1' stop-color='#0B0A09'/></radialGradient></defs></svg>"
   },
   {
+    "name": "@t0",
+    "homepage": "https://t0-ui.dev",
+    "url": "https://t0-ui.dev/r/{name}.json",
+    "description": "Angular components in the shadcn style, built on ui-sdk. 62 components, blocks, themes and motion, as source you own.",
+    "author": "Tuba",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4v12a3 3 0 0 0 3 3h1'/><path d='M4 9h7'/><path d='M17 8a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z'/></svg>"
+  },
+  {
     "name": "@tablecn",
     "homepage": "https://table-cn.vercel.app",
     "url": "https://table-cn.vercel.app/r/{style}/{name}.json",
@@ -3933,6 +3992,13 @@
     "url": "https://toggles.dev/r/{name}.json",
     "description": "Animated dark/light mode toggles",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='1.2'><path d='M15 6v2.5M8.6 8.6l1.8 1.8M6 15h2.5M8.6 21.4l1.8-1.8M15 24v-2.5'/><circle cx='15' cy='15' r='6'/></g><circle cx='20' cy='15' r='6.5' fill='currentColor'/></svg>"
+  },
+  {
+    "name": "@tuffui",
+    "homepage": "https://tuffui.com",
+    "url": "https://tuffui.com/r/{name}.json",
+    "description": "Free, open-source React components for AI-agent interfaces: chats, tool calls, approvals, plans, traces, memory and usage.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path d='M48 10L82 29L48 48L14 29Z'/><path d='M14 29L48 48V88L14 69Z' fill-opacity='.55'/><path d='M82 29L48 48V88L82 69Z' fill-opacity='.3'/></svg>"
   },
   {
     "name": "@tuiparts",
