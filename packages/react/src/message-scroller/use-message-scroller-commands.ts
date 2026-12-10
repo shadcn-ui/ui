@@ -7,7 +7,11 @@ import {
   getMaxScrollTop,
   getTailSpacerHeight,
 } from "./geometry"
-import { AUTOSCROLLING_CLEAR_DELAY, SCROLL_POSITION_EPSILON } from "./types"
+import {
+  ANCHOR_FLOOR_ATTRIBUTE,
+  AUTOSCROLLING_CLEAR_DELAY,
+  SCROLL_POSITION_EPSILON,
+} from "./types"
 import type { MessageScrollerScrollOptions } from "./types"
 import {
   markDefaultScrollPositionApplied,
@@ -70,6 +74,7 @@ function useMessageScrollerCommands({
         floor.priority
       )
     }
+    floor.element.removeAttribute(ANCHOR_FLOOR_ATTRIBUTE)
     anchorFloorRef.current = null
   }, [])
 
@@ -308,6 +313,7 @@ function useMessageScrollerCommands({
             : floor
         style.setProperty("min-height", minHeight, current.priority)
         current.applied = style.minHeight
+        content.toggleAttribute(ANCHOR_FLOOR_ATTRIBUTE, true)
       } else {
         clearAnchorFloor()
       }

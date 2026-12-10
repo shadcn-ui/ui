@@ -707,6 +707,43 @@ test("tracks visibility through memoized item components", async () => {
   expect(getVisibleIds()).toContain("m0")
 })
 
+test("reanchors when an earlier row shrinks without resizing the content box", async () => {
+  const earlier = [
+    { id: "previous-a", height: 300 },
+    { id: "previous-b", height: 300 },
+  ]
+  const peek = 32
+  await renderThread({
+    items: earlier,
+    scrollPreviousItemPeek: peek,
+  })
+  const viewport = getViewport()
+  viewport.style.overflowAnchor = "none"
+
+  flushSync(() => {
+    root!.render(
+      <Thread
+        scrollPreviousItemPeek={peek}
+        items={[
+          ...earlier,
+          { id: "turn", height: 50, scrollAnchor: true },
+          { id: "reply", height: 60 },
+        ]}
+      />
+    )
+  })
+  await settle()
+  expect(viewportOffsetOf("turn", viewport)).toBe(peek)
+
+  const previous = viewport.querySelector<HTMLElement>(
+    '[data-message-id="previous-b"]'
+  )!
+  previous.style.height = "260px"
+
+  await settle()
+  expect(viewportOffsetOf("turn", viewport)).toBe(peek)
+})
+
 test.each(["reply shrink", "viewport growth"])(
   "holds an anchored turn before paint during %s",
   async (resize) => {

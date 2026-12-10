@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { composeRefs, mergeProps, useRender } from "../use-render"
-import { USER_SCROLL_KEYS } from "./types"
+import { ANCHOR_FLOOR_ATTRIBUTE, USER_SCROLL_KEYS } from "./types"
 import type {
   MessageScrollerButtonProps,
   MessageScrollerContentProps,
@@ -301,7 +301,39 @@ function MessageScrollerContent({
 
     observer.observe(content)
 
+    let observedRows = new Set<Element>()
+    const syncRows = () => {
+      // The floor can keep the content box unchanged when its rows resize.
+      // Observe those rows only while the floor is holding an anchored turn.
+      const rows = new Set(
+        content.hasAttribute(ANCHOR_FLOOR_ATTRIBUTE)
+          ? Array.from(content.children).filter(
+              (row) => !row.hasAttribute("data-message-scroller-spacer")
+            )
+          : []
+      )
+      observedRows.forEach((row) => {
+        if (!rows.has(row)) observer.unobserve(row)
+      })
+      rows.forEach((row) => {
+        if (!observedRows.has(row)) observer.observe(row)
+      })
+      observedRows = rows
+    }
+    syncRows()
+
+    const mutations =
+      typeof MutationObserver === "undefined"
+        ? null
+        : new MutationObserver(syncRows)
+    mutations?.observe(content, {
+      attributes: true,
+      attributeFilter: [ANCHOR_FLOOR_ATTRIBUTE],
+      childList: true,
+    })
+
     return () => {
+      mutations?.disconnect()
       window.cancelAnimationFrame(frame)
       observer.disconnect()
     }
