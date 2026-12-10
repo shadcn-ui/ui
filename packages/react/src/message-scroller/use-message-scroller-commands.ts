@@ -2,11 +2,16 @@ import * as React from "react"
 
 import {
   getElementScrollTop,
+  getElementTop,
   getElementViewportTop,
   getMaxScrollTop,
   getTailSpacerHeight,
 } from "./geometry"
-import { AUTOSCROLLING_CLEAR_DELAY, SCROLL_POSITION_EPSILON } from "./types"
+import {
+  ANCHOR_FLOOR_ATTRIBUTE,
+  AUTOSCROLLING_CLEAR_DELAY,
+  SCROLL_POSITION_EPSILON,
+} from "./types"
 import type { MessageScrollerScrollOptions } from "./types"
 import {
   markDefaultScrollPositionApplied,
@@ -45,6 +50,33 @@ function useMessageScrollerCommands({
     spacerRef,
     viewportRef,
   } = refs
+
+  const anchorFloorRef = React.useRef<{
+    element: HTMLElement
+    applied: string
+    original: string
+    minimum: string
+    priority: string
+  } | null>(null)
+
+  const clearAnchorFloor = React.useCallback(() => {
+    const floor = anchorFloorRef.current
+    if (!floor) {
+      return
+    }
+    if (
+      floor.element.style.minHeight === floor.applied &&
+      floor.element.style.getPropertyPriority("min-height") === floor.priority
+    ) {
+      floor.element.style.setProperty(
+        "min-height",
+        floor.original,
+        floor.priority
+      )
+    }
+    floor.element.removeAttribute(ANCHOR_FLOOR_ATTRIBUTE)
+    anchorFloorRef.current = null
+  }, [])
 
   const setAutoScrolling = React.useCallback(
     (autoscrolling: boolean) => {
@@ -96,6 +128,27 @@ function useMessageScrollerCommands({
     spacer.style.marginTop = nextHeight > 0 ? `${-spacerGapRef.current}px` : ""
   }, [])
 
+  const releaseAnchorFloor = React.useCallback(() => {
+    const content = contentRef.current
+    const viewport = viewportRef.current
+    if (!anchorFloorRef.current) {
+      return
+    }
+    if (content && viewport && content === anchorFloorRef.current.element) {
+      // Reserve the current scroll range with the normal spacer before removing
+      // the floor. Shrinking first would clamp scrollTop under the reader.
+      setTailSpacerHeight(
+        getTailSpacerHeight({
+          content,
+          scrollTop: viewport.scrollTop,
+          spacer: spacerRef.current,
+          viewport,
+        })
+      )
+    }
+    clearAnchorFloor()
+  }, [clearAnchorFloor, setTailSpacerHeight])
+
   const scrollToPosition = React.useCallback(
     (
       scrollTop: number,
@@ -142,6 +195,7 @@ function useMessageScrollerCommands({
         return false
       }
 
+      clearAnchorFloor()
       setTailSpacerHeight(0)
       streamingTurnRef.current = null
       modeRef.current = "free-scrolling"
@@ -150,7 +204,12 @@ function useMessageScrollerCommands({
 
       return true
     },
-    [scheduleVisibilitySync, scrollToPosition, setTailSpacerHeight]
+    [
+      clearAnchorFloor,
+      scheduleVisibilitySync,
+      scrollToPosition,
+      setTailSpacerHeight,
+    ]
   )
 
   const scrollToEnd = React.useCallback(
@@ -161,6 +220,7 @@ function useMessageScrollerCommands({
         return false
       }
 
+      clearAnchorFloor()
       setTailSpacerHeight(0)
       streamingTurnRef.current = null
       modeRef.current = autoScrollRef.current
@@ -174,7 +234,12 @@ function useMessageScrollerCommands({
 
       return true
     },
-    [scheduleVisibilitySync, scrollToPosition, setTailSpacerHeight]
+    [
+      clearAnchorFloor,
+      scheduleVisibilitySync,
+      scrollToPosition,
+      setTailSpacerHeight,
+    ]
   )
 
   const scrollToElement = React.useCallback(
@@ -215,6 +280,43 @@ function useMessageScrollerCommands({
         viewport,
       })
 
+      if (keepPreviousPeek) {
+        const style = content.style
+        const view = content.ownerDocument.defaultView
+        const priority = style.getPropertyPriority("min-height")
+        if (
+          anchorFloorRef.current?.element !== content ||
+          anchorFloorRef.current.applied !== style.minHeight ||
+          anchorFloorRef.current.priority !== priority
+        ) {
+          clearAnchorFloor()
+          anchorFloorRef.current = {
+            element: content,
+            applied: style.minHeight,
+            original: style.minHeight,
+            minimum:
+              style.minHeight ||
+              view?.getComputedStyle(content).minHeight ||
+              "",
+            priority,
+          }
+        }
+        // The percentage tracks changes to the viewport height during layout,
+        // before the deferred resize callback adjusts the numeric spacer.
+        const inset = Math.max(0, scrollTop - getElementTop(content, viewport))
+        const floor = `calc(100% + ${inset}px)`
+        const current = anchorFloorRef.current
+        const combinedFloor = `max(${current.minimum}, ${floor})`
+        const minHeight =
+          current.minimum && view?.CSS?.supports("min-height", combinedFloor)
+            ? combinedFloor
+            : floor
+        style.setProperty("min-height", minHeight, current.priority)
+        current.applied = style.minHeight
+        content.toggleAttribute(ANCHOR_FLOOR_ATTRIBUTE, true)
+      } else {
+        clearAnchorFloor()
+      }
       setTailSpacerHeight(nextSpacerHeight)
       // Seed the prepend anchor with the jump target so a prepend that lands
       // before this scroll settles still preserves the jumped-to row; once it
@@ -235,7 +337,12 @@ function useMessageScrollerCommands({
 
       return true
     },
-    [scheduleVisibilitySync, scrollToPosition, setTailSpacerHeight]
+    [
+      clearAnchorFloor,
+      scheduleVisibilitySync,
+      scrollToPosition,
+      setTailSpacerHeight,
+    ]
   )
 
   const reanchorToAnchoredMessage = React.useCallback(() => {
@@ -324,8 +431,10 @@ function useMessageScrollerCommands({
   }, [scrollToElement])
 
   return {
+    clearAnchorFloor,
     flushPendingScrollToMessage,
     reanchorToAnchoredMessage,
+    releaseAnchorFloor,
     scrollToElement,
     scrollToEnd,
     scrollToMessage,

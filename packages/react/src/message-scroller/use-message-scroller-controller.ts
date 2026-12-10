@@ -245,8 +245,10 @@ function useMessageScrollerController({
   }, [visibilityStore])
 
   const {
+    clearAnchorFloor,
     flushPendingScrollToMessage,
     reanchorToAnchoredMessage,
+    releaseAnchorFloor,
     scrollToElement,
     scrollToEnd,
     scrollToMessage,
@@ -550,8 +552,7 @@ function useMessageScrollerController({
     // How far the reader has scrolled into the reserved spacer zone. When the
     // viewport bottom has not yet reached the content bottom the reader is
     // above the spacer zone entirely, so the spacer must be left untouched.
-    const overlap =
-      viewport.scrollTop + viewport.clientHeight - contentBottom
+    const overlap = viewport.scrollTop + viewport.clientHeight - contentBottom
 
     if (overlap <= 0) {
       return false
@@ -607,6 +608,8 @@ function useMessageScrollerController({
       return
     }
 
+    releaseAnchorFloor()
+
     // Drain a stranded spacer as the reply grows below it. Early return when
     // it hit zero so the following hand-off owns the frame.
     if (drainReleasedSpacer()) {
@@ -618,6 +621,7 @@ function useMessageScrollerController({
   }, [
     drainReleasedSpacer,
     reanchorToAnchoredMessage,
+    releaseAnchorFloor,
     scheduleStateCommit,
     scheduleVisibilitySync,
     scrollToEnd,
@@ -721,10 +725,11 @@ function useMessageScrollerController({
     ) {
       // A deliberate gesture releases auto-follow, turn-anchoring, and an in-flight
       // programmatic jump so re-pinning (and re-arming) never fights the reader.
+      releaseAnchorFloor()
       streamingTurnRef.current = null
       modeRef.current = "free-scrolling"
     }
-  }, [])
+  }, [releaseAnchorFloor])
 
   const mirrorStateAttributes = React.useCallback(
     () => writeStateAttributes(stateStore.getSnapshot()),
@@ -736,9 +741,12 @@ function useMessageScrollerController({
 
   const setContentElement = React.useCallback(
     (element: HTMLDivElement | null) => {
-      contentRef.current = element
+      if (contentRef.current !== element) {
+        clearAnchorFloor()
+        contentRef.current = element
+      }
     },
-    []
+    [clearAnchorFloor]
   )
 
   const setSpacerElement = React.useCallback(
