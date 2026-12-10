@@ -1024,6 +1024,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='currentColor'><rect x='2.18' y='41.5' width='59.65' height='6.5' rx='3.25'/><rect x='4.4' y='33' width='55.21' height='6.5' rx='3.25'/><rect x='9.87' y='24.5' width='44.27' height='6.5' rx='3.25'/><rect x='23.43' y='16' width='17.14' height='6.5' rx='3.25'/></svg>"
   },
   {
+    "name": "@dhad",
+    "homepage": "https://abdelrahmanessam1254.github.io/dhad-ui",
+    "url": "https://abdelrahmanessam1254.github.io/dhad-ui/r/{name}.json",
+    "description": "Arabic-aware components: search that matches أحمد when you type احمد, a number input that accepts ٠-٩, and a phone input for all 22 Arab League states.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 64 64' fill='none' stroke='var(--foreground)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'><path d='M8 30v10a4 4 0 0 0 4 4h40a6 6 0 0 0 6-6v-4a10 10 0 0 0-10-10h-4a10 10 0 0 0-10 10v10'/><circle cx='44' cy='12' r='4' fill='var(--foreground)' stroke='none'/></svg>"
+  },
+  {
     "name": "@diarmuradi",
     "homepage": "https://diarmuradi.com",
     "url": "https://diarmuradi.com/r/{name}.json",
