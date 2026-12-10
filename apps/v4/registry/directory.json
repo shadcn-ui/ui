@@ -3222,6 +3222,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 911 911'><rect width='911' height='911' rx='210' fill='#ff4e00'/><path fill='#fff' d='M302.53 525.27H198.42l-39.07 199.51h212.88l18.6-94.95c10.33-52.76-20.5-106.33-88.29-104.55ZM708.01 432.35c40.46-123.97-49.06-246.14-171.19-246.14H264.83l-36.43 186h305.43c53.93 0 112.65 1.11 174.18 60.14ZM671.26 525.23c-28.61-70.2-109.32-121.19-212.13-121.41H222.22l-17.64 90.12h120.83c107.49.36 153.77 40.87 173.51 118.58l27.45 112.02 225.3.11-80.39-199.41Z'/></svg>"
   },
   {
+    "name": "@rizamo",
+    "homepage": "https://github.com/rizamohq/rizamo-ui",
+    "url": "https://rizamo.com/r/{name}.json",
+    "description": "Social post previews for Instagram, Facebook, TikTok, Threads, LinkedIn, YouTube and Google Business Profile, a post composer, and Next.js blocks to connect accounts, publish through the Rizamo API and verify its webhooks.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='8 8 48 48' fill='var(--foreground)'><title>Rizamo</title><path d='M18 56A10 10 0 0 1 8 46V18A10 10 0 0 1 18 8H46A10 10 0 0 1 46 28H38A10 10 0 0 0 28 38V46A10 10 0 0 1 18 56Z'/><circle cx='18' cy='18' r='10'/></svg>"
+  },
+  {
     "name": "@roiui",
     "homepage": "https://roiui.com",
     "url": "https://roiui.com/r/{name}.json",
