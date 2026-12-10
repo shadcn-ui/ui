@@ -613,6 +613,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44' role='img' aria-label='AxiCharts'><rect x='6' y='24' width='7' height='14' rx='1.5' fill='var(--foreground)'/><rect x='18' y='16' width='7' height='22' rx='1.5' fill='var(--foreground)'/><rect x='30' y='8' width='7' height='30' rx='1.5' fill='var(--foreground)'/></svg>"
   },
   {
+    "name": "@axpatterns",
+    "homepage": "https://axpatterns.design/components",
+    "url": "https://axpatterns.design/r/{name}.json",
+    "description": "AI interaction patterns as React components - approval gate, citations, thinking steps, streaming, suggested prompts and AI errors - with every state, the wording and the accessibility rules built in. Plus build specs for 50 AI UX patterns.",
+    "author": "Abhi Chatterjee",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='var(--foreground)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17.5v5a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-5'/><path d='M16 20V6M10 12l6-6 6 6'/></svg>"
+  },
+  {
     "name": "@balick",
     "homepage": "https://ui.balick.me",
     "url": "https://ui.balick.me/r/{name}.json",
