@@ -4684,8 +4684,8 @@
   },
   {
     "name": "@cc",
-    "homepage": "https://ui.boldurean.com",
-    "url": "https://ui.boldurean.com/r/{name}.json",
+    "homepage": "https://cc-ui.dev",
+    "url": "https://cc-ui.dev/r/{name}.json",
     "description": "React components on Base UI and Tailwind CSS 4, each with guidelines for using it well.",
     "author": "Vasilii Boldurean",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='var(--foreground)'/><g fill='var(--background)'><circle cx='9' cy='12.5' r='2.5'/><circle cx='16' cy='12.5' r='2.5' fill-opacity='0.4'/><circle cx='23' cy='12.5' r='2.5'/><circle cx='9' cy='19.5' r='2.5' fill-opacity='0.4'/><circle cx='16' cy='19.5' r='2.5'/><circle cx='23' cy='19.5' r='2.5'/></g></svg>"
