@@ -1,13 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "@/lib/utils"
 import {
   Label as LabelPrimitive,
   Meter as MeterPrimitive,
   type LabelProps,
   type MeterProps as MeterPrimitiveProps,
 } from "react-aria-components"
+
+import { cn } from "@/lib/utils"
 
 function Meter({
   className,
@@ -28,11 +29,11 @@ function Meter({
           {children}
           <span
             data-slot="meter-track"
-            className="bg-muted relative flex h-2 w-full overflow-hidden rounded-full"
+            className="relative flex h-2 w-full overflow-hidden rounded-full bg-muted"
           >
             <span
               data-slot="meter-fill"
-              className="bg-primary h-full rounded-full transition-all"
+              className="h-full rounded-full bg-primary transition-all"
               style={{ width: `${percentage}%` }}
             />
           </span>
