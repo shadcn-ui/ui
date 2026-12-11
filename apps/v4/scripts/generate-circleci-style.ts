@@ -232,6 +232,18 @@ export function generate(vega: string) {
     "  .cn-badge {\n    @apply h-5 gap-1 rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium tracking-wide uppercase"
   )
 
+  // Checkbox: Compass draws a 20px box (`w-5 h-5`) with an 18px check icon.
+  src = mustReplace(
+    src,
+    "flex size-4 items-center justify-center rounded-[4px] border transition-shadow",
+    "flex size-5 items-center justify-center rounded-[4px] border transition-shadow"
+  )
+  src = mustReplace(
+    src,
+    "  .cn-checkbox-indicator {\n    @apply [&>svg]:size-3.5;",
+    "  .cn-checkbox-indicator {\n    @apply [&>svg]:size-[18px];"
+  )
+
   // Tooltip: inverse surface.
   src = mustReplace(
     src,
