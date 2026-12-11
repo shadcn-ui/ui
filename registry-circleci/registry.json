@@ -8,9 +8,7 @@
       "type": "registry:ui",
       "title": "Meter",
       "description": "A gauge for a value within a known range, built on react-aria-components.",
-      "dependencies": [
-        "react-aria-components"
-      ],
+      "dependencies": ["react-aria-components"],
       "files": [
         {
           "path": "items/meter/meter.tsx",
@@ -24,6 +22,19 @@
           }
         }
       }
+    },
+    {
+      "name": "date-field",
+      "type": "registry:ui",
+      "title": "Date Field",
+      "description": "A segmented date input (month, day, year) with per-segment keyboard editing, built on react-aria-components.",
+      "dependencies": ["react-aria-components"],
+      "files": [
+        {
+          "path": "items/date-field/date-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
