@@ -175,6 +175,21 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "list-box",
+      "type": "registry:ui",
+      "title": "List Box",
+      "description": "A bordered list of selectable options with single or multiple selection, sections and a destructive row variant, built on react-aria-components.",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "files": [
+        {
+          "path": "items/list-box/list-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
