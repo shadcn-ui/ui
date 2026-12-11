@@ -48,6 +48,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search Field",
+      "description": "A pill-shaped search input with a leading icon and a clear button that hides while the field is empty, built on react-aria-components.",
+      "dependencies": ["react-aria-components", "lucide-react"],
+      "files": [
+        {
+          "path": "items/search-field/search-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
