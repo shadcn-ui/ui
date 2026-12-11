@@ -8,6 +8,10 @@ A set of beautifully designed components that you can customize, extend, and bui
 
 Visit https://ui.shadcn.com/docs to view the documentation.
 
+## CircleCI design system
+
+This fork publishes a CircleCI-flavoured registry and style. See [circleci-readme.md](./circleci-readme.md) for how it is built and maintained.
+
 ## Contributing
 
 Please read the [contributing guide](/CONTRIBUTING.md).
