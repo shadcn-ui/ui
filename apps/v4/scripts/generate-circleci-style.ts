@@ -160,7 +160,7 @@ export function generate(vega: string) {
   // Buttons: pills, 40px default, solid fills.
   block(
     "cn-button",
-    `${OUTLINE} aria-invalid:border-destructive rounded-full border border-transparent bg-clip-padding text-sm font-medium active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4`
+    `${OUTLINE} aria-invalid:border-destructive data-pending:cursor-progress data-pending:opacity-70 rounded-full border border-transparent bg-clip-padding text-sm font-medium active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4`
   )
   block(
     "cn-button-variant-default",
