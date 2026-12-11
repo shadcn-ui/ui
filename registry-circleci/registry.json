@@ -139,6 +139,27 @@
       "registryDependencies": [
         "nathanfishcircleci/ui-circleci/date-field"
       ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A date picker with typed segments and a calendar popover, plus a date range variant. Composes the date-field, the aria calendar and the aria popover.",
+      "dependencies": [
+        "react-aria-components",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "items/date-picker/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "nathanfishcircleci/ui-circleci/date-field",
+        "calendar",
+        "popover"
+      ]
     }
   ]
 }
