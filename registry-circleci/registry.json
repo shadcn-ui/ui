@@ -160,6 +160,21 @@
         "calendar",
         "popover"
       ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A text link in the brand colour with hover underline, pressed and focus states, built on react-aria-components.",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "files": [
+        {
+          "path": "items/link/link.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
