@@ -175,6 +175,62 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "list-box",
+      "type": "registry:ui",
+      "title": "List Box",
+      "description": "A bordered list of selectable options with single or multiple selection, sections and a destructive row variant, built on react-aria-components.",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "files": [
+        {
+          "path": "items/list-box/list-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert (status variants)",
+      "description": "Alert with info, success, warning and suggestion variants added to the stock set. Also adds the success, warning and info theme variables.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "items/alert/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)"
+        },
+        "light": {
+          "success": "oklch(0.55 0.15 150)",
+          "success-foreground": "oklch(0.985 0 0)",
+          "warning": "oklch(0.8 0.16 80)",
+          "warning-foreground": "oklch(0.4 0.09 70)",
+          "info": "oklch(0.55 0.17 250)",
+          "info-foreground": "oklch(0.985 0 0)"
+        },
+        "dark": {
+          "success": "oklch(0.7 0.15 150)",
+          "success-foreground": "oklch(0.2 0 0)",
+          "warning": "oklch(0.82 0.15 80)",
+          "warning-foreground": "oklch(0.85 0.12 80)",
+          "info": "oklch(0.7 0.14 250)",
+          "info-foreground": "oklch(0.2 0 0)"
+        }
+      }
     }
   ]
 }
