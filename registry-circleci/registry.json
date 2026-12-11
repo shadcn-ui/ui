@@ -8,15 +8,37 @@
       "type": "registry:ui",
       "title": "Meter",
       "description": "A gauge for a value within a known range, built on react-aria-components.",
-      "dependencies": ["react-aria-components"],
+      "dependencies": [
+        "react-aria-components"
+      ],
       "files": [
-        { "path": "items/meter/meter.tsx", "type": "registry:ui" }
+        {
+          "path": "items/meter/meter.tsx",
+          "type": "registry:ui"
+        }
       ],
       "css": {
         "@layer components": {
-          ".cn-circleci-meter": { "@apply w-full": {} }
+          ".cn-circleci-meter": {
+            "@apply w-full": {}
+          }
         }
       }
+    },
+    {
+      "name": "meter-field",
+      "type": "registry:ui",
+      "title": "Meter Field",
+      "description": "A labelled Meter with a value readout. Exists to test same-repo registryDependencies.",
+      "registryDependencies": [
+        "nathanfishcircleci/ui-circleci/meter#feat/circleci-registry-spike"
+      ],
+      "files": [
+        {
+          "path": "items/meter-field/meter-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
