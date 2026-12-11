@@ -1,0 +1,6 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "circleci",
+  "homepage": "https://github.com/nathanfishcircleci/ui-circleci",
+  "include": ["registry-circleci/registry.json"]
+}

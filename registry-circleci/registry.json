@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "circleci",
+  "homepage": "https://github.com/nathanfishcircleci/ui-circleci",
+  "items": [
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A gauge for a value within a known range, built on react-aria-components.",
+      "dependencies": ["react-aria-components"],
+      "files": [
+        { "path": "items/meter/meter.tsx", "type": "registry:ui" }
+      ],
+      "css": {
+        "@layer components": {
+          ".cn-circleci-meter": { "@apply w-full": {} }
+        }
+      }
+    }
+  ]
+}
