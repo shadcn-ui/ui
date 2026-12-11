@@ -35,6 +35,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "snippet",
+      "type": "registry:ui",
+      "title": "Snippet",
+      "description": "A read-only single-line value with a copy button that confirms the copy. Composes the aria button.",
+      "dependencies": ["react-aria-components", "react-aria", "lucide-react"],
+      "files": [
+        {
+          "path": "items/snippet/snippet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["button"]
     }
   ]
 }
