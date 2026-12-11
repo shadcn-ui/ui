@@ -1,6 +1,7 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "fs/promises"
 import os from "os"
 import path from "path"
+import { fileURLToPath } from "url"
 import {
   formatMonorepoMessage,
   getMonorepoTargets,
@@ -92,16 +93,25 @@ const baseCss = `@import "tailwindcss";
 }
 `
 
+// runEject falls back to `process.cwd()` to find the built tailwind.css, so pin
+// it to this package; otherwise the suite only passes when started from here.
+const packageRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../.."
+)
+
 describe("runEject", () => {
   let tempDir: string
 
   beforeEach(async () => {
     vi.clearAllMocks()
+    vi.spyOn(process, "cwd").mockReturnValue(packageRoot)
     vi.mocked(getPackageManager).mockResolvedValue("pnpm")
     tempDir = await mkdtemp(path.join(os.tmpdir(), "shadcn-eject-"))
   })
 
   afterEach(async () => {
+    vi.mocked(process.cwd).mockRestore()
     await rm(tempDir, { recursive: true, force: true })
   })
 
@@ -144,7 +154,7 @@ describe("runEject", () => {
       "utf8"
     )
     const shadcnCss = await readFile(
-      path.join(process.cwd(), "src/tailwind.css"),
+      path.join(packageRoot, "src/tailwind.css"),
       "utf8"
     )
 

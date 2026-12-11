@@ -19,11 +19,14 @@ function findFiles(dir: string, fileName: string): string[] {
 }
 
 describe("calendar registry items", () => {
+  // The month_grid class key belongs to react-day-picker. Some bases (aria,
+  // ui-sdk) build their calendar on another library, so only files that
+  // actually import react-day-picker are held to it.
   const sourceFiles = [
     ...findFiles(resolve(appDir, "registry/bases"), "calendar.tsx"),
     ...findFiles(resolve(appDir, "registry/new-york-v4"), "calendar.tsx"),
     ...findFiles(resolve(appDir, "styles"), "calendar.tsx"),
-  ]
+  ].filter((file) => readFileSync(file, "utf-8").includes('"react-day-picker"'))
   // Only the frozen legacy styles are checked here: they have no .tsx source
   // and are maintained by editing the published JSON directly in git. All
   // other styles are generated from the sources checked above.
