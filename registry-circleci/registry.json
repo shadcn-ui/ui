@@ -37,6 +37,19 @@
       ]
     },
     {
+      "name": "tag-group",
+      "type": "registry:ui",
+      "title": "Tag Group",
+      "description": "A selectable set of pill tags with keyboard navigation and selection modes, built on react-aria-components.",
+      "dependencies": ["react-aria-components"],
+      "files": [
+        {
+          "path": "items/tag-group/tag-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "checkbox-group",
       "type": "registry:ui",
       "title": "Checkbox Group",
