@@ -35,6 +35,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "Checkbox Group",
+      "description": "A group wrapper that shares selection state with the Checkbox components inside it, laid out as a column or a row. Use it with the aria checkbox.",
+      "dependencies": ["react-aria-components"],
+      "files": [
+        {
+          "path": "items/checkbox-group/checkbox-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
