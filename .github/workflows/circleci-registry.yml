@@ -1,0 +1,23 @@
+name: CircleCI registry
+
+on:
+  pull_request:
+    paths:
+      - "registry.json"
+      - "registry-circleci/**"
+      - ".github/workflows/circleci-registry.yml"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    name: validate, build and install every item
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: registry-circleci/scripts/smoke.sh
