@@ -89,6 +89,22 @@
       "registryDependencies": [
         "button"
       ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A numeric input with a stepper column, keyboard increment and decrement, and locale-aware formatting, built on react-aria-components.",
+      "dependencies": [
+        "react-aria-components",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "items/number-field/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
