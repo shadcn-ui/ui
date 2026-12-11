@@ -1,7 +1,6 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "fs/promises"
 import os from "os"
 import path from "path"
-import { fileURLToPath } from "url"
 import {
   formatMonorepoMessage,
   getMonorepoTargets,
@@ -95,10 +94,7 @@ const baseCss = `@import "tailwindcss";
 
 // runEject falls back to `process.cwd()` to find the built tailwind.css, so pin
 // it to this package; otherwise the suite only passes when started from here.
-const packageRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../.."
-)
+const packageRoot = path.resolve(__dirname, "../..")
 
 describe("runEject", () => {
   let tempDir: string
