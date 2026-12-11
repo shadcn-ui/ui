@@ -12,7 +12,7 @@
  * The script throws if a block it rewrites has been renamed or removed
  * upstream, so drift is loud instead of silent.
  */
-import { promises as fs } from "fs"
+import { promises as fs, realpathSync } from "fs"
 import path from "path"
 import { fileURLToPath, pathToFileURL } from "url"
 
@@ -40,6 +40,26 @@ const HOVER_BORDER =
 
 function replaceAll(input: string, search: string, replacement: string) {
   return input.split(search).join(replacement)
+}
+
+// Like replace/replaceAll, but throws when the target is gone. Upstream edits
+// to vega must not silently drop a Compass override.
+function mustReplace(
+  input: string,
+  search: string | RegExp,
+  replacement: string | ((...args: string[]) => string)
+) {
+  const found =
+    typeof search === "string" ? input.includes(search) : search.test(input)
+  if (!found) {
+    throw new Error(`style-vega.css no longer contains ${String(search)}`)
+  }
+  if (typeof search === "string") {
+    return input.split(search).join(replacement as string)
+  }
+  // Reset lastIndex: test() on a global regex advances it.
+  search.lastIndex = 0
+  return input.replace(search, replacement as never)
 }
 
 // Rewrites one focus/invalid-related token. Compound fields (input group,
@@ -94,7 +114,7 @@ export function generate(vega: string) {
   src = src.replace(/ \S*shadow-xs\b/g, "")
   src = src.replace(/ dark:bg-input\/\d+\b/g, "")
   src = src.replace(/ dark:hover:bg-input\/\d+\b/g, "")
-  src = src.replace(/\bshadow-(?:md|lg)\b/g, SHADOW_OVERLAY)
+  src = src.replace(/(?<=[\s:])shadow-(?:md|lg)\b/g, SHADOW_OVERLAY)
 
   // Hairline border instead of a ring on surfaces.
   src = src
@@ -102,7 +122,7 @@ export function generate(vega: string) {
     .map((line) =>
       line.includes("ring-foreground/10")
         ? replaceAll(line, "ring-foreground/10", "border-border").replace(
-            /(?<=\s)ring-1\b/g,
+            /(?<=^|[\s:])ring-1\b/g,
             "border"
           )
         : line
@@ -112,9 +132,11 @@ export function generate(vega: string) {
   src = src.split("\n").map(retoken).join("\n")
 
   // Compass card radius (0.75rem).
-  src = replaceAll(src, "rounded-xl", "rounded-[0.75rem]")
-  src = replaceAll(src, "rounded-t-xl", "rounded-t-[0.75rem]")
-  src = replaceAll(src, "rounded-b-xl", "rounded-b-[0.75rem]")
+  src = mustReplace(
+    src,
+    /\brounded(-[a-z]{1,2})?-xl\b/g,
+    (_match, side = "") => `rounded${side}-[0.75rem]`
+  )
 
   // Replace the @apply body of `.name { ... }` (first exact match).
   function block(name: string, apply: string) {
@@ -150,59 +172,76 @@ export function generate(vega: string) {
   block("cn-textarea", `border-border ${HOVER_BORDER} ${OUTLINE} aria-invalid:border-destructive rounded-[0.5rem] border bg-card px-3 py-2 text-base transition-colors md:text-sm`)
 
   // Modal scrim per Compass `bg-modal-overlay` (no blur), plus modal shadow.
-  src = replaceAll(
+  src = mustReplace(
     src,
     "bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs",
     `${SCRIM} duration-100`
   )
-  src = src.replace(
+  src = mustReplace(
+    src,
     /(\.cn-(?:alert-dialog|dialog)-content \{\n {4}@apply [^;]*?);/g,
     (_, head) => `${head} ${SHADOW_MODAL};`
   )
 
   // Badge: uppercase, tracked-out label.
-  src = replaceAll(
+  src = mustReplace(
     src,
     "  .cn-badge {\n    @apply h-5 gap-1 rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium",
     "  .cn-badge {\n    @apply h-5 gap-1 rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium tracking-wide uppercase"
   )
 
   // Tooltip: inverse surface.
-  src = replaceAll(
+  src = mustReplace(
     src,
     "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs has-data-[slot=kbd]:pr-1.5",
     `bg-foreground text-background ${SHADOW_OVERLAY} inline-flex items-center gap-1.5 rounded-[0.5rem] px-3 py-2 text-xs has-data-[slot=kbd]:pr-1.5`
   )
 
   // Select trigger: height, radius, fill.
-  src = replaceAll(
+  src = mustReplace(
     src,
     "data-[size=default]:h-9 data-[size=sm]:h-8",
     "data-[size=default]:h-10 data-[size=sm]:h-8"
   )
-  src = src.replace(
+  src = mustReplace(
+    src,
     /(\.cn-select-trigger \{\n {4}@apply )border-input ([^;]*?)rounded-md border bg-transparent py-2 pr-2 pl-2\.5/,
     (_, open, middle) =>
       `${open}border-border ${HOVER_BORDER} ${middle}rounded-[0.5rem] border bg-card py-2 pr-3 pl-3`
   )
 
   // Switch thumb sits on a card surface, as in Compass.
-  src = replaceAll(
+  src = mustReplace(
     src,
     "  .cn-switch-thumb {\n    @apply bg-background",
     "  .cn-switch-thumb {\n    @apply bg-card"
   )
 
   // Slider thumb: flat, no hover or focus glow.
-  src = replaceAll(src, "border-primary ring-ring/50 size-4", "border-primary size-4")
-  src = replaceAll(src, " hover:ring-4", "")
-  src = replaceAll(
+  src = mustReplace(src, "border-primary ring-ring/50 size-4", "border-primary size-4")
+  src = mustReplace(src, " hover:ring-4", "")
+  src = mustReplace(
     src,
     "focus-visible:outline-ring focus-visible:outline-hidden;",
     "focus-visible:outline-ring;"
   )
 
   return src
+}
+
+// Compare real paths: when run through a symlink (or a differently-cased path
+// on macOS) argv[1] and import.meta.url name the same file differently, and a
+// plain string compare would make a `--check` exit 0 without checking anything.
+function isEntryPoint() {
+  const entry = process.argv[1]
+  if (!entry) {
+    return false
+  }
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(entry)).href
+  } catch {
+    return false
+  }
 }
 
 async function main() {
@@ -226,7 +265,7 @@ async function main() {
 }
 
 // Only run when executed directly, so tests can import `generate`.
-if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+if (isEntryPoint()) {
   main().catch((error) => {
     console.error(error instanceof Error ? error.message : error)
     process.exit(1)
