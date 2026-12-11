@@ -85,9 +85,16 @@ function retoken(line: string) {
     if (isRing && invalidy) {
       next = []
     } else if (isRing && focusy) {
-      next = ["outline-solid!", "outline-2", "outline-offset-2", "outline-ring"]
-        .map((utility) => `${prefix}:${utility}`)
-    } else if (/^ring-(?:ring\/50|destructive\/\d+)$/.test(last) && (focusy || invalidy)) {
+      next = [
+        "outline-solid!",
+        "outline-2",
+        "outline-offset-2",
+        "outline-ring",
+      ].map((utility) => `${prefix}:${utility}`)
+    } else if (
+      /^ring-(?:ring\/50|destructive\/\d+)$/.test(last) &&
+      (focusy || invalidy)
+    ) {
       next = []
     } else if (last === "border-ring" && focusy) {
       next = []
@@ -141,7 +148,9 @@ export function generate(vega: string) {
   // Replace the @apply body of `.name { ... }` (first exact match).
   function block(name: string, apply: string) {
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-    const pattern = new RegExp(`(  \\.${escaped} \\{\\n    @apply )[^;]*(;\\n  \\})`)
+    const pattern = new RegExp(
+      `(  \\.${escaped} \\{\\n    @apply )[^;]*(;\\n  \\})`
+    )
     if (!pattern.test(src)) {
       throw new Error(`style-vega.css no longer has a ".${name}" block`)
     }
@@ -153,23 +162,56 @@ export function generate(vega: string) {
     "cn-button",
     `${OUTLINE} aria-invalid:border-destructive rounded-full border border-transparent bg-clip-padding text-sm font-medium active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4`
   )
-  block("cn-button-variant-default", "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklch,var(--primary),var(--foreground)_18%)]")
-  block("cn-button-variant-outline", "border-border bg-transparent hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground")
-  block("cn-button-variant-secondary", "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_8%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground")
-  block("cn-button-variant-ghost", "hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground")
-  block("cn-button-variant-destructive", "bg-destructive text-primary-foreground hover:bg-[color-mix(in_oklch,var(--destructive),var(--foreground)_18%)]")
-  block("cn-button-size-xs", "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3")
-  block("cn-button-size-sm", "h-8 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5")
-  block("cn-button-size-default", "h-10 gap-2 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3")
-  block("cn-button-size-lg", "h-12 gap-2 px-6 text-base has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4")
+  block(
+    "cn-button-variant-default",
+    "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklch,var(--primary),var(--foreground)_18%)]"
+  )
+  block(
+    "cn-button-variant-outline",
+    "border-border bg-transparent hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground"
+  )
+  block(
+    "cn-button-variant-secondary",
+    "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_8%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground"
+  )
+  block(
+    "cn-button-variant-ghost",
+    "hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground"
+  )
+  block(
+    "cn-button-variant-destructive",
+    "bg-destructive text-primary-foreground hover:bg-[color-mix(in_oklch,var(--destructive),var(--foreground)_18%)]"
+  )
+  block(
+    "cn-button-size-xs",
+    "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3"
+  )
+  block(
+    "cn-button-size-sm",
+    "h-8 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5"
+  )
+  block(
+    "cn-button-size-default",
+    "h-10 gap-2 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3"
+  )
+  block(
+    "cn-button-size-lg",
+    "h-12 gap-2 px-6 text-base has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4"
+  )
   block("cn-button-size-icon-xs", "size-6 [&_svg:not([class*='size-'])]:size-3")
   block("cn-button-size-icon-sm", "size-8")
   block("cn-button-size-icon", "size-10")
   block("cn-button-size-icon-lg", "size-12")
 
   // Fields: 40px, field radius, neutral hairline that darkens on hover.
-  block("cn-input", `border-border ${HOVER_BORDER} ${OUTLINE} aria-invalid:border-destructive h-10 rounded-[0.5rem] border bg-card px-3 py-2 text-base transition-colors file:h-7 file:text-sm file:font-medium md:text-sm`)
-  block("cn-textarea", `border-border ${HOVER_BORDER} ${OUTLINE} aria-invalid:border-destructive rounded-[0.5rem] border bg-card px-3 py-2 text-base transition-colors md:text-sm`)
+  block(
+    "cn-input",
+    `border-border ${HOVER_BORDER} ${OUTLINE} aria-invalid:border-destructive h-10 rounded-[0.5rem] border bg-card px-3 py-2 text-base transition-colors file:h-7 file:text-sm file:font-medium md:text-sm`
+  )
+  block(
+    "cn-textarea",
+    `border-border ${HOVER_BORDER} ${OUTLINE} aria-invalid:border-destructive rounded-[0.5rem] border bg-card px-3 py-2 text-base transition-colors md:text-sm`
+  )
 
   // Modal scrim per Compass `bg-modal-overlay` (no blur), plus modal shadow.
   src = mustReplace(
@@ -218,7 +260,11 @@ export function generate(vega: string) {
   )
 
   // Slider thumb: flat, no hover or focus glow.
-  src = mustReplace(src, "border-primary ring-ring/50 size-4", "border-primary size-4")
+  src = mustReplace(
+    src,
+    "border-primary ring-ring/50 size-4",
+    "border-primary size-4"
+  )
   src = mustReplace(src, " hover:ring-4", "")
   src = mustReplace(
     src,

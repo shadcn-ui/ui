@@ -121,6 +121,21 @@ export const DEFAULT_PRESETS = {
     radius: "default",
     rtl: false,
   },
+  circleci: {
+    title: "CircleCI",
+    description: "Lucide / Inter",
+    style: "circleci",
+    baseColor: "circleci",
+    theme: "circleci",
+    chartColor: "circleci",
+    iconLibrary: "lucide",
+    font: "inter",
+    fontHeading: "inherit",
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+    rtl: false,
+  },
 } satisfies Record<
   PresetConfig["style"],
   PresetConfig & {
