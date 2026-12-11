@@ -48,6 +48,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "Time Field",
+      "description": "A segmented time input (hour, minute, period) with per-segment keyboard editing. Renders the date-field's DateInput and DateSegment.",
+      "dependencies": ["react-aria-components"],
+      "files": [
+        {
+          "path": "items/time-field/time-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["nathanfishcircleci/ui-circleci/date-field"]
     }
   ]
 }
