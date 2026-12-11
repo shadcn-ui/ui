@@ -16,6 +16,7 @@
 @source "../styles/base-rhea/**/*.tsx";
 @source "../styles/base-sera/**/*.tsx";
 @source "../styles/base-vega/**/*.tsx";
+@source "../styles/base-circleci/**/*.tsx";
 @source "../styles/aria-luma/**/*.tsx";
 @source "../styles/aria-lyra/**/*.tsx";
 @source "../styles/aria-maia/**/*.tsx";
@@ -24,6 +25,7 @@
 @source "../styles/aria-rhea/**/*.tsx";
 @source "../styles/aria-sera/**/*.tsx";
 @source "../styles/aria-vega/**/*.tsx";
+@source "../styles/aria-circleci/**/*.tsx";
 @source "../styles/ui-sdk-luma/**/*.tsx";
 @source "../styles/ui-sdk-lyra/**/*.tsx";
 @source "../styles/ui-sdk-maia/**/*.tsx";
@@ -32,6 +34,7 @@
 @source "../styles/ui-sdk-rhea/**/*.tsx";
 @source "../styles/ui-sdk-sera/**/*.tsx";
 @source "../styles/ui-sdk-vega/**/*.tsx";
+@source "../styles/ui-sdk-circleci/**/*.tsx";
 @source "../styles/radix-luma/**/*.tsx";
 @source "../styles/radix-lyra/**/*.tsx";
 @source "../styles/radix-maia/**/*.tsx";
@@ -40,6 +43,7 @@
 @source "../styles/radix-rhea/**/*.tsx";
 @source "../styles/radix-sera/**/*.tsx";
 @source "../styles/radix-vega/**/*.tsx";
+@source "../styles/radix-circleci/**/*.tsx";
 
 @custom-variant style-vega (&:where(.style-vega *));
 @custom-variant style-nova (&:where(.style-nova *));
@@ -49,6 +53,7 @@
 @custom-variant style-luma (&:where(.style-luma *));
 @custom-variant style-sera (&:where(.style-sera *));
 @custom-variant style-rhea (&:where(.style-rhea *));
+@custom-variant style-circleci (&:where(.style-circleci *));
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant fixed (&:is(.layout-fixed *));
