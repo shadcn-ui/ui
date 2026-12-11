@@ -8,3 +8,4 @@
 @import "../registry/styles/style-luma.css" layer(base);
 @import "../registry/styles/style-sera.css" layer(base);
 @import "../registry/styles/style-rhea.css" layer(base);
+@import "../registry/styles/style-circleci.css" layer(base);

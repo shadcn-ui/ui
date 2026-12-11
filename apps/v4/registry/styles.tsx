@@ -185,6 +185,29 @@ export const STYLES = [
       </svg>
     ),
   },
+  {
+    name: "circleci",
+    title: "CircleCI",
+    description: "Pill buttons, hairline borders, and the Compass palette",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="128"
+        height="128"
+        viewBox="0 0 24 24"
+        fill="none"
+        role="img"
+        color="currentColor"
+      >
+        <path
+          d="M2.5 12C2.5 8.5 4.5 6.5 8 6.5H16C19.5 6.5 21.5 8.5 21.5 12C21.5 15.5 19.5 17.5 16 17.5H8C4.5 17.5 2.5 15.5 2.5 12Z"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        ></path>
+      </svg>
+    ),
+  },
 ] as const
 
 export type Style = (typeof STYLES)[number]

@@ -15,6 +15,7 @@
         "radix-luma",
         "radix-sera",
         "radix-rhea",
+        "radix-circleci",
         "base-vega",
         "base-nova",
         "base-maia",
@@ -23,6 +24,7 @@
         "base-luma",
         "base-sera",
         "base-rhea",
+        "base-circleci",
         "aria-vega",
         "aria-nova",
         "aria-maia",
@@ -31,6 +33,7 @@
         "aria-luma",
         "aria-sera",
         "aria-rhea",
+        "aria-circleci",
         "ui-sdk-vega",
         "ui-sdk-nova",
         "ui-sdk-maia",
@@ -38,7 +41,8 @@
         "ui-sdk-mira",
         "ui-sdk-luma",
         "ui-sdk-sera",
-        "ui-sdk-rhea"
+        "ui-sdk-rhea",
+        "ui-sdk-circleci"
       ]
     },
     "tailwind": {
