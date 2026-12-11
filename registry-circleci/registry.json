@@ -8,7 +8,9 @@
       "type": "registry:ui",
       "title": "Meter",
       "description": "A gauge for a value within a known range, built on react-aria-components.",
-      "dependencies": ["react-aria-components"],
+      "dependencies": [
+        "react-aria-components"
+      ],
       "files": [
         {
           "path": "items/meter/meter.tsx",
@@ -28,7 +30,9 @@
       "type": "registry:ui",
       "title": "Date Field",
       "description": "A segmented date input (month, day, year) with per-segment keyboard editing, built on react-aria-components.",
-      "dependencies": ["react-aria-components"],
+      "dependencies": [
+        "react-aria-components"
+      ],
       "files": [
         {
           "path": "items/date-field/date-field.tsx",
@@ -41,7 +45,9 @@
       "type": "registry:ui",
       "title": "Tag Group",
       "description": "A selectable set of pill tags with keyboard navigation and selection modes, built on react-aria-components.",
-      "dependencies": ["react-aria-components"],
+      "dependencies": [
+        "react-aria-components"
+      ],
       "files": [
         {
           "path": "items/tag-group/tag-group.tsx",
@@ -54,7 +60,9 @@
       "type": "registry:ui",
       "title": "Checkbox Group",
       "description": "A group wrapper that shares selection state with the Checkbox components inside it, laid out as a column or a row. Use it with the aria checkbox.",
-      "dependencies": ["react-aria-components"],
+      "dependencies": [
+        "react-aria-components"
+      ],
       "files": [
         {
           "path": "items/checkbox-group/checkbox-group.tsx",
@@ -67,24 +75,118 @@
       "type": "registry:ui",
       "title": "Snippet",
       "description": "A read-only single-line value with a copy button that confirms the copy. Composes the aria button.",
-      "dependencies": ["react-aria-components", "react-aria", "lucide-react"],
+      "dependencies": [
+        "react-aria-components",
+        "react-aria",
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "items/snippet/snippet.tsx",
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": ["button"]
+      "registryDependencies": [
+        "button"
+      ]
     },
     {
       "name": "number-field",
       "type": "registry:ui",
       "title": "Number Field",
       "description": "A numeric input with a stepper column, keyboard increment and decrement, and locale-aware formatting, built on react-aria-components.",
-      "dependencies": ["react-aria-components", "lucide-react"],
+      "dependencies": [
+        "react-aria-components",
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "items/number-field/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search Field",
+      "description": "A pill-shaped search input with a leading icon and a clear button that hides while the field is empty, built on react-aria-components.",
+      "dependencies": [
+        "react-aria-components",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "items/search-field/search-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "Time Field",
+      "description": "A segmented time input (hour, minute, period) with per-segment keyboard editing. Renders the date-field's DateInput and DateSegment.",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "files": [
+        {
+          "path": "items/time-field/time-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "nathanfishcircleci/ui-circleci/date-field"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A date picker with typed segments and a calendar popover, plus a date range variant. Composes the date-field, the aria calendar and the aria popover.",
+      "dependencies": [
+        "react-aria-components",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "items/date-picker/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "nathanfishcircleci/ui-circleci/date-field",
+        "calendar",
+        "popover"
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A text link in the brand colour with hover underline, pressed and focus states, built on react-aria-components.",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "files": [
+        {
+          "path": "items/link/link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "list-box",
+      "type": "registry:ui",
+      "title": "List Box",
+      "description": "A bordered list of selectable options with single or multiple selection, sections and a destructive row variant, built on react-aria-components.",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "files": [
+        {
+          "path": "items/list-box/list-box.tsx",
           "type": "registry:ui"
         }
       ]
@@ -94,7 +196,9 @@
       "type": "registry:ui",
       "title": "Alert (status variants)",
       "description": "Alert with info, success, warning and suggestion variants added to the stock set. Also adds the success, warning and info theme variables.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "items/alert/alert.tsx",
