@@ -4141,6 +4141,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6.5 4.5v12.25a9.5 9.5 0 0 0 19 0V4.5' fill='none' stroke='var(--foreground)' stroke-width='4.5' stroke-linecap='round'/><rect x='12' y='9' width='8' height='8' rx='1.75' fill='var(--foreground)'/></svg>"
   },
   {
+    "name": "@uistacks",
+    "homepage": "https://uistacks.dev",
+    "url": "https://uistacks.dev/r/{name}.json",
+    "description": "The free MIT set from UI Stacks: React components that animate, written with Motion and Tailwind CSS, each with its own light and dark tokens. Pro items are sold on uistacks.dev.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='var(--foreground)'><path d='M4.37852 14.1429L14.3785 19.1429L17.2357 17.7143V19.619L12.4738 22L2.94995 17.2381V14.8571L4.37852 14.1429ZM6.28328 8.90476L16.2833 13.9048L19.1404 12.4762V14.381L14.3785 16.7619L4.85471 12V9.61905L6.28328 8.90476ZM11.5214 2L21.0452 6.7619V9.14286L16.2833 11.5238L6.75947 6.7619V4.38095L11.5214 2Z'/></svg>"
+  },
+  {
     "name": "@uitripled",
     "homepage": "https://ui.tripled.work",
     "url": "https://ui.tripled.work/r/{name}.json",
