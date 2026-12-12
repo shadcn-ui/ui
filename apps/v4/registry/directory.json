@@ -2881,6 +2881,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='3' stroke-linecap='round'><path d='M12 2.6v18.8'/><path d='M3.86 7.3l16.28 9.4'/><path d='M20.14 7.3L3.86 16.7'/></svg>"
   },
   {
+    "name": "@phation",
+    "homepage": "https://phation.app",
+    "url": "https://phation.app/r/{name}.json",
+    "description": "Interactive motion components for React from the Phation library: springs, gestures, canvas and CSS 3D scenes with tuned motion values. Built on motion, no Tailwind required.",
+    "author": "Pham Huy",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='var(--foreground)'><g transform='translate(8 116.9) scale(1.1990)'><path d='M103.333 0C160.402 0 206.667 46.264 206.667 103.333C206.667 145.5 206.667 232 147.067 232C126.043 232 109 217.439 109 193.99C109 172.998 126.017 161.731 145 158.138C163.637 154.61 189.5 141 206.667 103.333C193.483 66.995 166.478 36 123.242 36C89.419 36 62 63.535 62 97.5C62 127.952 84.041 153.233 112.976 158.138C101.978 167.492 95 181.431 95 197C95 200.21 95.297 203.352 95.864 206.397C42.281 202.57 0 157.891 0 103.333C0 46.264 46.264 0 103.333 0Z'/><path d='M310.334 0C253.265 0 207 46.264 207 103.333C207 145.5 207 232 266.6 232C287.624 232 304.667 217.439 304.667 193.99C304.667 172.998 287.65 161.731 268.667 158.138C250.03 154.61 224.167 141 207 103.333C220.184 66.995 247.189 36 290.425 36C324.248 36 351.667 63.535 351.667 97.5C351.667 127.952 329.626 153.233 300.691 158.138C311.689 167.492 318.667 181.431 318.667 197C318.667 200.21 318.37 203.352 317.803 206.397C371.386 202.57 413.667 157.891 413.667 103.333C413.667 46.264 367.403 0 310.334 0Z'/></g></svg>"
+  },
+  {
     "name": "@photocn",
     "homepage": "https://photocn.dev",
     "url": "https://photocn.dev/r/{name}.json",
