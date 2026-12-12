@@ -3636,6 +3636,14 @@
     "logo": "<svg width='18' height='18' viewBox='0 0 128 128' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='4.5' y='49' width='15' height='30' rx='7.5' fill='currentColor'/><rect x='30.5' y='32.75' width='15' height='62.5' rx='7.5' fill='currentColor'/><rect x='56.5' y='9' width='15' height='110' rx='7.5' fill='currentColor'/><rect x='82.5' y='32.75' width='15' height='62.5' rx='7.5' fill='currentColor'/><rect x='108.5' y='49' width='15' height='30' rx='7.5' fill='currentColor'/></svg>"
   },
   {
+    "name": "@sportyblocks",
+    "homepage": "https://sportyblocks.com",
+    "url": "https://sportyblocks.com/r/{name}.json",
+    "description": "Sports UI for club, league and fan sites: scoreboards, standings, fixtures, results, player and team cards, line-ups, rosters and tickets. 20 free components under MIT, with a paid full library.",
+    "author": "Dan Fisher",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='var(--foreground)'><path fill-rule='evenodd' clip-rule='evenodd' d='M40.3914 15.5754C31.7102 15.1706 24.0077 10.3413 24.0077 10.3413C16.7156 15.4818 7.52951 15.4818 7.52951 15.4818C5.588 26.0423 9.61278 33.7054 9.61278 33.7054C16.9366 33.3935 24.0077 30.9952 24.0077 30.9952C27.1013 32.2723 31.9628 32.8645 31.9628 32.8645C29.0115 38.6114 24.0077 40.5271 24.0077 40.5271C20.9782 38.65 18.227 36.3575 18.0556 36.0714C14.6953 36.8519 11.1281 36.9762 11.1281 36.9762C15.8632 44.9814 24.0077 48.0972 24.0077 48.0972C36.5243 42.3342 40.4862 27.7241 40.4862 27.7241C31.1817 27.514 24.0077 24.3597 24.0077 24.3597C20.1251 26.2057 13.9693 27.0699 13.9693 27.0699C13.188 24.4535 13.3063 20.9956 13.3063 20.9956C18.2308 20.0144 24.0077 17.5379 24.0077 17.5379C28.1275 19.8514 34.804 20.9956 34.804 20.9956C34.9223 22.047 34.6147 23.7993 34.6147 23.7993C37.89 24.586 40.8651 24.5471 40.8651 24.5471C41.3447 20.1041 40.3914 15.5754 40.3914 15.5754ZM21.7507 7.98161L24.002 6.90286L26.2529 7.98161L25.9444 5.46041L27.6441 3.60652L25.2024 3.12732L24.002 0.902863L22.8013 3.12745L20.3597 3.60665L22.0592 5.46054L21.7507 7.98161ZM9.60846 11.5213L11.8594 10.4422L14.1104 11.5213L13.8021 9.00077L15.5017 7.14635L13.06 6.66663L11.8595 4.44243L10.6591 6.66663L8.21722 7.14635L9.91708 9.00077L9.60846 11.5213ZM33.893 11.5213L36.1441 10.4422L38.3951 11.5213L38.0868 9.00077L39.7864 7.14635L37.3447 6.66663L36.1441 4.44243L34.9435 6.66663L32.5018 7.14635L34.2016 9.00077L33.893 11.5213Z'/></svg>"
+  },
+  {
     "name": "@spotcheck",
     "homepage": "https://spotcheckui.com",
     "url": "https://spotcheckui.com/r/{name}.json",
