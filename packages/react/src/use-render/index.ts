@@ -67,17 +67,9 @@ function useRender<
 
   const renderProps = render.props as Record<string, unknown>
   const propsWithRenderProps = mergeProps<TElement>(elementProps, renderProps)
-  const propsWithRef = {
-    ...propsWithRenderProps,
-    ref: composeRefs(
-      elementProps.ref as React.Ref<unknown> | undefined,
-      renderProps.ref as React.Ref<unknown> | undefined
-    ),
-  }
-
   return React.cloneElement(
     render,
-    propsWithRef as React.Attributes & Record<string, unknown>
+    propsWithRenderProps as React.Attributes & Record<string, unknown>
   )
 }
 
@@ -185,24 +177,103 @@ function isEventHandler(key: string) {
   return /^on[A-Z]/.test(key)
 }
 
-function composeRefs<T>(
-  ...refs: Array<React.Ref<T> | undefined>
-): React.RefCallback<T> | undefined {
-  const validRefs = refs.filter(Boolean)
+// Attaches one ref and returns its teardown, so React 19 runs the cleanup a
+// callback ref returns instead of calling it again with null.
+type RefCleanup = () => void
 
-  if (validRefs.length === 0) {
+function setRef<T>(
+  ref: React.Ref<T> | undefined,
+  value: T | null
+): RefCleanup | undefined {
+  if (!ref) {
     return undefined
   }
 
-  return (value) => {
-    for (const ref of validRefs) {
-      if (typeof ref === "function") {
-        ref(value)
-      } else if (ref) {
-        ref.current = value
-      }
-    }
+  if (typeof ref === "function") {
+    const cleanup = ref(value)
+
+    return typeof cleanup === "function" ? cleanup : () => ref(null)
+  }
+
+  ref.current = value
+
+  return () => {
+    ref.current = null
   }
 }
 
-export { composeRefs, mergeProps, useRender, type UseRenderComponentProps }
+// Attaches a consumer ref and pairs its teardown with the component's own
+// detach work. React 19 calls the teardown a callback ref returns instead of
+// calling the callback with null, so anything the attach did to internal state
+// has to be undone here too.
+function attachRef<T>(
+  clearInternal: () => void,
+  ref: React.Ref<T> | undefined,
+  value: T | null
+): RefCleanup {
+  const cleanup = setRef(ref, value)
+
+  return () => {
+    clearInternal()
+    cleanup?.()
+  }
+}
+
+// Each path represents an ordered list of refs. Weak keys let React release
+// unused compositions, including those created for inline callback refs.
+type RefNode = {
+  callback?: React.RefCallback<unknown>
+  children?: WeakMap<object, RefNode>
+}
+
+const refCache: RefNode = {}
+
+function composeRefs<T>(
+  ...refs: Array<React.Ref<T> | undefined>
+): React.RefCallback<T> | undefined {
+  const validRefs = refs.filter((ref) => ref != null)
+
+  if (!validRefs.length) {
+    return undefined
+  }
+
+  if (validRefs.length === 1 && typeof validRefs[0] === "function") {
+    return validRefs[0]
+  }
+
+  let node = refCache
+  for (const ref of validRefs) {
+    node.children ??= new WeakMap()
+    let child = node.children.get(ref)
+    if (!child) {
+      child = {}
+      node.children.set(ref, child)
+    }
+    node = child
+  }
+
+  if (!node.callback) {
+    // Cleanup belongs to this attachment, even when two elements share a ref.
+    node.callback = (value: T | null) => {
+      const cleanups = validRefs.map((ref) => setRef(ref, value))
+      if (value !== null) {
+        return () => {
+          for (const cleanup of cleanups) {
+            cleanup?.()
+          }
+        }
+      }
+    }
+  }
+
+  return node.callback as React.RefCallback<T>
+}
+
+export {
+  attachRef,
+  composeRefs,
+  mergeProps,
+  setRef,
+  useRender,
+  type UseRenderComponentProps,
+}

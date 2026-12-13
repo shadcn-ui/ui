@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { composeRefs, mergeProps, useRender } from "../use-render"
+import { attachRef, mergeProps, useRender } from "../use-render"
 import { USER_SCROLL_KEYS } from "./types"
 import type {
   MessageScrollerButtonProps,
@@ -164,7 +164,7 @@ function MessageScrollerViewport({
   const setViewportRef = React.useCallback(
     (element: HTMLDivElement | null) => {
       setViewportElement(element)
-      composeRefs(ref)?.(element)
+      return attachRef(() => setViewportElement(null), ref, element)
     },
     [ref, setViewportElement]
   )
@@ -255,7 +255,14 @@ function MessageScrollerContent({
     (element: HTMLDivElement | null) => {
       contentRef.current = element
       setContentElement(element)
-      composeRefs(ref)?.(element)
+      return attachRef(
+        () => {
+          contentRef.current = null
+          setContentElement(null)
+        },
+        ref,
+        element
+      )
     },
     [ref, setContentElement]
   )
@@ -345,7 +352,16 @@ function MessageScrollerItem({
         registerMessage(messageId, element, previousElement)
       }
 
-      composeRefs(ref)?.(element)
+      return attachRef(
+        () => {
+          elementRef.current = null
+          if (messageId) {
+            registerMessage(messageId, null, element)
+          }
+        },
+        ref,
+        element
+      )
     },
     [messageId, ref, registerMessage]
   )
