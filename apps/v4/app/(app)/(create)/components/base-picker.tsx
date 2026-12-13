@@ -46,10 +46,14 @@ export function BasePicker({
           <div className="flex flex-col justify-start text-left">
             <div className="text-xs text-muted-foreground">Base</div>
             <div className="text-sm font-medium text-foreground">
-              {currentBase?.title}
+              {currentBase && hasWordmark(currentBase) ? (
+                <BaseWordmark base={currentBase} />
+              ) : (
+                currentBase?.title
+              )}
             </div>
           </div>
-          {currentBase?.meta?.logo && (
+          {currentBase?.meta?.logo && !hasWordmark(currentBase) && (
             <div
               className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-foreground select-none md:right-2.5 *:[svg]:size-4 *:[svg]:text-foreground!"
               dangerouslySetInnerHTML={{
@@ -74,7 +78,11 @@ export function BasePicker({
                   value={base.name}
                   closeOnClick={isMobile}
                 >
-                  {base.title}
+                  {hasWordmark(base) ? (
+                    <BaseWordmark base={base} />
+                  ) : (
+                    base.title
+                  )}
                 </PickerRadioItem>
               ))}
             </PickerGroup>
@@ -82,5 +90,26 @@ export function BasePicker({
         </PickerContent>
       </Picker>
     </div>
+  )
+}
+
+// UI SDK's logo is a wordmark, so it stands in for the title.
+function hasWordmark(base: (typeof BASES)[number]) {
+  return base.name === "ui-sdk" && !!base.meta?.logo
+}
+
+// Sized to the cap height (0.7em) of the surrounding text so it scales with
+// the label: text-sm on the trigger card, text-base in the touch menu. The
+// important modifier beats the picker item's default svg size-4.
+function BaseWordmark({ base }: { base: (typeof BASES)[number] }) {
+  return (
+    <span className="flex h-lh items-center">
+      <span
+        aria-hidden="true"
+        className="flex items-center *:[svg]:h-[0.7em]! *:[svg]:w-auto!"
+        dangerouslySetInnerHTML={{ __html: base.meta?.logo ?? "" }}
+      />
+      <span className="sr-only">{base.title}</span>
+    </span>
   )
 }
