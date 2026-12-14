@@ -2,19 +2,38 @@ import { describe, expect, it } from "vitest"
 
 import publicSchema from "../public/schema.json"
 import {
+  BASES,
   buildPartialRegistryBase,
   buildRegistryBase,
   buildThemeForPreset,
   DEFAULT_CONFIG,
   designSystemConfigSchema,
+  getCssLayerStatements,
   parseRegistryBaseParts,
   POINTER_CURSOR_SELECTOR,
   PRESETS,
+  STYLES,
 } from "./config"
 
 const legacyPublicSchemaStyles = ["default", "new-york"] as const
 
 describe("buildRegistryBase", () => {
+  it("declares the ui-sdk layer and installs ui-sdk for the ui-sdk base", () => {
+    const result = buildRegistryBase({ ...DEFAULT_CONFIG, base: "ui-sdk" })
+
+    expect(result.config.style).toBe("ui-sdk-rhea")
+    expect(result.dependencies).toContain("@ui-sdk/react")
+    expect(result.dependencies).toContain("@ui-sdk/core")
+    expect(Object.keys(result.css ?? {})[0]).toBe("@layer ui-sdk")
+    expect(getCssLayerStatements(result.css)).toEqual(["@layer ui-sdk;"])
+  })
+
+  it("does not declare extra layers for other bases", () => {
+    const result = buildRegistryBase(DEFAULT_CONFIG)
+
+    expect(getCssLayerStatements(result.css)).toEqual([])
+  })
+
   it("seeds a font-heading fallback when heading inherits the body font", () => {
     const result = buildRegistryBase(DEFAULT_CONFIG)
 
@@ -132,6 +151,16 @@ describe("buildRegistryBase", () => {
         ...PRESETS.map((preset) => preset.name),
       ].sort()
     )
+  })
+
+  it("defines every base and style preset exactly once", () => {
+    const presetNames = PRESETS.map((preset) => preset.name)
+    const expectedPresetNames = BASES.flatMap((base) =>
+      STYLES.map((style) => `${base.name}-${style.name}`)
+    )
+
+    expect([...presetNames].sort()).toEqual([...expectedPresetNames].sort())
+    expect(new Set(presetNames).size).toBe(presetNames.length)
   })
 
   it("rejects chartColor values that are unavailable for the selected base color", () => {

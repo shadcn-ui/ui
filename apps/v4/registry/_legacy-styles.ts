@@ -11,6 +11,14 @@ export const legacyStyles = [
     name: "radix-nova",
     title: "Radix Nova",
   },
+  {
+    name: "aria-nova",
+    title: "React Aria Nova",
+  },
+  {
+    name: "ui-sdk-nova",
+    title: "UI SDK Nova",
+  },
 ] as const
 
 export type Style = (typeof legacyStyles)[number]

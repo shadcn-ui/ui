@@ -1,8 +1,10 @@
 export const PAGES_NEW = [
-  "/create",
-  "/docs/registry",
-  "/docs/registry/getting-started",
-  "/docs/changelog",
+  "/docs/components/radix/trace",
+  "/docs/components/base/trace",
+  "/docs/components/aria/trace",
+  "/docs/components/radix/code-block",
+  "/docs/components/base/code-block",
+  "/docs/components/aria/code-block",
 ]
 
-export const PAGES_UPDATED = ["/docs/components/button"]
+export const PAGES_UPDATED = []
