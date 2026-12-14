@@ -123,6 +123,35 @@ onKeyDown={(event) => {
 }}
 ```
 
+## Voice
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="prompt-input-voice"
+  previewClassName="h-auto"
+/>
+
+While the field is empty, a microphone button takes the send button's spot. Press it to dictate. Press it again, or press Escape, to stop and keep the words. Typing also stops dictation, and it stops on its own after 30 seconds of silence.
+
+Use the Web Speech API where the browser has it, in the page's language. Call `recognition.start()` right inside the click handler: Firefox only offers to download its speech model then. If the browser has no Web Speech API, or it fails with `network`, `not-allowed` or `service-not-allowed`, record the microphone with `MediaRecorder` and send the clip to a route that transcribes it.
+
+```ts title="app/api/transcribe/route.ts" showLineNumbers
+import { openai } from "@ai-sdk/openai"
+import { transcribe } from "ai"
+
+export async function POST(request: Request) {
+  const audio = new Uint8Array(await request.arrayBuffer())
+  const { text } = await transcribe({
+    model: openai.transcription("gpt-4o-mini-transcribe"),
+    audio,
+  })
+
+  return Response.json({ text })
+}
+```
+
+The API key stays on the server. The bars next to the button follow the microphone level from an `AnalyserNode`, so people can see the mic hears them. They hold still when `prefers-reduced-motion` is set.
+
 ## AI SDK
 
 Send the text and the `FileList` from the file input.

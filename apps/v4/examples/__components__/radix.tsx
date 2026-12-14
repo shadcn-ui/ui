@@ -3106,6 +3106,14 @@ export const Components: Record<string, any> = {
       ) || "prompt-input-demo"
     return { default: mod.default || mod[exportName] }
   }),
+  "prompt-input-voice": React.lazy(async () => {
+    const mod = await import("@/examples/radix/prompt-input-voice")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "prompt-input-voice"
+    return { default: mod.default || mod[exportName] }
+  }),
   "questionnaire-animated": React.lazy(async () => {
     const mod = await import("@/examples/radix/questionnaire-animated")
     const exportName =
