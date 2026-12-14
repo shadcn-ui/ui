@@ -19,7 +19,7 @@ Run the CLI to read the project config and installed components before you make 
 npx shadcn@latest info --json
 ```
 
-Nothing runs automatically when this skill loads. Run this command explicitly, using the project's package runner, so you and the user can review it first. Use `npx shadcn@latest docs <component>` to get documentation and example URLs for any component.
+Nothing runs automatically when this skill loads. Run this command explicitly, using the project's package runner. Use `npx shadcn@latest docs <component>` to get documentation and example URLs for any component.
 
 ## Principles
 
