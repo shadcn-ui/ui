@@ -3462,6 +3462,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129.7 132' fill='var(--foreground)'><path d='M99.5,107.6c4.4,0,8-3.6,8-8v-26.1l-34.1,34.1h26.1Z'/><path d='M83.9,24.4H30.2c-4.4,0-8,3.6-8,8v53.7l61.7-61.7Z'/><path d='M104.5,26.2c-1-.8-2.4-.2-2.8,1s-1,2.5-2,3.5L25.7,104.6c-.3.3-.6.6-1,.8,1.4,1.3,3.4,2.2,5.5,2.2h25.1c-.2-2.2.6-4.5,2.2-6.2l38.9-38.9c3-3,8-3,11,0v-30c0-2.5-1.2-4.8-3-6.3Z'/></svg>"
   },
   {
+    "name": "@shipbits",
+    "homepage": "https://shipbits.dev",
+    "url": "https://shipbits.dev/r/{name}.json",
+    "description": "Animated React components and SVG icons with customizable live previews, including a leather wallet, reorderable cards, and a draggable route map.",
+    "author": "Jansen Cadorna",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g fill='var(--foreground)'><path transform='translate(0 .608)' d='M0 6.72318C.530091 2.86503 2.62075.547492 6.50435 0H23.9942C23.4797 4.01492 21.558 6.64069 17.1221 6.7843Z'/><path transform='translate(24 8.608) scale(-1 1)' d='M0 6.72318C.530091 2.86503 2.62075.547492 6.50435 0H23.9942C23.4797 4.01492 21.558 6.64069 17.1221 6.7843Z'/><path transform='translate(0 16.608)' d='M0 6.72318C.530091 2.86503 2.62075.547492 6.50435 0H23.9942C23.4797 4.01492 21.558 6.64069 17.1221 6.7843Z'/></g></svg>"
+  },
+  {
     "name": "@shipwithamir",
     "homepage": "https://shipwithamir.com",
     "url": "https://shipwithamir.com/r/{name}.json",
