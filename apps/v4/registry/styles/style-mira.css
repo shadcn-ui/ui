@@ -13,7 +13,7 @@
   }
 
   .cn-accordion-content {
-    @apply data-open:animate-accordion-down data-closed:animate-accordion-up px-2 text-xs/relaxed;
+    @apply px-2 text-xs/relaxed;
   }
 
   .cn-accordion-content-inner {
