@@ -1306,6 +1306,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='var(--foreground)'><circle cx='12' cy='12' r='9'/></svg>"
   },
   {
+    "name": "@everyone-s-design",
+    "homepage": "https://everyonesdesign.pages.dev/registry/",
+    "url": "https://everyonesdesign.pages.dev/registry/{name}.json",
+    "description": "Brand design tokens as shadcn/ui themes: install a brand palette, type scale and radius steps as CSS custom properties and Tailwind v4 @theme tokens, mapped onto the shadcn light and dark variables.",
+    "author": "flffkaos-pixel",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1.5' y='1.5' width='29' height='29' rx='7' fill='none' stroke='var(--foreground)' stroke-width='1.5'/><rect x='6' y='6' width='8.5' height='8.5' rx='2' fill='var(--foreground)'/><rect x='17.5' y='6' width='8.5' height='8.5' rx='2' fill='none' stroke='var(--foreground)' stroke-width='1.5'/><rect x='6' y='17.5' width='8.5' height='8.5' rx='2' fill='none' stroke='var(--foreground)' stroke-width='1.5'/><rect x='17.5' y='17.5' width='8.5' height='8.5' rx='2' fill='var(--foreground)' opacity='0.45'/></svg>"
+  },
+  {
     "name": "@evex",
     "homepage": "https://evex.sh",
     "url": "https://evex.sh/r/{name}.json",
