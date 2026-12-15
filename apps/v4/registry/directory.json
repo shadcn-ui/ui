@@ -1415,6 +1415,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='black'/><g transform='translate(7.36 7.36) scale(.77)'><rect x='13' y='7' width='6' height='50' rx='3' fill='white'/><path d='M19 15c8-2 14-4 22-2 7 2 10 5 17 3v23c-7 3-12 0-18-2-8-3-13-1-21 1V15Z' fill='white'/></g></svg>"
   },
   {
+    "name": "@flick",
+    "homepage": "https://flick-ui.vercel.app",
+    "url": "https://flick-ui.vercel.app/r/{name}.json",
+    "description": "Animated React components and blocks built with Tailwind CSS and Motion.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect fill='#2563eb' height='24' rx='7' width='24'/><path d='M7 6h9M7 12h6M7 18h3' stroke='white' stroke-linecap='round' stroke-width='2.2'/></svg>"
+  },
+  {
     "name": "@flightcn",
     "homepage": "https://flightcn.yencheng.dev",
     "url": "https://flightcn.yencheng.dev/r/{name}.json",
