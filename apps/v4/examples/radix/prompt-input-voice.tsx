@@ -294,7 +294,10 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
   React.useEffect(() => {
     return () => {
       activeRef.current = false
-      recognitionRef.current?.abort()
+      const recognition = recognitionRef.current
+      // Clear the ref first so a late `end` event can't restart recognition.
+      recognitionRef.current = null
+      recognition?.abort()
       if (recorderRef.current) {
         recorderRef.current.onstop = null
         recorderRef.current.stop()
@@ -317,7 +320,7 @@ export function PromptInputVoice() {
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     dictation.stop()
-    if (text.trim().length === 0) {
+    if (!canSend) {
       return
     }
 
