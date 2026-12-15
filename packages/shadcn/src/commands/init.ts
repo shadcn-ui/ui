@@ -167,7 +167,7 @@ export const init = new Command()
   .option("--no-pointer", "disable pointer cursor for buttons.")
   .option("--reinstall", "re-install existing UI components.")
   .option("--no-reinstall", "do not re-install existing UI components.")
-  .action(async (components, opts) => {
+  .action(async (components, opts, command: Command) => {
     let componentsJsonBackupPath: string | undefined
     let reinstallComponents: string[] = []
 
@@ -521,9 +521,14 @@ export const init = new Command()
 
       // Confirm if the user is switching bases during reinit.
       if (existingConfig?.style) {
+        // --defaults fills in a base the user may not have meant to switch to.
+        const isDefaultBase =
+          options.defaults && command.getOptionValueSource("base") !== "cli"
         const confirmedBase = await confirmBaseSwitch(
           existingConfig.style as string,
-          resolvedBase
+          resolvedBase,
+          // --yes defaults to true, so only an explicit flag skips the prompt.
+          command.getOptionValueSource("yes") === "cli" && !isDefaultBase
         )
         if (confirmedBase !== resolvedBase) {
           resolvedBase = confirmedBase
@@ -1026,7 +1031,8 @@ async function promptForMinimalConfig(
 
 async function confirmBaseSwitch(
   existingStyle: string,
-  resolvedBase: PresetBase
+  resolvedBase: PresetBase,
+  skipPrompt: boolean
 ) {
   const oldBase = getBase(existingStyle)
   if (resolvedBase === oldBase) return resolvedBase
@@ -1044,6 +1050,8 @@ async function confirmBaseSwitch(
     )} primitives may need manual updates.`
   )
   logger.break()
+
+  if (skipPrompt) return resolvedBase
 
   const { proceed } = await prompts({
     type: "confirm",
