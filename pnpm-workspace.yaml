@@ -11,9 +11,12 @@ minimumReleaseAge: 2880
 # minimumReleaseAge window.
 # TODO: remove once @tanstack/react-table@9.0.0 (published 2026-08-04) is older
 # than the 48h minimumReleaseAge window.
+# TODO: remove once tw-animate-css@1.4.1-canary.17 (published 2026-12-14) is older
+# than the 48h minimumReleaseAge window.
 minimumReleaseAgeExclude:
   - "cn"
   - "@tanstack/react-table"
   - "@tanstack/table-core"
   - "@tanstack/react-store"
   - "@tanstack/store"
+  - "tw-animate-css"
