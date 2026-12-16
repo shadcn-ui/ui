@@ -208,7 +208,7 @@
 
   /* MARK: Button Group */
   .cn-button-group {
-    @apply has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-4xl;
+    @apply has-[>[data-slot=button-group]]:gap-2;
   }
 
   .cn-button-group-orientation-horizontal {
