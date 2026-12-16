@@ -18,9 +18,13 @@ function Slider({
 }: React.ComponentProps<typeof SliderRoot>) {
   const _values = Array.isArray(value)
     ? value
-    : Array.isArray(defaultValue)
-      ? defaultValue
-      : [min, max]
+    : typeof value === "number"
+      ? [value]
+      : Array.isArray(defaultValue)
+        ? defaultValue
+        : typeof defaultValue === "number"
+          ? [defaultValue]
+          : [min, max]
 
   return (
     <SliderRoot
@@ -40,7 +44,7 @@ function Slider({
           <SliderThumb
             key={index}
             index={index}
-            className="cn-slider-thumb block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50"
+            className="cn-slider-thumb block shrink-0 select-none has-focus-visible:ring-3 disabled:pointer-events-none disabled:opacity-50"
           />
         ))}
       </SliderControl>
