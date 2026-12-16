@@ -1,5 +1,4 @@
-import { copyFileSync } from "fs"
-import { defineConfig } from "tsup"
+import { defineConfig } from "tsdown"
 
 export default defineConfig((options) => ({
   // Wipe dist for production builds, but preserve it during `--watch` so the
@@ -14,7 +13,6 @@ export default defineConfig((options) => ({
     "src/utils/index.ts",
     "src/icons/index.ts",
     "src/preset/index.ts",
-    "src/tailwind.css",
   ],
   format: ["esm"],
   sourcemap: false,
@@ -24,8 +22,9 @@ export default defineConfig((options) => ({
   treeshake: true,
   // Bundle @antfu/ni and its dependency tinyexec to avoid
   // module resolution failures with npx temporary installs.
-  noExternal: ["@antfu/ni", "tinyexec"],
-  onSuccess: async () => {
-    copyFileSync("src/tailwind.css", "dist/tailwind.css")
+  deps: {
+    alwaysBundle: ["@antfu/ni", "tinyexec"],
   },
+  copy: [{ from: "src/tailwind.css", to: "dist" }],
+  outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
 }))
