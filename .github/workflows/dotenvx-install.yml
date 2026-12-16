@@ -1,0 +1,62 @@
+name: Dotenvx clean installation
+
+on:
+  push:
+    branches: [codex/dotenvx-platform-check]
+  pull_request:
+    paths:
+      - "packages/registry/**"
+      - "packages/shadcn/**"
+      - "pnpm-lock.yaml"
+      - "scripts/test-dotenvx-install.mjs"
+      - ".github/workflows/dotenvx-install.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.4
+      - run: pnpm --filter shadcn... install --frozen-lockfile
+      - run: pnpm --filter shadcn... build
+      - run: pnpm --filter @shadcn/registry --filter shadcn pack --pack-destination "${{ github.workspace }}/install-artifacts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadcn-install-packages
+          path: install-artifacts/*.tgz
+          retention-days: 7
+
+  install:
+    needs: pack
+    name: ${{ matrix.os }} / Node ${{ matrix.node }} / ${{ matrix.manager }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+        manager: [npm, pnpm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.4
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadcn-install-packages
+          path: install-artifacts
+      - run: node scripts/test-dotenvx-install.mjs install-artifacts ${{ matrix.manager }}

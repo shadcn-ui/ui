@@ -12,6 +12,13 @@ npm install @shadcn/registry
 
 ESM only. Requires Node.js 20.18.1 or later.
 
+Environment loading uses dotenvx 3's native Node.js addon. Keep optional
+dependencies enabled so the package manager installs the matching platform
+package. When bundling the registry client, keep `@dotenvx/dotenvx` external
+(for example, `external: ["@dotenvx/dotenvx"]` in esbuild) and deploy its
+production dependencies alongside the bundle. The CLI runs in Node.js; adding
+UI components does not include dotenvx in your browser bundle.
+
 ## API
 
 | Export                                                  | Description                                                                   |

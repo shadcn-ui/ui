@@ -510,8 +510,8 @@ importers:
         specifier: ^7.27.1
         version: 7.27.1(@babel/core@7.29.13)
       '@dotenvx/dotenvx':
-        specifier: ^1.48.4
-        version: 1.48.4
+        specifier: 3.0.0-rc2
+        version: 3.0.0-rc2
       cn:
         specifier: ^0.2.4
         version: 0.2.4
@@ -616,8 +616,8 @@ importers:
         specifier: ^7.27.1
         version: 7.27.1(@babel/core@7.29.13)
       '@dotenvx/dotenvx':
-        specifier: ^1.48.4
-        version: 1.48.4
+        specifier: 3.0.0-rc2
+        version: 3.0.0-rc2
       '@modelcontextprotocol/server':
         specifier: ^2.3.1
         version: 2.4.0
@@ -1230,15 +1230,62 @@ packages:
     peerDependencies:
       react: '>=16.8.0'
 
-  '@dotenvx/dotenvx@1.48.4':
-    resolution: {integrity: sha512-GpJWpGVI5JGhNzFlWOjCD3KMiN3xU1US4oLKQ7SiiGru4LvR7sUf3pDMpfjtlgzHStL5ydq4ekfZcRxWpHaJkA==}
-    hasBin: true
+  '@dotenvx/dotenvx-darwin-arm64@3.0.0-rc2':
+    resolution: {integrity: sha512-i9RDHWc3Jge3o7EURDCsrZD9S8Ip5FU7d2/AtD4lXqFLFlwyKRCmT/nsKvfvtFgozqv1qnObAvafeJOt18j1Mg==}
+    engines: {node: '>=20'}
+    cpu: [arm64]
+    os: [darwin]
 
-  '@ecies/ciphers@0.2.4':
-    resolution: {integrity: sha512-t+iX+Wf5nRKyNzk8dviW3Ikb/280+aEJAnw9YXvCp2tYGPSkMki+NRY+8aNLmVFv3eNtMdvViPNOPxS8SZNP+w==}
-    engines: {bun: '>=1', deno: '>=2', node: '>=16'}
-    peerDependencies:
-      '@noble/ciphers': ^1.0.0
+  '@dotenvx/dotenvx-darwin-x86_64@3.0.0-rc2':
+    resolution: {integrity: sha512-xikWfPvtQeB8lk/8f7G+u8UW3z7v6JP4izn2uvCHqijOH2eYHHpgjMIV8SDjNboQ3y+bOu8RNS7xL+X6aR6+fg==}
+    engines: {node: '>=20'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@dotenvx/dotenvx-linux-arm64-musl@3.0.0-rc2':
+    resolution: {integrity: sha512-1j8NIx3jvRdygTQRrwOmxWCjnSLDNTEkydZYCw2rkuxBB60yzSxMxiaRd5WIILYDup0UyNejyoglBMh72ea9WA==}
+    engines: {node: '>=20'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@dotenvx/dotenvx-linux-arm64@3.0.0-rc2':
+    resolution: {integrity: sha512-BykrD8XwZCJh/WZ////4rqtJ8i5NBQXkT6x2ZdWD2epZH6W7lOBjjw+rZh3FftQBVGbkElSmTI0ad6F/aSFq9w==}
+    engines: {node: '>=20'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@dotenvx/dotenvx-linux-x86_64-musl@3.0.0-rc2':
+    resolution: {integrity: sha512-sN/fKOVpaq1gTh+VLv0SIsdDZfnGB4TQZvLfwZLUWkq3fN297KEt1RcKe5vAxRcGUaoeSxlR9QV/NZoDo+Hi1g==}
+    engines: {node: '>=20'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@dotenvx/dotenvx-linux-x86_64@3.0.0-rc2':
+    resolution: {integrity: sha512-z0AftpkT0dB7HyMy3+IJA8lRh7f6CrNn0XFCKOl4pzCXwWML6xgbqa0PZRL82t+KLaqskl151R7jEjFdQepWXg==}
+    engines: {node: '>=20'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@dotenvx/dotenvx-windows-arm64@3.0.0-rc2':
+    resolution: {integrity: sha512-8rYt2kqUs3v6eDEz/JIbSDczkPhymEgeBr0rbvmQWL13/cKqQUHtFxEWGBeGgApttBFR4skF+LK8GfnqsIT2pw==}
+    engines: {node: '>=20'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@dotenvx/dotenvx-windows-x86_64@3.0.0-rc2':
+    resolution: {integrity: sha512-qJFXnM08x9S2pSjMN/ZSS6Asd369m4UJhmOb6+nwY6H5LVOLtFkGzwCnejECib/xDvQ1obD1NY7ZjES70dnIPQ==}
+    engines: {node: '>=20'}
+    cpu: [x64]
+    os: [win32]
+
+  '@dotenvx/dotenvx@3.0.0-rc2':
+    resolution: {integrity: sha512-JeZuEZF8dKQzIRKsP3Jzxsge1o3PLZdKevRLeDGQ/daIFlPQPwNrjqNg3c018ENG42ZsnAHq8fK7lHWAd6xZ7Q==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@emnapi/core@1.4.5':
     resolution: {integrity: sha512-XsLw1dEOpkSX/WucdqUhPWP7hDxSvZiY+fsUC14h+FtQ2Ifni4znbBt8punRX+Uj2JG/uDb8nEHVKvrVlvdZ5Q==}
@@ -2409,14 +2456,6 @@ packages:
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [win32]
-
-  '@noble/ciphers@1.3.0':
-    resolution: {integrity: sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw==}
-    engines: {node: ^14.21.3 || >=16}
-
-  '@noble/curves@1.9.6':
-    resolution: {integrity: sha512-GIKz/j99FRthB8icyJQA51E8Uk5hXmdyThjgQXRKiv9h0zeRlzSCLIzFw6K1LotZ3XuB7yzlf76qk7uBmTdFqA==}
-    engines: {node: ^14.21.3 || >=16}
 
   '@noble/hashes@1.8.0':
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
@@ -5222,10 +5261,6 @@ packages:
   comma-separated-tokens@2.0.3:
     resolution: {integrity: sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==}
 
-  commander@11.1.0:
-    resolution: {integrity: sha512-yPVavfyCcRhmorC7rWlkHn15b4wDVgVmBA7kV4QVBsF7kv/9TKJAbAXVTxvTnwP8HHKjRCJDClKbciiYS7p0DQ==}
-    engines: {node: '>=16'}
-
   commander@14.0.0:
     resolution: {integrity: sha512-2uM9rYjPvyq39NwLRqaiLtWHyDC1FvryJDa2ATTVims5YAS4PupsEQsDvP14FqhFr0P49CYDugi59xaxJlTXRA==}
     engines: {node: '>=20'}
@@ -5712,10 +5747,6 @@ packages:
     resolution: {integrity: sha512-7GO6HghkA5fYG9TYnNxi14/7K9f5occMlp3zXAuSxn7CKCxt9xbNWG7yF8hTCSUchlfWSe3uLmlPfigevRItzQ==}
     engines: {node: '>=12'}
 
-  dotenv@17.2.1:
-    resolution: {integrity: sha512-kQhDYKZecqnM0fCnzI5eIv5L4cAe/iRI+HqMbO/hbRdTAeXDG+M9FjipUxNfbARuEg4iHIbhnhs78BCHNbSxEQ==}
-    engines: {node: '>=12'}
-
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
@@ -5728,10 +5759,6 @@ packages:
 
   eastasianwidth@0.2.0:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
-
-  eciesjs@0.4.15:
-    resolution: {integrity: sha512-r6kEJXDKecVOCj2nLMuXK/FCPeurW33+3JRpfXVbjLja3XUYFfD9I/JBreH6sUyzcm3G/YQboBjMla6poKeSdA==}
-    engines: {bun: '>=1', deno: '>=2', node: '>=16'}
 
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
@@ -6965,10 +6992,6 @@ packages:
   isexe@2.0.0:
     resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
 
-  isexe@3.1.1:
-    resolution: {integrity: sha512-LpB/54B+/2J5hqQ7imZHfdU31OlgQqx7ZicVlkm9kzg9/w8GKLEcFfJl/t7DCEDueOyBAD6zCCwTO6Fzs0NoEQ==}
-    engines: {node: '>=16'}
-
   iterator.prototype@1.1.5:
     resolution: {integrity: sha512-H0dkQoCa3b2VEeKQBOxFph+JAbcrQdE7KC0UkqwpLmv2EC4P41QXP+rqo9wYodACiG5/WM5s9oDApTU8utwj9g==}
     engines: {node: '>= 0.4'}
@@ -7762,10 +7785,6 @@ packages:
   object-keys@1.1.1:
     resolution: {integrity: sha512-NuAESUOUMrlIXOfHKzD6bpPu3tYt3xvjNdRIQ+FeT0lNb4K8WR70CaDxhuNguS2XG+GjkyMwOzsN5ZktImfhLA==}
     engines: {node: '>= 0.4'}
-
-  object-treeify@1.1.33:
-    resolution: {integrity: sha512-EFVjAYfzWqWsBMRHPMAXLCDIJnpMhdWAqR7xG6M6a2cs6PMFpl/+Z20w9zDW4vkxOFfddegBKq9Rehd0bxWE7A==}
-    engines: {node: '>= 10'}
 
   object.assign@4.1.7:
     resolution: {integrity: sha512-nK28WOo+QIjBkDduTINE4JkF/UJJKyf2EJxvJKfblDpyg0Q+pkOHNTL0Qwy6NP6FhE/EnzV73BxxqcJaXY9anw==}
@@ -9536,11 +9555,6 @@ packages:
     engines: {node: '>= 8'}
     hasBin: true
 
-  which@4.0.0:
-    resolution: {integrity: sha512-GlaYyEb07DPxYCKhKzplCWBJtvxZcZMrL+4UkrTSJHHPyZU4mYYTv3qaOe77H7EODLSSopAUFAc6W8U4yqvscg==}
-    engines: {node: ^16.13.0 || >=18.0.0}
-    hasBin: true
-
   why-is-node-running@2.3.0:
     resolution: {integrity: sha512-hUrmaWBdVDcxvYqnyh09zunKzROWjbZTiNy8dBEjkS7ehEDQibXJ7XvlmtbwuTclUiIyN+CyXQD4Vmko8fNm8w==}
     engines: {node: '>=8'}
@@ -10318,21 +10332,40 @@ snapshots:
       react: 19.2.3
       tslib: 2.8.1
 
-  '@dotenvx/dotenvx@1.48.4':
-    dependencies:
-      commander: 11.1.0
-      dotenv: 17.2.1
-      eciesjs: 0.4.15
-      execa: 5.1.1
-      fdir: 6.5.0(picomatch@4.0.4)
-      ignore: 5.3.2
-      object-treeify: 1.1.33
-      picomatch: 4.0.4
-      which: 4.0.0
+  '@dotenvx/dotenvx-darwin-arm64@3.0.0-rc2':
+    optional: true
 
-  '@ecies/ciphers@0.2.4(@noble/ciphers@1.3.0)':
-    dependencies:
-      '@noble/ciphers': 1.3.0
+  '@dotenvx/dotenvx-darwin-x86_64@3.0.0-rc2':
+    optional: true
+
+  '@dotenvx/dotenvx-linux-arm64-musl@3.0.0-rc2':
+    optional: true
+
+  '@dotenvx/dotenvx-linux-arm64@3.0.0-rc2':
+    optional: true
+
+  '@dotenvx/dotenvx-linux-x86_64-musl@3.0.0-rc2':
+    optional: true
+
+  '@dotenvx/dotenvx-linux-x86_64@3.0.0-rc2':
+    optional: true
+
+  '@dotenvx/dotenvx-windows-arm64@3.0.0-rc2':
+    optional: true
+
+  '@dotenvx/dotenvx-windows-x86_64@3.0.0-rc2':
+    optional: true
+
+  '@dotenvx/dotenvx@3.0.0-rc2':
+    optionalDependencies:
+      '@dotenvx/dotenvx-darwin-arm64': 3.0.0-rc2
+      '@dotenvx/dotenvx-darwin-x86_64': 3.0.0-rc2
+      '@dotenvx/dotenvx-linux-arm64': 3.0.0-rc2
+      '@dotenvx/dotenvx-linux-arm64-musl': 3.0.0-rc2
+      '@dotenvx/dotenvx-linux-x86_64': 3.0.0-rc2
+      '@dotenvx/dotenvx-linux-x86_64-musl': 3.0.0-rc2
+      '@dotenvx/dotenvx-windows-arm64': 3.0.0-rc2
+      '@dotenvx/dotenvx-windows-x86_64': 3.0.0-rc2
 
   '@emnapi/core@1.4.5':
     dependencies:
@@ -11181,13 +11214,8 @@ snapshots:
   '@next/swc-win32-x64-msvc@16.4.5':
     optional: true
 
-  '@noble/ciphers@1.3.0': {}
-
-  '@noble/curves@1.9.6':
-    dependencies:
-      '@noble/hashes': 1.8.0
-
-  '@noble/hashes@1.8.0': {}
+  '@noble/hashes@1.8.0':
+    optional: true
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
@@ -14010,8 +14038,6 @@ snapshots:
 
   comma-separated-tokens@2.0.3: {}
 
-  commander@11.1.0: {}
-
   commander@14.0.0: {}
 
   commander@4.1.1: {}
@@ -14475,8 +14501,6 @@ snapshots:
 
   dotenv@16.0.3: {}
 
-  dotenv@17.2.1: {}
-
   dunder-proto@1.0.1:
     dependencies:
       call-bind-apply-helpers: 1.0.2
@@ -14488,13 +14512,6 @@ snapshots:
   duplexer@0.1.2: {}
 
   eastasianwidth@0.2.0: {}
-
-  eciesjs@0.4.15:
-    dependencies:
-      '@ecies/ciphers': 0.2.4(@noble/ciphers@1.3.0)
-      '@noble/ciphers': 1.3.0
-      '@noble/curves': 1.9.6
-      '@noble/hashes': 1.8.0
 
   ee-first@1.1.1: {}
 
@@ -16246,8 +16263,6 @@ snapshots:
 
   isexe@2.0.0: {}
 
-  isexe@3.1.1: {}
-
   iterator.prototype@1.1.5:
     dependencies:
       define-data-property: 1.1.4
@@ -17218,8 +17233,6 @@ snapshots:
   object-inspect@1.13.4: {}
 
   object-keys@1.1.1: {}
-
-  object-treeify@1.1.33: {}
 
   object.assign@4.1.7:
     dependencies:
@@ -19498,10 +19511,6 @@ snapshots:
   which@2.0.2:
     dependencies:
       isexe: 2.0.0
-
-  which@4.0.0:
-    dependencies:
-      isexe: 3.1.1
 
   why-is-node-running@2.3.0:
     dependencies:

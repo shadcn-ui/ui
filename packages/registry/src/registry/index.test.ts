@@ -15,12 +15,20 @@ it("bundles the API without ts-morph or typescript", async () => {
       loader: "ts",
     },
     bundle: true,
+    // dotenvx 3 loads a platform-specific native addon at runtime.
+    external: ["@dotenvx/dotenvx"],
     platform: "node",
     format: "esm",
     outfile: "out.mjs",
     write: false,
     metafile: true,
     logLevel: "silent",
+  })
+
+  expect(result.metafile.outputs["out.mjs"].imports).toContainEqual({
+    path: "@dotenvx/dotenvx",
+    kind: "dynamic-import",
+    external: true,
   })
 
   const bundled = Object.entries(result.metafile.outputs["out.mjs"].inputs)
