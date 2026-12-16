@@ -1,6 +1,3 @@
-import path from "path"
-import { handleError } from "@/src/utils/handle-error"
-import { ensureRegistriesInConfig } from "@/src/utils/registries"
 import { loadEnvFiles } from "@shadcn/registry/internal/env-loader"
 import { createConfig, getConfig } from "@shadcn/registry/internal/get-config"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
@@ -19,7 +16,11 @@ import { validateRegistryConfigForItems } from "@shadcn/registry/internal/regist
 import { rawConfigSchema } from "@shadcn/registry/schema"
 import { Command } from "commander"
 import fsExtra from "fs-extra"
+import path from "path"
 import { z } from "zod"
+
+import { handleError } from "@/src/utils/handle-error"
+import { ensureRegistriesInConfig } from "@/src/utils/registries"
 
 const searchOptionsSchema = z.object({
   cwd: z.string(),

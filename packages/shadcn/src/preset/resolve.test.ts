@@ -1,12 +1,12 @@
-import { promises as fs } from "fs"
-import os from "os"
-import path from "path"
 import { FRAMEWORKS } from "@shadcn/registry/internal/frameworks"
 import { createConfig } from "@shadcn/registry/internal/get-config"
 import {
   encodePreset,
   type PresetConfig,
 } from "@shadcn/registry/internal/preset/preset"
+import { promises as fs } from "fs"
+import os from "os"
+import path from "path"
 import { afterEach, describe, expect, it } from "vitest"
 
 import { resolveProjectPreset } from "./resolve"

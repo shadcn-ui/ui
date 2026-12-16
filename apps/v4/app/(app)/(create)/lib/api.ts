@@ -1,5 +1,4 @@
 import "server-only"
-
 import { registryItemSchema } from "shadcn/schema"
 
 import { BASES, getThemesForBaseColor, type BaseName } from "@/registry/config"

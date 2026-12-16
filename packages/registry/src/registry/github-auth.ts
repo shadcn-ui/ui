@@ -1,3 +1,5 @@
+import { gray, green } from "kleur/colors"
+
 import { getGitHubAuthNoticeFromContext } from "@/src/registry/context"
 import {
   getEnvGitHubToken,
@@ -5,7 +7,6 @@ import {
 } from "@/src/registry/github-cli"
 import type { GitHubSource } from "@/src/registry/github-ref"
 import { logAboveSpinner } from "@/src/spinner"
-import { gray, green } from "kleur/colors"
 
 export type GitHubSourceAuthState = {
   // Single-flight mode selection shared by ref resolution and content reads.

@@ -1,4 +1,8 @@
+import { logger } from "@shadcn/registry/internal/logger"
+import { Command } from "commander"
 import path from "path"
+import { z } from "zod"
+
 import { migrateBaseColor } from "@/src/migrations/migrate-base-color"
 import { migrateCn } from "@/src/migrations/migrate-cn"
 import { migrateIcons } from "@/src/migrations/migrate-icons"
@@ -7,9 +11,6 @@ import { migrateRtl } from "@/src/migrations/migrate-rtl"
 import { preFlightMigrate } from "@/src/preflights/preflight-migrate"
 import * as ERRORS from "@/src/utils/errors"
 import { handleError } from "@/src/utils/handle-error"
-import { logger } from "@shadcn/registry/internal/logger"
-import { Command } from "commander"
-import { z } from "zod"
 
 export const migrations = [
   {

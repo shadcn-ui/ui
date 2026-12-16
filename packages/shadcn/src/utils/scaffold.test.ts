@@ -1,9 +1,10 @@
-import path from "path"
-import { createTemplate } from "@/src/templates/create-template"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { execa } from "execa"
 import fs from "fs-extra"
+import path from "path"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
+import { createTemplate } from "@/src/templates/create-template"
 
 vi.mock("fs-extra")
 vi.mock("execa")

@@ -10,6 +10,10 @@ import { BASE_COLORS, type BaseColor } from "@/registry/base-colors"
 import { BASES, type Base } from "@/registry/bases"
 import { bodyFonts, fonts, headingFonts } from "@/registry/fonts"
 import { STYLES, type Style } from "@/registry/styles"
+import {
+  TAICHI_EFFECTS_CSS,
+  TAICHI_EFFECTS_THEME_VARS,
+} from "@/registry/styles/taichi-effects.generated"
 import { THEMES, type Theme } from "@/registry/themes"
 
 const SHADCN_VERSION = "latest"
@@ -632,6 +636,61 @@ export const PRESETS: Preset[] = [
     menuColor: "default",
     radius: "default",
   },
+  // Taichi.
+  {
+    name: "radix-taichi",
+    title: "Taichi (Radix)",
+    description: "Taichi / Lucide / Inter + Noto Serif",
+    base: "radix",
+    style: "taichi",
+    baseColor: "taichi",
+    theme: "taichi",
+    chartColor: "taichi",
+    iconLibrary: "lucide",
+    font: "inter",
+    fontHeading: "noto-serif",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
+  {
+    name: "base-taichi",
+    title: "Taichi (Base)",
+    description: "Taichi / Lucide / Inter + Noto Serif",
+    base: "base",
+    style: "taichi",
+    baseColor: "taichi",
+    theme: "taichi",
+    chartColor: "taichi",
+    iconLibrary: "lucide",
+    font: "inter",
+    fontHeading: "noto-serif",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
+  {
+    name: "aria-taichi",
+    title: "Taichi (Aria)",
+    description: "Taichi / Lucide / Inter + Noto Serif",
+    base: "aria",
+    style: "taichi",
+    baseColor: "taichi",
+    theme: "taichi",
+    chartColor: "taichi",
+    iconLibrary: "lucide",
+    font: "inter",
+    fontHeading: "noto-serif",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
 ]
 
 export function getThemesForBaseColor(baseColorName: string) {
@@ -809,6 +868,9 @@ export function buildRegistryBase(config: DesignSystemConfig) {
   const registryDependencies = ["utils"]
   const themeVars = {
     ...(registryTheme.cssVars?.theme ?? {}),
+    // The taichi style's --color-* mappings (thunder, gold, cinnabar…), so its
+    // utilities work with any color theme.
+    ...(config.style === "taichi" ? TAICHI_EFFECTS_THEME_VARS : {}),
     ...(normalizedFontHeading === "inherit"
       ? { "--font-heading": getInheritedHeadingFontValue(config.font) }
       : {}),
@@ -854,6 +916,9 @@ export function buildRegistryBase(config: DesignSystemConfig) {
           },
         }),
       },
+      // Taichi effects: token fallbacks, keyframes and utilities used by the
+      // compiled taichi components (registry/styles/taichi-effects.css).
+      ...(config.style === "taichi" ? TAICHI_EFFECTS_CSS : {}),
     },
     ...(config.rtl && {
       docs: `To learn how to set up the RTL provider and fonts for your app, see https://ui.shadcn.com/docs/rtl/${config.template === "next-monorepo" ? "next" : (config.template ?? "next")}`,

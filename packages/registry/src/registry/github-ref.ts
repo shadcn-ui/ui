@@ -1,3 +1,5 @@
+import { execa } from "execa"
+
 import type {
   ResolvedGitHubRegistrySource,
   ResolvedItemAddress,
@@ -12,7 +14,6 @@ import {
   GitHubTransportError,
   resolveGitHubRefViaAuth,
 } from "@/src/registry/github-cli"
-import { execa } from "execa"
 
 const GITHUB_URL = "https://github.com"
 const GITHUB_SHA_PATTERN = /^[a-fA-F0-9]{40}$/

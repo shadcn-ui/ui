@@ -1,9 +1,3 @@
-import path from "path"
-import { runInit } from "@/src/commands/init"
-import { getFixturesDir, withTempDir } from "@/src/test-helpers"
-import { createProject } from "@/src/utils/create-project"
-import { dryRunComponents } from "@/src/utils/dry-run"
-import { updateAppIndex } from "@/src/utils/update-app-index"
 import { addComponents } from "@shadcn/registry/internal/add-components"
 import {
   REGISTRY_URL,
@@ -13,6 +7,7 @@ import { clearRegistryCache } from "@shadcn/registry/internal/registry/fetcher"
 import fs from "fs-extra"
 import { http, HttpResponse } from "msw"
 import { setupServer } from "msw/node"
+import path from "path"
 import prompts from "prompts"
 import {
   afterAll,
@@ -24,6 +19,12 @@ import {
   it,
   vi,
 } from "vitest"
+
+import { runInit } from "@/src/commands/init"
+import { getFixturesDir, withTempDir } from "@/src/test-helpers"
+import { createProject } from "@/src/utils/create-project"
+import { dryRunComponents } from "@/src/utils/dry-run"
+import { updateAppIndex } from "@/src/utils/update-app-index"
 
 import { add } from "./add"
 

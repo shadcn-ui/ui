@@ -1,7 +1,3 @@
-import * as fs from "fs/promises"
-import * as path from "path"
-import { preFlightBuild } from "@/src/preflights/preflight-build"
-import { handleError } from "@/src/utils/handle-error"
 import { logger } from "@shadcn/registry/internal/logger"
 import {
   createRegistryCatalog,
@@ -10,7 +6,12 @@ import {
 } from "@shadcn/registry/internal/registry/loader"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { Command } from "commander"
+import * as fs from "fs/promises"
+import * as path from "path"
 import { z } from "zod"
+
+import { preFlightBuild } from "@/src/preflights/preflight-build"
+import { handleError } from "@/src/utils/handle-error"
 
 export const buildOptionsSchema = z.object({
   cwd: z.string(),

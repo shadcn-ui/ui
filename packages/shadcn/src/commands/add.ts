@@ -1,19 +1,3 @@
-import path from "path"
-import { runInit } from "@/src/commands/init"
-import { preFlightAdd } from "@/src/preflights/preflight-add"
-import {
-  promptForBase,
-  promptForPreset,
-  resolveRegistryBaseConfig,
-} from "@/src/preset/presets"
-import { getTemplateForFramework } from "@/src/templates/index"
-import { createProject } from "@/src/utils/create-project"
-import { dryRunComponents } from "@/src/utils/dry-run"
-import { formatDryRunResult } from "@/src/utils/dry-run-formatter"
-import * as ERRORS from "@/src/utils/errors"
-import { handleError } from "@/src/utils/handle-error"
-import { ensureRegistriesInConfig } from "@/src/utils/registries"
-import { updateAppIndex } from "@/src/utils/update-app-index"
 import { addComponents } from "@shadcn/registry/internal/add-components"
 import { loadEnvFiles } from "@shadcn/registry/internal/env-loader"
 import {
@@ -41,8 +25,25 @@ import { registryItemTypeSchema } from "@shadcn/registry/internal/registry/schem
 import { isUniversalRegistryItem } from "@shadcn/registry/internal/registry/utils"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { Command } from "commander"
+import path from "path"
 import prompts from "prompts"
 import { z } from "zod"
+
+import { runInit } from "@/src/commands/init"
+import { preFlightAdd } from "@/src/preflights/preflight-add"
+import {
+  promptForBase,
+  promptForPreset,
+  resolveRegistryBaseConfig,
+} from "@/src/preset/presets"
+import { getTemplateForFramework } from "@/src/templates/index"
+import { createProject } from "@/src/utils/create-project"
+import { dryRunComponents } from "@/src/utils/dry-run"
+import { formatDryRunResult } from "@/src/utils/dry-run-formatter"
+import * as ERRORS from "@/src/utils/errors"
+import { handleError } from "@/src/utils/handle-error"
+import { ensureRegistriesInConfig } from "@/src/utils/registries"
+import { updateAppIndex } from "@/src/utils/update-app-index"
 
 export const addOptionsSchema = z.object({
   components: z.array(z.string()).optional(),

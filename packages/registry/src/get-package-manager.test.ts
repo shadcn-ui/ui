@@ -1,5 +1,6 @@
-import { getFixturesDir } from "@/src/test-helpers"
 import { describe, expect, it } from "vitest"
+
+import { getFixturesDir } from "@/src/test-helpers"
 
 import {
   getPackageManager,

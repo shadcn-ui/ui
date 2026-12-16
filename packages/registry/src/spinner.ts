@@ -1,5 +1,6 @@
-import { logger } from "@/src/logger"
 import ora, { type Options, type Ora } from "ora"
+
+import { logger } from "@/src/logger"
 
 const activeSpinners = new Set<Ora>()
 

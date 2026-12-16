@@ -1,5 +1,13 @@
+import { twMerge } from "cn"
 import { promises as fs } from "fs"
 import path from "path"
+import postcss from "postcss"
+import AtRule from "postcss/lib/at-rule"
+import Declaration from "postcss/lib/declaration"
+import Root from "postcss/lib/root"
+import Rule from "postcss/lib/rule"
+import { z } from "zod"
+
 import { Config } from "@/src/get-config"
 import { TailwindVersion } from "@/src/get-project-info"
 import { highlighter } from "@/src/highlighter"
@@ -10,13 +18,6 @@ import {
 } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
 import { transformCssVars } from "@/src/updaters/update-css-vars"
-import { twMerge } from "cn"
-import postcss from "postcss"
-import AtRule from "postcss/lib/at-rule"
-import Declaration from "postcss/lib/declaration"
-import Root from "postcss/lib/root"
-import Rule from "postcss/lib/rule"
-import { z } from "zod"
 
 export async function updateCss(
   css: z.infer<typeof registryItemCssSchema> | undefined,
@@ -351,6 +352,16 @@ function updateCssPlugin(css: z.infer<typeof registryItemCssSchema>) {
                         atRule.append(newAtRule)
                       }
                     }
+                  } else if (
+                    prop.startsWith("@") &&
+                    typeof value === "object" &&
+                    value !== null
+                  ) {
+                    processNestedAtRule(
+                      atRule,
+                      prop,
+                      value as Record<string, unknown>
+                    )
                   } else if (typeof value === "object") {
                     processRule(atRule, prop, value)
                   }
@@ -399,6 +410,16 @@ function updateCssPlugin(css: z.infer<typeof registryItemCssSchema>) {
                         utilityAtRule.append(newAtRule)
                       }
                     }
+                  } else if (
+                    prop.startsWith("@") &&
+                    typeof value === "object" &&
+                    value !== null
+                  ) {
+                    processNestedAtRule(
+                      utilityAtRule,
+                      prop,
+                      value as Record<string, unknown>
+                    )
                   } else if (typeof value === "object") {
                     processRule(utilityAtRule, prop, value)
                   }
@@ -483,6 +504,76 @@ function processAtRule(
   }
 }
 
+// Nested at-rules inside a rule or @utility, e.g. `@media` or `@supports`
+// wrapping declarations and `&` selectors. They are emitted as real nested
+// at-rules so CSS nesting keeps the parent scope.
+function processNestedAtRule(
+  parent: Rule | AtRule,
+  prop: string,
+  properties: Record<string, unknown>
+) {
+  const atRuleMatch = prop.match(/@([a-zA-Z-]+)\s*(.*)/)
+  if (!atRuleMatch) {
+    return
+  }
+
+  const [, name, params] = atRuleMatch
+  let atRule = parent.nodes?.find(
+    (node): node is AtRule =>
+      node.type === "atrule" && node.name === name && node.params === params
+  )
+
+  if (!atRule) {
+    atRule = postcss.atRule({
+      name,
+      params,
+      raws: { semicolon: true, between: " ", before: "\n    " },
+    })
+    parent.append(atRule)
+  }
+
+  for (const [childProp, childValue] of Object.entries(properties)) {
+    if (typeof childValue === "string") {
+      const decl = postcss.decl({
+        prop: childProp,
+        value: childValue,
+        raws: { semicolon: true, before: "\n      " },
+      })
+      const existingDecl = atRule.nodes?.find(
+        (node): node is Declaration =>
+          node.type === "decl" && node.prop === childProp
+      )
+      existingDecl ? existingDecl.replaceWith(decl) : atRule.append(decl)
+    } else if (
+      childProp.startsWith("@") &&
+      typeof childValue === "object" &&
+      childValue !== null
+    ) {
+      if (Object.keys(childValue).length === 0) {
+        // At-rule without a body, e.g. @apply.
+        const bodyless = childProp.match(/@([a-zA-Z-]+)\s*(.*)/)
+        if (bodyless) {
+          atRule.append(
+            postcss.atRule({
+              name: bodyless[1],
+              params: bodyless[2],
+              raws: { semicolon: true, before: "\n      " },
+            })
+          )
+        }
+      } else {
+        processNestedAtRule(
+          atRule,
+          childProp,
+          childValue as Record<string, unknown>
+        )
+      }
+    } else if (typeof childValue === "object") {
+      processRule(atRule, childProp, childValue)
+    }
+  }
+}
+
 function processRule(parent: Root | AtRule, selector: string, properties: any) {
   let rule = parent.nodes?.find(
     (node): node is Rule => node.type === "rule" && node.selector === selector
@@ -551,6 +642,12 @@ function processRule(parent: Root | AtRule, selector: string, properties: any) {
         )
 
         existingDecl ? existingDecl.replaceWith(decl) : rule.append(decl)
+      } else if (
+        prop.startsWith("@") &&
+        typeof value === "object" &&
+        value !== null
+      ) {
+        processNestedAtRule(rule, prop, value as Record<string, unknown>)
       } else if (typeof value === "object") {
         // Nested selector (including & selectors).
         const nestedSelector = prop.startsWith("&")

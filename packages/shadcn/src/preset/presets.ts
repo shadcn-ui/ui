@@ -1,4 +1,3 @@
-import { ensureRegistriesInConfig } from "@/src/utils/registries"
 import { createConfig } from "@shadcn/registry/internal/get-config"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
@@ -15,6 +14,8 @@ import { isUrl } from "@shadcn/registry/internal/registry/utils"
 import open from "open"
 import prompts from "prompts"
 import { type z } from "zod"
+
+import { ensureRegistriesInConfig } from "@/src/utils/registries"
 
 import { DEFAULT_PRESETS } from "./defaults"
 

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { Command } from "commander"
+
 import { add } from "@/src/commands/add"
 import { apply } from "@/src/commands/apply"
 import { build } from "@/src/commands/build"
@@ -13,7 +15,6 @@ import { preset } from "@/src/commands/preset"
 import { registry } from "@/src/commands/registry"
 import { search } from "@/src/commands/search"
 import { view } from "@/src/commands/view"
-import { Command } from "commander"
 
 import packageJson from "../package.json"
 

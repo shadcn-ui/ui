@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from "fs"
 import path from "path"
+import { describe, expect, test } from "vitest"
+
 import type { Config } from "@/src/get-config"
 import { registryItemSchema, type RegistryFontItem } from "@/src/schema"
-import { describe, expect, test } from "vitest"
 
 import { transformLayoutFonts } from "./update-fonts"
 

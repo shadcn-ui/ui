@@ -15,6 +15,7 @@
         "radix-luma",
         "radix-sera",
         "radix-rhea",
+        "radix-taichi",
         "base-vega",
         "base-nova",
         "base-maia",
@@ -23,6 +24,7 @@
         "base-luma",
         "base-sera",
         "base-rhea",
+        "base-taichi",
         "aria-vega",
         "aria-nova",
         "aria-maia",
@@ -30,7 +32,8 @@
         "aria-mira",
         "aria-luma",
         "aria-sera",
-        "aria-rhea"
+        "aria-rhea",
+        "aria-taichi"
       ]
     },
     "tailwind": {

@@ -1,6 +1,3 @@
-import { existsSync } from "fs"
-import path from "path"
-import { resolveProjectPreset } from "@/src/preset/resolve"
 import { getConfig } from "@shadcn/registry/internal/get-config"
 import {
   formatMonorepoMessage,
@@ -9,8 +6,12 @@ import {
 } from "@shadcn/registry/internal/get-monorepo-info"
 import { getProjectInfo } from "@shadcn/registry/internal/get-project-info"
 import { logger } from "@shadcn/registry/internal/logger"
+import { existsSync } from "fs"
 import open from "open"
+import path from "path"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+
+import { resolveProjectPreset } from "@/src/preset/resolve"
 
 import {
   decodePresetCode,

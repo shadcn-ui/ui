@@ -1,8 +1,9 @@
+import { type types as t } from "@babel/core"
+
 import { applyEdits, type TextEdit } from "@/src/codemod/edits"
 import { parseModule } from "@/src/codemod/parse"
 import { renameFunction, renameVariable } from "@/src/codemod/rename"
 import { type Transformer } from "@/src/transformers"
-import { type types as t } from "@babel/core"
 
 // Next.js 16 renamed the middleware export to proxy.
 export const transformNext: Transformer = (code) => {

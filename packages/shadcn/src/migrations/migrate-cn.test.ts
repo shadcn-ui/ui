@@ -1,10 +1,10 @@
-import { promises as fs } from "fs"
-import { tmpdir } from "os"
-import path from "path"
 import {
   installDependencies,
   removeDependencies,
 } from "@shadcn/registry/internal/updaters/update-dependencies"
+import { promises as fs } from "fs"
+import { tmpdir } from "os"
+import path from "path"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { createCnTransformer } from "./cn/transform"

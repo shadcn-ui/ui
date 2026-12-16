@@ -1,23 +1,3 @@
-import path from "path"
-import { runInit } from "@/src/commands/init"
-import { preFlightApply } from "@/src/preflights/preflight-apply"
-import {
-  DEFAULT_PRESETS,
-  promptToOpenPresetBuilder,
-  resolveCreateUrl,
-  resolveInitUrl,
-  resolveRegistryBaseConfig,
-} from "@/src/preset/presets"
-import { getTemplateForFramework } from "@/src/templates/index"
-import * as ERRORS from "@/src/utils/errors"
-import {
-  createFileBackup,
-  deleteFileBackup,
-  FileBackupError,
-  restoreFileBackup,
-  withFileBackup,
-} from "@/src/utils/file-helper"
-import { handleError } from "@/src/utils/handle-error"
 import { loadEnvFiles } from "@shadcn/registry/internal/env-loader"
 import {
   getBase,
@@ -41,8 +21,29 @@ import { registryConfigSchema } from "@shadcn/registry/internal/registry/schema"
 import { isUrl } from "@shadcn/registry/internal/registry/utils"
 import { Command } from "commander"
 import fs from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 import { z } from "zod"
+
+import { runInit } from "@/src/commands/init"
+import { preFlightApply } from "@/src/preflights/preflight-apply"
+import {
+  DEFAULT_PRESETS,
+  promptToOpenPresetBuilder,
+  resolveCreateUrl,
+  resolveInitUrl,
+  resolveRegistryBaseConfig,
+} from "@/src/preset/presets"
+import { getTemplateForFramework } from "@/src/templates/index"
+import * as ERRORS from "@/src/utils/errors"
+import {
+  createFileBackup,
+  deleteFileBackup,
+  FileBackupError,
+  restoreFileBackup,
+  withFileBackup,
+} from "@/src/utils/file-helper"
+import { handleError } from "@/src/utils/handle-error"
 
 export const applyOptionsSchema = z.object({
   cwd: z.string(),

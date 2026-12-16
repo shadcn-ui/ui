@@ -56,3 +56,7 @@ __screenshots__
 
 CONTEXT.md
 docs/adr
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+**/graft/
+**/graphify-out/

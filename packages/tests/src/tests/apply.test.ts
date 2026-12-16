@@ -1,6 +1,6 @@
+import fs from "fs-extra"
 import os from "os"
 import path from "path"
-import fs from "fs-extra"
 import { describe, expect, it } from "vitest"
 
 import {

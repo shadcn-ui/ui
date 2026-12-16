@@ -1,10 +1,10 @@
 import { type Metadata } from "next"
 import { notFound } from "next/navigation"
-import { getComponent } from "@/examples/__components__"
-import { ExamplesIndex } from "@/examples/__index__"
 
 import { siteConfig } from "@/lib/config"
 import { absoluteUrl } from "@/lib/utils"
+import { getComponent } from "@/examples/__components__"
+import { ExamplesIndex } from "@/examples/__index__"
 
 export const dynamicParams = true
 export const revalidate = 3600

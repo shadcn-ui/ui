@@ -1,6 +1,7 @@
+import { SourceFile, SyntaxKind } from "ts-morph"
+
 import { LEGACY_ICON_LIBRARIES } from "@/src/utils/legacy-icon-libraries"
 import { getRegistryIcons } from "@/src/utils/registry-api"
-import { SourceFile, SyntaxKind } from "ts-morph"
 
 import { toTextTransformer, type SourceFileTransformer } from "./source-file"
 

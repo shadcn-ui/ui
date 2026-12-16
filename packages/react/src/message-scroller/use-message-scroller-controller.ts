@@ -550,8 +550,7 @@ function useMessageScrollerController({
     // How far the reader has scrolled into the reserved spacer zone. When the
     // viewport bottom has not yet reached the content bottom the reader is
     // above the spacer zone entirely, so the spacer must be left untouched.
-    const overlap =
-      viewport.scrollTop + viewport.clientHeight - contentBottom
+    const overlap = viewport.scrollTop + viewport.clientHeight - contentBottom
 
     if (overlap <= 0) {
       return false

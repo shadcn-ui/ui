@@ -1,5 +1,4 @@
 import fs from "fs"
-import { ExamplesIndex } from "@/examples/__index__"
 
 import { PAGES_NEW } from "@/lib/docs"
 import { getPagesFromFolder, type PageTreeFolder } from "@/lib/page-tree"
@@ -9,6 +8,7 @@ import { Index as StylesIndex } from "@/registry/__index__"
 import { type Style } from "@/registry/_legacy-styles"
 import { BASES } from "@/registry/bases"
 import { Index as BasesIndex } from "@/registry/bases/__index__"
+import { ExamplesIndex } from "@/examples/__index__"
 
 function getBaseForStyle(styleName: string) {
   for (const base of BASES) {

@@ -1,5 +1,3 @@
-import { existsSync, promises as fs } from "fs"
-import path from "path"
 import { isContentSame } from "@shadcn/registry/internal/compare"
 import { isEnvFile } from "@shadcn/registry/internal/env-helpers"
 import { getSupportedFontMarkers } from "@shadcn/registry/internal/font-markers"
@@ -29,6 +27,8 @@ import {
 } from "@shadcn/registry/internal/updaters/update-files"
 import { massageTreeForFonts } from "@shadcn/registry/internal/updaters/update-fonts"
 import { registryResolvedItemsTreeSchema } from "@shadcn/registry/schema"
+import { existsSync, promises as fs } from "fs"
+import path from "path"
 import { loadConfig } from "tsconfig-paths"
 import type { z } from "zod"
 

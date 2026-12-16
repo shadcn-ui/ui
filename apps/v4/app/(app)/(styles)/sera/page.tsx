@@ -1,5 +1,6 @@
 import { type Metadata } from "next"
 import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
 
 import {
   PageActions,
@@ -10,13 +11,11 @@ import {
 import { Button } from "@/styles/radix-sera/ui/button"
 
 import { AudienceAnalytics } from "./audience-analytics"
-import { LazyPreview } from "./components/lazy-preview"
 
 import "./style.css"
 
-import { ArrowRightIcon } from "lucide-react"
-
 import { ImagePreview } from "./components/image-preview"
+import { LazyPreview } from "./components/lazy-preview"
 
 const title = "Introducing Sera"
 const description =

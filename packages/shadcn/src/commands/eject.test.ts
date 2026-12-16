@@ -1,6 +1,3 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "fs/promises"
-import os from "os"
-import path from "path"
 import {
   formatMonorepoMessage,
   getMonorepoTargets,
@@ -8,6 +5,9 @@ import {
 } from "@shadcn/registry/internal/get-monorepo-info"
 import { getPackageManager } from "@shadcn/registry/internal/get-package-manager"
 import { execa } from "execa"
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "fs/promises"
+import os from "os"
+import path from "path"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { runEject, SHADCN_TAILWIND_IMPORT } from "./eject"

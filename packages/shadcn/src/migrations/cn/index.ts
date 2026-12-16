@@ -1,5 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
 import { getPackageInfo } from "@shadcn/registry/internal/get-package-info"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
@@ -8,7 +6,9 @@ import {
   installDependencies,
   removeDependencies,
 } from "@shadcn/registry/internal/updaters/update-dependencies"
+import { promises as fs } from "fs"
 import fsExtra from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 
 import { resolveMigrationFiles } from "./files"

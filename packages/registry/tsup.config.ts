@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "fs"
 import path from "path"
-import { compileFunction } from "vm"
 import { defineConfig } from "tsup"
+import { compileFunction } from "vm"
 
 // On Windows, Node's ESM loader can fail to read a package.json whose path is
 // longer than 260 characters (deep `pnpm dlx` caches) and then picks a .js

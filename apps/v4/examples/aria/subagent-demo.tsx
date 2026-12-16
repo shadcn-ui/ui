@@ -68,15 +68,13 @@ const steps = [
 ]
 
 function getSubagentMessage(done: number, report?: string): SubagentMessage {
-  const parts = steps.slice(0, done).map(
-    (step, index): SubagentPart => ({
-      type: "tool-runCommand",
-      toolCallId: `step-${index}`,
-      state: "output-available",
-      input: { command: step.command },
-      output: { stdout: step.stdout },
-    })
-  )
+  const parts = steps.slice(0, done).map((step, index): SubagentPart => ({
+    type: "tool-runCommand",
+    toolCallId: `step-${index}`,
+    state: "output-available",
+    input: { command: step.command },
+    output: { stdout: step.stdout },
+  }))
 
   if (done < steps.length) {
     parts.push({

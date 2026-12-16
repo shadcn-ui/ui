@@ -1,4 +1,8 @@
+import { execa } from "execa"
+import fsExtra from "fs-extra"
 import path from "path"
+import prompts from "prompts"
+
 import { Config } from "@/src/get-config"
 import { getPackageInfo } from "@/src/get-package-info"
 import { getPackageManager } from "@/src/get-package-manager"
@@ -6,9 +10,6 @@ import { logger } from "@/src/logger"
 import { SHADCN_URL } from "@/src/registry/constants"
 import { RegistryItem } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
-import { execa } from "execa"
-import fsExtra from "fs-extra"
-import prompts from "prompts"
 
 // npm runs an audit and a funding check after every install and uninstall.
 // We never show npm's output, and the audit can take most of the install
@@ -241,9 +242,9 @@ function hasDeclaredDependency(
 ) {
   return Boolean(
     packageInfo?.dependencies?.[dependency] ??
-      packageInfo?.devDependencies?.[dependency] ??
-      packageInfo?.optionalDependencies?.[dependency] ??
-      packageInfo?.peerDependencies?.[dependency]
+    packageInfo?.devDependencies?.[dependency] ??
+    packageInfo?.optionalDependencies?.[dependency] ??
+    packageInfo?.peerDependencies?.[dependency]
   )
 }
 

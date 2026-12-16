@@ -110,6 +110,51 @@ describe("buildRegistryBase", () => {
     })
   })
 
+  it("ships the taichi effects css and color mappings only for the taichi style", () => {
+    const taichi = buildRegistryBase({
+      ...DEFAULT_CONFIG,
+      style: "taichi",
+      baseColor: "taichi",
+      theme: "taichi",
+      chartColor: "taichi",
+    })
+
+    const css = taichi.css as Record<string, unknown>
+    const theme = taichi.cssVars?.theme as Record<string, string> | undefined
+    expect(css["@keyframes taichi-bolt-press"]).toBeDefined()
+    expect(css["@utility thunder-press"]).toBeDefined()
+    expect(css["@utility thunder-arc"]).toBeDefined()
+    expect(css[":where(:root)"]).toMatchObject({
+      "--thunder": "var(--gold)",
+    })
+    expect(theme?.["color-thunder"]).toBe("var(--thunder)")
+    expect(taichi.cssVars?.light?.thunder).toBeDefined()
+    expect(taichi.cssVars?.dark?.yin).toBeDefined()
+
+    const nova = buildRegistryBase(DEFAULT_CONFIG)
+    const novaTheme = nova.cssVars?.theme as Record<string, string> | undefined
+    expect(
+      (nova.css as Record<string, unknown>)["@utility thunder-press"]
+    ).toBeUndefined()
+    expect(novaTheme?.["color-thunder"]).toBeUndefined()
+  })
+
+  it("lets the taichi style run on a non-taichi theme with token fallbacks", () => {
+    const result = buildRegistryBase({ ...DEFAULT_CONFIG, style: "taichi" })
+
+    expect(result.cssVars?.light?.thunder).toBeUndefined()
+    expect(
+      (result.css as Record<string, unknown>)[":where(.dark)"]
+    ).toMatchObject({
+      "--yin": "var(--background)",
+    })
+    expect(
+      (result.cssVars?.theme as Record<string, string> | undefined)?.[
+        "color-gold"
+      ]
+    ).toBe("var(--gold)")
+  })
+
   it("defaults chartColor to the selected theme when omitted", () => {
     const result = designSystemConfigSchema.parse({
       base: "base",

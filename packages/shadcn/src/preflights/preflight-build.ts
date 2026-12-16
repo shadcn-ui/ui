@@ -1,10 +1,11 @@
-import path from "path"
-import { buildOptionsSchema } from "@/src/commands/build"
-import * as ERRORS from "@/src/utils/errors"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
 import fs from "fs-extra"
+import path from "path"
 import { z } from "zod"
+
+import { buildOptionsSchema } from "@/src/commands/build"
+import * as ERRORS from "@/src/utils/errors"
 
 export async function preFlightBuild(
   options: z.infer<typeof buildOptionsSchema>

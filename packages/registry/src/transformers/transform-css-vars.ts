@@ -1,8 +1,9 @@
+import { z } from "zod"
+
 import { parseTransformInput } from "@/src/codemod/parse"
 import { StringLiterals } from "@/src/codemod/string-literals"
 import { registryBaseColorSchema } from "@/src/registry/schema"
 import { type Transformer } from "@/src/transformers"
-import { z } from "zod"
 
 export const transformCssVars: Transformer = (code, { config, baseColor }) => {
   if (config.tailwind?.cssVariables || !baseColor?.inlineColors) {

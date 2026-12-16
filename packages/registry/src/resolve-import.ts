@@ -1,10 +1,11 @@
+import { createMatchPath, type ConfigLoaderSuccessResult } from "tsconfig-paths"
+
 import { getPatternWildcardValue } from "@/src/import-matcher"
 import {
   resolvePackageImport,
   type ImportEmitMode,
 } from "@/src/package-imports"
 import { resolveWorkspacePackageExport } from "@/src/workspace"
-import { createMatchPath, type ConfigLoaderSuccessResult } from "tsconfig-paths"
 
 export type ResolvedImport = {
   path: string

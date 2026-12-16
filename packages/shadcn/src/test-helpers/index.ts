@@ -1,6 +1,6 @@
+import fs from "fs-extra"
 import os from "os"
 import path from "path"
-import fs from "fs-extra"
 
 // Absolute path into test/fixtures, stable no matter where the calling
 // test file lives. getFixturesDir("config-full") or

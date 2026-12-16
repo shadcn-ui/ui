@@ -1,5 +1,6 @@
-import { registryItemCssVarsSchema } from "@/src/registry/schema"
 import { z } from "zod"
+
+import { registryItemCssVarsSchema } from "@/src/registry/schema"
 
 export function buildTailwindThemeColorsFromCssVars(
   cssVars: z.infer<typeof registryItemCssVarsSchema>

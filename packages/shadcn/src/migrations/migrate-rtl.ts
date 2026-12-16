@@ -1,5 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
 import { Config } from "@shadcn/registry/internal/get-config"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
@@ -7,6 +5,8 @@ import { SHADCN_URL } from "@shadcn/registry/internal/registry/constants"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { transformDirection } from "@shadcn/registry/internal/transformers/transform-rtl"
 import fg from "fast-glob"
+import { promises as fs } from "fs"
+import path from "path"
 import prompts from "prompts"
 
 // Files that may need manual RTL adjustments.

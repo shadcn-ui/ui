@@ -1,8 +1,9 @@
-import path from "path"
-import { highlighter } from "@/src/highlighter"
-import { logger } from "@/src/logger"
 import fg from "fast-glob"
 import fs from "fs-extra"
+import path from "path"
+
+import { highlighter } from "@/src/highlighter"
+import { logger } from "@/src/logger"
 
 const FRAMEWORK_CONFIG_FILES = [
   "next.config.*",

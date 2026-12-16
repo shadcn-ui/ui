@@ -1,5 +1,6 @@
 import { existsSync } from "fs"
 import { join } from "path"
+
 import { logger } from "@/src/logger"
 
 export async function loadEnvFiles(

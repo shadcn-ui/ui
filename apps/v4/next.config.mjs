@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "fs"
-import path from "path"
 import { createMDX } from "fumadocs-mdx/next"
+import path from "path"
 
 // The generated styles under styles/ are gitignored (see styles/README.md),
 // but the per-style shards in registry/__components__/ (tracked in git)
@@ -37,6 +37,8 @@ if (process.env.NODE_ENV === "development") {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
+  // fancy-cursor (the /taichi brush cursor) publishes TypeScript sources only.
+  transpilePackages: ["fancy-cursor"],
   typescript: {
     ignoreBuildErrors: true,
   },

@@ -1,6 +1,3 @@
-import { existsSync, promises as fs } from "fs"
-import path from "path"
-import { findTailwindColorFamily } from "@/src/colors"
 import type { Config } from "@shadcn/registry/internal/get-config"
 import {
   getProjectInfo,
@@ -18,8 +15,12 @@ import {
   PRESET_THEMES,
   type PresetConfig,
 } from "@shadcn/registry/internal/preset/preset"
+import { existsSync, promises as fs } from "fs"
+import path from "path"
 import postcss from "postcss"
 import { Node, Project, ScriptKind, SyntaxKind } from "ts-morph"
+
+import { findTailwindColorFamily } from "@/src/colors"
 
 import { DEFAULT_PRESETS } from "./defaults"
 

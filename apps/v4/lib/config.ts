@@ -38,6 +38,10 @@ export const siteConfig = {
       label: "Typeset",
     },
     {
+      href: "/taichi",
+      label: "Taichi",
+    },
+    {
       href: "/create",
       label: "Create",
     },

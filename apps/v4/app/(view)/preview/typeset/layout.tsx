@@ -11,7 +11,6 @@ import {
   loadTypesetSearchParams,
   TYPESET_MEASURES,
 } from "@/app/(app)/(typeset)/lib/search-params"
-
 import "@/app/(app)/(typeset)/typeset.css"
 
 const DEFAULTS = loadTypesetSearchParams(new URLSearchParams())

@@ -61,9 +61,9 @@ export function ModeSwitcher({
 
 export function DarkModeScript() {
   return (
-    // eslint-disable-next-line @next/next/no-before-interactive-script-outside-document
     <Script
       id="dark-mode-listener"
+      // oxlint-disable-next-line nextjs/no-before-interactive-script-outside-document -- intentional: the app-router dark-mode listener must run before hydration
       strategy="beforeInteractive"
       dangerouslySetInnerHTML={{
         __html: `

@@ -1,0 +1,11 @@
+@layer base {
+  * {
+    @apply select-none;
+  }
+
+  /* Sections far below the fold skip layout and paint until scrolled near. */
+  .taichi-lazy {
+    contain-intrinsic-size: auto 900px;
+    content-visibility: auto;
+  }
+}

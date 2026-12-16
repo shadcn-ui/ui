@@ -3867,6 +3867,23 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: undefined,
     },
+    "use-thunder": {
+      name: "use-thunder",
+      title: "undefined",
+      description:
+        "Pointer-origin lightning for the taichi style's thunder-press effect.",
+      type: "registry:hook",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/base/hooks/use-thunder.ts",
+          type: "registry:hook",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
   },
   aria: {
     accordion: {
@@ -7643,6 +7660,23 @@ export const Index: Record<string, Record<string, any>> = {
         {
           path: "registry/bases/aria/lib/highlighter.tsx",
           type: "registry:lib",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "use-thunder": {
+      name: "use-thunder",
+      title: "undefined",
+      description:
+        "Pointer-origin lightning for the taichi style's thunder-press effect.",
+      type: "registry:hook",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/aria/hooks/use-thunder.ts",
+          type: "registry:hook",
           target: "",
         },
       ],
@@ -11468,6 +11502,23 @@ export const Index: Record<string, Record<string, any>> = {
         {
           path: "registry/bases/radix/lib/highlighter.tsx",
           type: "registry:lib",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
+    "use-thunder": {
+      name: "use-thunder",
+      title: "undefined",
+      description:
+        "Pointer-origin lightning for the taichi style's thunder-press effect.",
+      type: "registry:hook",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/bases/radix/hooks/use-thunder.ts",
+          type: "registry:hook",
           target: "",
         },
       ],

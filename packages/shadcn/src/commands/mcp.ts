@@ -1,7 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
-import { createServer } from "@/src/mcp"
-import { handleError } from "@/src/utils/handle-error"
 import { serveStdio } from "@modelcontextprotocol/server/stdio"
 import { loadEnvFiles } from "@shadcn/registry/internal/env-loader"
 import { getConfig } from "@shadcn/registry/internal/get-config"
@@ -13,9 +9,14 @@ import { updateDependencies } from "@shadcn/registry/internal/updaters/update-de
 import { Command } from "commander"
 import deepmerge from "deepmerge"
 import { execa } from "execa"
+import { promises as fs } from "fs"
 import fsExtra from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 import z from "zod"
+
+import { createServer } from "@/src/mcp"
+import { handleError } from "@/src/utils/handle-error"
 
 const SHADCN_MCP_VERSION = "latest"
 

@@ -1,5 +1,8 @@
 import { createHash } from "crypto"
+import deepmerge from "deepmerge"
 import path from "path"
+import { z } from "zod"
+
 import { Config, getTargetStyleFromConfig } from "@/src/get-config"
 import { getProjectTailwindVersionFromConfig } from "@/src/get-project-info"
 import { isGitHubItemAddress, resolveItemAddress } from "@/src/registry/address"
@@ -34,8 +37,6 @@ import {
   isUrl,
 } from "@/src/registry/utils"
 import { buildTailwindThemeColorsFromCssVars } from "@/src/tailwind-theme-colors"
-import deepmerge from "deepmerge"
-import { z } from "zod"
 
 type RegistryFetchOptions = {
   requireUniversal?: boolean

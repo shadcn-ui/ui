@@ -1,8 +1,6 @@
 import { promises as fs } from "fs"
-import path from "path"
-import { getComponent as getExamplesComponent } from "@/examples/__components__"
-import { ExamplesIndex } from "@/examples/__index__"
 import { LRUCache } from "lru-cache"
+import path from "path"
 import {
   registryItemSchema,
   type RegistryItem,
@@ -15,6 +13,8 @@ import { Index as StylesIndex } from "@/registry/__index__"
 import { BASES } from "@/registry/bases"
 import { getComponent as getBasesComponent } from "@/registry/bases/__components__"
 import { Index as BasesIndex } from "@/registry/bases/__index__"
+import { getComponent as getExamplesComponent } from "@/examples/__components__"
+import { ExamplesIndex } from "@/examples/__index__"
 
 // LRU cache for cross-request caching of registry items.
 // File reads are I/O-bound, so caching improves dev server performance.

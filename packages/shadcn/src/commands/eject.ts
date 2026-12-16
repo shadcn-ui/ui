@@ -1,6 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
-import { handleError } from "@/src/utils/handle-error"
 import { getConfig } from "@shadcn/registry/internal/get-config"
 import {
   formatMonorepoMessage,
@@ -15,9 +12,13 @@ import { SHADCN_URL } from "@shadcn/registry/internal/registry/constants"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { Command } from "commander"
 import { execa } from "execa"
+import { promises as fs } from "fs"
 import fsExtra from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 import { z } from "zod"
+
+import { handleError } from "@/src/utils/handle-error"
 
 export const SHADCN_TAILWIND_IMPORT =
   /@import\s+["']shadcn\/tailwind\.css["'];?\s*\n?/

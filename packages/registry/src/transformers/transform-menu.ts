@@ -1,10 +1,11 @@
+import { twMerge } from "cn"
+
 import {
   getJsxAttributes,
   setJsxAttributeInitializer,
 } from "@/src/codemod/jsx-attributes"
 import { getText, parseTransformInput } from "@/src/codemod/parse"
 import { type Transformer } from "@/src/transformers"
-import { twMerge } from "cn"
 
 // Hardcoded translucent classes inlined at install time.
 const TRANSLUCENT_CLASSES =

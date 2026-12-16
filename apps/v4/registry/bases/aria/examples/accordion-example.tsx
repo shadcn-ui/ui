@@ -132,17 +132,17 @@ function AccordionWithBorders() {
 
   return (
     <Example title="With Borders">
-      <Accordion className="mx-auto max-w-lg style-vega:gap-2 style-nova:gap-2 style-lyra:gap-2">
+      <Accordion className="mx-auto max-w-lg style-vega:gap-2 style-nova:gap-2 style-lyra:gap-2 style-taichi:gap-2">
         {items.map((item) => (
           <AccordionItem
             key={item.value}
             id={item.value}
-            className="style-vega:rounded-lg style-vega:border style-nova:rounded-lg style-nova:border style-lyra:border"
+            className="style-vega:rounded-lg style-vega:border style-nova:rounded-lg style-nova:border style-lyra:border style-taichi:rounded-lg style-taichi:border"
           >
-            <AccordionTrigger className="font-medium style-vega:px-4 style-vega:text-sm style-nova:px-2.5 style-nova:text-sm style-lyra:px-2 style-lyra:text-xs style-maia:text-sm style-mira:text-xs style-luma:text-sm">
+            <AccordionTrigger className="font-medium style-vega:px-4 style-vega:text-sm style-nova:px-2.5 style-nova:text-sm style-lyra:px-2 style-lyra:text-xs style-maia:text-sm style-mira:text-xs style-luma:text-sm style-taichi:px-2.5 style-taichi:text-sm">
               {item.trigger}
             </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground style-vega:px-4 style-nova:px-2.5 style-nova:text-sm style-lyra:px-2 style-lyra:text-xs style-maia:px-0 style-mira:px-0 style-luma:px-0">
+            <AccordionContent className="text-muted-foreground style-vega:px-4 style-nova:px-2.5 style-nova:text-sm style-lyra:px-2 style-lyra:text-xs style-maia:px-0 style-mira:px-0 style-luma:px-0 style-taichi:px-2.5 style-taichi:text-sm">
               {item.content}
             </AccordionContent>
           </AccordionItem>
@@ -314,7 +314,7 @@ function AccordionWithDisabled() {
 
   return (
     <Example title="With Disabled">
-      <Accordion className="mx-auto max-w-lg overflow-hidden border style-vega:rounded-lg style-nova:rounded-lg style-lyra:rounded-none style-maia:rounded-lg style-mira:rounded-lg style-luma:rounded-xl">
+      <Accordion className="mx-auto max-w-lg overflow-hidden border style-vega:rounded-lg style-nova:rounded-lg style-lyra:rounded-none style-maia:rounded-lg style-mira:rounded-lg style-luma:rounded-xl style-taichi:rounded-lg">
         {items.map((item) => (
           <AccordionItem
             key={item.value}
@@ -322,10 +322,10 @@ function AccordionWithDisabled() {
             isDisabled={item.disabled}
             className="p-1 data-expanded:bg-muted/50"
           >
-            <AccordionTrigger className="style-vega:px-4 style-nova:px-2.5 style-lyra:px-2">
+            <AccordionTrigger className="style-vega:px-4 style-nova:px-2.5 style-lyra:px-2 style-taichi:px-2.5">
               {item.trigger}
             </AccordionTrigger>
-            <AccordionContent className="style-vega:px-4 style-nova:px-2.5 style-lyra:px-2">
+            <AccordionContent className="style-vega:px-4 style-nova:px-2.5 style-lyra:px-2 style-taichi:px-2.5">
               {item.content}
             </AccordionContent>
           </AccordionItem>

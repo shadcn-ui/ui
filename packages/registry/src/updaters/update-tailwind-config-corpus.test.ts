@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from "fs"
 import path from "path"
+import { describe, expect, test } from "vitest"
+
 import { addsSyntaxErrors, countSyntaxErrors } from "@/src/codemod/parse"
 import type { Config } from "@/src/get-config"
 import { registryItemTailwindSchema } from "@/src/registry/schema"
-import { describe, expect, test } from "vitest"
 
 import {
   transformTailwindConfig,

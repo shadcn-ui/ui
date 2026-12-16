@@ -1,18 +1,19 @@
-import { mkdir, mkdtemp, rm } from "fs/promises"
-import os from "os"
-import path from "path"
-import { preFlightInit } from "@/src/preflights/preflight-init"
-import { templates } from "@/src/templates"
-import { createProject } from "@/src/utils/create-project"
-import { MISSING_DIR_OR_EMPTY_PROJECT } from "@/src/utils/errors"
-import { ensureRegistriesInConfig } from "@/src/utils/registries"
 import { addComponents } from "@shadcn/registry/internal/add-components"
 import {
   getProjectConfig,
   getProjectInfo,
   getProjectTailwindVersionFromConfig,
 } from "@shadcn/registry/internal/get-project-info"
+import { mkdir, mkdtemp, rm } from "fs/promises"
+import os from "os"
+import path from "path"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
+import { preFlightInit } from "@/src/preflights/preflight-init"
+import { templates } from "@/src/templates"
+import { createProject } from "@/src/utils/create-project"
+import { MISSING_DIR_OR_EMPTY_PROJECT } from "@/src/utils/errors"
+import { ensureRegistriesInConfig } from "@/src/utils/registries"
 
 import { applyInitUrlOptions, init, initOptionsSchema, runInit } from "./init"
 

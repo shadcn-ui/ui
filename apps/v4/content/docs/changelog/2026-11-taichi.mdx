@@ -1,0 +1,73 @@
+---
+title: November 2026 - Introducing Taichi
+description: Ink and rice paper, bagua frames and yin-yang controls, with thunder on every press. Light is yang, dark is yin.
+date: 2026-11-20
+---
+
+Introducing Taichi, a new style and theme. Ink on rice paper in light mode (yang), ivory on ink in dark mode (yin), with cinnabar accents and gold as the one color of thunder.
+
+See every component and effect on the [Taichi page](/taichi), or open it in [shadcn/create](/create?preset=b5HYUmlam8).
+
+## The style
+
+Taichi starts from Nova's spacing and adds a motion and motif layer:
+
+- **Thunder on press.** Buttons, toggles, tabs and sidebar items strike the same brush-pen bolt as the bars when pressed, with its sparks burst and embers, drawn in and erased at 30 fps in about 0.7 seconds. With the `useThunder` hook the bolt lands under the pointer and picks one of the eight patterns at random.
+- **Electric focus.** Focus rings flicker on like a spark, then hold.
+- **Yin-yang controls.** Switch thumbs, checked radios, slider thumbs and the spinner are taiji discs that spin steadily. A switch thumb spins clockwise only while the switch is on. Checked switches, radios and checkboxes and slider thumbs carry a bagua ring: the eight trigrams circle the disc in the Earlier Heaven order for as long as the control is on. Switching a switch, radio or checkbox on, or pressing a slider thumb, releases a burst of qi particles (tiny trigrams, dots and streaks) that spiral outward and fade.
+- **Charged bars.** Progress bars, slider ranges, the drawer handle and the tab underline are gold pills with a highlight stripe and a wide sheen that sweeps across. Every couple of seconds a brush-pen lightning bolt, with sharp, pointed ends, strikes through the bar at a fixed spot. It's drawn in from its origin at 30 fps, erased back to a fragment above and below the bar, and the fragments shrink away; some strikes flicker. As the bolt crosses the bar, sparks burst out of it, the landing tip splashes, and the fragments shed embers. There are eight patterns, traced from the reference animation and mirrored, and each component runs the schedule at its own offset, so they never strike in unison.
+- **Edge strikes.** Lightning strikes at scattered spots along the top edge of dialogs, popovers and hover cards while they are open, of cards on hover, and of focused input groups.
+- **Sheet edge.** Lightning strikes at scattered spots along a sheet's open edge.
+- **Focused fields.** Inputs, textareas and selects get the electric focus outline.
+- **Bagua surfaces.** Cards and alerts get a gold-to-ink wash and a trigram seal. Where the browser supports `corner-shape`, framed surfaces get octagonal corners.
+- **Preview hero.** On the `/taichi` page the bagua ring turns counter-clockwise on its own, the taiji spins steadily, and clicking the taiji strikes the same brush-pen bolt as the controls, under the pointer.
+- **Ink motion.** Overlays bleed in like ink with one thunder flash, and skeletons shimmer like an ink wash.
+
+The lightning (the press bolt, focus flicker, charged bars, the bolts on bars and edges) and the bagua ring and qi bursts always play. Everything else stops under `prefers-reduced-motion`, and inside any element with the `taichi-calm` class all of it stops.
+
+## Tokens
+
+The Taichi theme is a full palette with light and dark values for every token, plus six of its own: `yin`, `yang`, `cinnabar`, `gold`, `thunder` and `thunder-glow`. They map to utilities like `bg-yin`, `text-cinnabar` and `ring-gold/25`.
+
+The Taichi style also works with any other theme. When the theme does not define the Taichi tokens, they fall back to values derived from `foreground`, `background` and `destructive`.
+
+Change the seal on a card with a trigram utility:
+
+```tsx
+<Card className="trigram-zhen">…</Card>
+```
+
+The eight trigrams are `trigram-qian`, `trigram-dui`, `trigram-li`, `trigram-zhen`, `trigram-xun`, `trigram-kan`, `trigram-gen` and `trigram-kun`.
+
+## On the Taichi page
+
+The [Taichi page](/taichi) also shows two touches that are not part of the registry: a red-crowned crane drawn with a two-colour brush (wobbling, blob-ended marker ribbons in ink, with a cinnabar crown plate slipped off its line like a misregistered print; brush engine from [mengto/skills](https://github.com/mengto/skills), MIT), and a calligraphy-brush cursor built on [fancy-cursor](https://www.npmjs.com/package/fancy-cursor). The brush is painted from the current theme tokens (ink on yang, ivory on yin, gold while the mouse is held) and also follows your pointer in the [shadcn/create](/create?preset=b5HYUmlam8) preview whenever the Taichi style is selected.
+
+## Pointer lightning
+
+By default the bolt strikes from the center of the pressed control. To make it land under the pointer, add the `use-thunder` hook and call it once near the root of your app:
+
+```bash
+npx shadcn@latest add use-thunder
+```
+
+```tsx
+"use client"
+
+import { useThunder } from "@/hooks/use-thunder"
+
+export function ThunderProvider({ children }: { children: React.ReactNode }) {
+  useThunder()
+  return children
+}
+```
+
+It uses one delegated listener for the whole document and does nothing when reduced motion is requested.
+
+Available now in [shadcn/create](/create?preset=b5HYUmlam8) for Radix, Base UI and React Aria.
+
+<Button asChild size="sm">
+  <Link href="/create?preset=b5HYUmlam8" className="mt-6 no-underline!">
+    Try Taichi
+  </Link>
+</Button>

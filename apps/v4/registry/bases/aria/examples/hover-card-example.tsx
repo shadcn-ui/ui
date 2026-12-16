@@ -45,7 +45,7 @@ function HoverCardSides() {
               {placement}
             </Button>
             <HoverCard placement={placement}>
-              <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2">
+              <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2 style-taichi:gap-1.5">
                 <h4 className="font-medium">Hover Card</h4>
                 <p>
                   This hover card appears on the {placement} side of the
@@ -77,7 +77,7 @@ function HoverCardInDialog() {
               Hover me
             </Button>
             <HoverCard>
-              <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2">
+              <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2 style-taichi:gap-1.5">
                 <h4 className="font-medium">Hover Card</h4>
                 <p>
                   This hover card appears inside a dialog. Hover over the button

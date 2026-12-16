@@ -1151,4 +1151,64 @@ describe("transformCss", () => {
       }"
     `)
   })
+
+  it("should keep nested at-rules and & selectors scoped inside @utility", async () => {
+    const input = `@import "tailwindcss";`
+
+    const result = await transformCss(input, {
+      "@utility thunder-press": {
+        isolation: "isolate",
+        "&::before": {
+          content: '""',
+          opacity: "0",
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          filter: "none",
+          "&::before": {
+            display: "none",
+          },
+        },
+        "@supports (corner-shape: bevel)": {
+          "corner-shape": "bevel",
+        },
+      },
+      ".card": {
+        "@media (min-width: 768px)": {
+          padding: "2rem",
+          "&:hover": {
+            padding: "3rem",
+          },
+        },
+      },
+    })
+
+    expect(result).toMatchInlineSnapshot(`
+      "@import "tailwindcss";
+
+      @utility thunder-press {
+          isolation: isolate;
+        &::before {
+          content: "";
+          opacity: 0;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            filter: none;
+        &::before {
+          display: none;
+              }
+          }
+          @supports (corner-shape: bevel) {
+            corner-shape: bevel;
+          }
+      }
+        .card {
+          @media (min-width: 768px) {
+            padding: 2rem;
+        &:hover {
+          padding: 3rem;
+              }
+          }
+      }"
+    `)
+  })
 })

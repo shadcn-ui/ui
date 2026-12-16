@@ -1,5 +1,10 @@
+import fg from "fast-glob"
 import { promises as fsPromises } from "fs"
+import fs from "fs-extra"
 import path from "path"
+import { loadConfig } from "tsconfig-paths"
+import { z } from "zod"
+
 import { Framework, FRAMEWORKS } from "@/src/frameworks"
 import { Config, getConfig, resolveConfigPaths } from "@/src/get-config"
 import { getPackageInfo } from "@/src/get-package-info"
@@ -10,10 +15,6 @@ import {
 import { getShadcnRegistryIndex } from "@/src/registry/api"
 import { SHADCN_URL } from "@/src/registry/constants"
 import { rawConfigSchema } from "@/src/registry/schema"
-import fg from "fast-glob"
-import fs from "fs-extra"
-import { loadConfig } from "tsconfig-paths"
-import { z } from "zod"
 
 export type TailwindVersion = "v3" | "v4" | null
 

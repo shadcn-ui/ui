@@ -1,5 +1,8 @@
+import { types as t } from "@babel/core"
 import { existsSync, promises as fs } from "fs"
 import path from "path"
+import z from "zod"
+
 import {
   applyEdits,
   applyManipulation,
@@ -35,8 +38,6 @@ import {
   registryResolvedItemsTreeSchema,
 } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
-import { types as t } from "@babel/core"
-import z from "zod"
 
 const ROOT_FONT_VARIABLES = new Set([
   "--font-sans",

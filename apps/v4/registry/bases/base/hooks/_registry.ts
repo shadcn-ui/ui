@@ -26,4 +26,16 @@ export const hooks: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "use-thunder",
+    type: "registry:hook",
+    description:
+      "Pointer-origin lightning for the taichi style's thunder-press effect.",
+    files: [
+      {
+        path: "hooks/use-thunder.ts",
+        type: "registry:hook",
+      },
+    ],
+  },
 ]

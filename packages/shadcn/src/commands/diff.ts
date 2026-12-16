@@ -1,7 +1,3 @@
-import { existsSync, promises as fs } from "fs"
-import path from "path"
-import { handleError } from "@/src/utils/handle-error"
-import { fetchTree } from "@/src/utils/registry-api"
 import { getSupportedFontMarkers } from "@shadcn/registry/internal/font-markers"
 import { Config, getConfig } from "@shadcn/registry/internal/get-config"
 import {
@@ -29,7 +25,12 @@ import { transformTwPrefixes } from "@shadcn/registry/internal/transformers/tran
 import { registryIndexSchema } from "@shadcn/registry/schema"
 import { Command } from "commander"
 import { diffLines, type Change } from "diff"
+import { existsSync, promises as fs } from "fs"
+import path from "path"
 import { z } from "zod"
+
+import { handleError } from "@/src/utils/handle-error"
+import { fetchTree } from "@/src/utils/registry-api"
 
 const updateOptionsSchema = z.object({
   component: z.string().optional(),

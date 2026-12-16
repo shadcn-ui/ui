@@ -1,9 +1,9 @@
-import * as fs from "fs/promises"
-import { tmpdir } from "os"
-import * as path from "path"
 import { logger } from "@shadcn/registry/internal/logger"
 import { validateGitHubRegistrySource } from "@shadcn/registry/internal/registry/github"
 import { spinner } from "@shadcn/registry/internal/spinner"
+import * as fs from "fs/promises"
+import { tmpdir } from "os"
+import * as path from "path"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import { validate } from "./validate"

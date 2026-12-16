@@ -1,3 +1,5 @@
+import { z } from "zod"
+
 import { Config } from "@/src/get-config"
 import { registryBaseColorSchema } from "@/src/registry/schema"
 import {
@@ -9,7 +11,6 @@ import { transformIcons } from "@/src/transformers/transform-icons"
 import { transformImport } from "@/src/transformers/transform-import"
 import { transformJsx } from "@/src/transformers/transform-jsx"
 import { transformRsc } from "@/src/transformers/transform-rsc"
-import { z } from "zod"
 
 import { transformCleanup } from "./transform-cleanup"
 import { transformRtl } from "./transform-rtl"

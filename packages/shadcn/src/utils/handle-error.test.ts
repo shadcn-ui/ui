@@ -1,8 +1,3 @@
-import {
-  getPreviousMinorCommand,
-  getPreviousMinorVersion,
-  handleError,
-} from "@/src/utils/handle-error"
 import { logger } from "@shadcn/registry/internal/logger"
 import { RegistryNotFoundError } from "@shadcn/registry/internal/registry/errors"
 import {
@@ -14,6 +9,12 @@ import {
   it,
   vi,
 } from "vitest"
+
+import {
+  getPreviousMinorCommand,
+  getPreviousMinorVersion,
+  handleError,
+} from "@/src/utils/handle-error"
 
 vi.mock("@shadcn/registry/internal/highlighter", () => ({
   highlighter: {

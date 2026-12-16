@@ -24,13 +24,7 @@
     "mcp"
   ],
   "category": "developer-tools",
-  "tags": [
-    "ui",
-    "components",
-    "design-system",
-    "react",
-    "tailwind"
-  ],
+  "tags": ["ui", "components", "design-system", "react", "tailwind"],
   "skills": "./skills/",
   "mcpServers": {
     "shadcn": {

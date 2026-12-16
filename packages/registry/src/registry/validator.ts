@@ -1,3 +1,5 @@
+import { z } from "zod"
+
 import { Config } from "@/src/get-config"
 import { isGitHubRegistrySource } from "@/src/registry/address"
 import { buildUrlAndHeadersForRegistryItem } from "@/src/registry/builder"
@@ -9,7 +11,6 @@ import {
 import { extractEnvVars } from "@/src/registry/env"
 import { RegistryMissingEnvironmentVariablesError } from "@/src/registry/errors"
 import { registryConfigItemSchema } from "@/src/registry/schema"
-import { z } from "zod"
 
 export function extractEnvVarsFromRegistryConfig(
   config: z.infer<typeof registryConfigItemSchema>

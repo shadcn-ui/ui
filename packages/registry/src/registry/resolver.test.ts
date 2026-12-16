@@ -1,10 +1,9 @@
 /* eslint-disable turbo/no-undeclared-env-vars */
 import { promises as fs } from "fs"
-import { tmpdir } from "os"
-import path from "path"
-import { createConfig } from "@/src/get-config"
 import { http, HttpResponse } from "msw"
 import { setupServer } from "msw/node"
+import { tmpdir } from "os"
+import path from "path"
 import {
   afterAll,
   beforeAll,
@@ -15,6 +14,8 @@ import {
   test,
   vi,
 } from "vitest"
+
+import { createConfig } from "@/src/get-config"
 
 import { createRegistryServer } from "../../../tests/src/utils/registry"
 import { setRegistryHeaders } from "./context"

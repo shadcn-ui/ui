@@ -1,5 +1,8 @@
 import { existsSync, promises as fs, statSync } from "fs"
 import path, { basename } from "path"
+import prompts from "prompts"
+import { loadConfig, type ConfigLoaderSuccessResult } from "tsconfig-paths"
+
 import { rewriteImportDeclarationSources } from "@/src/codemod/import-declarations"
 import { isContentSame } from "@/src/compare"
 import {
@@ -34,8 +37,6 @@ import { transformNext } from "@/src/transformers/transform-next"
 import { transformRsc } from "@/src/transformers/transform-rsc"
 import { transformRtl } from "@/src/transformers/transform-rtl"
 import { transformTwPrefixes } from "@/src/transformers/transform-tw-prefix"
-import prompts from "prompts"
-import { loadConfig, type ConfigLoaderSuccessResult } from "tsconfig-paths"
 
 export {
   findCommonRoot,

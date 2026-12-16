@@ -1,3 +1,5 @@
+import { z } from "zod"
+
 import { Config } from "@/src/get-config"
 import { isGitHubItemAddress } from "@/src/registry/address"
 import { BUILTIN_REGISTRIES, REGISTRY_URL } from "@/src/registry/constants"
@@ -7,7 +9,6 @@ import { parseRegistryAndItemFromString } from "@/src/registry/parser"
 import { registryConfigItemSchema } from "@/src/registry/schema"
 import { isLocalFile, isUrl } from "@/src/registry/utils"
 import { validateRegistryConfig } from "@/src/registry/validator"
-import { z } from "zod"
 
 const NAME_PLACEHOLDER = "{name}"
 const STYLE_PLACEHOLDER = "{style}"

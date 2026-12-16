@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from "fs"
 import path from "path"
-import type { Config } from "@/src/get-config"
 import { beforeEach, describe, expect, test } from "vitest"
+
+import type { Config } from "@/src/get-config"
 
 import { transform, type Transformer, type TransformOpts } from "."
 import stone from "../../test/fixtures/colors/stone.json"

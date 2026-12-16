@@ -1,5 +1,6 @@
-import { SHADCN_URL } from "@/src/registry/constants"
 import { z } from "zod"
+
+import { SHADCN_URL } from "@/src/registry/constants"
 
 // Error codes for programmatic error handling
 export const RegistryErrorCode = {

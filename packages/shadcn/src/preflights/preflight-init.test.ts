@@ -1,6 +1,7 @@
-import { preFlightInit } from "@/src/preflights/preflight-init"
 import { afterEach, describe, expect, test, vi } from "vitest"
 import { z } from "zod"
+
+import { preFlightInit } from "@/src/preflights/preflight-init"
 
 const { mockedGetProjectInfo, mockedExistsSync, mockedLogger } = vi.hoisted(
   () => ({

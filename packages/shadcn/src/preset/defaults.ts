@@ -121,6 +121,21 @@ export const DEFAULT_PRESETS = {
     radius: "default",
     rtl: false,
   },
+  taichi: {
+    title: "Taichi",
+    description: "Lucide / Inter / Noto Serif",
+    style: "taichi",
+    baseColor: "taichi",
+    theme: "taichi",
+    chartColor: "taichi",
+    iconLibrary: "lucide",
+    font: "inter",
+    fontHeading: "noto-serif",
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+    rtl: false,
+  },
 } satisfies Record<
   PresetConfig["style"],
   PresetConfig & {

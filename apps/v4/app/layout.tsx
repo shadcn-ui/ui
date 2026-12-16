@@ -13,7 +13,6 @@ import { TooltipProvider as BaseTooltipProvider } from "@/registry/bases/base/ui
 import { Toaster } from "@/registry/bases/radix/ui/sonner"
 import { TooltipProvider as RadixTooltipProvider } from "@/registry/bases/radix/ui/tooltip"
 import { Toaster as BaseToaster } from "@/styles/base-nova/ui/toast"
-
 import "@/app/globals.css"
 import "@/app/(app)/(typeset)/typeset.css"
 

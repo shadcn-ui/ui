@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../registry/styles/taichi-effects.css";
 @import "./legacy-themes.css";
 
 @source "../node_modules/streamdown/dist/*.js";
@@ -11,6 +12,7 @@
 @source "../styles/base-nova/**/*.tsx";
 @source "../styles/base-rhea/**/*.tsx";
 @source "../styles/base-sera/**/*.tsx";
+@source "../styles/base-taichi/**/*.tsx";
 @source "../styles/base-vega/**/*.tsx";
 @source "../styles/aria-luma/**/*.tsx";
 @source "../styles/aria-lyra/**/*.tsx";
@@ -19,6 +21,7 @@
 @source "../styles/aria-nova/**/*.tsx";
 @source "../styles/aria-rhea/**/*.tsx";
 @source "../styles/aria-sera/**/*.tsx";
+@source "../styles/aria-taichi/**/*.tsx";
 @source "../styles/aria-vega/**/*.tsx";
 @source "../styles/radix-luma/**/*.tsx";
 @source "../styles/radix-lyra/**/*.tsx";
@@ -27,6 +30,7 @@
 @source "../styles/radix-nova/**/*.tsx";
 @source "../styles/radix-rhea/**/*.tsx";
 @source "../styles/radix-sera/**/*.tsx";
+@source "../styles/radix-taichi/**/*.tsx";
 @source "../styles/radix-vega/**/*.tsx";
 
 @custom-variant style-vega (&:where(.style-vega *));
@@ -37,6 +41,7 @@
 @custom-variant style-luma (&:where(.style-luma *));
 @custom-variant style-sera (&:where(.style-sera *));
 @custom-variant style-rhea (&:where(.style-rhea *));
+@custom-variant style-taichi (&:where(.style-taichi *));
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant fixed (&:is(.layout-fixed *));

@@ -1,8 +1,9 @@
-import type { Config } from "@/src/get-config"
-import { getFixturesDir } from "@/src/test-helpers"
 import { execa } from "execa"
 import prompts from "prompts"
 import { afterEach, describe, expect, it, vi } from "vitest"
+
+import type { Config } from "@/src/get-config"
+import { getFixturesDir } from "@/src/test-helpers"
 
 import {
   assertSafeDependencies,

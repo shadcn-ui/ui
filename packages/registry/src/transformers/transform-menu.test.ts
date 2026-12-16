@@ -1,6 +1,7 @@
+import { describe, expect, test } from "vitest"
+
 import { type Config } from "@/src/get-config"
 import { transformMenu } from "@/src/transformers/transform-menu"
-import { describe, expect, test } from "vitest"
 
 import { transform } from "."
 

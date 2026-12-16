@@ -1,8 +1,9 @@
+import { types as t } from "@babel/core"
+
 import { getText, parseTransformInput } from "@/src/codemod/parse"
 import { StringLiterals, type Literal } from "@/src/codemod/string-literals"
 import { Config } from "@/src/get-config"
 import { type Transformer } from "@/src/transformers"
-import { types as t } from "@babel/core"
 
 export const transformImport: Transformer = (
   code,

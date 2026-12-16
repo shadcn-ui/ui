@@ -1,5 +1,7 @@
 import { existsSync } from "fs"
 import path from "path"
+import { z } from "zod"
+
 import { Config, explorer } from "@/src/get-config"
 import { createJsonConfigExplorer } from "@/src/json-config"
 import { resolveGitHubRegistrySource } from "@/src/registry/address"
@@ -36,7 +38,6 @@ import {
   registrySchema,
 } from "@/src/registry/schema"
 import { isUrl } from "@/src/registry/utils"
-import { z } from "zod"
 
 const packageRegistriesExplorer = createJsonConfigExplorer({
   filename: "package.json",

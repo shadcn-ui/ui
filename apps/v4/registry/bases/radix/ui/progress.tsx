@@ -21,7 +21,13 @@ function Progress({
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
         className="cn-progress-indicator size-full flex-1 transition-all"
-        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
+        style={
+          {
+            transform: `translateX(-${100 - (value || 0)}%)`,
+            // Exposed for styles that position effects inside the visible fill.
+            "--progress-value": value || 0,
+          } as React.CSSProperties
+        }
       />
     </ProgressPrimitive.Root>
   )

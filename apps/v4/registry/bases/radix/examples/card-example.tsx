@@ -209,7 +209,7 @@ function CardLogin() {
           <Button variant="outline" className="w-full">
             Login with Google
           </Button>
-          <div className="mt-4 text-center style-nova:mt-2">
+          <div className="mt-4 text-center style-nova:mt-2 style-taichi:mt-2">
             Don&apos;t have an account?{" "}
             <a href="#" className="underline underline-offset-4">
               Sign up

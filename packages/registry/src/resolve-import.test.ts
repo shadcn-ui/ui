@@ -1,8 +1,9 @@
 import path from "path"
-import { resolvePackageImport } from "@/src/package-imports"
-import { getFixturesDir } from "@/src/test-helpers"
 import { loadConfig, type ConfigLoaderSuccessResult } from "tsconfig-paths"
 import { describe, expect, it } from "vitest"
+
+import { resolvePackageImport } from "@/src/package-imports"
+import { getFixturesDir } from "@/src/test-helpers"
 
 import {
   isLocalAliasImport,

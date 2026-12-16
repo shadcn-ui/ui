@@ -1,3 +1,5 @@
+import { types as t } from "@babel/core"
+
 import { applyEdits, type TextEdit } from "@/src/codemod/edits"
 import { getReplacementText } from "@/src/codemod/indentation"
 import {
@@ -13,7 +15,6 @@ import {
 import { StringLiterals } from "@/src/codemod/string-literals"
 import { type Transformer } from "@/src/transformers"
 import { transformSourceText } from "@/src/transformers/source-text"
-import { types as t } from "@babel/core"
 
 import { splitClassName } from "./transform-css-vars"
 import { getArgumentStrings, getClassNameStrings } from "./transform-tw-prefix"

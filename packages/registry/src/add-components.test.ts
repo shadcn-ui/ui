@@ -1,5 +1,6 @@
-import { logger } from "@/src/logger"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+
+import { logger } from "@/src/logger"
 
 import { addComponents, validateFilesTarget } from "./add-components"
 

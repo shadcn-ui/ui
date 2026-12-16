@@ -1,8 +1,9 @@
+import { describe, expect, it } from "vitest"
+
 import {
   RegistryItemNotFoundError,
   RegistryValidationError,
 } from "@/src/registry/errors"
-import { describe, expect, it } from "vitest"
 
 import {
   loadRegistryCatalogFromSource,

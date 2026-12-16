@@ -1,3 +1,5 @@
+import { types as t } from "@babel/core"
+
 import {
   applyEdits,
   ForgottenNodeError,
@@ -31,7 +33,6 @@ import {
   type IconLibraryName,
 } from "@/src/icons/libraries"
 import { type Transformer } from "@/src/transformers"
-import { types as t } from "@babel/core"
 
 export const transformIcons: Transformer = (code, { config }) => {
   const iconLibrary = config.iconLibrary

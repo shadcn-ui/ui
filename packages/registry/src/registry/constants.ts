@@ -1,6 +1,7 @@
+import { z } from "zod"
+
 import type { PresetBase } from "@/src/preset/preset"
 import { registryConfigSchema } from "@/src/registry/schema"
-import { z } from "zod"
 
 export const REGISTRY_URL =
   process.env.REGISTRY_URL ?? "https://ui.shadcn.com/r"

@@ -1,6 +1,7 @@
-import type { DryRunFile, DryRunResult } from "@/src/utils/dry-run"
 import { diffWords, structuredPatch } from "diff"
 import { bold, cyan, dim, green, red, yellow } from "kleur/colors"
+
+import type { DryRunFile, DryRunResult } from "@/src/utils/dry-run"
 
 const MAX_OVERVIEW_FILES = 5
 

@@ -1,14 +1,3 @@
-import { randomBytes } from "crypto"
-import { promises as fs } from "fs"
-import { tmpdir } from "os"
-import path from "path"
-import {
-  getIconModuleSpecifier,
-  parseImportTemplate,
-  parseUsageTemplate,
-  type ParsedUsage,
-} from "@/src/icons/templates"
-import { getRegistryIcons } from "@/src/utils/registry-api"
 import { Config } from "@shadcn/registry/internal/get-config"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { iconLibraries } from "@shadcn/registry/internal/icons/libraries"
@@ -16,8 +5,12 @@ import { logger } from "@shadcn/registry/internal/logger"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { updateDependencies } from "@shadcn/registry/internal/updaters/update-dependencies"
 import { iconsSchema } from "@shadcn/registry/schema"
+import { randomBytes } from "crypto"
 import fg from "fast-glob"
+import { promises as fs } from "fs"
 import fsExtra from "fs-extra"
+import { tmpdir } from "os"
+import path from "path"
 import prompts from "prompts"
 import {
   JsxOpeningElement,
@@ -28,6 +21,14 @@ import {
   SyntaxKind,
 } from "ts-morph"
 import { z } from "zod"
+
+import {
+  getIconModuleSpecifier,
+  parseImportTemplate,
+  parseUsageTemplate,
+  type ParsedUsage,
+} from "@/src/icons/templates"
+import { getRegistryIcons } from "@/src/utils/registry-api"
 
 // Radix is a legacy icon library: still migratable (in both directions, with
 // coverage limited to the legacy mapping entries) but not offered to new

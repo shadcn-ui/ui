@@ -1,6 +1,6 @@
+import fg from "fast-glob"
 import { promises as fs } from "fs"
 import path from "path"
-import fg from "fast-glob"
 import { ScriptKind } from "ts-morph"
 
 import type { SourceRegion } from "./types"

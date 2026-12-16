@@ -1,0 +1,148 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "endOfLine": "lf",
+  "semi": false,
+  "singleQuote": false,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./apps/v4/app/globals.css",
+    "functions": ["cn", "cva"]
+  },
+  "ignorePatterns": [
+    "**/.source",
+    "**/__index__.tsx",
+    "**/fixtures",
+    "**/skills",
+    ".contentlayer",
+    ".next",
+    "apps/v4/content/docs/components/calendar.mdx",
+    "apps/v4/public/r",
+    "apps/v4/registry/styles/**/*.css",
+    "apps/v4/scripts/vendor",
+    "apps/v4/styles",
+    "build",
+    "deprecated",
+    "dist",
+    "graft",
+    "node_modules",
+    "packages/registry/test",
+    "packages/shadcn/test",
+    "templates"
+  ],
+  "sortImports": {
+    "customGroups": [
+      {
+        "groupName": "react",
+        "elementNamePattern": ["react", "react/**"]
+      },
+      {
+        "groupName": "next",
+        "elementNamePattern": ["next", "next/**"]
+      },
+      {
+        "groupName": "workspace",
+        "elementNamePattern": ["@workspace/**"]
+      },
+      {
+        "groupName": "alias-types",
+        "elementNamePattern": ["types", "@/types/**"]
+      },
+      {
+        "groupName": "alias-config",
+        "elementNamePattern": ["@/config/**"]
+      },
+      {
+        "groupName": "alias-lib",
+        "elementNamePattern": ["@/lib/**"]
+      },
+      {
+        "groupName": "alias-hooks",
+        "elementNamePattern": ["@/hooks/**"]
+      },
+      {
+        "groupName": "alias-components-ui",
+        "elementNamePattern": ["@/components/ui/**"]
+      },
+      {
+        "groupName": "alias-components",
+        "elementNamePattern": ["@/components/**"]
+      },
+      {
+        "groupName": "alias-registry",
+        "elementNamePattern": ["@/registry/**"]
+      },
+      {
+        "groupName": "alias-styles",
+        "elementNamePattern": ["@/styles/**"]
+      },
+      {
+        "groupName": "alias-app",
+        "elementNamePattern": ["@/app/**"]
+      },
+      {
+        "groupName": "alias-www",
+        "elementNamePattern": ["@/www/**"]
+      }
+    ],
+    "groups": [
+      "react",
+      {
+        "newlinesBetween": false
+      },
+      "next",
+      {
+        "newlinesBetween": false
+      },
+      ["builtin", "external"],
+      "workspace",
+      "alias-types",
+      {
+        "newlinesBetween": false
+      },
+      "alias-config",
+      {
+        "newlinesBetween": false
+      },
+      "alias-lib",
+      {
+        "newlinesBetween": false
+      },
+      "alias-hooks",
+      {
+        "newlinesBetween": false
+      },
+      "alias-components-ui",
+      {
+        "newlinesBetween": false
+      },
+      "alias-components",
+      {
+        "newlinesBetween": false
+      },
+      "alias-registry",
+      {
+        "newlinesBetween": false
+      },
+      "alias-styles",
+      {
+        "newlinesBetween": false
+      },
+      "alias-app",
+      {
+        "newlinesBetween": false
+      },
+      "alias-www",
+      {
+        "newlinesBetween": false
+      },
+      "internal",
+      ["parent", "sibling", "index", "subpath"],
+      "style",
+      "unknown"
+    ],
+    "newlinesBetween": true
+  }
+}

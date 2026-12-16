@@ -1,3 +1,6 @@
+import fuzzysort from "fuzzysort"
+import { z } from "zod"
+
 import { Config } from "@/src/get-config"
 import { highlighter } from "@/src/highlighter"
 import { logger } from "@/src/logger"
@@ -8,8 +11,6 @@ import {
   searchResultItemSchema,
   searchResultsSchema,
 } from "@/src/registry/schema"
-import fuzzysort from "fuzzysort"
-import { z } from "zod"
 
 import { resolveGitHubRegistrySource } from "./address"
 import { getRegistry } from "./api"

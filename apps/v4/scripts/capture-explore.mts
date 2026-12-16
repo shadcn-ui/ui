@@ -55,10 +55,7 @@ async function captureScreenshots() {
     console.log(`- Capturing ${code}...`)
 
     for (const theme of ["light", "dark"] as const) {
-      const screenshotPath = path.join(
-        PRESETS_PATH,
-        `${code}-${theme}.png`
-      )
+      const screenshotPath = path.join(PRESETS_PATH, `${code}-${theme}.png`)
 
       if (!force && existsSync(screenshotPath)) {
         continue
@@ -89,7 +86,9 @@ async function captureScreenshots() {
           path: screenshotPath,
         })
       } else {
-        console.warn(`⚠ No [data-slot="capture-target"] found for ${code} (${theme}), capturing full page`)
+        console.warn(
+          `⚠ No [data-slot="capture-target"] found for ${code} (${theme}), capturing full page`
+        )
         await page.screenshot({
           path: screenshotPath,
         })

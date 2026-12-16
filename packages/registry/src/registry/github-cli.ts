@@ -1,7 +1,8 @@
+import { execa } from "execa"
+
 import { getRegistryEnvFromContext } from "@/src/registry/context"
 import type { GitHubSource } from "@/src/registry/github-ref"
 import { fetchWithProxy } from "@/src/registry/proxy"
-import { execa } from "execa"
 
 const GITHUB_API_URL = "https://api.github.com"
 const GITHUB_API_VERSION = "2022-11-28"

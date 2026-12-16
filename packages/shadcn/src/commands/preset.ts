@@ -1,8 +1,3 @@
-import { existsSync } from "fs"
-import path from "path"
-import { printPresetInfo } from "@/src/commands/info"
-import { resolveProjectPreset } from "@/src/preset/resolve"
-import { handleError } from "@/src/utils/handle-error"
 import { getConfig } from "@shadcn/registry/internal/get-config"
 import {
   formatMonorepoMessage,
@@ -18,7 +13,13 @@ import {
 } from "@shadcn/registry/internal/preset/preset"
 import { SHADCN_URL } from "@shadcn/registry/internal/registry/constants"
 import { Command } from "commander"
+import { existsSync } from "fs"
 import open from "open"
+import path from "path"
+
+import { printPresetInfo } from "@/src/commands/info"
+import { resolveProjectPreset } from "@/src/preset/resolve"
+import { handleError } from "@/src/utils/handle-error"
 
 type PresetValues = Omit<PresetConfig, "chartColor"> & {
   chartColor: NonNullable<PresetConfig["chartColor"]>

@@ -1,9 +1,10 @@
-import { type Transformer } from "@/src/transformers"
 import { transformFromAstSync } from "@babel/core"
 import { parse, ParserOptions } from "@babel/parser"
 // @ts-expect-error
 import transformTypescript from "@babel/plugin-transform-typescript"
 import * as recast from "recast"
+
+import { type Transformer } from "@/src/transformers"
 
 // This is a copy of the babel options from recast/parser.
 // The goal here is to tolerate as much syntax as possible.

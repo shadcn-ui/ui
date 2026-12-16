@@ -1,8 +1,3 @@
-import * as fs from "fs/promises"
-import * as path from "path"
-import { preFlightRegistryBuild } from "@/src/preflights/preflight-registry"
-import * as ERRORS from "@/src/utils/errors"
-import { handleError } from "@/src/utils/handle-error"
 import {
   getProjectInfo,
   ProjectInfo,
@@ -18,7 +13,13 @@ import {
   registrySchema,
 } from "@shadcn/registry/schema"
 import { Command } from "commander"
+import * as fs from "fs/promises"
+import * as path from "path"
 import { z } from "zod"
+
+import { preFlightRegistryBuild } from "@/src/preflights/preflight-registry"
+import * as ERRORS from "@/src/utils/errors"
+import { handleError } from "@/src/utils/handle-error"
 
 export const buildOptionsSchema = z.object({
   cwd: z.string(),

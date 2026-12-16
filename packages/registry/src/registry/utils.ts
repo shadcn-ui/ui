@@ -1,3 +1,5 @@
+import { z } from "zod"
+
 import { Config } from "@/src/get-config"
 import { getProjectInfo } from "@/src/get-project-info"
 import {
@@ -5,7 +7,6 @@ import {
   registryItemSchema,
 } from "@/src/registry/schema"
 import { findCommonRoot, resolveFilePath } from "@/src/resolve-file-path"
-import { z } from "zod"
 
 export {
   getDependencyFromModuleSpecifier,

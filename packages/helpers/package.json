@@ -47,8 +47,8 @@
     "dev": "tsup --watch",
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
-    "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
+    "format:write": "oxfmt \"**/*.{ts,tsx,mdx}\"",
+    "format:check": "oxfmt --check \"**/*.{ts,tsx,mdx}\"",
     "clean": "rimraf dist",
     "test": "vitest run"
   },

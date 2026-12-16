@@ -1,5 +1,9 @@
 import * as fs from "fs/promises"
 import * as path from "path"
+import postcss from "postcss"
+import { loadConfig } from "tsconfig-paths"
+import { z } from "zod"
+
 import { getImportDeclarationSources } from "@/src/codemod/import-declarations"
 import { ProjectInfo } from "@/src/get-project-info"
 import { configSchema, registryItemSchema } from "@/src/registry/schema"
@@ -7,9 +11,6 @@ import {
   isLocalAliasImport,
   resolveImportWithMetadata,
 } from "@/src/resolve-import"
-import postcss from "postcss"
-import { loadConfig } from "tsconfig-paths"
-import { z } from "zod"
 
 // The `shadcn build` crawler. It lives apart from registry/utils, which the
 // read-only API imports, so that a bundle of those helpers leaves out Babel

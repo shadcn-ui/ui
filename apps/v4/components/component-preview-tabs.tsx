@@ -87,8 +87,8 @@ export function ComponentPreviewTabs({
                 </div>
                 <Separator className="-mx-2.5 w-auto!" />
                 <div data-lang="ar">
-                  لقد استخدمت الذكاء الاصطناعي لترجمة النص للأغراض التجريبية
-                  فقط. قد لا تكون الترجمة دقيقة وقد تحتوي على أخطاء.
+                  لقد استخدمت الذكاء الاصطناعي لترجمة النص للأغراض التجريبية فقط.
+                  قد لا تكون الترجمة دقيقة وقد تحتوي على أخطاء.
                 </div>
                 <Separator className="-mx-2.5 w-auto!" />
                 <div data-lang="he">

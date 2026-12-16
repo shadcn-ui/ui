@@ -1,6 +1,5 @@
 import fs from "fs"
 import path from "path"
-import { ExamplesIndex } from "@/examples/__index__"
 import { u } from "unist-builder"
 import { visit } from "unist-util-visit"
 
@@ -9,6 +8,7 @@ import { Index as StylesIndex } from "@/registry/__index__"
 import { getActiveStyle } from "@/registry/_legacy-styles"
 import { BASES } from "@/registry/bases"
 import { Index as BasesIndex } from "@/registry/bases/__index__"
+import { ExamplesIndex } from "@/examples/__index__"
 
 export { formatCode } from "@/lib/format-code"
 

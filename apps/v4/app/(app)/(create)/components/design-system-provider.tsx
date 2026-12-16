@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { BrushCursor } from "@/components/brush-cursor"
+import { useThunder } from "@/registry/bases/radix/hooks/use-thunder"
 import {
   buildRegistryTheme,
   DEFAULT_CONFIG,
@@ -139,6 +141,9 @@ export function DesignSystemProvider({
   )
 
   useIframeMessageListener("design-system-params", handleDesignSystemMessage)
+
+  // Taichi: lightning starts where the pointer goes down.
+  useThunder({ enabled: style === "taichi" })
 
   React.useEffect(() => {
     if (style === "lyra" || (style === "sera" && radius !== "none")) {
@@ -319,5 +324,11 @@ export function DesignSystemProvider({
     return null
   }
 
-  return <>{children}</>
+  return (
+    <>
+      {/* Taichi: a calligraphy-brush cursor painted from the theme tokens. */}
+      <BrushCursor enabled={style === "taichi"} />
+      {children}
+    </>
+  )
 }

@@ -1,3 +1,7 @@
+import { http, HttpResponse } from "msw"
+import { setupServer } from "msw/node"
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest"
+
 import { REGISTRY_URL } from "@/src/registry/constants"
 import {
   RegistryFetchError,
@@ -6,9 +10,6 @@ import {
   RegistryNotFoundError,
   RegistryUnauthorizedError,
 } from "@/src/registry/errors"
-import { http, HttpResponse } from "msw"
-import { setupServer } from "msw/node"
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest"
 
 import {
   clearRegistryContext,

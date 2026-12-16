@@ -1,4 +1,3 @@
-import path from "path"
 import { Config } from "@shadcn/registry/internal/get-config"
 import {
   getPackageJsonRegistries,
@@ -8,6 +7,7 @@ import { BUILTIN_REGISTRIES } from "@shadcn/registry/internal/registry/constants
 import { resolveRegistryNamespaces } from "@shadcn/registry/internal/registry/namespaces"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import fs from "fs-extra"
+import path from "path"
 
 export async function ensureRegistriesInConfig(
   components: string[],

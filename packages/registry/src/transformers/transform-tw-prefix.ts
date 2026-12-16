@@ -1,3 +1,5 @@
+import { types as t } from "@babel/core"
+
 import { applyEdits } from "@/src/codemod/edits"
 import { getReplacementText } from "@/src/codemod/indentation"
 import { getJsxAttributes } from "@/src/codemod/jsx-attributes"
@@ -12,7 +14,6 @@ import {
   parseTransformInput,
 } from "@/src/codemod/parse"
 import { type Transformer } from "@/src/transformers"
-import { types as t } from "@babel/core"
 
 import {
   getProjectTailwindVersionFromConfig,

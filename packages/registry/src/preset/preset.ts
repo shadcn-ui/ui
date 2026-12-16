@@ -38,6 +38,7 @@ export const PRESET_STYLES = [
   "luma",
   "sera",
   "rhea",
+  "taichi",
 ] as const
 
 export const PRESET_BASE_COLORS = [
@@ -49,6 +50,7 @@ export const PRESET_BASE_COLORS = [
   "olive",
   "mist",
   "taupe",
+  "taichi",
 ] as const
 
 export const PRESET_THEMES = [
@@ -77,6 +79,7 @@ export const PRESET_THEMES = [
   "olive",
   "mist",
   "taupe",
+  "taichi",
 ] as const
 
 export const PRESET_CHART_COLORS = PRESET_THEMES

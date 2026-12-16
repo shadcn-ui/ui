@@ -1,5 +1,6 @@
-import type { Config } from "@/src/get-config"
 import { describe, expect, it } from "vitest"
+
+import type { Config } from "@/src/get-config"
 
 import { transform } from "."
 

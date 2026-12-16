@@ -4,9 +4,6 @@ import { promises as fs } from "fs"
 import { createRequire } from "module"
 import { availableParallelism } from "os"
 import path from "path"
-import { fileURLToPath } from "url"
-import { parseArgs } from "util"
-import prettier from "prettier"
 import { rimraf } from "rimraf"
 import { registrySchema, type RegistryItem } from "shadcn/schema"
 import {
@@ -16,6 +13,8 @@ import {
   transformStyle,
 } from "shadcn/utils"
 import { Project, ScriptKind } from "ts-morph"
+import { fileURLToPath } from "url"
+import { parseArgs } from "util"
 
 import { legacyStyles } from "@/registry/_legacy-styles"
 import { BASE_COLORS } from "@/registry/base-colors"
@@ -23,6 +22,8 @@ import { BASES, type Base } from "@/registry/bases"
 import { PRESETS } from "@/registry/config"
 import { fonts } from "@/registry/fonts"
 import { STYLES } from "@/registry/styles"
+
+import { formatWithOxfmt } from "./oxfmt"
 
 /*
  * build-registry.mts is the single v4 registry pipeline.
@@ -82,7 +83,8 @@ const CLI_BUILD_CONCURRENCY = Math.max(
   1,
   Math.min(Math.floor(CPU_COUNT / 2), 4)
 )
-const TRANSFORM_CACHE_VERSION = "3"
+// Bumped for the prettier → oxfmt switch: cached outputs are formatted.
+const TRANSFORM_CACHE_VERSION = "4"
 const CACHE_ROOT = path.join(
   process.cwd(),
   "node_modules/.cache/build-registry"
@@ -112,9 +114,8 @@ type TransformCacheManifestEntry = {
 
 const transformCacheManifest = new Map<string, TransformCacheManifestEntry>()
 let transformCacheDirty = false
-let prettierConfigPromise: Promise<prettier.Options | null> | null = null
 
-// Generated output is prettier-formatted in the full (prod) build. Targeted dev
+// Generated output is oxfmt-formatted in the full (prod) build. Targeted dev
 // builds skip formatting for speed; the next full build re-canonicalizes
 // everything. The transform cache always stores formatted content (see
 // getCachedStyledContent), so a full build never reads an unformatted entry.
@@ -521,16 +522,7 @@ async function writeIfChanged(filePath: string, content: string) {
 }
 
 async function formatSource(content: string, filePath: string) {
-  prettierConfigPromise ??= prettier.resolveConfig(
-    path.join(process.cwd(), "package.json")
-  )
-
-  const prettierConfig = (await prettierConfigPromise) ?? {}
-
-  return prettier.format(content, {
-    ...prettierConfig,
-    filepath: filePath,
-  })
+  return formatWithOxfmt(content, filePath)
 }
 
 async function formatGeneratedSource(content: string, filePath: string) {
@@ -755,7 +747,7 @@ async function runFullBuild() {
 }
 
 async function runTargetedBuild(options: BuildOptions) {
-  // Targeted builds are for quick dev iteration: skip prettier on generated
+  // Targeted builds are for quick dev iteration: skip oxfmt on generated
   // output. The full (prod) build re-formats everything to its canonical state.
   shouldFormatOutput = false
 

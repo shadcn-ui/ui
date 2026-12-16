@@ -1,5 +1,10 @@
+import { types as t } from "@babel/core"
+import deepmerge from "deepmerge"
 import { promises as fs } from "fs"
 import path from "path"
+import objectToString from "stringify-object"
+import { z } from "zod"
+
 import {
   addElement,
   insertElement,
@@ -34,10 +39,6 @@ import { highlighter } from "@/src/highlighter"
 import { logger } from "@/src/logger"
 import { registryItemTailwindSchema } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
-import { types as t } from "@babel/core"
-import deepmerge from "deepmerge"
-import objectToString from "stringify-object"
-import { z } from "zod"
 
 export { buildTailwindThemeColorsFromCssVars } from "@/src/tailwind-theme-colors"
 

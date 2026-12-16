@@ -1,3 +1,5 @@
+import { types as t } from "@babel/core"
+
 import { replaceWithText } from "@/src/codemod/edits"
 import { removeJsxAttribute } from "@/src/codemod/jsx-attributes"
 import {
@@ -8,7 +10,6 @@ import {
 } from "@/src/codemod/parse"
 import { isLineBreak, isWhiteSpaceSingleLine } from "@/src/codemod/trivia"
 import { type Transformer } from "@/src/transformers"
-import { types as t } from "@babel/core"
 
 // Elements that require nativeButton={false} when used as render prop.
 // These are non-button elements that don't have native button semantics.

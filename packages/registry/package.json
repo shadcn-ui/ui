@@ -59,8 +59,8 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "clean": "rimraf dist",
-    "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
-    "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
+    "format:write": "oxfmt \"**/*.{ts,tsx,mdx}\"",
+    "format:check": "oxfmt --check \"**/*.{ts,tsx,mdx}\"",
     "test": "vitest run"
   },
   "dependencies": {

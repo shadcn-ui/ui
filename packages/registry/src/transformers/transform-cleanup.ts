@@ -1,3 +1,5 @@
+import { type types as t } from "@babel/core"
+
 import {
   getJsxAttributes,
   removeJsxAttributes,
@@ -11,7 +13,6 @@ import {
 import { StringLiterals, type Literal } from "@/src/codemod/string-literals"
 import { type Transformer } from "@/src/transformers"
 import { transformSourceText } from "@/src/transformers/source-text"
-import { type types as t } from "@babel/core"
 
 // Generic cleanup should leave font markers alone until transformFont runs.
 const PRESERVED_CN_MARKERS = new Set(["cn-font-heading"])

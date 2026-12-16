@@ -1,12 +1,13 @@
-import path from "path"
-import { initOptionsSchema } from "@/src/commands/init"
-import { resolveTemplate, templates } from "@/src/templates/index"
 import { getPackageManager } from "@shadcn/registry/internal/get-package-manager"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
 import fs from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 import { z } from "zod"
+
+import { initOptionsSchema } from "@/src/commands/init"
+import { resolveTemplate, templates } from "@/src/templates/index"
 
 export async function createProject(
   options: Pick<

@@ -2,6 +2,8 @@ import { createHash } from "crypto"
 import { promises as fs } from "fs"
 import { homedir } from "os"
 import path from "path"
+import { z } from "zod"
+
 import { resolveRegistryUrl } from "@/src/registry/builder"
 import { getRegistryHeadersFromContext } from "@/src/registry/context"
 import {
@@ -15,7 +17,6 @@ import {
 } from "@/src/registry/errors"
 import { fetchWithProxy } from "@/src/registry/proxy"
 import { registryItemSchema } from "@/src/registry/schema"
-import { z } from "zod"
 
 const registryCache = new Map<string, Promise<unknown>>()
 

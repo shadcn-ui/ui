@@ -41,11 +41,7 @@ import { promises as fs } from "fs"
 import path from "path"
 import { rimraf } from "rimraf"
 import { registrySchema } from "shadcn/schema"
-import {
-  createStyleMap,
-  transformIcons,
-  transformStyle,
-} from "shadcn/utils"
+import { createStyleMap, transformIcons, transformStyle } from "shadcn/utils"
 import { Project, ScriptKind } from "ts-morph"
 
 import { BASES, type Base } from "@/registry/bases"

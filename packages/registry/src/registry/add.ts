@@ -1,4 +1,5 @@
 import path from "path"
+
 import { addComponents } from "@/src/add-components"
 import { loadEnvFiles } from "@/src/env-loader"
 import { type Config } from "@/src/get-config"

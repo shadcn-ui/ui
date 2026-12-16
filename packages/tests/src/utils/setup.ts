@@ -1,5 +1,5 @@
-import path from "path"
 import fs from "fs-extra"
+import path from "path"
 import { rimraf } from "rimraf"
 
 export const TEMP_DIR = path.join(__dirname, "../../temp")

@@ -1,30 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
-import { preFlightInit } from "@/src/preflights/preflight-init"
-import {
-  DEFAULT_PRESETS,
-  promptForBase,
-  promptForPreset,
-  resolveInitUrl,
-  resolveRegistryBaseConfig,
-} from "@/src/preset/presets"
-import {
-  getTemplateForFramework,
-  resolveTemplate,
-  templates,
-} from "@/src/templates/index"
-import { getInitAliasDefaults } from "@/src/utils/alias"
-import { createProject } from "@/src/utils/create-project"
-import * as ERRORS from "@/src/utils/errors"
-import {
-  createFileBackup,
-  deleteFileBackup,
-  FILE_BACKUP_SUFFIX,
-  restoreFileBackup,
-} from "@/src/utils/file-helper"
-import { handleError } from "@/src/utils/handle-error"
-import { ensureRegistriesInConfig } from "@/src/utils/registries"
-import { getRegistryStyles } from "@/src/utils/registry-api"
 import { addComponents } from "@shadcn/registry/internal/add-components"
 import { loadEnvFiles } from "@shadcn/registry/internal/env-loader"
 import {
@@ -74,9 +47,37 @@ import {
 } from "@shadcn/registry/schema"
 import { Command } from "commander"
 import deepmerge from "deepmerge"
+import { promises as fs } from "fs"
 import fsExtra from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 import { z } from "zod"
+
+import { preFlightInit } from "@/src/preflights/preflight-init"
+import {
+  DEFAULT_PRESETS,
+  promptForBase,
+  promptForPreset,
+  resolveInitUrl,
+  resolveRegistryBaseConfig,
+} from "@/src/preset/presets"
+import {
+  getTemplateForFramework,
+  resolveTemplate,
+  templates,
+} from "@/src/templates/index"
+import { getInitAliasDefaults } from "@/src/utils/alias"
+import { createProject } from "@/src/utils/create-project"
+import * as ERRORS from "@/src/utils/errors"
+import {
+  createFileBackup,
+  deleteFileBackup,
+  FILE_BACKUP_SUFFIX,
+  restoreFileBackup,
+} from "@/src/utils/file-helper"
+import { handleError } from "@/src/utils/handle-error"
+import { ensureRegistriesInConfig } from "@/src/utils/registries"
+import { getRegistryStyles } from "@/src/utils/registry-api"
 
 export const initOptionsSchema = z.object({
   cwd: z.string(),

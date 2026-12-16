@@ -1,6 +1,6 @@
+import fs from "fs-extra"
 import { createServer } from "http"
 import path from "path"
-import fs from "fs-extra"
 
 export async function createRegistryServer(
   items: Array<{ name: string; type: string } & Record<string, unknown>>,

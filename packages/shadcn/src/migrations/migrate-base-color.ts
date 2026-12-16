@@ -1,5 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
 import { Config } from "@shadcn/registry/internal/get-config"
 import {
   getProjectInfo,
@@ -18,7 +16,9 @@ import {
   registryBaseColorSchema,
   registryItemCssVarsSchema,
 } from "@shadcn/registry/schema"
+import { promises as fs } from "fs"
 import fsExtra from "fs-extra"
+import path from "path"
 import postcss from "postcss"
 import prompts from "prompts"
 import { z } from "zod"

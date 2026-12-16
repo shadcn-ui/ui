@@ -1,4 +1,3 @@
-import { handleError } from "@/src/utils/handle-error"
 import { logger } from "@shadcn/registry/internal/logger"
 import { fetchRegistry } from "@shadcn/registry/internal/registry/fetcher"
 import {
@@ -8,6 +7,8 @@ import {
   stylesSchema,
 } from "@shadcn/registry/schema"
 import { z } from "zod"
+
+import { handleError } from "@/src/utils/handle-error"
 
 // Registry API helpers that print the error and exit the process on failure.
 // They live in the CLI rather than in @shadcn/registry because handleError is
