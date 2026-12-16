@@ -1,10 +1,15 @@
-import { describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { lowerEvents } from "./lower"
 import { createTurnStream } from "./stream"
 import { readStream } from "./test-utils"
 
 describe("createTurnStream", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+  })
+
   it("plays chunks through the encoder in order", async () => {
     const steps = lowerEvents(
       [
@@ -129,8 +134,10 @@ describe("createTurnStream", () => {
     expect(chunks).toEqual([])
   })
 
-  it("stops encoding after the consumer cancels the stream", async () => {
-    const encoded: string[] = []
+  it("clears the sleep timer when the consumer cancels the stream", async () => {
+    vi.useFakeTimers()
+
+    const encode = vi.fn((chunk: { type: string }) => chunk.type)
     const stream = createTurnStream(
       [
         { kind: "chunk", chunk: { type: "start" } },
@@ -139,23 +146,55 @@ describe("createTurnStream", () => {
         { kind: "chunk", chunk: { type: "text-end", id: "text-1" } },
         { kind: "close" },
       ],
-      (chunk) => {
-        encoded.push(chunk.type)
-
-        return chunk.type
-      }
+      encode
     )
     const reader = stream.getReader()
 
     expect((await reader.read()).value).toBe("start")
+    expect(vi.getTimerCount()).toBe(1)
 
     await reader.cancel()
-    await new Promise((resolve) => setTimeout(resolve, 60))
 
-    expect(encoded).toEqual(["start"])
+    expect(vi.getTimerCount()).toBe(0)
+    await vi.advanceTimersByTimeAsync(30)
+    expect(encode).toHaveBeenCalledTimes(1)
+    expect(await reader.read()).toEqual({ done: true, value: undefined })
+  })
+
+  it.each([
+    { elapsed: 0, phase: "while sleeping" },
+    { elapsed: 30, phase: "just after the timer fires" },
+  ])("ignores abort after cancellation $phase", async ({ elapsed }) => {
+    vi.useFakeTimers()
+
+    const controller = new AbortController()
+    const close = vi.spyOn(ReadableStreamDefaultController.prototype, "close")
+    const encode = vi.fn((chunk: { type: string }) => chunk.type)
+    const reader = createTurnStream(
+      [
+        { kind: "chunk", chunk: { type: "start" } },
+        { kind: "sleep", delayMs: 30 },
+        { kind: "close" },
+      ],
+      encode,
+      controller.signal
+    ).getReader()
+
+    expect((await reader.read()).value).toBe("start")
+    vi.advanceTimersByTime(elapsed)
+    const cancellation = reader.cancel()
+    controller.abort()
+    await cancellation
+    await vi.advanceTimersByTimeAsync(30)
+
+    expect(encode).toHaveBeenCalledTimes(1)
+    expect(close).not.toHaveBeenCalled()
+    expect(await reader.read()).toEqual({ done: true, value: undefined })
   })
 
   it("emits an abort chunk when aborted mid-stream", async () => {
+    vi.useFakeTimers()
+
     const steps = lowerEvents(
       [
         { kind: "sleep", delayMs: 500, phase: "after-start" },
@@ -169,14 +208,13 @@ describe("createTurnStream", () => {
       { delayMs: 0 }
     )
     const controller = new AbortController()
-    const startedAt = Date.now()
     const streamPromise = readStream(
       createTurnStream(steps, (chunk) => chunk.type, controller.signal)
     )
 
-    setTimeout(() => controller.abort(), 10)
-
+    expect(vi.getTimerCount()).toBe(1)
+    controller.abort()
+    expect(vi.getTimerCount()).toBe(0)
     expect(await streamPromise).toEqual(["start", "abort"])
-    expect(Date.now() - startedAt).toBeLessThan(250)
   })
 })

@@ -23,6 +23,7 @@ export function createTurnStream<
   encode: ChunkEncoder<CHUNK, METADATA, DATA, TOOLS>,
   abortSignal?: AbortSignal
 ): ReadableStream<CHUNK> {
+  const sleepController = new AbortController()
   let cancelled = false
 
   return new ReadableStream<CHUNK>({
@@ -30,6 +31,7 @@ export function createTurnStream<
       let aborted = abortSignal?.aborted ?? false
       const abort = () => {
         aborted = true
+        sleepController.abort()
       }
 
       abortSignal?.addEventListener("abort", abort)
@@ -37,12 +39,16 @@ export function createTurnStream<
       function enqueue(chunk: NeutralChunk<METADATA, DATA, TOOLS>) {
         const encoded = encode(chunk)
 
-        if (encoded === null) {
+        if (encoded === null || cancelled) {
           return
         }
 
         if (Array.isArray(encoded)) {
           for (const item of encoded) {
+            if (cancelled) {
+              return
+            }
+
             controller.enqueue(item)
           }
 
@@ -63,12 +69,12 @@ export function createTurnStream<
             })
           }
 
-          controller.close()
+          if (!cancelled) {
+            controller.close()
+          }
         }
 
         for (const step of steps) {
-          // The consumer already tore the stream down — enqueueing or
-          // closing a cancelled stream would throw.
           if (cancelled) {
             return
           }
@@ -79,7 +85,11 @@ export function createTurnStream<
           }
 
           if (step.kind === "sleep") {
-            await wait(step.delayMs, abortSignal)
+            await wait(step.delayMs, sleepController.signal)
+
+            if (cancelled) {
+              return
+            }
 
             if (aborted) {
               closeAfterAbort()
@@ -111,6 +121,7 @@ export function createTurnStream<
 
     cancel() {
       cancelled = true
+      sleepController.abort()
     },
   })
 }
