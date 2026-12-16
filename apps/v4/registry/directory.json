@@ -437,8 +437,8 @@
   },
   {
     "name": "@copia",
-    "homepage": "https://copiaui.dev",
-    "url": "https://copiaui.dev/r/{name}.json",
+    "homepage": "https://www.copiaui.dev",
+    "url": "https://www.copiaui.dev/r/{name}.json",
     "description": "Free, open-source recreations of the best UI components on the web, one file each, every original credited.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 56' fill='var(--foreground)'><path d='M4 2A26 26 0 0 1 4 54Z'/><path d='M17.695 2.211A26 26 0 1 1 17.695 53.789A29.2 29.2 0 0 0 17.695 2.211Z'/><path d='M34.695 2.211A26 26 0 1 1 34.695 53.789A29.2 29.2 0 0 0 34.695 2.211Z'/></svg>"
   },
