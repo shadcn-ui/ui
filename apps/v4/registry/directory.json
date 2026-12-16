@@ -1919,6 +1919,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-26.8 0 400 400' fill='var(--foreground)'><path fill-rule='evenodd' d='M0,253.81 L0,100 L173.21,0 L346.41,100 L346.41,300 L173.21,400 L76.6,344.23 L76.6,204 L116.6,227.09 L116.6,321.13 L173.21,353.81 L306.41,276.91 L306.41,123.09 L173.21,46.19 L40,123.09 L40,276.91 Z M76.6,140 L116.6,163.09 L116.6,203.09 L76.6,180 Z'/></svg>"
   },
   {
+    "name": "@ily2a",
+    "homepage": "https://ui.ily2a.net",
+    "url": "https://ui.ily2a.net/r/{name}.json",
+    "description": "React components with their motion built in, from buttons, fields and dialogs to WebGL hero backgrounds. They take your theme, light and dark.",
+    "author": "Ily",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='24.3 0.2 26 26' fill='var(--foreground)'><path d='M34.97 21.14C35.28 20.63 35.66 20.19 36.11 19.81C36.56 19.44 37.4 18.82 38.62 17.98L40.57 16.62C42.22 15.49 43.4 14.46 44.12 13.53C45.21 12.14 45.76 10.55 45.76 8.75C45.76 7.68 45.6 6.71 45.27 5.83H41.78C41.5 5.83 41.28 5.61 41.28 5.34V1.74C40.1 1.23 38.73 .98 37.17 .98C33.84 .98 31.53 2.19 30.23 4.61C29.59 5.79 29.22 7.32 29.1 9.2C29.09 9.42 29.28 9.61 29.5 9.61H33.45C33.66 9.61 33.84 9.45 33.85 9.24C33.92 8.07 34.1 7.2 34.38 6.63C34.91 5.55 35.92 5.01 37.41 5.01C38.49 5.01 39.33 5.35 39.91 6.03C40.49 6.71 40.78 7.56 40.78 8.59C40.78 9.85 40.27 11 39.25 12.06C38.59 12.74 37.14 13.87 34.89 15.44C32.3 17.24 30.65 18.95 29.96 20.57C29.24 22 28.86 23.59 28.81 25.33H45.82V21.14H34.97Z'/><rect x='41.81' y='1.61' width='3.79' height='3.7' rx='.5'/></svg>"
+  },
+  {
     "name": "@indiacn",
     "homepage": "https://indiacn.in",
     "url": "https://indiacn.in/r/{name}.json",
