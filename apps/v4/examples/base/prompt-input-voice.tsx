@@ -29,6 +29,7 @@ type SpeechRecognitionLike = {
   onerror: ((event: { error: string }) => void) | null
   onend: (() => void) | null
   start: () => void
+  stop: () => void
   abort: () => void
 }
 
@@ -36,6 +37,7 @@ type SpeechRecognitionConstructor = new () => SpeechRecognitionLike
 
 const SILENCE_TIMEOUT = 30_000
 const SILENCE_LEVEL = 0.02
+const STOP_TIMEOUT = 3_000
 const FALLBACK_ERRORS = ["network", "not-allowed", "service-not-allowed"]
 const BAR_WEIGHTS = [0.6, 1, 0.8, 0.5]
 
@@ -72,6 +74,42 @@ function join(...parts: string[]) {
     .map((part) => part.trim())
     .filter(Boolean)
     .join(" ")
+}
+
+// Put the transcript after the words that were there when recording started, and
+// before anything typed since.
+function insertTranscript(current: string, base: string, transcript: string) {
+  if (!transcript.trim()) {
+    return current
+  }
+  const index = current.startsWith(base) ? base.length : current.length
+  const typed = current.slice(index).trimStart()
+  return join(current.slice(0, index), transcript) + (typed && ` ${typed}`)
+}
+
+function getLevel(samples: Float32Array) {
+  let sum = 0
+  for (const sample of samples) {
+    sum += sample ** 2
+  }
+  return Math.sqrt(sum / samples.length)
+}
+
+async function isSilent(audio: Blob) {
+  try {
+    const context = new OfflineAudioContext(1, 1, 44_100)
+    const buffer = await context.decodeAudioData(await audio.arrayBuffer())
+    const samples = buffer.getChannelData(0)
+    for (let index = 0; index < samples.length; index += 256) {
+      if (getLevel(samples.subarray(index, index + 256)) > SILENCE_LEVEL) {
+        return false
+      }
+    }
+    return true
+  } catch {
+    // If the browser can't decode the clip, let the route decide.
+    return false
+  }
 }
 
 function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
@@ -129,18 +167,14 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
     context.createMediaStreamSource(stream).connect(analyser)
     audioContextRef.current = context
 
-    const samples = new Uint8Array(analyser.fftSize)
+    const samples = new Float32Array(analyser.fftSize)
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches
 
     const tick = () => {
-      analyser.getByteTimeDomainData(samples)
-      let sum = 0
-      for (const sample of samples) {
-        sum += ((sample - 128) / 128) ** 2
-      }
-      const level = Math.sqrt(sum / samples.length)
+      analyser.getFloatTimeDomainData(samples)
+      const level = getLevel(samples)
 
       if (level > SILENCE_LEVEL) {
         resetSilence()
@@ -156,7 +190,7 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
     tick()
   }
 
-  async function startRecorder() {
+  async function startRecorder(base: string) {
     let stream: MediaStream
     try {
       stream = await getStream()
@@ -176,16 +210,13 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
     recorder.ondataavailable = (event) => chunks.push(event.data)
     recorder.onstop = async () => {
       release()
-      const audio = new Blob(chunks, { type: recorder.mimeType })
-      if (audio.size === 0) {
-        setStatus("idle")
-        return
-      }
-
       setStatus("transcribing")
+      const audio = new Blob(chunks, { type: recorder.mimeType })
       try {
-        const transcript = await transcribe(audio)
-        setText((current) => join(current, transcript))
+        if (audio.size > 0 && !(await isSilent(audio))) {
+          const transcript = await transcribe(audio)
+          setText((current) => insertTranscript(current, base, transcript))
+        }
         setStatus("idle")
       } catch {
         setStatus("error")
@@ -218,7 +249,9 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
       }
       latest = join(committed, transcript)
       setText(latest)
-      resetSilence()
+      if (activeRef.current) {
+        resetSilence()
+      }
     }
     recognition.onerror = (event) => {
       if (
@@ -228,8 +261,8 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
         return
       }
       recognitionRef.current = null
-      if (FALLBACK_ERRORS.includes(event.error)) {
-        startRecorder()
+      if (activeRef.current && FALLBACK_ERRORS.includes(event.error)) {
+        startRecorder(latest)
       } else {
         fail(event.error)
       }
@@ -238,11 +271,16 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
       if (recognitionRef.current !== recognition) {
         return
       }
+      if (!activeRef.current) {
+        recognitionRef.current = null
+        cancelSpeech()
+        return
+      }
       committed = latest
       try {
         recognition.start()
       } catch {
-        stop()
+        cancelSpeech()
       }
     }
 
@@ -269,7 +307,17 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
         recognitionRef.current = null
       }
     }
-    startRecorder()
+    startRecorder(base)
+  }
+
+  function cancelSpeech() {
+    activeRef.current = false
+    const recognition = recognitionRef.current
+    // Clear the ref first so a late `end` event can't restart recognition.
+    recognitionRef.current = null
+    recognition?.abort()
+    release()
+    setStatus("idle")
   }
 
   function stop() {
@@ -278,8 +326,15 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
     }
 
     activeRef.current = false
-    recognitionRef.current?.abort()
-    recognitionRef.current = null
+
+    if (recognitionRef.current) {
+      // Unlike `abort()`, `stop()` still delivers the last words before `end`.
+      release()
+      setStatus("transcribing")
+      recognitionRef.current.stop()
+      silenceRef.current = setTimeout(cancelSpeech, STOP_TIMEOUT)
+      return
+    }
 
     const recorder = recorderRef.current
     recorderRef.current = null
@@ -288,6 +343,17 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
     } else {
       release()
       setStatus("idle")
+    }
+  }
+
+  // Typing takes over: late speech results must not overwrite the typed text.
+  function interrupt() {
+    if (recognitionRef.current) {
+      cancelSpeech()
+    } else if (activeRef.current) {
+      stop()
+    } else {
+      setStatus((current) => (current === "transcribing" ? current : "idle"))
     }
   }
 
@@ -306,33 +372,45 @@ function useDictation(setText: React.Dispatch<React.SetStateAction<string>>) {
     }
   }, [])
 
-  return { status, start, stop, barsRef }
+  return { status, start, stop, interrupt, barsRef }
 }
 
 export function PromptInputVoice() {
   const [text, setText] = React.useState("")
   const formRef = React.useRef<HTMLFormElement>(null)
+  const actionRef = React.useRef<HTMLButtonElement>(null)
   const dictation = useDictation(setText)
   const listening = dictation.status === "listening"
   const transcribing = dictation.status === "transcribing"
   const canSend = text.trim().length > 0 && !listening && !transcribing
+  const canRetry =
+    canSend && (dictation.status === "error" || dictation.status === "blocked")
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    dictation.stop()
     if (!canSend) {
+      dictation.stop()
       return
     }
 
+    dictation.interrupt()
     setText("")
   }
 
   function onAction() {
     if (listening) {
       dictation.stop()
-    } else if (!canSend) {
+    } else if (canSend) {
+      formRef.current?.requestSubmit()
+    } else if (!transcribing) {
       dictation.start(text)
     }
+  }
+
+  function onRetry() {
+    dictation.start(text)
+    // The retry button unmounts, so keep focus in the form.
+    actionRef.current?.focus()
   }
 
   return (
@@ -351,7 +429,7 @@ export function PromptInputVoice() {
           <InputGroupTextarea
             value={text}
             onChange={(event) => {
-              dictation.stop()
+              dictation.interrupt()
               setText(event.target.value)
             }}
             placeholder="Ask the agent to change your code..."
@@ -380,12 +458,23 @@ export function PromptInputVoice() {
               )}
               {statusText[dictation.status]}
             </InputGroupText>
+            {canRetry && (
+              <InputGroupButton
+                size="icon-sm"
+                variant="outline"
+                className="rounded-full"
+                aria-label="Start dictation"
+                onClick={onRetry}
+              >
+                <MicIcon />
+              </InputGroupButton>
+            )}
             <InputGroupButton
-              type={canSend ? "submit" : "button"}
+              ref={actionRef}
               size="icon-sm"
               variant={canSend || listening ? "default" : "outline"}
-              className="rounded-full"
-              disabled={transcribing}
+              className="rounded-full aria-disabled:opacity-50"
+              aria-disabled={transcribing}
               aria-label={
                 canSend
                   ? "Send"
