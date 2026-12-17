@@ -62,6 +62,14 @@ const RTL_MAPPINGS: [string, string][] = [
   ["origin-bottom-right", "origin-bottom-end"],
   ["origin-left", "origin-start"],
   ["origin-right", "origin-end"],
+  ["slide-in-from-left-", "slide-in-from-start-"],
+  ["slide-in-from-right-", "slide-in-from-end-"],
+  ["slide-out-to-left-", "slide-out-to-start-"],
+  ["slide-out-to-right-", "slide-out-to-end-"],
+  ["slide-in-from-left", "slide-in-from-start"],
+  ["slide-in-from-right", "slide-in-from-end"],
+  ["slide-out-to-left", "slide-out-to-start"],
+  ["slide-out-to-right", "slide-out-to-end"],
 ]
 
 // Translate-x: adds rtl: variant (negative ↔ positive).
@@ -80,14 +88,6 @@ const RTL_REVERSE_MAPPINGS: [string, string][] = [
 const RTL_SWAP_MAPPINGS: [string, string][] = [
   ["cursor-w-resize", "cursor-e-resize"],
   ["cursor-e-resize", "cursor-w-resize"],
-]
-
-// Slide animations inside logical side variants: [variant, physical, logical].
-const RTL_LOGICAL_SIDE_SLIDE_MAPPINGS: [string, string, string][] = [
-  ["data-[side=inline-start]", "slide-in-from-right", "slide-in-from-end"],
-  ["data-[side=inline-start]", "slide-out-to-right", "slide-out-to-end"],
-  ["data-[side=inline-end]", "slide-in-from-left", "slide-in-from-start"],
-  ["data-[side=inline-end]", "slide-out-to-left", "slide-out-to-start"],
 ]
 
 // Marker class for icons that should get rtl:rotate-180.
@@ -118,7 +118,16 @@ function getSideMappings(style?: string) {
 }
 
 // Positioning prefixes to skip for physical side variants.
-const POSITIONING_PREFIXES = ["-left-", "-right-", "left-", "right-"]
+const POSITIONING_PREFIXES = [
+  "-left-",
+  "-right-",
+  "left-",
+  "right-",
+  "slide-in-from-left",
+  "slide-in-from-right",
+  "slide-out-to-left",
+  "slide-out-to-right",
+]
 
 export const transformRtl: Transformer = (code, { config }) =>
   config.rtl ? applyRtl(code, getSideMappings(config.style)) : code
@@ -190,23 +199,7 @@ export function applyRtlMapping(input: string) {
         }
       }
 
-      // Check for slide animations inside logical side variants.
-      // e.g., data-[side=inline-start]:slide-in-from-right-2 → data-[side=inline-start]:slide-in-from-end-2
-      for (const [
-        variantPattern,
-        physical,
-        logical,
-      ] of RTL_LOGICAL_SIDE_SLIDE_MAPPINGS) {
-        if (variant?.includes(variantPattern) && value.startsWith(physical)) {
-          const mappedValue = value.replace(physical, logical)
-          const result = modifier
-            ? `${variant}:${mappedValue}/${modifier}`
-            : `${variant}:${mappedValue}`
-          return [result]
-        }
-      }
-
-      // Skip positioning transformations for physical side variants.
+      // Skip positioning and slide transformations for physical side variants.
       // e.g., data-[side=left]:-right-1 should NOT become data-[side=left]:-end-1.
       const isPhysicalSideVariant =
         variant?.includes("data-[side=left]") ||
