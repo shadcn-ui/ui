@@ -17,7 +17,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@workspace/ui": "workspace:*",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
