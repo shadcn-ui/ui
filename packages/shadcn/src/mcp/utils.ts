@@ -12,8 +12,8 @@ import { z } from "zod"
 
 const SHADCN_CLI_COMMAND = "shadcn@latest"
 
-export async function npxShadcn(command: string) {
-  const packageRunner = await getPackageRunner(process.cwd())
+export async function npxShadcn(command: string, cwd = process.cwd()) {
+  const packageRunner = await getPackageRunner(cwd)
   return `${packageRunner} ${SHADCN_CLI_COMMAND} ${command}`
 }
 
@@ -32,10 +32,11 @@ export async function formatSearchResultsWithPagination(
   options?: {
     query?: string
     registries?: string[]
+    cwd?: string
   }
 ) {
-  const { query, registries } = options || {}
-  const addCommand = await npxShadcn("add")
+  const { query, registries, cwd } = options || {}
+  const addCommand = await npxShadcn("add", cwd)
 
   const formattedItems = results.items.map((item) => {
     const parts: string[] = [`- ${item.name}`]
