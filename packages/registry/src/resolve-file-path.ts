@@ -81,6 +81,15 @@ function resolveAliasTarget(target: string, config: Config) {
   const match = target.match(/^@([^/]+)\/(.+)$/)
 
   if (!match) {
+    // "@/..." is the project's own path alias, not one of the target
+    // placeholders. Joining it into the project path would create a literal
+    // "@" directory, so say what is supported instead.
+    if (target.startsWith("@/")) {
+      throw new Error(
+        `Invalid target path "${target}". Use @components/, @ui/, @lib/ or @hooks/ to target a configured directory, or a path relative to the project root.`
+      )
+    }
+
     return null
   }
 
