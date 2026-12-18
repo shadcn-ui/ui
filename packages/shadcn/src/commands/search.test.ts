@@ -173,6 +173,14 @@ describe("search command", () => {
 
   it("prints JSON output with --json", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {})
+    const stdout = vi
+      .spyOn(process.stdout, "write")
+      .mockImplementation(
+        ((_chunk: string | Uint8Array, callback?: () => void) => {
+          callback?.()
+          return true
+        }) as typeof process.stdout.write
+      )
     const exit = mockProcessExit()
 
     await expect(
@@ -181,8 +189,13 @@ describe("search command", () => {
       })
     ).rejects.toThrow("process.exit:0")
 
-    expect(log).toHaveBeenCalledWith(JSON.stringify(mockResults, null, 2))
+    expect(stdout).toHaveBeenCalledWith(
+      `${JSON.stringify(mockResults, null, 2)}\n`,
+      expect.any(Function)
+    )
+    expect(log).not.toHaveBeenCalledWith(JSON.stringify(mockResults, null, 2))
 
+    stdout.mockRestore()
     log.mockRestore()
     exit.mockRestore()
   })
