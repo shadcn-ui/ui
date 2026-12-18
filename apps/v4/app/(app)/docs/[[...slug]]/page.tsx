@@ -11,6 +11,7 @@ import { DocsBaseSwitcher } from "@/components/docs-base-switcher"
 import { DocsCopyPage } from "@/components/docs-copy-page"
 import { DocsTableOfContents } from "@/components/docs-toc"
 import { OpenInV0Cta } from "@/components/open-in-v0-cta"
+import { BASES } from "@/registry/bases"
 import { Button } from "@/registry/new-york-v4/ui/button"
 
 export const revalidate = false
@@ -19,6 +20,21 @@ export const dynamicParams = false
 
 export function generateStaticParams() {
   return source.generateParams()
+}
+
+// Components and AI Elements exist once per base (Base UI, Radix UI, React
+// Aria) with the same frontmatter. Name the base in the metadata so each
+// page has its own title and description in search results.
+function getBaseTitle(slug?: string[]) {
+  if (
+    !slug ||
+    (slug[0] !== "components" && slug[0] !== "ai-elements") ||
+    !slug[2]
+  ) {
+    return null
+  }
+
+  return BASES.find((base) => base.name === slug[1])?.title ?? null
 }
 
 export async function generateMetadata(props: {
@@ -37,15 +53,22 @@ export async function generateMetadata(props: {
     notFound()
   }
 
+  const baseTitle = getBaseTitle(params.slug)
+  const title = baseTitle ? `${doc.title} (${baseTitle})` : doc.title
+  const sentence = doc.description.trim()
+  const description = baseTitle
+    ? `${/[.!?]$/.test(sentence) ? sentence : `${sentence}.`} Built with ${baseTitle}.`
+    : doc.description
+
   return {
-    title: doc.title,
-    description: doc.description,
+    title,
+    description,
     alternates: {
       canonical: page.url,
     },
     openGraph: {
-      title: doc.title,
-      description: doc.description,
+      title,
+      description,
       type: "article",
       url: absoluteUrl(page.url),
       images: [
@@ -58,8 +81,8 @@ export async function generateMetadata(props: {
     },
     twitter: {
       card: "summary_large_image",
-      title: doc.title,
-      description: doc.description,
+      title,
+      description,
       images: [
         {
           url: `/og?title=${encodeURIComponent(
