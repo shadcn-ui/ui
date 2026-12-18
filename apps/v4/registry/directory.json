@@ -4025,6 +4025,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -40 1080 1080' fill='var(--foreground)'><path d='M168,0 H832 A168,168 0 0 1 1000,168 V308 A64,64 0 0 1 936,372 H64 A64,64 0 0 1 0,308 V168 A168,168 0 0 1 168,0 Z'/><path d='M64,490 H377.0 A64,64 0 0 1 441.0,554 V936 A64,64 0 0 1 377.0,1000 H168 A168,168 0 0 1 0,832 V554 A64,64 0 0 1 64,490 Z' fill-opacity='0.6'/><path d='M623.0,490 H936.0 A64,64 0 0 1 1000.0,554 V832 A168,168 0 0 1 832.0,1000 H623.0 A64,64 0 0 1 559.0,936 V554 A64,64 0 0 1 623.0,490 Z' fill-opacity='0.35'/></svg>"
   },
   {
+    "name": "@tensorust",
+    "homepage": "https://gantt.tensorust.com/gantt",
+    "url": "https://gantt.tensorust.com/r/{name}.json",
+    "description": "React Gantt chart: FS/SS/FF/SF dependency arrows with lag, summary rows, 10,000-task virtualization, working-day calendar, keyboard and ARIA. MIT.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='var(--foreground)'><rect x='2' y='4' width='10' height='3' rx='1'/><rect x='7' y='10.5' width='12' height='3' rx='1'/><rect x='12' y='17' width='10' height='3' rx='1' fill-opacity='0.5'/></svg>"
+  },
+  {
     "name": "@tentui",
     "homepage": "https://tentui.com",
     "url": "https://tentui.com/r/{name}.json",
