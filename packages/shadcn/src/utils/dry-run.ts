@@ -5,6 +5,7 @@ import { isEnvFile } from "@shadcn/registry/internal/env-helpers"
 import { getSupportedFontMarkers } from "@shadcn/registry/internal/font-markers"
 import type { Config } from "@shadcn/registry/internal/get-config"
 import { getProjectInfo } from "@shadcn/registry/internal/get-project-info"
+import { hasProjectCn, isUtilsFile } from "@shadcn/registry/internal/project-cn"
 import { getRegistryBaseColor } from "@shadcn/registry/internal/registry/api"
 import { configWithDefaults } from "@shadcn/registry/internal/registry/config"
 import { resolveRegistryTree } from "@shadcn/registry/internal/registry/resolver"
@@ -157,6 +158,7 @@ async function processFiles(
     isSrcDir: projectInfo?.isSrcDir,
     framework: projectInfo?.framework.name,
   })
+  const projectCn = await hasProjectCn(config)
 
   for (let index = 0; index < files.length; index++) {
     const file = files[index]
@@ -202,6 +204,7 @@ async function processFiles(
               transformJsx: !config.tsx,
               isRemote: false,
               supportedFontMarkers,
+              hasProjectCn: projectCn && !isUtilsFile(filePath, config),
             },
             [
               transformImport,

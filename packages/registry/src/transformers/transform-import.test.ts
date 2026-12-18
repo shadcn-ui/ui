@@ -1070,3 +1070,52 @@ import { other } from "@/hooks/utils"
     )
   })
 })
+
+describe("cn from the package or the project", () => {
+  const config = {
+    tsx: true,
+    tailwind: { baseColor: "neutral", cssVariables: true },
+    aliases: {
+      components: "@/components",
+      ui: "@/components/ui",
+      utils: "@/lib/utils",
+    },
+  } as Config
+
+  it("keeps the cn package import when the project does not define its own cn", async () => {
+    expect(
+      await transform({
+        filename: "test.tsx",
+        raw: `import { cn } from "cn"\n`,
+        config,
+      })
+    ).toBe(`import { cn } from "cn"\n`)
+  })
+
+  it("imports cn from aliases.utils when the project defines its own cn", async () => {
+    expect(
+      await transform({
+        filename: "test.tsx",
+        raw: `import { cn } from "cn"\nimport { Slot } from "radix-ui"\n`,
+        config: {
+          ...config,
+          aliases: { ...config.aliases, utils: "@/shared/lib/cn" },
+        },
+        hasProjectCn: true,
+      })
+    ).toBe(
+      `import { cn } from "@/shared/lib/cn"\nimport { Slot } from "radix-ui"\n`
+    )
+  })
+
+  it("leaves other imports from the cn package alone", async () => {
+    expect(
+      await transform({
+        filename: "test.tsx",
+        raw: `import { cn, twMerge } from "cn"\nimport { twJoin } from "cn"\n`,
+        config,
+        hasProjectCn: true,
+      })
+    ).toBe(`import { cn, twMerge } from "cn"\nimport { twJoin } from "cn"\n`)
+  })
+})
