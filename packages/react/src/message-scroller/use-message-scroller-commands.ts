@@ -36,6 +36,7 @@ function useMessageScrollerCommands({
     itemCountRef,
     messageElementsRef,
     modeRef,
+    openingEndHeightRef,
     pendingScrollToMessageRef,
     prependRestoreRef,
     scrollMarginRef,
@@ -144,6 +145,7 @@ function useMessageScrollerCommands({
 
       setTailSpacerHeight(0)
       streamingTurnRef.current = null
+      openingEndHeightRef.current = null
       modeRef.current = "free-scrolling"
       scrollToPosition(0, { behavior })
       scheduleVisibilitySync()
