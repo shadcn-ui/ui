@@ -21,16 +21,28 @@ const SCROLL_POSITION_EPSILON = 0.5
 // before clearing.
 const AUTOSCROLLING_CLEAR_DELAY = 180
 
-// Viewport keys that count as deliberate scroll intent and release follow-bottom.
-const USER_SCROLL_KEYS = new Set([
-  "ArrowDown",
-  "ArrowUp",
-  "End",
-  "Home",
-  "PageDown",
-  "PageUp",
-  " ", // Space key.
+// How long (ms) after the reader activates something in the viewport a resize
+// is attributed to that activation and releases follow-bottom.
+const USER_ACTIVATION_RESIZE_WINDOW = 500
+
+// Viewport keys that count as deliberate scroll intent and release follow-bottom,
+// mapped to the edge they scroll toward.
+const USER_SCROLL_KEYS = new Map<string, MessageScrollerScrollIntentDirection>([
+  ["ArrowDown", "end"],
+  ["ArrowUp", "start"],
+  ["End", "end"],
+  ["Home", "start"],
+  ["PageDown", "end"],
+  ["PageUp", "start"],
+  [" ", "end"], // Space key; Shift+Space scrolls toward the start.
 ])
+
+// Controls whose activation can expand content: disclosure triggers
+// (Collapsible, Accordion, menus) carry aria-expanded, <details> uses <summary>.
+const DISCLOSURE_SELECTOR = "[aria-expanded], summary"
+
+// Which edge a reader's scroll gesture moves toward, when it is known.
+type MessageScrollerScrollIntentDirection = "start" | "end"
 
 // Internal scroll mode. Derived from intent and commands; decides how the
 // viewport reacts to content and resize.
@@ -184,7 +196,8 @@ type MessageScrollerContextValue = {
   stateStore: MessageScrollerStore<MessageScrollerScrollable>
   syncAfterScroll: () => void
   unobserveVisibility: () => void
-  userScrollIntent: () => void
+  userActivationIntent: (target: EventTarget | null) => void
+  userScrollIntent: (direction?: MessageScrollerScrollIntentDirection) => void
   viewportRef: React.RefObject<HTMLDivElement | null>
   visibilityStore: MessageScrollerVisibilityStore
 }
@@ -211,10 +224,12 @@ export {
   DEFAULT_SCROLL_EDGE_THRESHOLD,
   DEFAULT_SCROLL_MARGIN,
   DEFAULT_SCROLL_PREVIOUS_ITEM_PEEK,
+  DISCLOSURE_SELECTOR,
   EMPTY_MESSAGE_SCROLLER_SCROLLABLE,
   EMPTY_MESSAGE_SCROLLER_VISIBILITY_STATE,
   EMPTY_VISIBLE_MESSAGE_IDS,
   SCROLL_POSITION_EPSILON,
+  USER_ACTIVATION_RESIZE_WINDOW,
   USER_SCROLL_KEYS,
 }
 
@@ -231,6 +246,7 @@ export type {
   MessageScrollerProviderProps,
   MessageScrollerRegisterMessage,
   MessageScrollerScrollAlign,
+  MessageScrollerScrollIntentDirection,
   MessageScrollerScrollOptions,
   MessageScrollerScrollable,
   MessageScrollerStore,

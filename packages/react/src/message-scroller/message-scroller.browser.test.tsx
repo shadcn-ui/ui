@@ -8,6 +8,7 @@ import {
   useMessageScroller,
   useMessageScrollerVisibility,
 } from "."
+import { USER_ACTIVATION_RESIZE_WINDOW } from "./types"
 
 const MessageScrollerProvider = MessageScrollerPrimitive.Provider
 const MessageScroller = MessageScrollerPrimitive.Root
@@ -558,6 +559,244 @@ test("user scroll intent cancels follow-bottom", async () => {
 
   expect(getScrollTop(viewport)).toBe(0)
   expect(getDistanceToBottom(viewport)).toBeGreaterThan(0)
+})
+
+function DisclosureThread({
+  animate = false,
+  autoScroll,
+  outputHeight = 480,
+}: {
+  animate?: boolean
+  autoScroll?: boolean
+  outputHeight?: number
+}) {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <MessageScrollerProvider autoScroll={autoScroll}>
+      <MessageScroller>
+        <MessageScrollerViewport
+          aria-label="viewport"
+          style={{ height: VIEWPORT_HEIGHT, overflowY: "auto" }}
+        >
+          <MessageScrollerContent
+            style={{ display: "flex", flexDirection: "column" }}
+          >
+            {createItems(6).map((item) => (
+              <MessageScrollerItem
+                key={item.id}
+                messageId={item.id}
+                style={{ height: ITEM_HEIGHT, flex: "none" }}
+              >
+                {item.id}
+              </MessageScrollerItem>
+            ))}
+            <MessageScrollerItem messageId="trace">
+              <button
+                type="button"
+                aria-expanded={open}
+                style={{ height: 40 }}
+                onClick={() => setOpen((value) => !value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault()
+                    setOpen((value) => !value)
+                  }
+                }}
+              >
+                <span>Ran npm test</span>
+              </button>
+              <div
+                data-testid="output"
+                style={{
+                  height: open ? outputHeight : 0,
+                  overflow: "hidden",
+                  transition: animate ? "height 200ms linear" : undefined,
+                }}
+              >
+                output
+              </div>
+            </MessageScrollerItem>
+          </MessageScrollerContent>
+        </MessageScrollerViewport>
+      </MessageScroller>
+    </MessageScrollerProvider>
+  )
+}
+
+async function renderDisclosureThread(
+  props: React.ComponentProps<typeof DisclosureThread>
+) {
+  container = document.createElement("div")
+  document.body.appendChild(container)
+  root = createRoot(container)
+  flushSync(() => {
+    root!.render(<DisclosureThread {...props} />)
+  })
+  await settle()
+}
+
+test("scrolls an expanded row's trigger to the top with autoScroll", async () => {
+  await renderDisclosureThread({ autoScroll: true })
+
+  const viewport = getViewport()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+
+  viewport
+    .querySelector("button span")!
+    .dispatchEvent(new MouseEvent("click", { bubbles: true }))
+  await settle()
+
+  expect(viewportOffsetOf("trace", viewport)).toBe(0)
+  expect(getDistanceToBottom(viewport)).toBeGreaterThan(0)
+})
+
+test("scrolls an expanded row's trigger to the top when opened with Enter", async () => {
+  await renderDisclosureThread({ autoScroll: true })
+
+  const viewport = getViewport()
+  const trigger = viewport.querySelector("button") as HTMLButtonElement
+
+  trigger.dispatchEvent(
+    new KeyboardEvent("keydown", { bubbles: true, key: "Enter" })
+  )
+  await settle()
+
+  expect(viewportOffsetOf("trace", viewport)).toBe(0)
+})
+
+test("holds an expanded row's trigger at the top through a height animation", async () => {
+  await renderDisclosureThread({ animate: true, autoScroll: true })
+
+  const viewport = getViewport()
+  const trigger = viewport.querySelector("button") as HTMLButtonElement
+
+  trigger.click()
+  await new Promise((resolve) => setTimeout(resolve, 400))
+  await settle()
+
+  expect(viewportOffsetOf("trace", viewport)).toBe(0)
+  expect(getDistanceToBottom(viewport)).toBeGreaterThan(0)
+})
+
+test("scrolls as far as a short expanded row allows", async () => {
+  await renderDisclosureThread({ autoScroll: true, outputHeight: 60 })
+
+  const viewport = getViewport()
+  const trigger = viewport.querySelector("button") as HTMLButtonElement
+
+  trigger.click()
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+  expect(viewportOffsetOf("trace", viewport)).toBeGreaterThan(0)
+})
+
+test("re-arms autoScroll after an expanded row is read to the end", async () => {
+  await renderDisclosureThread({ autoScroll: true })
+
+  const viewport = getViewport()
+  const trigger = viewport.querySelector("button") as HTMLButtonElement
+
+  trigger.click()
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeGreaterThan(0)
+
+  viewport.scrollTop = viewport.scrollHeight
+  viewport.dispatchEvent(new Event("scroll", { bubbles: true }))
+  await settle()
+
+  const content = viewport.querySelector('[role="log"]') as HTMLElement
+  const reply = document.createElement("div")
+  reply.style.height = `${ITEM_HEIGHT}px`
+  reply.style.flex = "none"
+  content.insertBefore(reply, content.lastElementChild)
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+})
+
+test("keeps following streamed growth after clicking a non-disclosure button", async () => {
+  const initial = createItems(6)
+
+  await renderThread({ autoScroll: true, items: initial })
+
+  const viewport = getViewport()
+  const copy = document.createElement("button")
+  copy.textContent = "Copy"
+  document.querySelector('[data-message-id="m5"]')!.appendChild(copy)
+
+  copy.click()
+
+  flushSync(() => {
+    root!.render(
+      <Thread
+        autoScroll
+        items={initial.map((item, index) =>
+          index === initial.length - 1 ? { ...item, height: 240 } : item
+        )}
+      />
+    )
+  })
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+})
+
+test("re-arms autoScroll on a scroll toward the end after a short expansion", async () => {
+  await renderDisclosureThread({ autoScroll: true, outputHeight: 60 })
+
+  const viewport = getViewport()
+  const trigger = viewport.querySelector("button") as HTMLButtonElement
+
+  trigger.click()
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+
+  // Already at the end, so the wheel moves nothing and fires no scroll event.
+  viewport.dispatchEvent(
+    new WheelEvent("wheel", { bubbles: true, deltaY: 100 })
+  )
+  await settle()
+
+  const streamed = document.createElement("div")
+  streamed.style.height = `${VIEWPORT_HEIGHT}px`
+  document.querySelector('[data-message-id="trace"]')!.appendChild(streamed)
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+})
+
+test("keeps following streamed growth after a stale click", async () => {
+  const initial = createItems(6)
+
+  await renderThread({ autoScroll: true, items: initial })
+
+  const viewport = getViewport()
+  const button = document.createElement("button")
+  document.querySelector('[data-message-id="m5"]')!.appendChild(button)
+
+  button.click()
+  await new Promise((resolve) =>
+    setTimeout(resolve, USER_ACTIVATION_RESIZE_WINDOW + 100)
+  )
+
+  flushSync(() => {
+    root!.render(
+      <Thread
+        autoScroll
+        items={initial.map((item, index) =>
+          index === initial.length - 1 ? { ...item, height: 240 } : item
+        )}
+      />
+    )
+  })
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
 })
 
 test("tracks the current anchor as it scrolls above the viewport", async () => {
