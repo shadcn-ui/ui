@@ -1,3 +1,5 @@
+import { existsSync } from "fs"
+import path from "path"
 import { detect } from "@antfu/ni"
 
 export type PackageManager = "yarn" | "pnpm" | "bun" | "npm" | "deno"
@@ -13,13 +15,48 @@ export async function getPackageManager(
   if (packageManager === "yarn@berry") return "yarn"
   if (packageManager === "pnpm@6") return "pnpm"
   if (packageManager === "bun") return "bun"
-  if (packageManager === "deno") return "deno"
+  if (packageManager === "deno") {
+    return getNodePackageManagerNextToDenoLock(targetDir) ?? "deno"
+  }
   if (!withFallback) {
     return packageManager ?? "npm"
   }
 
   // Fallback to user agent if not detected.
   return getPackageManagerFromUserAgent() ?? "npm"
+}
+
+// Deno can write a deno.lock in a Node project (e.g. for Supabase edge
+// functions), and deno.lock is detected before the Node lockfiles. If a Node
+// lockfile sits next to the deno.lock, use that package manager instead.
+const NODE_LOCKFILES: [string, PackageManager][] = [
+  ["pnpm-lock.yaml", "pnpm"],
+  ["yarn.lock", "yarn"],
+  ["package-lock.json", "npm"],
+  ["npm-shrinkwrap.json", "npm"],
+]
+
+function getNodePackageManagerNextToDenoLock(
+  targetDir: string
+): PackageManager | null {
+  let directory = path.resolve(targetDir)
+
+  while (true) {
+    if (existsSync(path.join(directory, "deno.lock"))) {
+      for (const [lockfile, packageManager] of NODE_LOCKFILES) {
+        if (existsSync(path.join(directory, lockfile))) {
+          return packageManager
+        }
+      }
+      return null
+    }
+
+    const parent = path.dirname(directory)
+    if (parent === directory) {
+      return null
+    }
+    directory = parent
+  }
 }
 
 export function getPackageManagerFromUserAgent(
