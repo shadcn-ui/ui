@@ -3,7 +3,10 @@ import path from "path"
 import { isContentSame } from "@shadcn/registry/internal/compare"
 import { isEnvFile } from "@shadcn/registry/internal/env-helpers"
 import { getSupportedFontMarkers } from "@shadcn/registry/internal/font-markers"
-import type { Config } from "@shadcn/registry/internal/get-config"
+import {
+  resolveConfigForRegistry,
+  type Config,
+} from "@shadcn/registry/internal/get-config"
 import { getProjectInfo } from "@shadcn/registry/internal/get-project-info"
 import { getRegistryBaseColor } from "@shadcn/registry/internal/registry/api"
 import { configWithDefaults } from "@shadcn/registry/internal/registry/config"
@@ -164,7 +167,9 @@ async function processFiles(
       continue
     }
 
-    let filePath = resolveFilePath(file, config, {
+    const fileConfig = resolveConfigForRegistry(config, file.registry)
+
+    let filePath = resolveFilePath(file, fileConfig, {
       isSrcDir: projectInfo?.isSrcDir,
       framework: projectInfo?.framework.name,
       commonRoot: findCommonRoot(
@@ -197,7 +202,7 @@ async function processFiles(
             {
               filename: file.path,
               raw: file.content,
-              config,
+              config: fileConfig,
               baseColor,
               transformJsx: !config.tsx,
               isRemote: false,
@@ -220,7 +225,8 @@ async function processFiles(
       isEnvFile(filePath) || isUniversalItemFile
         ? content
         : await rewriteResolvedImportsInContent({
-            config,
+            config: fileConfig,
+            baseConfig: config,
             content,
             filePaths: plannedFilePaths,
             projectInfo,

@@ -3,7 +3,9 @@ import { getSupportedFontMarkers } from "@/src/font-markers"
 import {
   findCommonRoot,
   findPackageRoot,
+  getConfig,
   getWorkspaceConfig,
+  hasRegistryAliases,
   type Config,
 } from "@/src/get-config"
 import { getProjectTailwindVersionFromConfig } from "@/src/get-project-info"
@@ -222,45 +224,114 @@ async function addWorkspaceComponents(
     silent: true,
   })
 
-  const filesByTarget = new Map<TargetAliasKey, typeof tree.files>()
+  type ResolvedFile = NonNullable<typeof tree.files>[number]
   const FILE_TYPE_TO_CONFIG_KEY: Record<string, TargetAliasKey> = {
     "registry:ui": "ui",
     "registry:hook": "hooks",
     "registry:lib": "lib",
   }
-  const getTargetConfigKeyForFile = (
-    file: z.infer<typeof registryItemFileSchema>
-  ) => {
+  const getTargetConfigKeyForFile = (file: ResolvedFile) => {
     return (
       getTargetAliasKey(file.target) ??
       FILE_TYPE_TO_CONFIG_KEY[file.type || "registry:ui"] ??
       "components"
     )
   }
-  const getTargetConfigForKey = (configKey: TargetAliasKey) => {
-    return configKey && workspaceConfig[configKey]
-      ? workspaceConfig[configKey]
-      : config
+  const withRegistryOverrides = (target: Config): Config => {
+    if (!config.resolvedRegistryPaths || target === config) {
+      return target
+    }
+
+    return {
+      ...target,
+      registries: {
+        ...target.registries,
+        ...config.registries,
+      },
+      resolvedRegistryPaths: {
+        ...target.resolvedRegistryPaths,
+        ...config.resolvedRegistryPaths,
+      },
+    }
   }
+  const getTargetConfigForKey = (configKey: TargetAliasKey) => {
+    const target =
+      configKey && workspaceConfig[configKey]
+        ? workspaceConfig[configKey]
+        : config
+    return withRegistryOverrides(target)
+  }
+  const resolveTargetConfigForFile = async (
+    file: ResolvedFile,
+    targetKey: TargetAliasKey
+  ): Promise<Config> => {
+    if (file.registry && hasRegistryAliases(config, file.registry)) {
+      const regEntry = config.registries?.[file.registry]
+      const regAliases =
+        typeof regEntry === "object" && regEntry !== null
+          ? regEntry.aliases
+          : undefined
+      const hasOverrideForKey =
+        Boolean(regAliases?.[targetKey]) ||
+        (targetKey === "ui" &&
+          !config.aliases.ui &&
+          Boolean(regAliases?.components))
+
+      if (hasOverrideForKey) {
+        const regResolvedPath =
+          config.resolvedRegistryPaths?.[file.registry]?.[targetKey]
+        if (!regResolvedPath) {
+          return config
+        }
+
+        const pkgRoot = await findPackageRoot(
+          config.resolvedPaths.cwd,
+          regResolvedPath
+        )
+        if (!pkgRoot) {
+          return config
+        }
+
+        const matchingWorkspaceConfig =
+          Object.values(workspaceConfig).find(
+            (ws) => ws.resolvedPaths.cwd === pkgRoot
+          ) ?? (await getConfig(pkgRoot))
+        if (!matchingWorkspaceConfig) {
+          return config
+        }
+
+        return withRegistryOverrides(matchingWorkspaceConfig)
+      }
+    }
+
+    return getTargetConfigForKey(targetKey)
+  }
+
+  const fileTargetConfigs = new Map<ResolvedFile, Config>()
+  const filesByTarget = new Map<
+    string,
+    { targetConfig: Config; files: ResolvedFile[] }
+  >()
 
   for (const file of tree.files ?? []) {
     const targetKey = getTargetConfigKeyForFile(file)
-    if (!filesByTarget.has(targetKey)) {
-      filesByTarget.set(targetKey, [])
+    const targetConfig = await resolveTargetConfigForFile(file, targetKey)
+    fileTargetConfigs.set(file, targetConfig)
+    const groupKey = `${targetConfig.resolvedPaths.cwd}::${targetKey}`
+    if (!filesByTarget.has(groupKey)) {
+      filesByTarget.set(groupKey, { targetConfig, files: [] })
     }
-    filesByTarget.get(targetKey)!.push(file)
+    filesByTarget.get(groupKey)!.files.push(file)
   }
 
-  for (const targetKey of Array.from(filesByTarget.keys())) {
-    const targetFiles = filesByTarget.get(targetKey)!
-    const targetConfig = getTargetConfigForKey(targetKey)
+  for (const { targetConfig, files: targetFiles } of Array.from(
+    filesByTarget.values()
+  )) {
     const plannedFiles = (tree.files ?? []).filter((file) => {
-      const fileTargetConfig = getTargetConfigForKey(
-        getTargetConfigKeyForFile(file)
-      )
+      const fileTargetConfig = fileTargetConfigs.get(file)
 
       return (
-        fileTargetConfig.resolvedPaths.cwd === targetConfig.resolvedPaths.cwd
+        fileTargetConfig?.resolvedPaths.cwd === targetConfig.resolvedPaths.cwd
       )
     })
 

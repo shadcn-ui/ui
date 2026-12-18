@@ -4331,3 +4331,309 @@ import { Button } from "@/components/ui/button"
 `)
   })
 })
+
+describe("updateFiles with per-registry aliases", () => {
+  it("installs files into per-registry paths, rewrites intra- and cross-registry imports, and respects overwrite", async () => {
+    const projectDir = await createTempProject({
+      "package.json": JSON.stringify({
+        name: "per-registry-aliases-test",
+        dependencies: {
+          next: "15.0.0",
+          react: "19.0.0",
+          tailwindcss: "4.0.0",
+        },
+      }),
+      "tsconfig.json": JSON.stringify({
+        compilerOptions: {
+          baseUrl: ".",
+          paths: {
+            "@/*": ["./src/*"],
+          },
+        },
+      }),
+      "components.json": JSON.stringify({
+        style: "new-york",
+        rsc: true,
+        tsx: true,
+        tailwind: {
+          config: "",
+          css: "src/app/globals.css",
+          baseColor: "neutral",
+          cssVariables: true,
+        },
+        aliases: {
+          components: "@/components",
+          utils: "@/lib/utils",
+          ui: "@/components/ui",
+          lib: "@/lib",
+          hooks: "@/hooks",
+        },
+        registries: {
+          "@acme": {
+            url: "https://acme.com/r/{name}.json",
+            aliases: {
+              components: "@/vendor/acme",
+              ui: "@/vendor/acme/ui",
+              lib: "@/vendor/acme/lib",
+              hooks: "@/vendor/acme/hooks",
+            },
+          },
+          "@other": {
+            url: "https://other.com/r/{name}.json",
+            aliases: {
+              ui: "@/vendor/other/ui",
+            },
+          },
+        },
+      }),
+      "src/app/globals.css": '@import "tailwindcss";\n',
+      "src/lib/utils.ts":
+        'export function cn(...args: string[]) { return args.join(" ") }\n',
+      "src/components/ui/card.tsx": "export function Card() { return null }\n",
+    })
+
+    try {
+      const config = await getConfig(projectDir)
+      expect(config).not.toBeNull()
+
+      const files = [
+        {
+          path: "registry/new-york/ui/button.tsx",
+          type: "registry:ui" as const,
+          content: `import { cn } from "@/lib/utils"
+export function Button() { return <button className={cn("btn")} /> }
+`,
+        },
+        {
+          path: "registry/other/ui/badge.tsx",
+          type: "registry:ui" as const,
+          registry: "@other",
+          content: `export function Badge() { return <span /> }
+`,
+        },
+        {
+          path: "registry/acme/ui/dialog-overlay.tsx",
+          type: "registry:ui" as const,
+          registry: "@acme",
+          content: `export function DialogOverlay() { return <div /> }
+`,
+        },
+        {
+          path: "registry/acme/hooks/use-dialog.ts",
+          type: "registry:hook" as const,
+          registry: "@acme",
+          content: `export function useDialog() { return true }
+`,
+        },
+        {
+          path: "registry/acme/ui/dialog.tsx",
+          type: "registry:ui" as const,
+          registry: "@acme",
+          content: `import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { DialogOverlay } from "@/components/ui/dialog-overlay"
+import { Badge } from "@/components/ui/badge"
+import { useDialog } from "@/hooks/use-dialog"
+
+export function Dialog() {
+  useDialog()
+  return (
+    <div className={cn("dialog")}>
+      <DialogOverlay />
+      <Card />
+      <Button />
+      <Badge />
+    </div>
+  )
+}
+`,
+        },
+      ]
+
+      const firstRun = await withRealWrites(() =>
+        updateFiles(files, config!, {
+          silent: true,
+          interactive: false,
+          overwrite: false,
+        })
+      )
+
+      expect(firstRun.filesCreated).toEqual(
+        expect.arrayContaining([
+          "src/components/ui/button.tsx",
+          "src/vendor/other/ui/badge.tsx",
+          "src/vendor/acme/ui/dialog-overlay.tsx",
+          "src/vendor/acme/hooks/use-dialog.ts",
+          "src/vendor/acme/ui/dialog.tsx",
+        ])
+      )
+
+      const dialogContent = await readActualFile(
+        path.join(projectDir, "src/vendor/acme/ui/dialog.tsx")
+      )
+      expect(dialogContent).toContain(`from "@/lib/utils"`)
+      expect(dialogContent).toContain(`from "@/components/ui/button"`)
+      expect(dialogContent).toContain(`from "@/components/ui/card"`)
+      expect(dialogContent).toContain(`from "@/vendor/acme/ui/dialog-overlay"`)
+      expect(dialogContent).toContain(`from "@/vendor/other/ui/badge"`)
+      expect(dialogContent).toContain(`from "@/vendor/acme/hooks/use-dialog"`)
+
+      // Modify the vendored copy locally and verify overwrite=false keeps it.
+      const customDialogContent =
+        "// local customization\nexport function Dialog() { return null }\n"
+      const fsActual = (await vi.importActual(
+        "fs/promises"
+      )) as typeof import("fs/promises")
+      await fsActual.writeFile(
+        path.join(projectDir, "src/vendor/acme/ui/dialog.tsx"),
+        customDialogContent,
+        "utf-8"
+      )
+
+      const secondRun = await withRealWrites(() =>
+        updateFiles(files, config!, {
+          silent: true,
+          interactive: false,
+          overwrite: false,
+        })
+      )
+
+      expect(secondRun.filesSkipped).toContain("src/vendor/acme/ui/dialog.tsx")
+      expect(
+        await readActualFile(
+          path.join(projectDir, "src/vendor/acme/ui/dialog.tsx")
+        )
+      ).toBe(customDialogContent)
+
+      // With overwrite=true, the vendored copy is updated.
+      const thirdRun = await withRealWrites(() =>
+        updateFiles(files, config!, {
+          silent: true,
+          interactive: false,
+          overwrite: true,
+        })
+      )
+
+      expect(thirdRun.filesUpdated).toContain("src/vendor/acme/ui/dialog.tsx")
+      expect(
+        await readActualFile(
+          path.join(projectDir, "src/vendor/acme/ui/dialog.tsx")
+        )
+      ).toContain(`from "@/vendor/acme/ui/dialog-overlay"`)
+    } finally {
+      await removeTempProject(projectDir)
+    }
+  })
+
+  it("rewrites imports when a registry uses a separate tsconfig path prefix outside @/*", async () => {
+    const projectDir = await createTempProject({
+      "package.json": JSON.stringify({
+        name: "per-registry-custom-prefix-test",
+        dependencies: {
+          next: "15.0.0",
+          react: "19.0.0",
+          tailwindcss: "4.0.0",
+        },
+      }),
+      "tsconfig.json": JSON.stringify({
+        compilerOptions: {
+          baseUrl: ".",
+          paths: {
+            "@/*": ["./src/*"],
+            "@vendor/*": ["./vendor/*"],
+          },
+        },
+      }),
+      "components.json": JSON.stringify({
+        style: "new-york",
+        rsc: true,
+        tsx: true,
+        tailwind: {
+          config: "",
+          css: "src/app/globals.css",
+          baseColor: "neutral",
+          cssVariables: true,
+        },
+        aliases: {
+          components: "@/components",
+          utils: "@/lib/utils",
+          ui: "@/components/ui",
+          lib: "@/lib",
+          hooks: "@/hooks",
+        },
+        registries: {
+          "@acme": {
+            url: "https://acme.com/r/{name}.json",
+            aliases: {
+              components: "@vendor/acme",
+              ui: "@vendor/acme/ui",
+            },
+          },
+        },
+      }),
+      "src/app/globals.css": '@import "tailwindcss";\n',
+      "src/lib/utils.ts":
+        'export function cn(...args: string[]) { return args.join(" ") }\n',
+      "src/components/ui/button.tsx":
+        "export function Button() { return null }\n",
+    })
+
+    try {
+      const config = await getConfig(projectDir)
+      expect(config).not.toBeNull()
+
+      const files = [
+        {
+          path: "registry/acme/ui/overlay.tsx",
+          type: "registry:ui" as const,
+          registry: "@acme",
+          content: `export function Overlay() { return <div /> }
+`,
+        },
+        {
+          path: "registry/acme/ui/modal.tsx",
+          type: "registry:ui" as const,
+          registry: "@acme",
+          content: `import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Overlay } from "@/components/ui/overlay"
+
+export function Modal() {
+  return (
+    <div className={cn("modal")}>
+      <Overlay />
+      <Button />
+    </div>
+  )
+}
+`,
+        },
+      ]
+
+      const result = await withRealWrites(() =>
+        updateFiles(files, config!, {
+          silent: true,
+          interactive: false,
+          overwrite: false,
+        })
+      )
+
+      expect(result.filesCreated).toEqual(
+        expect.arrayContaining([
+          "vendor/acme/ui/overlay.tsx",
+          "vendor/acme/ui/modal.tsx",
+        ])
+      )
+
+      const modalContent = await readActualFile(
+        path.join(projectDir, "vendor/acme/ui/modal.tsx")
+      )
+      expect(modalContent).toContain(`from "@/lib/utils"`)
+      expect(modalContent).toContain(`from "@/components/ui/button"`)
+      expect(modalContent).toContain(`from "@vendor/acme/ui/overlay"`)
+    } finally {
+      await removeTempProject(projectDir)
+    }
+  })
+})

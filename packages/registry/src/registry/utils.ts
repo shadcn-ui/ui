@@ -1,11 +1,16 @@
-import { Config } from "@/src/get-config"
+import { Config, resolveConfigForRegistry } from "@/src/get-config"
 import { getProjectInfo } from "@/src/get-project-info"
 import {
   registryItemFileSchema,
   registryItemSchema,
+  registryResolvedItemsTreeSchema,
 } from "@/src/registry/schema"
 import { findCommonRoot, resolveFilePath } from "@/src/resolve-file-path"
 import { z } from "zod"
+
+type ResolvedRegistryItemFile = NonNullable<
+  z.infer<typeof registryResolvedItemsTreeSchema>["files"]
+>[number]
 
 export {
   getDependencyFromModuleSpecifier,
@@ -61,28 +66,32 @@ export function isUniversalRegistryItem(
 // Deduplicates files based on their resolved target paths.
 // When multiple files resolve to the same target path, the last one wins.
 export async function deduplicateFilesByTarget(
-  filesArrays: Array<z.infer<typeof registryItemFileSchema>[] | undefined>,
+  filesArrays: Array<ResolvedRegistryItemFile[] | undefined>,
   config: Config
 ) {
+  const flatFiles = filesArrays
+    .flat()
+    .filter((file): file is ResolvedRegistryItemFile => Boolean(file))
+  const parsedFiles: ResolvedRegistryItemFile[] = flatFiles.map((file) => {
+    const parsed = registryItemFileSchema.parse(file)
+    return file.registry ? { ...parsed, registry: file.registry } : parsed
+  })
+
   // Fallback to simple concatenation when we don't have complete config.
   if (!canDeduplicateFiles(config)) {
-    return z
-      .array(registryItemFileSchema)
-      .parse(filesArrays.flat().filter(Boolean))
+    return parsedFiles
   }
 
   const projectInfo = await getProjectInfo(config.resolvedPaths.cwd)
-  const targetMap = new Map<string, z.infer<typeof registryItemFileSchema>>()
-  const allFiles = z
-    .array(registryItemFileSchema)
-    .parse(filesArrays.flat().filter(Boolean))
+  const targetMap = new Map<string, ResolvedRegistryItemFile>()
 
-  allFiles.forEach((file) => {
-    const resolvedPath = resolveFilePath(file, config, {
+  parsedFiles.forEach((file) => {
+    const fileConfig = resolveConfigForRegistry(config, file.registry)
+    const resolvedPath = resolveFilePath(file, fileConfig, {
       isSrcDir: projectInfo?.isSrcDir,
       framework: projectInfo?.framework.name,
       commonRoot: findCommonRoot(
-        allFiles.map((f) => f.path),
+        parsedFiles.map((f) => f.path),
         file.path
       ),
     })

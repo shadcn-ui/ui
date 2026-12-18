@@ -651,6 +651,113 @@ export function LoginForm() {
     expect(result.files[0].content).toContain(`from "@workspace/ui/lib/utils"`)
     expect(result.files[0].content).not.toContain(`from "#lib/utils"`)
   })
+
+  it("uses per-registry aliases for paths and import rewriting in dry run", async () => {
+    const actualTransformModule = await vi.importActual<
+      typeof import("@shadcn/registry/internal/transformers/index")
+    >("@shadcn/registry/internal/transformers/index")
+    const actualTransformImportModule = await vi.importActual<
+      typeof import("@shadcn/registry/internal/transformers/transform-import")
+    >("@shadcn/registry/internal/transformers/transform-import")
+
+    vi.mocked(getProjectInfo).mockResolvedValue({
+      framework: { name: "next-app" } as any,
+      isSrcDir: true,
+      isRSC: true,
+      isTsx: true,
+      tailwindConfigFile: null,
+      tailwindCssFile: "src/app/globals.css",
+      tailwindVersion: "v4",
+      frameworkVersion: "15.0.0",
+      aliasPrefix: "@",
+    })
+    vi.mocked(transform).mockImplementation(actualTransformModule.transform)
+    vi.mocked(transformImport).mockImplementation(
+      actualTransformImportModule.transformImport
+    )
+    for (const transformer of [
+      transformRsc,
+      transformCssVarsTransformer,
+      transformTwPrefixes,
+      transformIcons,
+      transformMenu,
+      transformAsChild,
+      transformRtl,
+      transformCleanup,
+    ]) {
+      vi.mocked(transformer).mockImplementation(async (code) => code)
+    }
+
+    const config = createMockConfig({
+      resolvedPaths: {
+        cwd: "/test/project",
+        tailwindConfig: "/test/project/tailwind.config.ts",
+        tailwindCss: "/test/project/src/app/globals.css",
+        components: "/test/project/src/components",
+        ui: "/test/project/src/components/ui",
+        lib: "/test/project/src/lib",
+        hooks: "/test/project/src/hooks",
+        utils: "/test/project/src/lib/utils",
+      },
+      registries: {
+        "@acme": {
+          url: "https://acme.com/r/{name}.json",
+          aliases: {
+            ui: "@/vendor/acme/ui",
+          },
+        },
+      },
+      resolvedRegistryPaths: {
+        "@acme": {
+          components: "/test/project/src/components",
+          ui: "/test/project/src/vendor/acme/ui",
+          lib: "/test/project/src/lib",
+          hooks: "/test/project/src/hooks",
+          utils: "/test/project/src/lib/utils",
+        },
+      },
+    })
+
+    vi.mocked(resolveRegistryTree).mockResolvedValue({
+      files: [
+        {
+          path: "ui/button.tsx",
+          type: "registry:ui",
+          content: `export function Button() { return null }\n`,
+        },
+        {
+          path: "ui/overlay.tsx",
+          type: "registry:ui",
+          registry: "@acme",
+          content: `export function Overlay() { return null }\n`,
+        },
+        {
+          path: "ui/dialog.tsx",
+          type: "registry:ui",
+          registry: "@acme",
+          content: `import { cn } from "@/lib/utils"
+import { Overlay } from "@/components/ui/overlay"
+
+export function Dialog() {
+  return <div className={cn("dialog")}><Overlay /></div>
+}
+`,
+        },
+      ],
+      dependencies: [],
+      devDependencies: [],
+    })
+
+    const result = await dryRunComponents(["@acme/dialog"], config)
+
+    expect(result.files.map((file) => file.path)).toEqual([
+      "src/components/ui/button.tsx",
+      "src/vendor/acme/ui/overlay.tsx",
+      "src/vendor/acme/ui/dialog.tsx",
+    ])
+    expect(result.files[2].content).toContain(`from "@/lib/utils"`)
+    expect(result.files[2].content).toContain(`from "@/vendor/acme/ui/overlay"`)
+  })
 })
 
 describe("formatDryRunResult", () => {
