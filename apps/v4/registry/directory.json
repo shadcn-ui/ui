@@ -312,6 +312,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' id='beamline-favicon' viewBox='0 0 100 100' aria-hidden='true'><style>#beamline-favicon .lb polygon,#beamline-favicon .rb polygon{fill:#17181c}@media (prefers-color-scheme:dark){#beamline-favicon .lb polygon,#beamline-favicon .rb polygon{fill:#f4f4f6}}</style><defs><linearGradient id='fv-g1' x1='42.5' y1='84' x2='57.5' y2='16' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#0065c1'/><stop offset='0.5' stop-color='#009eb9'/><stop offset='1' stop-color='#e6581b'/></linearGradient></defs><g class='lb'><polygon points='25.41,19.76 -2.51,50 25.41,80.24 34.59,71.76 12.31,50 34.59,28.24' fill='#0f0f11'/></g><g class='rb'><polygon points='65.41,28.24 87.69,50 65.41,71.76 74.59,80.24 102.51,50 74.59,19.76' fill='#0f0f11'/></g><line class='bm' x1='42.5' y1='84' x2='57.5' y2='16' stroke='url(#fv-g1)' stroke-width='9.4' pathLength='1'/></svg>"
   },
   {
+    "name": "@bender",
+    "homepage": "https://ui.benderai.app",
+    "url": "https://ui.benderai.app/r/{name}.json",
+    "description": "Open-source React components for controls, sections, feedback and navigation. Each one has a live demo, its props and a prompt for your AI.",
+    "author": "Bender UI",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='var(--foreground)' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><path d='M9.5 4v20'/><path d='M9.5 19.1a4.9 4.9 0 1 0 9.8 0a4.9 4.9 0 1 0 -9.8 0'/></svg>"
+  },
+  {
     "name": "@bevel",
     "homepage": "https://bevel-ui.vercel.app",
     "url": "https://bevel-ui.vercel.app/r/{name}.json",
