@@ -168,15 +168,13 @@ export const init = new Command()
   .option("--reinstall", "re-install existing UI components.")
   .option("--no-reinstall", "do not re-install existing UI components.")
   .action(async (components, opts) => {
-    let componentsJsonBackupPath: string | undefined
+    let backedUpConfigPath: string | undefined
     let reinstallComponents: string[] = []
 
     // Restore components.json backup on unexpected exit (e.g. process.exit in preflight).
     const restoreBackupOnExit = () => {
-      if (componentsJsonBackupPath) {
-        restoreFileBackup(
-          componentsJsonBackupPath.replace(FILE_BACKUP_SUFFIX, "")
-        )
+      if (backedUpConfigPath) {
+        restoreFileBackup(backedUpConfigPath)
       }
     }
     process.on("exit", restoreBackupOnExit)
@@ -553,9 +551,9 @@ export const init = new Command()
         const componentsJsonPath = path.resolve(cwd, "components.json")
 
         if (hasExistingConfig) {
-          componentsJsonBackupPath =
-            createFileBackup(componentsJsonPath) ?? undefined
-          if (!componentsJsonBackupPath) {
+          if (createFileBackup(componentsJsonPath)) {
+            backedUpConfigPath = componentsJsonPath
+          } else {
             logger.warn(
               `Could not back up ${highlighter.info("components.json")}.`
             )
@@ -594,7 +592,9 @@ export const init = new Command()
 
       // Success — remove the backup and exit listener.
       process.removeListener("exit", restoreBackupOnExit)
-      deleteFileBackup(path.resolve(cwd, "components.json"))
+      if (backedUpConfigPath) {
+        deleteFileBackup(backedUpConfigPath)
+      }
       logger.break()
     } catch (error) {
       // Restore handled by exit listener, but also do it here for non-exit errors.
