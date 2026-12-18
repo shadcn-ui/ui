@@ -6,6 +6,7 @@ import { z } from "zod"
 
 import { Config } from "../get-config"
 import { ProjectInfo } from "../get-project-info"
+import { resolveFilePath } from "../resolve-file-path"
 import { registryItemFileSchema } from "./schema"
 import {
   canDeduplicateFiles,
@@ -531,6 +532,27 @@ describe("deduplicateFilesByTarget", () => {
 
     const result = await deduplicateFilesByTarget(filesArrays, config)
     expect(result).toHaveLength(2)
+  })
+
+  test("should keep files it cannot resolve so the skip can be reported", async () => {
+    const config = createMockConfig()
+    const filesArrays = [
+      z.array(registryItemFileSchema).parse([
+        {
+          path: "app/login/page.tsx",
+          content: "Page",
+          type: "registry:page",
+          target: "app/login/page.tsx",
+        },
+      ]),
+    ]
+
+    vi.mocked(resolveFilePath).mockReturnValueOnce("")
+
+    const result = await deduplicateFilesByTarget(filesArrays, config)
+
+    expect(result).toHaveLength(1)
+    expect(result[0]).toMatchObject({ path: "app/login/page.tsx" })
   })
 
   test("should handle undefined file arrays", async () => {
