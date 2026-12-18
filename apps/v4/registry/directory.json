@@ -400,6 +400,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='chewypixel-fill' x1='0' y1='3' x2='0' y2='29' gradientUnits='userSpaceOnUse'><stop stop-color='#a78bfa'/><stop offset='1' stop-color='#7c3aed'/></linearGradient><mask id='chewypixel-bite'><rect width='32' height='32' fill='white'/><circle cx='28' cy='4' r='6' fill='black'/></mask></defs><rect x='3' y='3' width='26' height='26' rx='7' fill='url(#chewypixel-fill)' mask='url(#chewypixel-bite)'/><rect x='9' y='11' width='5' height='5' rx='1.5' fill='white' fill-opacity='0.9'/></svg>"
   },
   {
+    "name": "@cilo",
+    "homepage": "https://cilo.sh",
+    "url": "https://api.cilo.sh/r/styles/{style}/{name}.json",
+    "description": "Open-source React component library built with Tailwind CSS and distributed as a shadcn/ui registry.",
+    "author": "HTMLStream",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='#1a1a1c'/><g transform='translate(22.8 18) scale(0.64)'><path d='M13.5 11.5 25 0h51.5l8 8v8H36l-9 9Z' fill='#f6f7f9'/><path d='M12.9 12.1 26.4 25.6 21 31v63.5L0 73.5V25Z' fill='#f6f7f9'/><path d='M21.6 71.5 35 85h49.5v6.5l-8 8H26.6l-5-5Z' fill='#cbced4'/><path d='M8 44 21 31v64L8 82Z' fill='#0e0e10'/><g fill='#f9a005'><circle cx='11.1' cy='45.3' r='0.62'/><circle cx='14.5' cy='45.3' r='0.62'/><circle cx='17.9' cy='45.3' r='0.62'/><circle cx='11.1' cy='48.6' r='0.62'/><circle cx='14.5' cy='48.6' r='0.62'/><circle cx='17.9' cy='48.6' r='0.62'/><circle cx='11.1' cy='52' r='0.62'/><circle cx='14.5' cy='52' r='0.62'/><circle cx='17.9' cy='52' r='0.62'/><circle cx='11.1' cy='55.3' r='0.62'/><circle cx='14.5' cy='55.3' r='0.62'/><circle cx='17.9' cy='55.3' r='0.62'/><circle cx='11.1' cy='58.7' r='0.62'/><circle cx='14.5' cy='58.7' r='0.62'/><circle cx='17.9' cy='58.7' r='0.62'/><path d='M10.6 62.1h8' stroke='#f9a005' stroke-width='0.8' stroke-linecap='round'/></g></g></svg>"
+  },
+  {
     "name": "@cloudlet",
     "homepage": "https://cloudlet.dev/toaster",
     "url": "https://cloudlet.dev/r/{name}.json",
