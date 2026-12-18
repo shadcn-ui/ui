@@ -1698,6 +1698,13 @@
     "logo": "<svg width='250' height='250' viewBox='0 0 250 250' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M125 0C194.036 0 250 55.9644 250 125C250 194.036 194.036 250 125 250C55.9644 250 0 194.036 0 125C0 55.9644 55.9644 0 125 0ZM157.01 104.497C155.131 95.6004 145.401 90.8275 137.216 94.7871L44.9951 139.397C31.6071 145.874 36.2193 166 51.0918 166H152.734C161.63 166 168.27 157.811 166.432 149.106L157.01 104.497ZM196 84C189.925 84 185 88.9249 185 95C185 101.075 189.925 106 196 106C202.075 106 207 101.075 207 95C207 88.9249 202.075 84 196 84Z' fill='var(--foreground)'/><path d='M137 106C137 107.657 138.343 109 140 109C141.657 109 143 107.657 143 106C143 104.343 141.657 103 140 103C138.343 103 137 104.343 137 106Z' fill='var(--foreground)'/></svg>"
   },
   {
+    "name": "@goozz",
+    "homepage": "https://www.goozz.io",
+    "url": "https://www.goozz.io/r/{name}.json",
+    "description": "Playful, toy-like React components you can press, for 2D pages and for 3D, VR and AR scenes (React Three Fiber, WebXR): 153 components including a Game Kit, three materials (Paper, Plastic, Liquid Glass), five palettes and procedural UI sound. MIT.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='20 13 73 73' fill='none' stroke='var(--foreground)' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'><path d='M35 80C36.5 70 38.5 58 37.5 51C37 48 35 45 35 40C35 31 41.5 24.5 48.5 24.5C52 24.5 55 25.5 57.5 27'/><path d='M52 80C51.5 72 50.5 60 52 54C53 50 54.5 47 57 45'/><path d='M58 28L71 21.5C74.5 19.8 76.8 24 74 26L61 36L72 39.8C75.5 41 74.8 45.3 71 45L60 44.3C55.5 43.5 53.8 39.5 54.2 35.5C54.6 32 56 29.5 58 28Z' fill='var(--foreground)'/><circle cx='49.2' cy='34' r='2.4' fill='var(--foreground)' stroke='none'/></svg>"
+  },
+  {
     "name": "@gotipe",
     "homepage": "https://gotipe.com",
     "url": "https://gotipe.com/r/{name}.json",
