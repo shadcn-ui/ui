@@ -385,6 +385,9 @@ importers:
       '@vercel/blob':
         specifier: ^2.8.0
         version: 2.8.0
+      '@vitest/browser':
+        specifier: ^3.2.7
+        version: 3.2.7(msw@2.10.4(@types/node@20.19.10)(typescript@5.9.2))(playwright@1.61.0)(vite@7.3.7(@types/node@20.19.10)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.20.3))(vitest@3.2.7)
       agentation:
         specifier: ^2.2.1
         version: 2.2.1(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -397,6 +400,9 @@ importers:
       eslint-config-next:
         specifier: 16.0.0
         version: 16.0.0(@typescript-eslint/parser@8.54.0(eslint@9.26.0(jiti@2.7.0))(typescript@5.9.2))(eslint@9.26.0(jiti@2.7.0))(typescript@5.9.2)
+      playwright:
+        specifier: ^1.61.0
+        version: 1.61.0
       prettier:
         specifier: ^3.4.2
         version: 3.6.2
