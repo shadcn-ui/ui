@@ -138,7 +138,7 @@
   }
 
   .cn-button-group-orientation-horizontal-ui-sdk {
-    @apply [&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-r-2xl!;
+    @apply [&>[data-slot]:not([popover],[aria-hidden=true]):not(:has(~[data-slot]:not([popover],[aria-hidden=true])))]:rounded-r-2xl!;
   }
 
   .cn-button-group-orientation-vertical {
@@ -146,7 +146,7 @@
   }
 
   .cn-button-group-orientation-vertical-ui-sdk {
-    @apply [&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-b-2xl!;
+    @apply [&>[data-slot]:not([popover],[aria-hidden=true]):not(:has(~[data-slot]:not([popover],[aria-hidden=true])))]:rounded-b-2xl!;
   }
 
   .cn-button-group-text {
