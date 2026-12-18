@@ -9,6 +9,10 @@ export default defineConfig({
       "**/fixtures/**",
     ],
     testTimeout: 8000,
+    ...(process.env.GITHUB_ACTIONS === "true" && {
+      reporters: ["default", "github-actions", "json"],
+      outputFile: { json: "registry-results.json" },
+    }),
   },
   plugins: [
     tsconfigPaths({
