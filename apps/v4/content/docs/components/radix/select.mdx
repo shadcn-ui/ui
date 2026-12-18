@@ -138,6 +138,18 @@ Add the `data-invalid` attribute to the `Field` component and the `aria-invalid`
 
 <ComponentPreview styleName="radix-nova" name="select-invalid" />
 
+## Custom Trigger
+
+Use the `asChild` prop on `SelectTrigger` to render your own element as the trigger. The chevron icon is rendered inside it, so the child must be an element that accepts children, such as a `button`.
+
+```tsx showLineNumbers /asChild/
+<SelectTrigger asChild>
+  <button type="button">
+    <SelectValue />
+  </button>
+</SelectTrigger>
+```
+
 ## RTL
 
 To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
