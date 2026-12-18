@@ -7,17 +7,25 @@ import { Link as LinkPrimitive, type LinkProps } from "react-aria-components"
 
 import { Separator } from "@/registry/bases/aria/ui/separator"
 
-function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
+const ItemGroupContext = React.createContext(false)
+
+function ItemGroup({
+  className,
+  role = "list",
+  ...props
+}: React.ComponentProps<"div">) {
   return (
-    <div
-      role="list"
-      data-slot="item-group"
-      className={cn(
-        "cn-item-group group/item-group flex w-full flex-col",
-        className
-      )}
-      {...props}
-    />
+    <ItemGroupContext.Provider value={role === "list"}>
+      <div
+        role={role}
+        data-slot="item-group"
+        className={cn(
+          "cn-item-group group/item-group flex w-full flex-col",
+          className
+        )}
+        {...props}
+      />
+    </ItemGroupContext.Provider>
   )
 }
 
@@ -25,7 +33,8 @@ function ItemSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof Separator>) {
-  return (
+  const inList = React.useContext(ItemGroupContext)
+  const separator = (
     <Separator
       data-slot="item-separator"
       orientation="horizontal"
@@ -33,6 +42,17 @@ function ItemSeparator({
       {...props}
     />
   )
+
+  if (inList) {
+    // A list may only contain list items, so hide the decorative separator.
+    return (
+      <div aria-hidden="true" className="contents">
+        {separator}
+      </div>
+    )
+  }
+
+  return separator
 }
 
 const itemVariants = cva(
@@ -65,15 +85,31 @@ function Item({
 }: Omit<LinkProps, "children"> &
   React.HTMLAttributes<HTMLElement> &
   VariantProps<typeof itemVariants>) {
-  const Element = "href" in props ? LinkPrimitive : "div"
-  return (
+  const inList = React.useContext(ItemGroupContext)
+  const isLink = "href" in props
+  const Element = isLink ? LinkPrimitive : "div"
+  const item = (
     <Element
       data-slot="item"
       data-variant={variant}
       data-size={size}
+      role={inList && !isLink ? "listitem" : undefined}
       className={cn(itemVariants({ variant, size, className }))}
       {...props}
     />
+  )
+
+  // Link does not forward `role`, so a link item always needs the wrapper.
+  return (
+    <ItemGroupContext.Provider value={false}>
+      {inList && isLink ? (
+        <div role="listitem" className="contents">
+          {item}
+        </div>
+      ) : (
+        item
+      )}
+    </ItemGroupContext.Provider>
   )
 }
 
