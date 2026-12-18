@@ -1607,7 +1607,6 @@
     "homepage": "https://www.gauge-ui.dev",
     "url": "https://www.gauge-ui.dev/r/{name}.json",
     "description": "Composable SVG gauge primitives for React: arcs, zones, ticks, needles and nested gauges, with spring or tween animation.",
-    "author": "Thordur",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-linecap='round'><path d='M6.34 18.66A8 8 0 1 1 17.66 18.66' stroke-width='2.5' opacity='.3'/><path d='M6.34 18.66A8 8 0 1 1 17.66 18.66' stroke-width='2.5' stroke-dasharray='37.7' stroke-dashoffset='14.66'/><path d='M12 13 14.75 8.24' stroke-width='2'/><circle cx='12' cy='13' r='1.75' fill='var(--foreground)' stroke='none'/></svg>"
   },
   {
@@ -4144,6 +4143,13 @@
     "url": "https://www.tool-ui.com/r/{name}.json",
     "description": "Open source React components for rendering AI tool call widgets and rich assistant outputs.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='var(--foreground)' d='M12 1 21.526 6.5v11L12 23 2.474 17.5v-11z'/><circle cx='12' cy='12' r='5' fill='var(--background)'/></svg>"
+  },
+  {
+    "name": "@toolbelt",
+    "homepage": "https://toolbelt.doddi.dev",
+    "url": "https://toolbelt.doddi.dev/r/{name}.json",
+    "description": "A composable developer toolbar for React: live readouts along the bottom of the page and a draggable window per tool. Built on Base UI, with your own tools alongside.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' fill='none'><rect x='11.5' y='13.5' width='105' height='101' rx='24.5' stroke='var(--foreground)' stroke-width='7'/><rect x='22' y='68' width='84' height='32' rx='16' fill='var(--foreground)'/><circle cx='41' cy='84' r='5.6' fill='var(--background)'/><circle cx='58.36' cy='84' r='5.6' fill='var(--background)'/></svg>"
   },
   {
     "name": "@tour",
