@@ -121,13 +121,18 @@ function usePendingDefaultScroll() {
   )
 }
 
-function MessageScroller({ children, ...props }: MessageScrollerProps) {
+function MessageScroller({ children, ref, ...props }: MessageScrollerProps) {
   const { setRootElement } = useMessageScrollerContext()
   const pendingDefaultScroll = usePendingDefaultScroll()
 
+  const setRootRef = React.useMemo(
+    () => composeRefs(setRootElement, ref),
+    [ref, setRootElement]
+  )
+
   return (
     <div
-      ref={setRootElement}
+      ref={setRootRef}
       {...props}
       {...(pendingDefaultScroll ? { "data-pending-scroll": "" } : null)}
     >
