@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { composeRefs } from "../use-render"
+import { attachRef } from "../use-render"
 import { getShortcutByChoiceValue } from "./collection"
 import { useQuestionnaireContext } from "./context"
 import type {
@@ -525,7 +525,7 @@ function useQuestionnaireItem({
   const setItemRef = React.useCallback(
     (nextElement: HTMLFieldSetElement | null) => {
       setElement(nextElement)
-      composeRefs(ref)?.(nextElement)
+      return attachRef(() => setElement(null), ref, nextElement)
     },
     [ref]
   )
