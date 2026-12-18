@@ -1094,6 +1094,26 @@ describe("formatDryRunResult --diff", () => {
     expect(output).toContain("@@")
   })
 
+  it.each(["diff", "view"] as const)(
+    "includes a CSS-only change in the --%s overview",
+    (mode) => {
+      const result = createResult({
+        css: {
+          path: "app/globals.css",
+          content: ":root { --primary: red; }",
+          existingContent: ":root {}",
+          action: "update",
+          cssVarsCount: 1,
+        },
+      })
+
+      const output = formatDryRunResult(result, ["theme"], { [mode]: true })
+
+      expect(output).toContain("app/globals.css")
+      expect(output).toContain("--primary")
+    }
+  )
+
   it("should show CSS diff when path matches CSS file", () => {
     const result = createResult({
       files: [
