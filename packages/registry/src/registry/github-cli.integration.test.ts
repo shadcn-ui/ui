@@ -61,6 +61,26 @@ describe("gh executor with a real subprocess", () => {
     expect(rendered).not.toContain(secret)
   })
 
+  it("requests a non-JSON media type so gh does not sanitize file contents", async () => {
+    // gh rewrites control character escapes such as \u001b to caret notation
+    // (^[) in responses with a JSON content type. GitHub answers with the
+    // content type matching the requested Accept header.
+    const dir = createFakeGh(
+      [
+        `case "$*" in`,
+        `  *"Accept: application/vnd.github.raw+json"*) printf '%s' 'const ESC = "\\^["' ;;`,
+        `  *) printf '%s' 'const ESC = "\\u001b"' ;;`,
+        `esac`,
+      ].join("\n")
+    )
+    tempDirs.push(dir)
+    vi.stubEnv("PATH", dir)
+
+    await expect(
+      fetchGitHubFileViaGh(ADDRESS, SHA, "button.tsx")
+    ).resolves.toBe('const ESC = "\\u001b"')
+  })
+
   it("never leaks partial stdout from a failed subprocess", async () => {
     const dir = createFakeGh(
       `printf 'partial private source content'\necho "gh: boom" >&2\nexit 1`
