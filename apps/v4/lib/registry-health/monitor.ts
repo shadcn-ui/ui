@@ -34,8 +34,6 @@ const DAILY_CHECK_INTERVAL_MS = 20 * 60 * 60 * 1000
 const WEEKLY_CHECK_INTERVAL_MS = 6 * DAY_MS
 const MAX_DRY_RUN_CONCURRENCY = 4
 
-// Registries cannot declare a default style yet, so resolve {style} urls
-// with the canonical first base and style combination.
 export const DEFAULT_STYLE = "radix-vega"
 
 export type RegistryMonitorMode = RegistryMonitorRun["mode"]
@@ -368,8 +366,8 @@ function recordDryRunObservation(
   bucket.dryRunSuccesses += observation.success ? 1 : 0
 }
 
-function replaceRegistryItem(url: string, item: string) {
-  return url.replace("{name}", item).replace("{style}", DEFAULT_STYLE)
+function replaceRegistryItem(url: string, item: string, style: string) {
+  return url.replace("{name}", item).replace("{style}", style)
 }
 
 function hasIntervalElapsed(
@@ -491,6 +489,7 @@ export async function runRegistryMonitor({
     namespace: string
     item: string
     registryUrl: string
+    style: string
   }) => Promise<RegistryDryRunResult>
   concurrency?: number
 }): Promise<RegistryMonitorOutput> {
@@ -538,10 +537,11 @@ export async function runRegistryMonitor({
       for (const entry of group) {
         const entryState = state.registries[entry.name]
         const result = runResults[entry.name]
+        const style = entry.style ?? DEFAULT_STYLE
 
         if (checks.index) {
           const indexResult = await fetchJson(
-            replaceRegistryItem(entry.url, "registry")
+            replaceRegistryItem(entry.url, "registry", style)
           )
           const { observation, itemNames } = getIndexObservation(
             indexResult,
@@ -559,7 +559,7 @@ export async function runRegistryMonitor({
         if (checks.items) {
           for (const item of getItemNamesForDailyCheck(entryState)) {
             const itemResult = await fetchJson(
-              replaceRegistryItem(entry.url, item)
+              replaceRegistryItem(entry.url, item, style)
             )
             const parsed = itemResult.ok
               ? registryItemSchema.safeParse(itemResult.json)
@@ -599,6 +599,7 @@ export async function runRegistryMonitor({
               namespace: entry.name,
               item: dryRunItem,
               registryUrl: entry.url,
+              style,
             })
           )
           const observation: RegistryDryRunObservation = {

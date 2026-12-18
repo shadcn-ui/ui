@@ -106,6 +106,10 @@ metadata. The scheduled monitor reads that file, checks each registry, and
 publishes generated state to a private Vercel Blob store. Generated health data
 must never be committed to the repository.
 
+Set an optional `style` on a directory entry when the registry targets a specific
+shadcn style, such as `base-vega`. The monitor uses it for `{style}` URLs and CLI
+dry runs. Entries without a style use `radix-vega`.
+
 The monitor writes these paths:
 
 ```text
