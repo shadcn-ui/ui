@@ -369,7 +369,7 @@ function buildPackageJson(dependencies: string[]) {
         "prettier-plugin-tailwindcss": "^0.7.2",
         postcss: "^8",
         tailwindcss: "^4.1.18",
-        "tw-animate-css": "^1.3.4",
+        "tw-animate-css": "^1.5.0",
         typescript: "^5.9.3",
       },
     },
