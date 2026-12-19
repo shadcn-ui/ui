@@ -93,6 +93,7 @@ function BreadcrumbSeparator({
           hugeicons="ArrowRight01Icon"
           phosphor="CaretRightIcon"
           remixicon="RiArrowRightSLine"
+          qingicon="QiChevronRight"
           className="cn-rtl-flip"
         />
       )}
@@ -121,6 +122,7 @@ function BreadcrumbEllipsis({
         hugeicons="MoreHorizontalCircle01Icon"
         phosphor="DotsThreeIcon"
         remixicon="RiMoreLine"
+        qingicon="QiMoreVert"
       />
       <span className="sr-only">More</span>
     </span>

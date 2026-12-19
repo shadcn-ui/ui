@@ -84,6 +84,7 @@ function InputOTPSeparator({
         hugeicons="MinusSignIcon"
         phosphor="MinusIcon"
         remixicon="RiSubtractLine"
+        qingicon="QiCharMinusL"
       />
     </OTPInputPrimitive.OTPInputSeparator>
   )

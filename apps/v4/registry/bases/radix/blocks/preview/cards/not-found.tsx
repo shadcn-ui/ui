@@ -39,6 +39,7 @@ export function NotFound() {
                   hugeicons="Search01Icon"
                   phosphor="MagnifyingGlassIcon"
                   remixicon="RiSearchLine"
+                  qingicon="QiSearch"
                 />
               </InputGroupAddon>
               <InputGroupAddon align="inline-end">

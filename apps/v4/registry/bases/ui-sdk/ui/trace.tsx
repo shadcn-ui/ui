@@ -133,6 +133,7 @@ function TraceCollapsibleTrigger({
           hugeicons="ArrowRight01Icon"
           phosphor="CaretRightIcon"
           remixicon="RiArrowRightSLine"
+          qingicon="QiChevronRight"
         />
       </TraceIcon>
     </CollapsibleTrigger>

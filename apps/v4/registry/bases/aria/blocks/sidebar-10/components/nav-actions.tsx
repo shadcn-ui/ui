@@ -26,6 +26,7 @@ const data = [
           hugeicons="Settings05Icon"
           phosphor="GearIcon"
           remixicon="RiSettingsLine"
+          qingicon="QiSettings"
         />
       ),
     },
@@ -38,6 +39,7 @@ const data = [
           hugeicons="File01Icon"
           phosphor="FileTextIcon"
           remixicon="RiFileTextLine"
+          qingicon="QiFileText"
         />
       ),
     },
@@ -52,6 +54,7 @@ const data = [
           hugeicons="LinkIcon"
           phosphor="LinkIcon"
           remixicon="RiLinksLine"
+          qingicon="QiLink"
         />
       ),
     },
@@ -64,6 +67,7 @@ const data = [
           hugeicons="Copy01Icon"
           phosphor="CopyIcon"
           remixicon="RiFileCopyLine"
+          qingicon="QiCopy"
         />
       ),
     },
@@ -76,6 +80,7 @@ const data = [
           hugeicons="RedoIcon"
           phosphor="ArrowBendUpRightIcon"
           remixicon="RiCornerUpRightLine"
+          qingicon="QiArrowCornerUpRight"
         />
       ),
     },
@@ -88,6 +93,7 @@ const data = [
           hugeicons="Delete02Icon"
           phosphor="TrashIcon"
           remixicon="RiDeleteBinLine"
+          qingicon="QiDeleteTrash2"
         />
       ),
     },
@@ -102,6 +108,7 @@ const data = [
           hugeicons="UndoIcon"
           phosphor="ArrowBendUpLeftIcon"
           remixicon="RiCornerUpLeftLine"
+          qingicon="QiArrowCornerUpLeft"
         />
       ),
     },
@@ -114,6 +121,7 @@ const data = [
           hugeicons="ChartIcon"
           phosphor="ChartLineIcon"
           remixicon="RiLineChartLine"
+          qingicon="QiChartLineUp"
         />
       ),
     },
@@ -126,6 +134,7 @@ const data = [
           hugeicons="LayoutBottomIcon"
           phosphor="RowsIcon"
           remixicon="RiGalleryLine"
+          qingicon="QiAlbum"
         />
       ),
     },
@@ -138,6 +147,7 @@ const data = [
           hugeicons="DeleteIcon"
           phosphor="TrashIcon"
           remixicon="RiDeleteBinLine"
+          qingicon="QiDeleteTrash"
         />
       ),
     },
@@ -150,6 +160,7 @@ const data = [
           hugeicons="NotificationIcon"
           phosphor="BellIcon"
           remixicon="RiNotificationLine"
+          qingicon="QiBell"
         />
       ),
     },
@@ -164,6 +175,7 @@ const data = [
           hugeicons="ArrowUpIcon"
           phosphor="ArrowUpIcon"
           remixicon="RiArrowUpLine"
+          qingicon="QiArrowUp"
         />
       ),
     },
@@ -176,6 +188,7 @@ const data = [
           hugeicons="ArrowDownIcon"
           phosphor="ArrowDownIcon"
           remixicon="RiArrowDownLine"
+          qingicon="QiArrowDown"
         />
       ),
     },
@@ -198,6 +211,7 @@ export function NavActions() {
           hugeicons="StarIcon"
           phosphor="StarIcon"
           remixicon="RiStarLine"
+          qingicon="QiShapeStar"
         />
       </Button>
       <PopoverTrigger isOpen={isOpen} onOpenChange={setIsOpen}>
@@ -212,6 +226,7 @@ export function NavActions() {
             hugeicons="MoreHorizontalCircle01Icon"
             phosphor="DotsThreeOutlineIcon"
             remixicon="RiMoreLine"
+            qingicon="QiMoreVert"
           />
         </Button>
         <Popover

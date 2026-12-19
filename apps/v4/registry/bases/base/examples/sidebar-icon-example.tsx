@@ -81,6 +81,7 @@ export default function SidebarIconExample() {
             hugeicons="ComputerTerminalIcon"
             phosphor="TerminalIcon"
             remixicon="RiTerminalBoxLine"
+            qingicon="QiSquareTerminal"
           />
         ),
         isActive: true,
@@ -109,6 +110,7 @@ export default function SidebarIconExample() {
             hugeicons="RoboticIcon"
             phosphor="RobotIcon"
             remixicon="RiRobotLine"
+            qingicon="QiRobot"
           />
         ),
         items: [
@@ -136,6 +138,7 @@ export default function SidebarIconExample() {
             hugeicons="BookOpen02Icon"
             phosphor="BookOpenIcon"
             remixicon="RiBookOpenLine"
+            qingicon="QiBookOpen"
           />
         ),
         items: [
@@ -167,6 +170,7 @@ export default function SidebarIconExample() {
             hugeicons="Settings05Icon"
             phosphor="GearIcon"
             remixicon="RiSettingsLine"
+            qingicon="QiSettings"
           />
         ),
         items: [
@@ -200,6 +204,7 @@ export default function SidebarIconExample() {
             hugeicons="CropIcon"
             phosphor="CropIcon"
             remixicon="RiCropLine"
+            qingicon="QiFrame"
           />
         ),
       },
@@ -213,6 +218,7 @@ export default function SidebarIconExample() {
             hugeicons="PieChartIcon"
             phosphor="ChartPieIcon"
             remixicon="RiPieChartLine"
+            qingicon="QiChartPie5"
           />
         ),
       },
@@ -226,6 +232,7 @@ export default function SidebarIconExample() {
             hugeicons="MapsIcon"
             phosphor="MapTrifoldIcon"
             remixicon="RiMapLine"
+            qingicon="QiMapPaperSimple"
           />
         ),
       },
@@ -296,6 +303,7 @@ export default function SidebarIconExample() {
                     hugeicons="UnfoldMoreIcon"
                     phosphor="CaretUpDownIcon"
                     remixicon="RiArrowUpDownLine"
+                    qingicon="QiChevronUpDown"
                   />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
@@ -339,6 +347,7 @@ export default function SidebarIconExample() {
                         hugeicons="ArrowRight01Icon"
                         phosphor="CaretRightIcon"
                         remixicon="RiArrowRightSLine"
+                        qingicon="QiChevronRight"
                         className="ml-auto transition-transform duration-100 group-data-open/collapsible:rotate-90"
                       />
                     </CollapsibleTrigger>
@@ -402,6 +411,7 @@ export default function SidebarIconExample() {
                     hugeicons="UnfoldMoreIcon"
                     phosphor="CaretUpDownIcon"
                     remixicon="RiArrowUpDownLine"
+                    qingicon="QiChevronUpDown"
                   />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>

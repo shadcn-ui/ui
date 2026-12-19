@@ -162,6 +162,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     hugeicons="LayoutBottomIcon"
                     phosphor="RowsIcon"
                     remixicon="RiGalleryLine"
+                    qingicon="QiAlbum"
                     className="size-4"
                   />
                 </div>

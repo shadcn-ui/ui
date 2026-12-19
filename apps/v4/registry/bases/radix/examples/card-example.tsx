@@ -238,6 +238,7 @@ function CardMeetingNotes() {
                 hugeicons="TextCheckIcon"
                 phosphor="TextTIcon"
                 remixicon="RiTextWrap"
+                qingicon="QiClosedCaption"
                 data-icon="inline-start"
               />
               Transcribe
@@ -310,6 +311,7 @@ function CardWithImage() {
               hugeicons="Add01Icon"
               phosphor="PlusIcon"
               remixicon="RiAddLine"
+              qingicon="QiCharPlusL"
               data-icon="inline-start"
             />
             Button
@@ -345,6 +347,7 @@ function CardWithImageSmall() {
               hugeicons="Add01Icon"
               phosphor="PlusIcon"
               remixicon="RiAddLine"
+              qingicon="QiCharPlusL"
               data-icon="inline-start"
             />
             Button

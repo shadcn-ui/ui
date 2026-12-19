@@ -125,6 +125,7 @@ function DropdownMenuSubTrigger({
         hugeicons="ArrowRight01Icon"
         phosphor="CaretRightIcon"
         remixicon="RiArrowRightSLine"
+        qingicon="QiChevronRight"
         className="cn-rtl-flip ml-auto"
       />
     </MenuPrimitive.SubmenuTrigger>
@@ -186,6 +187,7 @@ function DropdownMenuCheckboxItem({
             hugeicons="Tick02Icon"
             phosphor="CheckIcon"
             remixicon="RiCheckLine"
+            qingicon="QiCharCheckL"
           />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
@@ -232,6 +234,7 @@ function DropdownMenuRadioItem({
             hugeicons="Tick02Icon"
             phosphor="CheckIcon"
             remixicon="RiCheckLine"
+            qingicon="QiCharCheckL"
           />
         </MenuPrimitive.RadioItemIndicator>
       </span>

@@ -29,6 +29,7 @@ function Checkbox({
           hugeicons="Tick02Icon"
           phosphor="CheckIcon"
           remixicon="RiCheckLine"
+          qingicon="QiCharCheckL"
         />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>

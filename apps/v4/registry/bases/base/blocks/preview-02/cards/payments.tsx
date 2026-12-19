@@ -48,6 +48,7 @@ export function Payments() {
                     hugeicons="MoreHorizontalCircle01Icon"
                     phosphor="DotsThreeIcon"
                     remixicon="RiMoreLine"
+                    qingicon="QiMoreVert"
                   />
                   <span className="sr-only">Account options</span>
                 </DropdownMenuTrigger>
@@ -77,6 +78,7 @@ export function Payments() {
                 hugeicons="Settings01Icon"
                 phosphor="GaugeIcon"
                 remixicon="RiDashboardLine"
+                qingicon="QiDashboard"
               />
             </ItemMedia>
             <ItemContent>
@@ -91,6 +93,7 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
+              qingicon="QiChevronRight"
               className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
@@ -102,6 +105,7 @@ export function Payments() {
                 hugeicons="Calendar03Icon"
                 phosphor="CalendarIcon"
                 remixicon="RiCalendarLine"
+                qingicon="QiCalendar"
               />
             </ItemMedia>
             <ItemContent>
@@ -116,6 +120,7 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
+              qingicon="QiChevronRight"
               className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
@@ -127,6 +132,7 @@ export function Payments() {
                 hugeicons="RepeatIcon"
                 phosphor="RepeatIcon"
                 remixicon="RiRepeatLine"
+                qingicon="QiRepeat"
               />
             </ItemMedia>
             <ItemContent>
@@ -141,6 +147,7 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
+              qingicon="QiChevronRight"
               className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>
@@ -152,6 +159,7 @@ export function Payments() {
                 hugeicons="RepeatIcon"
                 phosphor="ArrowsClockwiseIcon"
                 remixicon="RiRefreshLine"
+                qingicon="QiRefresh"
               />
             </ItemMedia>
             <ItemContent>
@@ -166,6 +174,7 @@ export function Payments() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
+              qingicon="QiChevronRight"
               className="size-4 shrink-0 text-muted-foreground"
             />
           </Item>

@@ -140,6 +140,7 @@ function ContextMenuSubTrigger({
         hugeicons="ArrowRight01Icon"
         phosphor="CaretRightIcon"
         remixicon="RiArrowRightSLine"
+        qingicon="QiChevronRight"
         className="cn-rtl-flip ml-auto"
       />
     </ContextMenuPrimitive.SubmenuTrigger>
@@ -187,6 +188,7 @@ function ContextMenuCheckboxItem({
             hugeicons="Tick02Icon"
             phosphor="CheckIcon"
             remixicon="RiCheckLine"
+            qingicon="QiCharCheckL"
           />
         </ContextMenuPrimitive.CheckboxItemIndicator>
       </span>
@@ -232,6 +234,7 @@ function ContextMenuRadioItem({
             hugeicons="Tick02Icon"
             phosphor="CheckIcon"
             remixicon="RiCheckLine"
+            qingicon="QiCharCheckL"
           />
         </ContextMenuPrimitive.RadioItemIndicator>
       </span>

@@ -38,6 +38,7 @@ const data = {
           hugeicons="InboxIcon"
           phosphor="TrayIcon"
           remixicon="RiInboxLine"
+          qingicon="QiInbox3"
         />
       ),
       isActive: true,
@@ -52,6 +53,7 @@ const data = {
           hugeicons="FileIcon"
           phosphor="FileIcon"
           remixicon="RiFileLine"
+          qingicon="QiFile"
         />
       ),
       isActive: false,
@@ -66,6 +68,7 @@ const data = {
           hugeicons="SentIcon"
           phosphor="PaperPlaneTiltIcon"
           remixicon="RiSendPlaneLine"
+          qingicon="QiSendUpRight"
         />
       ),
       isActive: false,
@@ -80,6 +83,7 @@ const data = {
           hugeicons="ArchiveIcon"
           phosphor="ArchiveIcon"
           remixicon="RiArchiveLine"
+          qingicon="QiArchiveClose"
         />
       ),
       isActive: false,
@@ -94,6 +98,7 @@ const data = {
           hugeicons="Delete02Icon"
           phosphor="TrashIcon"
           remixicon="RiDeleteBinLine"
+          qingicon="QiDeleteTrash2"
         />
       ),
       isActive: false,
@@ -212,6 +217,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     hugeicons="CommandIcon"
                     phosphor="CommandIcon"
                     remixicon="RiCommandLine"
+                    qingicon="QiTerminal"
                     className="size-4"
                   />
                 </div>
