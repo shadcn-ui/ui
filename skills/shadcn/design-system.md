@@ -355,7 +355,7 @@ Copy the helpers from `assets/showcase/` (`preview-states.css`, `state-matrix.ts
 | `Select` (base)     | `SelectValue` shows the raw value.                                          | Pass `items` to `Select`.                                                   |
 | `Slider` (ui-sdk)   | A number `defaultValue` renders two stacked thumbs.                         | Pass an array: `defaultValue={[50]}`.                                       |
 | `Calendar` (ui-sdk) | No `selected` or `onSelect`; values are ISO date strings, not `Date`.       | `value` + `onValueChange`, `todayDate()` from `@ui-sdk/react/date`.         |
-| Popups (ui-sdk)     | Rendered in place, so a wrapper's `*:w-full` stretches the open popup.      | `*:not-[[popover]]:w-full`. Don't fix stacking with `z-50`.                 |
+| Popups (ui-sdk)     | Rendered in place, so a wrapper's `*:w-full` stretches the open popup.      | `*:not-[:where([popover])]:w-full`. Don't fix stacking with `z-50`.         |
 | `Resizable`         | react-resizable-panels v4 dropped `direction` and numeric sizes.            | `orientation="horizontal"`, `defaultSize="40%"`.                            |
 | `DirectionProvider` | Provider alone doesn't flip layout. UI SDK has no provider.                 | Also set `dir="rtl"` on the wrapper. UI SDK: `dir` alone.                   |
 | `NavigationMenu`    | The content is clipped by the example frame.                                | Leave bottom padding in that frame.                                         |

@@ -284,7 +284,7 @@ toast("Message archived", {
 
 Menus, popovers, selects, tooltips and dialogs aren't portaled. They render next to their trigger and go to the top layer through the `popover` attribute or a `<dialog>`. So:
 
-- A wrapper's child selectors hit the open popup too. `*:w-full` on a wrapper also stretches its popover. Exclude popups with `*:not-[[popover]]:w-full`, as `field.tsx` does, or put the class on the children.
+- A wrapper's child selectors hit the open popup too. `*:w-full` on a wrapper also stretches its popover. Exclude popups with `*:not-[:where([popover])]:w-full`, as `field.tsx` does, or put the class on the children. The `:where()` keeps the exclusion from adding specificity, so a child's own width class (`sm:w-[240px]`) still wins.
 - An ancestor's `overflow-hidden` doesn't clip a popup, and `z-index` doesn't order it. Don't add `z-50` to fix stacking.
 
 ---
