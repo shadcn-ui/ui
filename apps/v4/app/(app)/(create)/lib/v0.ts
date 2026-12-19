@@ -4,6 +4,7 @@ import {
   registryItemSchema,
   type Config,
   type RegistryItem,
+  type RegistryItemFile,
 } from "shadcn/schema"
 import {
   transformFont,
@@ -199,7 +200,8 @@ export async function buildV0Payload(designSystemConfig: DesignSystemConfig) {
   const globalsCss = buildGlobalsCss(
     registryBase,
     designSystemConfig.font,
-    normalizedFontHeading
+    normalizedFontHeading,
+    designSystemConfig.buttonFeedback
   )
   const layoutFile = buildLayoutFile(designSystemConfig, normalizedFontHeading)
   const componentFiles = await buildComponentFiles(designSystemConfig)
@@ -226,7 +228,8 @@ export async function buildV0Payload(designSystemConfig: DesignSystemConfig) {
 function buildGlobalsCss(
   registryBase: RegistryItem,
   font: DesignSystemConfig["font"],
-  fontHeading: DesignSystemConfig["fontHeading"]
+  fontHeading: DesignSystemConfig["fontHeading"],
+  buttonFeedback: DesignSystemConfig["buttonFeedback"]
 ) {
   const lightVars = Object.entries(registryBase.cssVars?.light ?? {})
     .map(([key, value]) => `  --${key}: ${value};`)
@@ -236,9 +239,15 @@ function buildGlobalsCss(
     .map(([key, value]) => `  --${key}: ${value};`)
     .join("\n")
 
+  const rippleStylesImport =
+    buttonFeedback === "press"
+      ? ""
+      : '@import "@base-ripple/react/styles.css";\n'
+
   const content = dedent`@import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+${rippleStylesImport}
 
   @custom-variant dark (&:is(.dark *));
 
@@ -296,6 +305,7 @@ function buildComponentsJson(designSystemConfig: DesignSystemConfig) {
       },
       aliases: ALIASES,
       iconLibrary: designSystemConfig.iconLibrary,
+      buttonFeedback: designSystemConfig.buttonFeedback,
     },
     null,
     2
@@ -464,8 +474,23 @@ function buildLayoutFile(
 }
 
 async function buildComponentFiles(designSystemConfig: DesignSystemConfig) {
+  const selectedRippleItem =
+    designSystemConfig.buttonFeedback === "ripple"
+      ? "button-ripple"
+      : designSystemConfig.buttonFeedback === "soft-ripple"
+        ? "button-soft-ripple"
+        : undefined
+
   const allItemsForBase = Object.values(Index[designSystemConfig.base])
     .filter((item: RegistryItem) => item.type === "registry:ui")
+    .filter(
+      (item: RegistryItem) => item.name !== "button" || !selectedRippleItem
+    )
+    .filter(
+      (item: RegistryItem) =>
+        !["button-ripple", "button-soft-ripple"].includes(item.name) ||
+        item.name === selectedRippleItem
+    )
     .map((item) => item.name)
 
   // Build config once for all components.
@@ -475,7 +500,7 @@ async function buildComponentFiles(designSystemConfig: DesignSystemConfig) {
   const [registryItemFiles, demoFile, itemComponentFile] = await Promise.all([
     Promise.all(
       allItemsForBase.map((name) =>
-        getRegistryItemFile(name, designSystemConfig, config)
+        getRegistryItemFiles(name, designSystemConfig, config)
       )
     ),
     getRegistryItemFile("demo", designSystemConfig, config),
@@ -484,7 +509,7 @@ async function buildComponentFiles(designSystemConfig: DesignSystemConfig) {
       : null,
   ])
 
-  const files = [...registryItemFiles.filter(Boolean)]
+  const files = [...registryItemFiles.flat().filter(Boolean)]
 
   // Include the demo component.
   if (demoFile) {
@@ -495,7 +520,7 @@ async function buildComponentFiles(designSystemConfig: DesignSystemConfig) {
     })
   }
 
-  const pageFile = {
+  const pageFile: RegistryItemFile = {
     path: "app/page.tsx",
     type: "registry:page",
     target: "app/page.tsx",
@@ -509,7 +534,7 @@ async function buildComponentFiles(designSystemConfig: DesignSystemConfig) {
   }
 
   // Build the actual item component.
-  if (itemComponentFile) {
+  if (itemComponentFile?.content) {
     // Find the export default function from the component file.
     const exportDefault = itemComponentFile.content.match(
       /export default function (\w+)/
@@ -577,7 +602,16 @@ async function getRegistryItemFile(
   name: string,
   designSystemConfig: DesignSystemConfig,
   config: Config
-) {
+): Promise<RegistryItemFile | null> {
+  const files = await getRegistryItemFiles(name, designSystemConfig, config)
+  return files?.[0] ?? null
+}
+
+async function getRegistryItemFiles(
+  name: string,
+  designSystemConfig: DesignSystemConfig,
+  config: Config
+): Promise<RegistryItemFile[]> {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_APP_URL}/r/styles/${getStyle(designSystemConfig)}/${name}.json`
   )
@@ -589,22 +623,43 @@ async function getRegistryItemFile(
   const json = await response.json()
   const item = registryItemSchema.parse(json)
 
-  const file = item.files?.[0]
-  if (!file?.content) {
-    return null
+  const files: RegistryItemFile[] = []
+
+  for (const file of item.files ?? []) {
+    if (!file.content) {
+      continue
+    }
+
+    const content = await transformFileContent(file.content, config)
+    const transformedFile: RegistryItemFile = {
+      ...file,
+      target: resolveV0Target(file.target, name),
+      type: name === "example" ? "registry:component" : file.type,
+      content,
+    }
+
+    files.push(transformedFile)
   }
 
-  const content = await transformFileContent(file.content, config)
+  return files
+}
 
-  return {
-    ...file,
-    target:
-      name === "example"
-        ? "components/example.tsx"
-        : `components/ui/${name}.tsx`,
-    type: name === "example" ? "registry:component" : "registry:ui",
-    content,
+function resolveV0Target(target: string | undefined, name: string) {
+  if (target?.startsWith("@ui/")) {
+    return `components/ui/${target.slice("@ui/".length)}`
   }
+
+  if (target?.startsWith("@components/")) {
+    return `components/${target.slice("@components/".length)}`
+  }
+
+  if (target) {
+    return target
+  }
+
+  return name === "example"
+    ? "components/example.tsx"
+    : `components/ui/${name}.tsx`
 }
 
 async function transformFileContent(content: string, config: Config) {
