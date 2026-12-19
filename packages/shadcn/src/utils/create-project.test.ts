@@ -3,6 +3,7 @@ import {
   getPackageManagerFromUserAgent,
   getPackageRunnerCommand,
 } from "@shadcn/registry/internal/get-package-manager"
+import { logger } from "@shadcn/registry/internal/logger"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { execa } from "execa"
 import fs from "fs-extra"
@@ -179,5 +180,40 @@ describe("createProject", () => {
     })
 
     expect(mockExit).toHaveBeenCalledWith(1)
+  })
+
+  it("should reject control characters in the project name prompt", async () => {
+    await createProject({
+      cwd: "/test",
+      force: false,
+    })
+
+    const promptOptions = vi.mocked(prompts).mock.calls[0]?.[0]
+    const namePrompt = Array.isArray(promptOptions)
+      ? promptOptions.find((prompt) => prompt.name === "name")
+      : undefined
+
+    expect(namePrompt?.validate?.("my-app", {}, namePrompt)).toBe(true)
+    expect(namePrompt?.validate?.(".", {}, namePrompt)).toBe(true)
+    expect(namePrompt?.validate?.("my\u0017app", {}, namePrompt)).toBe(
+      "Name cannot contain control characters."
+    )
+  })
+
+  it("should reject control characters passed with --name", async () => {
+    mockExit = vi
+      .spyOn(process, "exit")
+      .mockImplementation(() => undefined as never)
+
+    await createProject({
+      cwd: "/test",
+      name: "my\u0017app",
+      force: true,
+    })
+
+    expect(mockExit).toHaveBeenCalledWith(1)
+    expect(logger.error).toHaveBeenCalledWith(
+      "Name cannot contain control characters."
+    )
   })
 })
