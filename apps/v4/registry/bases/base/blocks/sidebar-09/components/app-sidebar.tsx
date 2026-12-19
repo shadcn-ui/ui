@@ -83,7 +83,7 @@ const data = {
           hugeicons="ArchiveIcon"
           phosphor="ArchiveIcon"
           remixicon="RiArchiveLine"
-          qingicon="QiArchive"
+          qingicon="QiArchiveClose"
         />
       ),
       isActive: false,
