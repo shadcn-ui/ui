@@ -79,6 +79,7 @@ export function CodespacesCard() {
                         hugeicons="PlusSignIcon"
                         phosphor="PlusIcon"
                         remixicon="RiAddLine"
+                        qingicon="QiCharPlusL"
                       />
                     </Button>
                   </TooltipTrigger>
@@ -95,6 +96,7 @@ export function CodespacesCard() {
                         hugeicons="MoreHorizontalCircle01Icon"
                         phosphor="DotsThreeOutlineIcon"
                         remixicon="RiMoreLine"
+                        qingicon="QiMoreVert"
                       />
                     </Button>
                   </DropdownMenuTrigger>
@@ -107,6 +109,7 @@ export function CodespacesCard() {
                           hugeicons="PlusSignIcon"
                           phosphor="PlusIcon"
                           remixicon="RiAddLine"
+                          qingicon="QiCharPlusL"
                         />
                         New with options...
                       </DropdownMenuItem>
@@ -117,6 +120,7 @@ export function CodespacesCard() {
                           hugeicons="CubeIcon"
                           phosphor="CubeIcon"
                           remixicon="RiBox1Line"
+                          qingicon="QiContainer"
                         />
                         Configure container
                       </DropdownMenuItem>
@@ -127,6 +131,7 @@ export function CodespacesCard() {
                           hugeicons="ZapIcon"
                           phosphor="LightningIcon"
                           remixicon="RiFlashlightLine"
+                          qingicon="QiLightning"
                         />
                         Set up prebuilds
                       </DropdownMenuItem>
@@ -140,6 +145,7 @@ export function CodespacesCard() {
                           hugeicons="ServerStackIcon"
                           phosphor="HardDrivesIcon"
                           remixicon="RiHardDriveLine"
+                          qingicon="QiServer"
                         />
                         Manage codespaces
                       </DropdownMenuItem>
@@ -150,6 +156,7 @@ export function CodespacesCard() {
                           hugeicons="Share03Icon"
                           phosphor="ShareIcon"
                           remixicon="RiShareLine"
+                          qingicon="QiShare"
                         />
                         Share deep link
                       </DropdownMenuItem>
@@ -160,6 +167,7 @@ export function CodespacesCard() {
                           hugeicons="AlertCircleIcon"
                           phosphor="InfoIcon"
                           remixicon="RiInformationLine"
+                          qingicon="QiInformation"
                         />
                         What are codespaces?
                       </DropdownMenuItem>
@@ -178,6 +186,7 @@ export function CodespacesCard() {
                     hugeicons="ServerStackIcon"
                     phosphor="HardDrivesIcon"
                     remixicon="RiHardDriveLine"
+                    qingicon="QiServer"
                   />
                 </EmptyMedia>
                 <EmptyTitle>No codespaces</EmptyTitle>
@@ -228,6 +237,7 @@ export function CodespacesCard() {
                     hugeicons="ComputerTerminal01Icon"
                     phosphor="TerminalIcon"
                     remixicon="RiTerminalBoxLine"
+                    qingicon="QiTerminal"
                     className="size-4"
                   />
                   Clone
@@ -243,6 +253,7 @@ export function CodespacesCard() {
                         hugeicons="AlertCircleIcon"
                         phosphor="InfoIcon"
                         remixicon="RiInformationLine"
+                        qingicon="QiInformation"
                       />
                     </Button>
                   </TooltipTrigger>
@@ -276,6 +287,7 @@ export function CodespacesCard() {
                             hugeicons="Copy01Icon"
                             phosphor="CopyIcon"
                             remixicon="RiFileCopyLine"
+                            qingicon="QiCopy"
                           />
                         </InputGroupButton>
                       </InputGroupAddon>
@@ -304,6 +316,7 @@ export function CodespacesCard() {
                             hugeicons="Copy01Icon"
                             phosphor="CopyIcon"
                             remixicon="RiFileCopyLine"
+                            qingicon="QiCopy"
                           />
                         </InputGroupButton>
                       </InputGroupAddon>
@@ -332,6 +345,7 @@ export function CodespacesCard() {
                             hugeicons="Copy01Icon"
                             phosphor="CopyIcon"
                             remixicon="RiFileCopyLine"
+                            qingicon="QiCopy"
                           />
                         </InputGroupButton>
                       </InputGroupAddon>
@@ -362,6 +376,7 @@ export function CodespacesCard() {
                   hugeicons="ComputerIcon"
                   phosphor="MonitorIcon"
                   remixicon="RiComputerLine"
+                  qingicon="QiMonitor"
                   data-icon="inline-start"
                 />
                 Open with GitHub Desktop
@@ -377,6 +392,7 @@ export function CodespacesCard() {
                   hugeicons="DownloadIcon"
                   phosphor="DownloadIcon"
                   remixicon="RiDownloadLine"
+                  qingicon="QiArrowDownBracket"
                   data-icon="inline-start"
                 />
                 Download ZIP

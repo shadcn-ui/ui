@@ -1408,6 +1408,7 @@ function ChevronRightGlyph() {
       hugeicons="ArrowRight01Icon"
       phosphor="CaretRightIcon"
       remixicon="RiArrowRightSLine"
+      qingicon="QiChevronRight"
     />
   )
 }
@@ -1420,6 +1421,7 @@ function ArrowUpRightGlyph() {
       hugeicons="ArrowUpRight01Icon"
       phosphor="ArrowUpRightIcon"
       remixicon="RiArrowRightUpLine"
+      qingicon="QiArrowUpRight"
     />
   )
 }
@@ -1432,6 +1434,7 @@ function BrainGlyph() {
       hugeicons="AiBrainIcon"
       phosphor="BrainIcon"
       remixicon="RiBrainLine"
+      qingicon="QiBrain"
     />
   )
 }
@@ -1444,6 +1447,7 @@ function SearchGlyph() {
       hugeicons="Search01Icon"
       phosphor="MagnifyingGlassIcon"
       remixicon="RiSearchLine"
+      qingicon="QiSearch"
     />
   )
 }
@@ -1456,6 +1460,7 @@ function FileGlyph() {
       hugeicons="File02Icon"
       phosphor="FileTextIcon"
       remixicon="RiFileTextLine"
+      qingicon="QiFileText"
     />
   )
 }
@@ -1468,6 +1473,7 @@ function FileSearchGlyph() {
       hugeicons="FileSearchIcon"
       phosphor="FileSearchIcon"
       remixicon="RiFileSearchLine"
+      qingicon="QiFileSearch"
     />
   )
 }
@@ -1480,6 +1486,7 @@ function TerminalGlyph() {
       hugeicons="ComputerTerminal01Icon"
       phosphor="TerminalIcon"
       remixicon="RiTerminalBoxLine"
+      qingicon="QiTerminal"
     />
   )
 }
@@ -1492,6 +1499,7 @@ function SunGlyph() {
       hugeicons="Sun03Icon"
       phosphor="SunIcon"
       remixicon="RiSunLine"
+      qingicon="QiSun"
     />
   )
 }
@@ -1504,6 +1512,7 @@ function BookGlyph() {
       hugeicons="BookOpen02Icon"
       phosphor="BookOpenIcon"
       remixicon="RiBookOpenLine"
+      qingicon="QiBookOpen"
     />
   )
 }
@@ -1516,6 +1525,7 @@ function LinkGlyph() {
       hugeicons="LinkIcon"
       phosphor="LinkIcon"
       remixicon="RiLinksLine"
+      qingicon="QiLink"
     />
   )
 }
@@ -1528,6 +1538,7 @@ function GlobeGlyph() {
       hugeicons="Globe02Icon"
       phosphor="GlobeIcon"
       remixicon="RiGlobeLine"
+      qingicon="QiEarth"
     />
   )
 }

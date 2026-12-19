@@ -113,6 +113,7 @@ function TabsWithIcons() {
               hugeicons="CursorInWindowIcon"
               phosphor="AppWindowIcon"
               remixicon="RiWindowLine"
+              qingicon="QiWindowMacos"
             />
             Preview
           </TabsTrigger>
@@ -123,6 +124,7 @@ function TabsWithIcons() {
               hugeicons="CodeIcon"
               phosphor="CodeIcon"
               remixicon="RiCodeLine"
+              qingicon="QiCode"
             />
             Code
           </TabsTrigger>
@@ -144,6 +146,7 @@ function TabsIconOnly() {
               hugeicons="HomeIcon"
               phosphor="HouseIcon"
               remixicon="RiHomeLine"
+              qingicon="QiHomeDot"
             />
           </TabsTrigger>
           <TabsTrigger id="search">
@@ -153,6 +156,7 @@ function TabsIconOnly() {
               hugeicons="SearchIcon"
               phosphor="MagnifyingGlassIcon"
               remixicon="RiSearchLine"
+              qingicon="QiSearch"
             />
           </TabsTrigger>
           <TabsTrigger id="settings">
@@ -162,6 +166,7 @@ function TabsIconOnly() {
               hugeicons="SettingsIcon"
               phosphor="GearIcon"
               remixicon="RiSettingsLine"
+              qingicon="QiGear6"
             />
           </TabsTrigger>
         </TabsList>
@@ -270,6 +275,7 @@ function TabsWithDropdown() {
                 hugeicons="MoreHorizontalCircle01Icon"
                 phosphor="DotsThreeOutlineIcon"
                 remixicon="RiMoreLine"
+                qingicon="QiMoreVert"
               />
               <span className="sr-only">More options</span>
             </Button>

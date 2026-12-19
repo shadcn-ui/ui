@@ -205,6 +205,7 @@ function NavigationMenuWithoutViewport() {
                         hugeicons="AlertCircleIcon"
                         phosphor="WarningCircleIcon"
                         remixicon="RiErrorWarningLine"
+                        qingicon="QiCircleWarning"
                       />
                       Backlog
                     </Link>
@@ -217,6 +218,7 @@ function NavigationMenuWithoutViewport() {
                         hugeicons="AlertCircleIcon"
                         phosphor="WarningCircleIcon"
                         remixicon="RiErrorWarningLine"
+                        qingicon="QiCircleWarning"
                       />
                       To Do
                     </Link>
@@ -229,6 +231,7 @@ function NavigationMenuWithoutViewport() {
                         hugeicons="AlertCircleIcon"
                         phosphor="WarningCircleIcon"
                         remixicon="RiErrorWarningLine"
+                        qingicon="QiCircleWarning"
                       />
                       Done
                     </Link>

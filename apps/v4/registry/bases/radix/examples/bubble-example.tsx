@@ -185,6 +185,7 @@ function BubbleCollapsible() {
                       hugeicons="ArrowDown01Icon"
                       phosphor="CaretDownIcon"
                       remixicon="RiArrowDownSLine"
+                      qingicon="QiChevronDown"
                       data-icon="inline-end"
                       className="group-data-open/button:rotate-180"
                     />
@@ -406,6 +407,7 @@ function BubbleReactionsButtons() {
                 hugeicons="ThumbsUpIcon"
                 phosphor="ThumbsUpIcon"
                 remixicon="RiThumbUpLine"
+                qingicon="QiThumbUp"
               />
             </Button>
             <Button
@@ -420,6 +422,7 @@ function BubbleReactionsButtons() {
                 hugeicons="ThumbsDownIcon"
                 phosphor="ThumbsDownIcon"
                 remixicon="RiThumbDownLine"
+                qingicon="QiThumbDown"
               />
             </Button>
           </BubbleReactions>

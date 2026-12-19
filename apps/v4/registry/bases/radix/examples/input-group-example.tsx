@@ -133,6 +133,7 @@ function InputGroupWithAddons() {
                 hugeicons="SearchIcon"
                 phosphor="MagnifyingGlassIcon"
                 remixicon="RiSearchLine"
+                qingicon="QiSearch"
                 className="text-muted-foreground"
               />
             </InputGroupAddon>
@@ -151,6 +152,7 @@ function InputGroupWithAddons() {
                 hugeicons="ViewOffIcon"
                 phosphor="EyeSlashIcon"
                 remixicon="RiEyeOffLine"
+                qingicon="QiEyeOff"
               />
             </InputGroupAddon>
           </InputGroup>
@@ -168,6 +170,7 @@ function InputGroupWithAddons() {
                 hugeicons="VoiceIcon"
                 phosphor="MicrophoneIcon"
                 remixicon="RiMicLine"
+                qingicon="QiMic"
                 className="text-muted-foreground"
               />
             </InputGroupAddon>
@@ -178,6 +181,7 @@ function InputGroupWithAddons() {
                 hugeicons="RecordIcon"
                 phosphor="RecordIcon"
                 remixicon="RiRecordCircleLine"
+                qingicon="QiRadio"
                 className="animate-pulse text-red-500"
               />
             </InputGroupAddon>
@@ -195,6 +199,7 @@ function InputGroupWithAddons() {
                 hugeicons="AlertCircleIcon"
                 phosphor="InfoIcon"
                 remixicon="RiInformationLine"
+                qingicon="QiInformation"
                 className="ml-auto text-muted-foreground"
               />
             </InputGroupAddon>
@@ -212,6 +217,7 @@ function InputGroupWithAddons() {
                 hugeicons="AlertCircleIcon"
                 phosphor="InfoIcon"
                 remixicon="RiInformationLine"
+                qingicon="QiInformation"
                 className="ml-auto text-muted-foreground"
               />
             </InputGroupAddon>
@@ -228,6 +234,7 @@ function InputGroupWithAddons() {
                 hugeicons="StarIcon"
                 phosphor="StarIcon"
                 remixicon="RiStarLine"
+                qingicon="QiShapeStar"
               />
               <InputGroupButton
                 size="icon-xs"
@@ -239,6 +246,7 @@ function InputGroupWithAddons() {
                   hugeicons="CopyIcon"
                   phosphor="CopyIcon"
                   remixicon="RiFileCopyLine"
+                  qingicon="QiCopy"
                 />
               </InputGroupButton>
             </InputGroupAddon>
@@ -249,6 +257,7 @@ function InputGroupWithAddons() {
                 hugeicons="RecordIcon"
                 phosphor="RecordIcon"
                 remixicon="RiRecordCircleLine"
+                qingicon="QiRadio"
                 className="animate-pulse text-red-500"
               />
             </InputGroupAddon>
@@ -265,6 +274,7 @@ function InputGroupWithAddons() {
                 hugeicons="AlertCircleIcon"
                 phosphor="InfoIcon"
                 remixicon="RiInformationLine"
+                qingicon="QiInformation"
               />
             </InputGroupAddon>
           </InputGroup>
@@ -332,6 +342,7 @@ function InputGroupWithButtons() {
                   hugeicons="CopyIcon"
                   phosphor="CopyIcon"
                   remixicon="RiFileCopyLine"
+                  qingicon="QiCopy"
                 />
               </InputGroupButton>
             </InputGroupAddon>
@@ -346,6 +357,7 @@ function InputGroupWithButtons() {
                   hugeicons="DeleteIcon"
                   phosphor="TrashIcon"
                   remixicon="RiDeleteBinLine"
+                  qingicon="QiDeleteTrash"
                 />
               </InputGroupButton>
             </InputGroupAddon>
@@ -380,6 +392,7 @@ function InputGroupWithTooltip({
                       hugeicons="AlertCircleIcon"
                       phosphor="InfoIcon"
                       remixicon="RiInformationLine"
+                      qingicon="QiInformation"
                     />
                   </InputGroupButton>
                 </TooltipTrigger>
@@ -406,6 +419,7 @@ function InputGroupWithTooltip({
                       hugeicons="ArrowDownIcon"
                       phosphor="CaretDownIcon"
                       remixicon="RiArrowDownSLine"
+                      qingicon="QiChevronDown"
                     />
                   </InputGroupButton>
                 </DropdownMenuTrigger>
@@ -445,6 +459,7 @@ function InputGroupWithTooltip({
                       hugeicons="AlertCircleIcon"
                       phosphor="InfoIcon"
                       remixicon="RiInformationLine"
+                      qingicon="QiInformation"
                     />
                   </InputGroupButton>
                 </InputGroupAddon>
@@ -473,6 +488,7 @@ function InputGroupWithTooltip({
                   hugeicons="StarIcon"
                   phosphor="StarIcon"
                   remixicon="RiStarLine"
+                  qingicon="QiShapeStar"
                 />
               </InputGroupButton>
             </InputGroupAddon>
@@ -526,6 +542,7 @@ function InputGroupWithKbd() {
                 hugeicons="SparklesIcon"
                 phosphor="SparkleIcon"
                 remixicon="RiSparklingLine"
+                qingicon="QiSparkles"
               />
             </InputGroupAddon>
             <InputGroupAddon align="inline-end">
@@ -548,6 +565,7 @@ function InputGroupWithKbd() {
                   hugeicons="Tick02Icon"
                   phosphor="CheckIcon"
                   remixicon="RiCheckLine"
+                  qingicon="QiCharCheckL"
                   className="size-3 text-white"
                 />
               </div>
@@ -569,6 +587,7 @@ function InputGroupWithKbd() {
               hugeicons="SearchIcon"
               phosphor="MagnifyingGlassIcon"
               remixicon="RiSearchLine"
+              qingicon="QiSearch"
             />
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
@@ -586,6 +605,7 @@ function InputGroupWithKbd() {
               hugeicons="SearchIcon"
               phosphor="MagnifyingGlassIcon"
               remixicon="RiSearchLine"
+              qingicon="QiSearch"
             />
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">Disabled</InputGroupAddon>
@@ -602,6 +622,7 @@ function InputGroupWithKbd() {
                   hugeicons="AlertCircleIcon"
                   phosphor="InfoIcon"
                   remixicon="RiInformationLine"
+                  qingicon="QiInformation"
                 />
               </InputGroupAddon>
             </InputGroup>
@@ -617,6 +638,7 @@ function InputGroupWithKbd() {
                   hugeicons="AlertCircleIcon"
                   phosphor="InfoIcon"
                   remixicon="RiInformationLine"
+                  qingicon="QiInformation"
                 />
               </InputGroupAddon>
             </InputGroup>
@@ -670,6 +692,7 @@ function InputGroupInCard() {
                     hugeicons="MailIcon"
                     phosphor="EnvelopeIcon"
                     remixicon="RiMailLine"
+                    qingicon="QiMail"
                   />
                 </InputGroupAddon>
               </InputGroup>
@@ -688,6 +711,7 @@ function InputGroupInCard() {
                     hugeicons="LinkSquare02Icon"
                     phosphor="ArrowSquareOutIcon"
                     remixicon="RiExternalLinkLine"
+                    qingicon="QiExternalLink"
                   />
                 </InputGroupAddon>
               </InputGroup>
@@ -783,6 +807,7 @@ function InputGroupTextareaExamples() {
                 hugeicons="AlertCircleIcon"
                 phosphor="InfoIcon"
                 remixicon="RiInformationLine"
+                qingicon="QiInformation"
                 className="ml-auto text-muted-foreground"
               />
             </InputGroupAddon>
@@ -813,6 +838,7 @@ function InputGroupTextareaExamples() {
                   hugeicons="ArrowUpIcon"
                   phosphor="ArrowUpIcon"
                   remixicon="RiArrowUpLine"
+                  qingicon="QiArrowUp"
                 />
                 <span className="sr-only">Send</span>
               </InputGroupButton>
@@ -853,6 +879,7 @@ function InputGroupTextareaExamples() {
                   hugeicons="CodeIcon"
                   phosphor="CodeIcon"
                   remixicon="RiCodeLine"
+                  qingicon="QiCode"
                 />
                 script.js
               </InputGroupText>
@@ -863,6 +890,7 @@ function InputGroupTextareaExamples() {
                   hugeicons="RefreshIcon"
                   phosphor="ArrowClockwiseIcon"
                   remixicon="RiRefreshLine"
+                  qingicon="QiRefresh"
                 />
               </InputGroupButton>
               <InputGroupButton size="icon-xs" variant="ghost">
@@ -872,6 +900,7 @@ function InputGroupTextareaExamples() {
                   hugeicons="CopyIcon"
                   phosphor="CopyIcon"
                   remixicon="RiFileCopyLine"
+                  qingicon="QiCopy"
                 />
               </InputGroupButton>
             </InputGroupAddon>
