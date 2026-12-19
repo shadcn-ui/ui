@@ -2126,7 +2126,7 @@
     "name": "@kino",
     "homepage": "https://kinoui.com",
     "url": "https://kinoui.com/r/{name}.json",
-    "description": "Motion-first React components built on ui-sdk, with docs your coding agent can read and controls an agent in your app can use.",
+    "description": "The UI library for AI agents. React components, blocks and charts on UI SDK, designed down to the motion.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-5.7 -3 96 96'><mask id='kino-logo-mask'><g fill='none' stroke-width='18' stroke-linecap='round' stroke-linejoin='round'><path d='M75.6 9L39.6 45L75.6 81' stroke='#727272'/><path d='M60.3 9L24.3 45L60.3 81' stroke='#bcbcbc'/><path d='M45 9L9 45L45 81' stroke='white'/></g></mask><rect x='-5.7' y='-3' width='96' height='96' fill='var(--foreground)' mask='url(#kino-logo-mask)'/></svg>"
   },
   {
