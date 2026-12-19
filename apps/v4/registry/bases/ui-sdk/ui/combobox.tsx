@@ -182,7 +182,7 @@ function ComboboxList({
   return (
     <ComboboxPrimitive.ComboboxList
       className={cn(
-        "cn-combobox-list overflow-y-auto overscroll-contain",
+        "cn-combobox-list overflow-y-auto overscroll-contain [--available-height:inherit]",
         className
       )}
       {...props}
@@ -303,7 +303,7 @@ function ComboboxChip({
   return (
     <ComboboxPrimitive.ComboboxChip
       className={cn(
-        "cn-combobox-chip has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50",
+        "cn-combobox-chip has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=button]:pr-0",
         className
       )}
       {...props}

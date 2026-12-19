@@ -35,7 +35,7 @@ function PopoverContent({
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "cn-popover-content w-72 origin-(--transform-origin) outline-hidden",
+        "cn-popover-content w-72 origin-(--transform-origin) outline-hidden data-starting-style:opacity-0 data-closed:fill-mode-forwards",
         className
       )}
       {...props}

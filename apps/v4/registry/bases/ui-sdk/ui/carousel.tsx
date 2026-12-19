@@ -7,17 +7,51 @@ import { cn } from "cn"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
+type CarouselLayout = {
+  orientation: CarouselPrimitive.CarouselOrientation
+  align: CarouselPrimitive.CarouselAlign
+}
+
+const CarouselLayoutContext = React.createContext<CarouselLayout>({
+  orientation: "horizontal",
+  align: "start",
+})
+
+// UI SDK snaps each slide's own box, padding included, so the gutter goes on
+// the side away from the edge a slide snaps to. [content, item] classes.
+const carouselGutters = {
+  horizontal: {
+    start: ["-me-4", "pe-4"],
+    center: ["-mx-2", "px-2"],
+    end: ["-ms-4", "ps-4"],
+  },
+  vertical: {
+    start: ["-mb-4 flex-col", "pb-4"],
+    center: ["-my-2 flex-col", "py-2"],
+    end: ["-mt-4 flex-col", "pt-4"],
+  },
+} as const
+
 function Carousel({
   orientation = "horizontal",
+  align = "start",
   className,
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.Carousel>) {
+  const layout = React.useMemo(
+    () => ({ orientation, align }),
+    [orientation, align]
+  )
+
   return (
-    <CarouselPrimitive.Carousel
-      orientation={orientation}
-      className={cn("group/carousel relative", className)}
-      {...props}
-    />
+    <CarouselLayoutContext.Provider value={layout}>
+      <CarouselPrimitive.Carousel
+        orientation={orientation}
+        align={align}
+        className={cn("group/carousel relative", className)}
+        {...props}
+      />
+    </CarouselLayoutContext.Provider>
   )
 }
 
@@ -25,11 +59,14 @@ function CarouselContent({
   className,
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.CarouselContent>) {
+  const { orientation, align } = React.useContext(CarouselLayoutContext)
+
   return (
     <CarouselPrimitive.CarouselViewport className="overflow-hidden outline-none">
       <CarouselPrimitive.CarouselContent
         className={cn(
-          "flex group-data-horizontal/carousel:-ml-4 group-data-vertical/carousel:-mt-4 group-data-vertical/carousel:flex-col",
+          "flex",
+          carouselGutters[orientation][align][0],
           className
         )}
         {...props}
@@ -42,10 +79,13 @@ function CarouselItem({
   className,
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.CarouselItem>) {
+  const { orientation, align } = React.useContext(CarouselLayoutContext)
+
   return (
     <CarouselPrimitive.CarouselItem
       className={cn(
-        "min-w-0 shrink-0 grow-0 basis-full group-data-horizontal/carousel:pl-4 group-data-vertical/carousel:pt-4",
+        "min-w-0 shrink-0 grow-0 basis-full",
+        carouselGutters[orientation][align][1],
         className
       )}
       {...props}
@@ -60,11 +100,16 @@ function CarouselPrevious({
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.CarouselPrevious> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  const { orientation } = React.useContext(CarouselLayoutContext)
+
   return (
     <CarouselPrimitive.CarouselPrevious
       render={<Button variant={variant} size={size} />}
       className={cn(
-        "cn-carousel-previous absolute touch-manipulation group-data-horizontal/carousel:inset-y-0 group-data-horizontal/carousel:-left-12 group-data-horizontal/carousel:my-auto group-data-vertical/carousel:-top-12 group-data-vertical/carousel:left-1/2 group-data-vertical/carousel:-translate-x-1/2 group-data-vertical/carousel:rotate-90 data-disabled:pointer-events-none data-disabled:opacity-50",
+        "cn-carousel-previous absolute touch-manipulation data-disabled:pointer-events-none data-disabled:opacity-50",
+        orientation === "horizontal"
+          ? "inset-y-0 -left-12 my-auto"
+          : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
       {...props}
@@ -89,11 +134,16 @@ function CarouselNext({
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.CarouselNext> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  const { orientation } = React.useContext(CarouselLayoutContext)
+
   return (
     <CarouselPrimitive.CarouselNext
       render={<Button variant={variant} size={size} />}
       className={cn(
-        "cn-carousel-next absolute touch-manipulation group-data-horizontal/carousel:inset-y-0 group-data-horizontal/carousel:-right-12 group-data-horizontal/carousel:my-auto group-data-vertical/carousel:-bottom-12 group-data-vertical/carousel:left-1/2 group-data-vertical/carousel:-translate-x-1/2 group-data-vertical/carousel:rotate-90 data-disabled:pointer-events-none data-disabled:opacity-50",
+        "cn-carousel-next absolute touch-manipulation data-disabled:pointer-events-none data-disabled:opacity-50",
+        orientation === "horizontal"
+          ? "inset-y-0 -right-12 my-auto"
+          : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
       {...props}

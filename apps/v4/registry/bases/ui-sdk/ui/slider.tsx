@@ -29,6 +29,7 @@ function Slider({
       value={value}
       min={min}
       max={max}
+      thumbAlignment="edge"
       {...props}
     >
       <SliderControl className="cn-slider relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col">
@@ -38,6 +39,7 @@ function Slider({
         {Array.from({ length: _values.length }, (_, index) => (
           <SliderThumb
             key={index}
+            index={index}
             className="cn-slider-thumb block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50"
           />
         ))}
