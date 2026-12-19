@@ -2184,8 +2184,8 @@
   },
   {
     "name": "@kumi",
-    "homepage": "https://wawans.github.io/kumi/",
-    "url": "https://wawans.github.io/kumi/r/{name}.json",
+    "homepage": "https://kumi-ui.pages.dev",
+    "url": "https://kumi-ui.pages.dev/r/{name}.json",
     "description": "Compact, scannable React components and full-page blocks for dashboards and developer tools, built on Base UI, Tailwind CSS v4 OKLCH tokens, and Phosphor icons. MIT licensed.",
     "author": "Wawan Setyawan",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='var(--foreground)'><path fill-rule='evenodd' d='M14 0h36a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0ZM16 16H24V48H16ZM27 32L39 16H48L36 32L48 48H39Z'/></svg>"
