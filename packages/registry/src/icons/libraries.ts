@@ -40,6 +40,14 @@ export const iconLibraries = {
     usage: "<ICON />",
     export: "@remixicon/react",
   },
+  qingicon: {
+    name: "qingicon",
+    title: "QingIcon",
+    packages: ["qingicon-react"],
+    import: "import { ICON } from 'qingicon-react'",
+    usage: "<ICON />",
+    export: "qingicon-react",
+  },
 } as const
 
 export type IconLibraries = typeof iconLibraries

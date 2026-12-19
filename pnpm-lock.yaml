@@ -294,6 +294,9 @@ importers:
       postcss:
         specifier: ^8.5.23
         version: 8.5.35
+      qingicon-react:
+        specifier: ^2.1.1
+        version: 2.1.1(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       radix-ui:
         specifier: ^1.4.3
         version: 1.4.3(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -7931,6 +7934,12 @@ packages:
     engines: {node: '>=18'}
     deprecated: < 24.15.0 is no longer supported
     hasBin: true
+
+  qingicon-react@2.1.1:
+    resolution: {integrity: sha512-+dLQVM4u0guaeQLmiEgxZGU17OnPSDw2Ibq2L4G93TU/LmgRc5+50GTrOoWSG2IgtUkfMYh5XabB0Nozpu+sOw==}
+    peerDependencies:
+      react: '>=17'
+      react-dom: '>=17'
 
   qr.js@0.0.0:
     resolution: {integrity: sha512-c4iYnWb+k2E+vYpRimHqSu575b1/wKl4XFeJGpFmrJQz5I88v9aY2czh7s0w36srfCM1sXgC/xpoJz5dJfq+OQ==}
@@ -17188,6 +17197,11 @@ snapshots:
       - supports-color
       - typescript
       - utf-8-validate
+
+  qingicon-react@2.1.1(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
+    dependencies:
+      react: 19.2.3
+      react-dom: 19.2.3(react@19.2.3)
 
   qr.js@0.0.0: {}
 
