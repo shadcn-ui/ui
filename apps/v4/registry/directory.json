@@ -4374,6 +4374,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' version='1.1' width='32' height='32'><path d='M0 0 C10.56 0 21.12 0 32 0 C32 10.56 32 21.12 32 32 C21.44 32 10.88 32 0 32 C0 21.44 0 10.88 0 0 Z ' fill='var(--foreground)' transform='translate(0,0)'/><path d='M0 0 C5.28 0 10.56 0 16 0 C16 0.99 16 1.98 16 3 C10.72 3 5.44 3 0 3 C0 2.01 0 1.02 0 0 Z ' fill='var(--background)' transform='translate(8,20)'/><path d='M0 0 C3.96 0 7.92 0 12 0 C12 0.99 12 1.98 12 3 C8.04 3 4.08 3 0 3 C0 2.01 0 1.02 0 0 Z ' fill='var(--background)' transform='translate(10,16)'/><path d='M0 0 C3.96 0 7.92 0 12 0 C12 0.99 12 1.98 12 3 C8.04 3 4.08 3 0 3 C0 2.01 0 1.02 0 0 Z ' fill='var(--background)' transform='translate(10,12)'/></svg>"
   },
   {
+    "name": "@vela",
+    "homepage": "https://vela.leefast.com",
+    "url": "https://vela.leefast.com/r/{name}.json",
+    "description": "OKLCH three-look (Standard/Glass/Studio) React 19 & Tailwind v4 component library with 309 MIT items, WCAG AA/AAA contrast gates, restrained motion, and AI Agent workspace primitives.",
+    "author": "Leefast AI",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path d='M75.75 21.75L58.8 21.75C54.75 38.25 48.6 54.3 39.3 70.2L47.7 77.25C60.9 62.4 71.1 43.8 75.75 21.75Z' opacity='0.55'/><path d='M20.25 21.75L37.8 21.75C43.8 38.7 49.2 54.9 53.7 70.8L43.8 77.25C32.7 60.6 24.6 42 20.25 21.75Z'/></svg>"
+  },
+  {
     "name": "@venusui",
     "homepage": "https://venusui.com",
     "url": "https://venusui.com/r/{name}.json",
