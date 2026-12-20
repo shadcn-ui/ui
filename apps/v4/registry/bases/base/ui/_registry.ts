@@ -162,7 +162,7 @@ export const ui: Registry["items"] = [
   {
     name: "calendar",
     type: "registry:ui",
-    dependencies: ["react-day-picker@latest", "date-fns"],
+    dependencies: ["react-day-picker", "date-fns"],
     registryDependencies: ["button"],
     files: [
       {
