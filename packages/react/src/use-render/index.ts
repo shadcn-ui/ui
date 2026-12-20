@@ -185,16 +185,42 @@ function isEventHandler(key: string) {
   return /^on[A-Z]/.test(key)
 }
 
+type ComposedRefEntry = {
+  callback: React.RefCallback<unknown>
+  refs: Array<React.Ref<unknown>>
+}
+
+const composedRefsCache = new WeakMap<object, ComposedRefEntry[]>()
+
 function composeRefs<T>(
   ...refs: Array<React.Ref<T> | undefined>
 ): React.RefCallback<T> | undefined {
-  const validRefs = refs.filter(Boolean)
+  const validRefs = refs.filter((ref): ref is React.Ref<T> => Boolean(ref))
 
   if (validRefs.length === 0) {
     return undefined
   }
 
-  return (value) => {
+  if (validRefs.length === 1 && typeof validRefs[0] === "function") {
+    return validRefs[0]
+  }
+
+  // Return the same callback for the same refs so React does not detach and
+  // reattach the composed ref on every render. This matters when a composed
+  // ref calls a state setter during commit (such as Questionnaire's inputs).
+  const cacheKey = validRefs[0] as object
+  const entries = composedRefsCache.get(cacheKey)
+  const cachedEntry = entries?.find(
+    (entry) =>
+      entry.refs.length === validRefs.length &&
+      entry.refs.every((ref, index) => Object.is(ref, validRefs[index]))
+  )
+
+  if (cachedEntry) {
+    return cachedEntry.callback as React.RefCallback<T>
+  }
+
+  const callback: React.RefCallback<T> = (value) => {
     for (const ref of validRefs) {
       if (typeof ref === "function") {
         ref(value)
@@ -203,6 +229,19 @@ function composeRefs<T>(
       }
     }
   }
+  const nextEntries = entries ?? []
+
+  nextEntries.unshift({
+    callback: callback as React.RefCallback<unknown>,
+    refs: validRefs,
+  })
+  nextEntries.length = Math.min(nextEntries.length, 4)
+
+  if (!entries) {
+    composedRefsCache.set(cacheKey, nextEntries)
+  }
+
+  return callback
 }
 
 export { composeRefs, mergeProps, useRender, type UseRenderComponentProps }
