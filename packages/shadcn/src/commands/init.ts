@@ -140,7 +140,7 @@ export const init = new Command()
   )
   .option(
     "-b, --base <base>",
-    "the component library to use. (base, radix, aria)"
+    "the component library to use. (base, radix, aria, ui-sdk)"
   )
   .option("--monorepo", "scaffold a monorepo project.")
   .option("--no-monorepo", "skip the monorepo prompt.")
