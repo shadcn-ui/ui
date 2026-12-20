@@ -1641,7 +1641,15 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><path d='M25 100V50a35 35 0 0 1 70 0v50L80 90 60 100 40 90 25 100Z' fill='none' stroke='var(--foreground)' stroke-width='6' stroke-linejoin='round'/><path d='M45 50v10 M75 50v10' fill='none' stroke='var(--foreground)' stroke-width='5' stroke-linecap='round'/></svg>"
   },
   {
-    "name": "@glass-ui",
+    "name": "@glacia",
+    "homepage": "https://glacia.binyamfeyissa.dev",
+    "url": "https://glacia.binyamfeyissa.dev/r/{name}.json",
+    "description": "Open-source Liquid Glass components for React — real optical refraction in every browser, 100 web components you copy and own.",
+    "author": "Binyam Feyissa",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' rx='8' fill='var(--foreground)' fill-opacity='0.12'/><path d='M21 10.2a7.5 7.5 0 1 0 2 8.3h-6.5' fill='none' stroke='var(--foreground)' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/><path d='M8.5 11.5 11 9' stroke='var(--foreground)' stroke-opacity='0.55' stroke-width='2' stroke-linecap='round'/></svg>"
+  },
+    {
+          "name": "@glass-ui",
     "homepage": "https://glass-ui.crenspire.com",
     "url": "https://glass-ui.crenspire.com/r/{name}.json",
     "description": "A shadcn-ui compatible registry distributing 40+ glassmorphic React/TypeScript components with Apple-inspired design. Components include enhanced visual effects (glow, shimmer, ripple), theme support, and customizable glassmorphism styling.",
