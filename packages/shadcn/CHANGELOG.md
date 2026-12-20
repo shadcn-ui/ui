@@ -1,5 +1,49 @@
 # shadcn
 
+## 4.24.1
+
+### Patch Changes
+
+- [#12964](https://github.com/shadcn-ui/ui/pull/12964) [`40533c6`](https://github.com/shadcn-ui/ui/commit/40533c6e7f8547f2afda01ad18beee3399964d03) Thanks [@shadcn](https://github.com/shadcn)! - Fix import rewriting for projects whose alias root isn't `src/` (e.g. `@/*` -> `resources/js/*`), and keep exact path matches over same-named files.
+
+- Updated dependencies [[`40533c6`](https://github.com/shadcn-ui/ui/commit/40533c6e7f8547f2afda01ad18beee3399964d03)]:
+  - @shadcn/registry@0.3.1
+
+## 4.24.0
+
+### Minor Changes
+
+- [#12942](https://github.com/shadcn-ui/ui/pull/12942) [`05e7346`](https://github.com/shadcn-ui/ui/commit/05e734641b76aec67a1bed32b0ef9fee28a02047) Thanks [@shadcn](https://github.com/shadcn)! - Add UI SDK as a base option (`ui-sdk`) for `init`, `add` and presets.
+
+### Patch Changes
+
+- Updated dependencies [[`05e7346`](https://github.com/shadcn-ui/ui/commit/05e734641b76aec67a1bed32b0ef9fee28a02047)]:
+  - @shadcn/registry@0.3.0
+
+## 4.23.1
+
+### Patch Changes
+
+- [#12845](https://github.com/shadcn-ui/ui/pull/12845) [`d4f8278`](https://github.com/shadcn-ui/ui/commit/d4f82786710ce67a28733c015894782be71c3a4b) Thanks [@shadcn](https://github.com/shadcn)! - Upgrade ts-morph to v28 to resolve the minimatch advisory (GHSA-g3hv-75wg-m249).
+
+- Updated dependencies [[`d4f8278`](https://github.com/shadcn-ui/ui/commit/d4f82786710ce67a28733c015894782be71c3a4b)]:
+  - @shadcn/registry@0.2.2
+
+## 4.23.0
+
+### Minor Changes
+
+- [#12296](https://github.com/shadcn-ui/ui/pull/12296) [`15f59b4`](https://github.com/shadcn-ui/ui/commit/15f59b41750542ef5d41ee34601a85a4e7c1be17) Thanks [@mattzcarey](https://github.com/mattzcarey)! - Upgrade the MCP server to MCP TypeScript SDK v2 (`@modelcontextprotocol/server`). `shadcn mcp` now serves MCP protocol 2026-07-28 as well as earlier versions. The `shadcn/mcp` export is now an `McpServer`, and a new `createServer()` export returns a fresh instance per connection. Code that called `server.setRequestHandler(...)` on the old `Server` export should use `server.registerTool(...)` or `server.server.setRequestHandler(...)` instead.
+
+## 4.22.2
+
+### Patch Changes
+
+- [#12479](https://github.com/shadcn-ui/ui/pull/12479) [`8f04138`](https://github.com/shadcn-ui/ui/commit/8f04138777c1b6996e709993362a7b0a12888ecf) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `undici` to 7.30.1.
+
+- Updated dependencies [[`8f04138`](https://github.com/shadcn-ui/ui/commit/8f04138777c1b6996e709993362a7b0a12888ecf)]:
+  - @shadcn/registry@0.2.1
+
 ## 4.22.1
 
 ### Patch Changes

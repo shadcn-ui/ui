@@ -1,5 +1,29 @@
 # @shadcn/registry
 
+## 0.3.1
+
+### Patch Changes
+
+- [#12964](https://github.com/shadcn-ui/ui/pull/12964) [`40533c6`](https://github.com/shadcn-ui/ui/commit/40533c6e7f8547f2afda01ad18beee3399964d03) Thanks [@shadcn](https://github.com/shadcn)! - Fix import rewriting for projects whose alias root isn't `src/` (e.g. `@/*` -> `resources/js/*`), and keep exact path matches over same-named files.
+
+## 0.3.0
+
+### Minor Changes
+
+- [#12942](https://github.com/shadcn-ui/ui/pull/12942) [`05e7346`](https://github.com/shadcn-ui/ui/commit/05e734641b76aec67a1bed32b0ef9fee28a02047) Thanks [@shadcn](https://github.com/shadcn)! - Add UI SDK as a base option (`ui-sdk`) for `init`, `add` and presets.
+
+## 0.2.2
+
+### Patch Changes
+
+- [#12845](https://github.com/shadcn-ui/ui/pull/12845) [`d4f8278`](https://github.com/shadcn-ui/ui/commit/d4f82786710ce67a28733c015894782be71c3a4b) Thanks [@shadcn](https://github.com/shadcn)! - Upgrade ts-morph to v28 to resolve the minimatch advisory (GHSA-g3hv-75wg-m249).
+
+## 0.2.1
+
+### Patch Changes
+
+- [#12479](https://github.com/shadcn-ui/ui/pull/12479) [`8f04138`](https://github.com/shadcn-ui/ui/commit/8f04138777c1b6996e709993362a7b0a12888ecf) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `undici` to 7.30.1.
+
 ## 0.2.0
 
 ### Minor Changes

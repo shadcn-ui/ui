@@ -698,6 +698,48 @@ export function Foo() {
     expect(result).not.toContain('side="right"')
   })
 
+  it("transforms side props to start and end for ui-sdk styles", async () => {
+    const result = await transform({
+      filename: "test.tsx",
+      raw: `import * as React from "react"
+export function Foo() {
+  return (
+    <>
+      <ContextMenuContent side="right" />
+      <DropdownMenuSubContent side="left" />
+    </>
+  )
+}
+
+function ContextMenuSubContent({ side = "right" }) {
+  return null
+}
+`,
+      config: {
+        ...rtlConfig,
+        style: "ui-sdk-nova",
+      } as Config,
+    })
+
+    expect(result).toContain('<ContextMenuContent side="end" />')
+    expect(result).toContain('<DropdownMenuSubContent side="start" />')
+    expect(result).toContain('side = "end"')
+    expect(result).not.toContain("inline-")
+  })
+
+  it("transforms side props to start and end in transformDirection for ui-sdk styles", async () => {
+    const result = await transformDirection(
+      `export function Foo() {
+  return <ContextMenuContent side="right" />
+}
+`,
+      true,
+      { style: "ui-sdk-nova" }
+    )
+
+    expect(result).toContain('side="end"')
+  })
+
   it("transforms side prop left to inline-start", async () => {
     const result = await transform({
       filename: "test.tsx",

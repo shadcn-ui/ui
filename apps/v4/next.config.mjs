@@ -132,12 +132,13 @@ const nextConfig = {
       },
       // Component redirects (default to base).
       {
-        source: "/docs/components/:name((?!radix|base|aria|form)[^/]+)",
+        source: "/docs/components/:name((?!radix|base|aria|ui-sdk|form)[^/]+)",
         destination: "/docs/components/base/:name",
         permanent: false,
       },
       {
-        source: "/docs/components/:name((?!radix|base|aria|form)[^/]+).md",
+        source:
+          "/docs/components/:name((?!radix|base|aria|ui-sdk|form)[^/]+).md",
         destination: "/docs/components/base/:name.md",
         permanent: false,
       },

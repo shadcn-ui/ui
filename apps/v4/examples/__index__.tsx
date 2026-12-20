@@ -7066,4 +7066,30 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       filePath: "examples/radix/typography-table.tsx",
     },
   },
+  "ui-sdk": {
+    "button-demo": {
+      name: "button-demo",
+      filePath: "examples/ui-sdk/button-demo.tsx",
+    },
+    "dialog-demo": {
+      name: "dialog-demo",
+      filePath: "examples/ui-sdk/dialog-demo.tsx",
+    },
+    "dropdown-menu-demo": {
+      name: "dropdown-menu-demo",
+      filePath: "examples/ui-sdk/dropdown-menu-demo.tsx",
+    },
+    "select-demo": {
+      name: "select-demo",
+      filePath: "examples/ui-sdk/select-demo.tsx",
+    },
+    "tabs-demo": {
+      name: "tabs-demo",
+      filePath: "examples/ui-sdk/tabs-demo.tsx",
+    },
+    "tooltip-demo": {
+      name: "tooltip-demo",
+      filePath: "examples/ui-sdk/tooltip-demo.tsx",
+    },
+  },
 }
