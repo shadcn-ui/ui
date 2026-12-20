@@ -2644,6 +2644,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none'><defs><linearGradient id='surface' x1='30' y1='20' x2='170' y2='180' gradientUnits='userSpaceOnUse'><stop stop-color='#F6F8FC'/><stop offset='1' stop-color='#D6DEE9'/></linearGradient><filter id='shadow' x='20' y='20' width='160' height='160' filterUnits='userSpaceOnUse'><feDropShadow dx='10' dy='10' stdDeviation='9' flood-color='#A8B2C1' flood-opacity='.7'/><feDropShadow dx='-8' dy='-8' stdDeviation='8' flood-color='white' flood-opacity='.95'/></filter></defs><rect width='200' height='200' rx='48' fill='url(#surface)'/><circle cx='100' cy='100' r='52' fill='#E8EDF4' filter='url(#shadow)'/><path d='M73 116V84h12l30 33V84h12v32h-12L85 83v33H73Z' fill='#5577A6'/></svg>"
   },
   {
+    "name": "@neural-canvas",
+    "homepage": "https://barqawiz.github.io/neural-canvas/",
+    "url": "https://barqawiz.github.io/neural-canvas/r/{name}.json",
+    "description": "Give your hero section a story: a header animation that shows a model learning, AI agents passing work along, and agents agreeing on a result, with a built-in explainer and readable headlines. MIT.",
+    "author": "Ahmad Albarqawi",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke='var(--foreground)' stroke-width='6'><ellipse cx='48' cy='50' rx='38' ry='28'/><ellipse cx='52' cy='53' rx='22' ry='15'/><circle cx='56' cy='55' r='6' fill='var(--foreground)'/></svg>"
+  },
+  {
     "name": "@newtui",
     "homepage": "https://newtui.dev",
     "url": "https://newtui.dev/r/{name}.json",
