@@ -3812,8 +3812,8 @@
   },
   {
     "name": "@stacklyui",
-    "homepage": "https://dev.stacklyui.in",
-    "url": "https://dev.stacklyui.in/r/{name}.json",
+    "homepage": "https://www.stacklyui.in",
+    "url": "https://www.stacklyui.in/r/{name}.json",
     "description": "Animated React components — built with Tailwind CSS and Motion, installable via the shadcn CLI. Copy-paste source you own and can customize.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='#231E1A'/><path d='M16 17 25 21 16 25 7 21Z' fill='#F0A94E' stroke='#231E1A' stroke-width='1' stroke-linejoin='round'/><path d='M16 11.5 25 15.5 16 19.5 7 15.5Z' fill='#EA7C3A' stroke='#231E1A' stroke-width='1' stroke-linejoin='round'/><path d='M16 6 25 10 16 14 7 10Z' fill='#E4512E' stroke='#231E1A' stroke-width='1' stroke-linejoin='round'/></svg>"
   },
