@@ -3005,6 +3005,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-minus-icon lucide-minus'><path d='M5 12h14'/></svg>"
   },
   {
+    "name": "@pleat",
+    "homepage": "https://pleat-ui.maisaan.dev",
+    "url": "https://pleat-ui.maisaan.dev/r/{name}.json",
+    "description": "Responsive tables for React, TanStack Table and plain HTML. Columns that don't fit fold into expandable row details instead of scrolling sideways.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='var(--foreground)'><rect x='2' y='5' width='9' height='22' rx='1'/><path d='M11 5l4 3v16l-4 3z' opacity='.55'/><path d='M15 8l4-3v22l-4-3z' opacity='.3'/><rect x='19' y='5' width='11' height='22' rx='1' opacity='.85'/></svg>"
+  },
+  {
     "name": "@plopui",
     "homepage": "https://plopui.com",
     "url": "https://plopui.com/r/{name}.json",
