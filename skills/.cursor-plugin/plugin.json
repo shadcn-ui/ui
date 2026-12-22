@@ -31,7 +31,7 @@
     "react",
     "tailwind"
   ],
-  "skills": ["./shadcn", "./migrate-radix-to-base"],
+  "skills": ["./"],
   "mcpServers": {
     "shadcn": {
       "command": "npx",
