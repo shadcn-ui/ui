@@ -17,7 +17,8 @@
 
 - [Next.js](https://ui.shadcn.com/docs/installation/next): Install shadcn/ui in a Next.js project.
 - [Vite](https://ui.shadcn.com/docs/installation/vite): Install shadcn/ui in a Vite project.
-- [Remix](https://ui.shadcn.com/docs/installation/remix): Install shadcn/ui in a Remix project.
+- [Remix](https://ui.shadcn.com/docs/installation/remix): Install shadcn/ui components in a Remix 3 project from the RemixCN registry.
+- [Remix v2](https://ui.shadcn.com/docs/installation/remix-v2): Install shadcn/ui in a Remix v2 project (deprecated).
 - [Astro](https://ui.shadcn.com/docs/installation/astro): Install shadcn/ui in an Astro project.
 - [Laravel](https://ui.shadcn.com/docs/installation/laravel): Install shadcn/ui in a Laravel project.
 - [Gatsby](https://ui.shadcn.com/docs/installation/gatsby): Install shadcn/ui in a Gatsby project.
