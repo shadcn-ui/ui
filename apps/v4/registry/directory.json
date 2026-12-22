@@ -4153,6 +4153,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-binoculars-icon lucide-binoculars fill-none!'><path d='M10 10h4'/><path d='M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3'/><path d='M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z'/><path d='M 22 16 L 2 16'/><path d='M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z'/><path d='M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3'/></svg>"
   },
   {
+    "name": "@tritium",
+    "homepage": "https://tritium.bezel.new",
+    "url": "https://tritium.bezel.new/r/{name}.json",
+    "description": "Accessible React components on React Aria with plain CSS Modules: no Tailwind, neutral by default, themed entirely by CSS variables.",
+    "author": "Bezel",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 250'><rect x='8' y='8' width='234' height='234' rx='48' fill='none' stroke='var(--foreground)' stroke-width='16'/><path d='M70 76H180V92H133V178H117V92H70Z' fill='var(--foreground)' stroke='var(--foreground)' stroke-width='16' stroke-linejoin='round'/></svg>"
+  },
+  {
     "name": "@trophy-ui",
     "homepage": "https://ui.trophy.so",
     "url": "https://ui.trophy.so/r/{name}.json",
