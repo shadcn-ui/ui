@@ -3911,6 +3911,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M21 11A5 5 0 1 0 16 16' fill='none' stroke='var(--foreground)' stroke-width='4.5' stroke-linecap='round'/><path d='M16 16A5 5 0 1 1 11 21' fill='none' stroke='var(--foreground)' stroke-width='4.5' stroke-linecap='round' opacity='.45'/></svg>"
   },
   {
+    "name": "@surveyjs",
+    "homepage": "https://shadcn.demos.surveyjs.io",
+    "url": "https://shadcn.demos.surveyjs.io/r/{name}.json",
+    "description": "Multi-step form rendered from JSON, with conditional logic, dynamic rows and calculated totals, styled by your shadcn tokens. MIT-licensed.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 48 48'><rect width='48' height='48' fill='#19b394' rx='10'/><path fill='#fff' d='m38.7 24.6-.2.3H38l-.5-.3-.6-.3-.9-.1h-.8l-.5.4q-.3 0-.4.4v.6q0 .4.2.7l.6.5.8.3 2 .7.8.6q.5.3.6.9.3.5.3 1.2 0 .8-.3 1.4-.2.7-.8 1.2-.5.5-1.2.8-.8.3-1.7.3a5 5 0 0 1-2.2-.4l-1.7-1 .7-1.1.2-.2h.7l1.3.8 1 .2q1 0 1.4-.5.6-.4.5-1.2 0-.5-.2-.8-.1-.3-.6-.4l-.8-.4-2-.7-.8-.5-.7-1a4 4 0 0 1 0-2.5q.3-.7.8-1 .5-.6 1.2-.8t1.6-.3q1 0 1.9.3t1.5 1zM30.1 30l-.2 1.7q-.2.8-.8 1.4l-1.1.8q-.7.3-1.7.3l-1.7-.2.2-1.5.4-.2.3.1H27l.6-.5.3-.7.1-1.2v-7.5h2.2zm-8.2-13.6-.4.4-.5.2-.7-.3-.8-.5-1.2-.5q-.7-.2-1.6-.2t-1.5.2l-1 .5q-.6.5-.7.9l-.2 1q0 .9.4 1.4l1.1.8 1.6.7 3.7 1.3q1 .5 1.6 1.1T23 25q.4 1 .4 2.3 0 1.5-.5 2.8t-1.5 2.2a7 7 0 0 1-2.3 1.5q-1.4.5-3.2.5a10 10 0 0 1-4-.7 10 10 0 0 1-3.2-2.1l1.2-2 .4-.3.5-.1q.4 0 .8.3l2.5 1.3q.7.3 1.9.3a4 4 0 0 0 2.7-.8q.9-.8.9-2.3 0-.9-.4-1.4-.4-.6-1.2-1l-1.6-.6-3.6-1.2-1.6-1.1a5 5 0 0 1-1.2-1.7 7 7 0 0 1 0-4.8 6 6 0 0 1 1.5-2q.9-.9 2.2-1.4 1.4-.6 3-.5 2 0 3.5.6 1.6.7 2.8 1.6z'/></svg>"
+  },
+  {
     "name": "@svg-scroll-draw",
     "homepage": "https://svg-scroll-draw.vercel.app/blocks",
     "url": "https://svg-scroll-draw.vercel.app/r/{name}.json",
