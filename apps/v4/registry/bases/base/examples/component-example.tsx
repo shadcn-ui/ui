@@ -259,7 +259,7 @@ function FormExample() {
                                 hugeicons="MoreHorizontalCircle01Icon"
                                 phosphor="DotsThreeOutlineIcon"
                                 remixicon="RiMoreLine"
-                                qingicon="QiMoreVert"
+                                qingicon="QiMore"
                               />
                               More Projects
                             </DropdownMenuSubTrigger>

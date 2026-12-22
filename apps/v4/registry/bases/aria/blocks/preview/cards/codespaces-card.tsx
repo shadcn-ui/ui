@@ -88,7 +88,7 @@ export function CodespacesCard() {
                       hugeicons="MoreHorizontalCircle01Icon"
                       phosphor="DotsThreeOutlineIcon"
                       remixicon="RiMoreLine"
-                      qingicon="QiMoreVert"
+                      qingicon="QiMore"
                     />
                   </Button>
                   <DropdownMenu placement="bottom end" className="w-56">

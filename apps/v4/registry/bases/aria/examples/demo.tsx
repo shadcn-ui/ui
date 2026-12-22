@@ -175,7 +175,7 @@ export function Demo() {
                     hugeicons="MoreHorizontalCircle01Icon"
                     phosphor="DotsThreeIcon"
                     remixicon="RiMoreLine"
-                    qingicon="QiMoreVert"
+                    qingicon="QiMore"
                   />
                 </Card>
                 <Card className="flex size-8 items-center justify-center p-0 shadow-none *:[svg]:size-4">

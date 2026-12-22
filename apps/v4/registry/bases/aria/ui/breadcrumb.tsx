@@ -125,7 +125,7 @@ function BreadcrumbEllipsis({
         hugeicons="MoreHorizontalCircle01Icon"
         phosphor="DotsThreeIcon"
         remixicon="RiMoreLine"
-        qingicon="QiMoreVert"
+        qingicon="QiMore"
       />
       <span className="sr-only">More</span>
     </span>

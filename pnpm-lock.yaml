@@ -295,8 +295,8 @@ importers:
         specifier: ^8.5.23
         version: 8.5.35
       qingicon-react:
-        specifier: ^2.1.2
-        version: 2.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        specifier: ^2.1.3
+        version: 2.1.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       radix-ui:
         specifier: ^1.4.3
         version: 1.4.3(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -7935,8 +7935,8 @@ packages:
     deprecated: < 24.15.0 is no longer supported
     hasBin: true
 
-  qingicon-react@2.1.2:
-    resolution: {integrity: sha512-CKN3VRMI5C47hAKimto8+XrZx1Im2Nhng5hrYnu3EgdVl+8/bn3i6tLiLzErE3B/4Fx3gzylPXI8aaO3e0kN1A==}
+  qingicon-react@2.1.3:
+    resolution: {integrity: sha512-O8MUetaRe5Xl7hNq6mN2XijmSgKVsApHJRBQgKh7A/NjQqs/Gny5TkkoK0v0l7XO7IMVptVqbWsCBsYGrLfikQ==}
     peerDependencies:
       react: '>=17'
       react-dom: '>=17'
@@ -17198,7 +17198,7 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  qingicon-react@2.1.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
+  qingicon-react@2.1.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
     dependencies:
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)

@@ -278,7 +278,7 @@ function TabsWithDropdown() {
                   hugeicons="MoreHorizontalCircle01Icon"
                   phosphor="DotsThreeIcon"
                   remixicon="RiMoreLine"
-                  qingicon="QiMoreVert"
+                  qingicon="QiMore"
                 />
                 <span className="sr-only">More options</span>
               </Button>

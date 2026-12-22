@@ -276,7 +276,7 @@ function TableWithActions() {
                     hugeicons="MoreHorizontalCircle01Icon"
                     phosphor="DotsThreeOutlineIcon"
                     remixicon="RiMoreLine"
-                    qingicon="QiMoreVert"
+                    qingicon="QiMore"
                   />
                   <span className="sr-only">Open menu</span>
                 </DropdownMenuTrigger>
@@ -307,7 +307,7 @@ function TableWithActions() {
                     hugeicons="MoreHorizontalCircle01Icon"
                     phosphor="DotsThreeOutlineIcon"
                     remixicon="RiMoreLine"
-                    qingicon="QiMoreVert"
+                    qingicon="QiMore"
                   />
                   <span className="sr-only">Open menu</span>
                 </DropdownMenuTrigger>
@@ -338,7 +338,7 @@ function TableWithActions() {
                     hugeicons="MoreHorizontalCircle01Icon"
                     phosphor="DotsThreeOutlineIcon"
                     remixicon="RiMoreLine"
-                    qingicon="QiMoreVert"
+                    qingicon="QiMore"
                   />
                   <span className="sr-only">Open menu</span>
                 </DropdownMenuTrigger>

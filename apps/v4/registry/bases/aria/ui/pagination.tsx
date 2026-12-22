@@ -135,7 +135,7 @@ function PaginationEllipsis({
         hugeicons="MoreHorizontalCircle01Icon"
         phosphor="DotsThreeIcon"
         remixicon="RiMoreLine"
-        qingicon="QiMoreVert"
+        qingicon="QiMore"
       />
       <span className="sr-only">More pages</span>
     </span>

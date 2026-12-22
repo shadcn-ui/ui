@@ -90,7 +90,7 @@ export function NavWorkspaces({
                 hugeicons="MoreHorizontalCircle01Icon"
                 phosphor="DotsThreeOutlineIcon"
                 remixicon="RiMoreLine"
-                qingicon="QiMoreVert"
+                qingicon="QiMore"
               />
               <span>More</span>
             </SidebarMenuButton>

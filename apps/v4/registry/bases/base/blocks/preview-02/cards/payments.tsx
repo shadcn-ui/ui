@@ -48,7 +48,7 @@ export function Payments() {
                     hugeicons="MoreHorizontalCircle01Icon"
                     phosphor="DotsThreeIcon"
                     remixicon="RiMoreLine"
-                    qingicon="QiMoreVert"
+                    qingicon="QiMore"
                   />
                   <span className="sr-only">Account options</span>
                 </DropdownMenuTrigger>
