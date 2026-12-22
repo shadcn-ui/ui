@@ -4626,6 +4626,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='var(--foreground)'/><path d='M9 10.5 L15.2 22.5 L16.8 22.5 L23 10.5 L19.6 10.5 L16 18.2 L12.4 10.5 Z' fill='var(--background)'/></svg>"
   },
   {
+    "name": "@video-sound-effects",
+    "homepage": "https://anvolworks.com/guides/remotion-sound-effects",
+    "url": "https://anvolworks.com/r/{name}.json",
+    "description": "Remotion shots with the sound already in them, plus one component that lands a sound on an exact moment. MIT code, CC0 sounds.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round'><path d='M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4'/></svg>"
+  },
+  {
     "name": "@videocn",
     "homepage": "https://videocn.dev",
     "url": "https://videocn.dev/r/{name}.json",
