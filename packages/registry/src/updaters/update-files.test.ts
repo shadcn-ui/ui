@@ -3407,6 +3407,34 @@ describe("resolveModuleByProbablePath", () => {
       )
     ).toBe("index.tsx")
   })
+
+  it("should return the exact match over a same-named file elsewhere", () => {
+    const config = {
+      resolvedPaths: {
+        cwd: "/foo/bar",
+      },
+    } as Config
+    const files = [
+      "resources/js/pages/settings/profile.tsx",
+      "resources/js/routes/profile.ts",
+    ]
+
+    // `.tsx` would win the extension sort if the basename scan ran.
+    expect(
+      resolveModuleByProbablePath(
+        "/foo/bar/resources/js/routes/profile",
+        files,
+        config
+      )
+    ).toBe("resources/js/routes/profile.ts")
+    expect(
+      resolveModuleByProbablePath(
+        "/foo/bar/resources/js/pages/settings/profile",
+        files,
+        config
+      )
+    ).toBe("resources/js/pages/settings/profile.tsx")
+  })
 })
 
 describe("getPlannedFilePaths", () => {
@@ -3769,6 +3797,94 @@ describe("toAliasedImport", () => {
         aliasPrefix: "@",
       } as any)
     ).toBeNull()
+  })
+
+  describe("with a non-src alias root", () => {
+    // A Laravel app: `@/*` -> `resources/js/*`.
+    const config = {
+      resolvedPaths: {
+        cwd: "/foo/bar",
+        components: "/foo/bar/resources/js/components",
+        ui: "/foo/bar/resources/js/components/ui",
+        lib: "/foo/bar/resources/js/lib",
+        hooks: "/foo/bar/resources/js/hooks",
+        utils: "/foo/bar/resources/js/lib/utils",
+      },
+      aliases: {
+        components: "@/components",
+        ui: "@/components/ui",
+        lib: "@/lib",
+        hooks: "@/hooks",
+        utils: "@/lib/utils",
+      },
+    } as Config
+    const projectInfo = { aliasPrefix: "@" } as any
+
+    it("should strip the alias root inferred from components.json", () => {
+      expect(
+        toAliasedImport(
+          "resources/js/layouts/app-layout.tsx",
+          config,
+          projectInfo
+        )
+      ).toBe("@/layouts/app-layout")
+      expect(
+        toAliasedImport("resources/js/routes/profile.ts", config, projectInfo)
+      ).toBe("@/routes/profile")
+      expect(
+        toAliasedImport(
+          "resources/js/components/ui/button.tsx",
+          config,
+          projectInfo
+        )
+      ).toBe("@/components/ui/button")
+    })
+
+    it("should strip the alias root from tsconfig paths", () => {
+      const tsConfig = {
+        absoluteBaseUrl: "/foo/bar",
+        paths: { "@/*": ["./resources/js/*"] },
+      }
+
+      expect(
+        toAliasedImport(
+          "resources/js/layouts/app-layout.tsx",
+          { ...config, aliases: {} } as Config,
+          projectInfo,
+          undefined,
+          tsConfig
+        )
+      ).toBe("@/layouts/app-layout")
+      expect(
+        toAliasedImport(
+          "resources/js/pages/settings/profile.tsx",
+          config,
+          projectInfo,
+          undefined,
+          tsConfig
+        )
+      ).toBe("@/pages/settings/profile")
+    })
+
+    it("should keep src stripping when the alias root is src or cwd", () => {
+      const srcConfig = {
+        resolvedPaths: {
+          cwd: "/foo/bar",
+          components: "/foo/bar/src/components",
+        },
+        aliases: { components: "@/components" },
+      } as Config
+
+      expect(toAliasedImport("src/app/page.tsx", srcConfig, projectInfo)).toBe(
+        "@/app/page"
+      )
+      expect(
+        toAliasedImport("src/app/page.tsx", srcConfig, projectInfo, undefined, {
+          absoluteBaseUrl: "/foo/bar",
+          paths: { "@/*": ["./*"] },
+        })
+      ).toBe("@/app/page")
+    })
   })
 
   it("should return null when the matching alias is not configured", () => {
@@ -4173,6 +4289,45 @@ import { cn } from "@acme/lib/utils"
 import { cnLib } from "@acme/lib/utils"
 import { thing } from "@acme/unknown/thing"
 import { Slot } from "@radix-ui/react-slot"
+`)
+  })
+
+  it("rewrites imports for a non-src alias root", async () => {
+    const laravelConfig = {
+      ...config,
+      resolvedPaths: {
+        cwd,
+        tailwindConfig: "",
+        tailwindCss: `${cwd}/resources/css/app.css`,
+        components: `${cwd}/resources/js/components`,
+        ui: `${cwd}/resources/js/components/ui`,
+        lib: `${cwd}/resources/js/lib`,
+        hooks: `${cwd}/resources/js/hooks`,
+        utils: `${cwd}/resources/js/lib/utils`,
+      },
+    } as Config
+
+    expect(
+      await rewrite(
+        `import AppLayout from "@/layouts/app-layout"
+import { edit } from "@/routes/profile"
+import { Button } from "@/components/ui/button"
+`,
+        {
+          resolvedPath: `${cwd}/resources/js/pages/settings/profile.tsx`,
+          filePaths: [
+            "resources/js/components/ui/button.tsx",
+            "resources/js/layouts/app-layout.tsx",
+            "resources/js/pages/settings/profile.tsx",
+            "resources/js/routes/profile.ts",
+          ],
+          config: laravelConfig,
+          tsConfig: { ...tsConfig, paths: { "@/*": ["./resources/js/*"] } },
+        }
+      )
+    ).toBe(`import AppLayout from "@/layouts/app-layout"
+import { edit } from "@/routes/profile"
+import { Button } from "@/components/ui/button"
 `)
   })
 })
