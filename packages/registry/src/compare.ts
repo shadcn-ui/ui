@@ -24,9 +24,10 @@ export function isContentSame(
   // - import { export1, export2 } from "module"
   // - import { export1 as alias1 } from "module"
   // - import defaultExport, { export1 } from "module"
+  // - import defaultExport, * as name from "module"
   // - import type { Type } from "module"
   const importRegex =
-    /^(import\s+(?:type\s+)?(?:\*\s+as\s+\w+|\{[^}]*\}|\w+)?(?:\s*,\s*(?:\{[^}]*\}|\w+))?\s+from\s+["'])([^"']+)(["'])/gm
+    /^(import\s+(?:type\s+)?(?:\*\s+as\s+\w+|\{[^}]*\}|\w+)?(?:\s*,\s*(?:\*\s+as\s+\w+|\{[^}]*\}|\w+))?\s+from\s+["'])([^"']+)(["'])/gm
 
   // Collapses alias differences so `@/components/ui/button` and
   // `@workspace/ui/components/button` compare equal. Relative imports are kept.
