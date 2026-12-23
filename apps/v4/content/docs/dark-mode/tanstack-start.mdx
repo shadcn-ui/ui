@@ -91,7 +91,7 @@ export function ThemeProvider({
   }
 
   return (
-    <ThemeProviderContext value={{ theme, setTheme: SetThemeHandler }}>
+    <ThemeProviderContext value={{ theme, setTheme: setThemeHandler }}>
       <ScriptOnce>{getThemeScript(storageKey, defaultTheme)}</ScriptOnce>
       {children}
     </ThemeProviderContext>
