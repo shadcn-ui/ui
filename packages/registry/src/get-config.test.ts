@@ -852,6 +852,11 @@ describe("getBase", () => {
     expect(getBase("aria-vega")).toBe("aria")
   })
 
+  it("returns ui-sdk for ui-sdk styles", () => {
+    expect(getBase("ui-sdk-nova")).toBe("ui-sdk")
+    expect(getBase("ui-sdk-vega")).toBe("ui-sdk")
+  })
+
   it("returns base for undefined", () => {
     expect(getBase(undefined)).toBe("base")
   })
