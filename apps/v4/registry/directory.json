@@ -1530,6 +1530,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -14 128 128' fill='var(--foreground)'><path d='M14 94 V44 A38 38 0 0 1 52 6 H78 V30 H52 A14 14 0 0 0 38 44 V44 H66 V64 H38 V94 Z M0 44 H14 V64 H0 Z'/><path d='M72 70 H96 V94 H72 Z'/></svg>"
   },
   {
+    "name": "@formhaven",
+    "homepage": "https://formhaven.net",
+    "url": "https://formhaven.net/r/{name}.json",
+    "description": "EU-hosted GDPR contact form blocks for Next.js and React wired to FormHaven (Hetzner Germany, zero US subprocessors, captcha-free EU proof-of-work).",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='#171717'/><path fill='#ffffff' d='M176 140h176v62H244v54h92v60h-92v80h-68z'/></svg>"
+  },
+  {
     "name": "@formscn",
     "homepage": "https://www.formscn.space",
     "url": "https://www.formscn.space/r/{name}.json",
