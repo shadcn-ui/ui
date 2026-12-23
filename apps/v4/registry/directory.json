@@ -3862,6 +3862,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#000'/><g fill='#fff'><rect x='12' y='12' width='40' height='12' rx='2'/><rect x='12' y='28' width='12' height='24' rx='2'/><rect x='28' y='28' width='24' height='24' rx='2'/></g></svg>"
   },
   {
+    "name": "@stylesheaf",
+    "homepage": "https://stylesheaf.dev",
+    "url": "https://stylesheaf.dev/r/{style}/{name}.json",
+    "description": "React and Tailwind component libraries, one per aesthetic: torn-paper Mission School and letterpress Proof, for Base UI and Radix.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='var(--foreground)'><path d='M56 5V13C56 25 48 30 36 30H8V26C8 13 17 5 30 5ZM8 59V51C8 39 16 34 28 34H56V38C56 51 47 59 34 59Z'/></svg>"
+  },
+  {
     "name": "@styleui",
     "homepage": "https://www.styleui.dev/",
     "url": "https://www.styleui.dev/r/{name}.json",
