@@ -248,6 +248,10 @@
     @apply h-6 pr-1 pl-1.5;
   }
 
+  .cn-calendar-day-button {
+    @apply data-[range-middle=true]:border-y-2 data-[range-middle=true]:border-primary;
+  }
+
   /* MARK: Card */
   .cn-card {
     @apply ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm ring-1 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl;
