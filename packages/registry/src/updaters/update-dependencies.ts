@@ -15,6 +15,11 @@ import prompts from "prompts"
 // time, so skip both.
 const NPM_FLAGS = ["--no-audit", "--no-fund"]
 
+// pnpm refuses to add to a workspace root without this flag, and create-next-app
+// can scaffold a pnpm-workspace.yaml in a single-package app. Unlike
+// --workspace-root, it still installs into cwd when cwd is a nested package.
+const PNPM_FLAGS = ["--ignore-workspace-root-check"]
+
 export async function updateDependencies(
   dependencies: RegistryItem["dependencies"],
   devDependencies: RegistryItem["devDependencies"],
@@ -318,16 +323,20 @@ async function installWithPackageManager(
   assertSafeDependencies(dependencies)
   assertSafeDependencies(devDependencies)
 
+  const flags = packageManager === "pnpm" ? PNPM_FLAGS : []
+
   if (dependencies.length) {
-    await execa(packageManager, ["add", "--", ...dependencies], {
+    await execa(packageManager, ["add", ...flags, "--", ...dependencies], {
       cwd,
     })
   }
 
   if (devDependencies.length) {
-    await execa(packageManager, ["add", "-D", "--", ...devDependencies], {
-      cwd,
-    })
+    await execa(
+      packageManager,
+      ["add", ...flags, "-D", "--", ...devDependencies],
+      { cwd }
+    )
   }
 }
 
