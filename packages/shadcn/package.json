@@ -108,7 +108,7 @@
     "open": "^11.0.4",
     "ora": "^8.2.0",
     "postcss": "^8.5.23",
-    "postcss-selector-parser": "^7.1.6",
+    "postcss-selector-parser": "^7.1.8",
     "prompts": "^2.4.2",
     "recast": "^0.23.11",
     "socks": "^2.8.8",
