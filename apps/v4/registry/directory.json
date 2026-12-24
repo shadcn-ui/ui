@@ -708,6 +708,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' fill='none' viewBox='0 0 512 512'><rect id='a' width='512' height='512' x='0' y='0' fill='var(--foreground)' stroke='var(--background)' stroke-opacity='100%' stroke-width='0' paint-order='stroke' rx='128'/><svg xmlns='http://www.w3.org/2000/svg' width='385' height='385' x='63.5' y='63.5' alignment-baseline='middle' style='color:var(--background);width:385px;height:385px' viewBox='0 0 16 16'><path stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M1.75 11.75v.5a2 2 0 0 0 2 2h8.5a2 2 0 0 0 2-2v-.5M8 10.25v-8.5m0 0 3.25 3.5M8 1.75l-3.25 3.5'/></svg></svg>"
   },
   {
+    "name": "@betterparts",
+    "homepage": "https://betterparts.dev",
+    "url": "https://betterparts.dev/r/{name}.json",
+    "description": "App interface parts for coding agents: payments, tables, inboxes, editors and more. 23 are free under MIT.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='var(--foreground)' stroke-width='2' d='M3 3h16v16H3z'/><path fill='var(--foreground)' d='M15 15h8v8h-8z'/></svg>"
+  },
+  {
     "name": "@beui",
     "homepage": "https://beui.dev",
     "url": "https://beui.dev/r/{name}.json",
