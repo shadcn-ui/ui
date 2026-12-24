@@ -3078,6 +3078,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='236 210 780 780' fill='var(--foreground)'><path d='M410 870V486L628 360L842 484V714L628 838L518 774V914L628 978L962 784V420L628 222L290 418V800Z'/><path fill-opacity='.4' d='M628 478L736 540L628 602L520 540Z'/><path fill-opacity='.65' d='M520 540L628 602V724L520 662Z'/><path fill-opacity='.85' d='M628 602L736 540V662L628 724Z'/></svg>"
   },
   {
+    "name": "@primitive-examples",
+    "homepage": "https://github.com/primitivesystemsdev/examples",
+    "url": "https://github.com/primitivesystemsdev/examples/releases/download/registry-v1.2.0/{name}.json",
+    "description": "Add a Node.js background worker for reports. Save a request in SQLite, recover a lost reply and download the result. Includes an AI SDK Chat approval flow.",
+    "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 216 216\">\n  <rect width=\"216\" height=\"216\" rx=\"27\" fill=\"#151516\"/>\n  <path fill=\"#f7f7f8\" fill-rule=\"evenodd\" transform=\"translate(45 37.5)\" d=\"M0 0H86.1C121.75 0 135.3 11.56 135.3 33.25V59.75C135.3 82.44 121.75 94 86.1 94H52.39V141H0ZM52.39 19V75H65.6C75.75 75 80.73 69.02 80.73 57.67V36.33C80.73 25.17 75.95 19 65.6 19Z\"/>\n</svg>"
+  },
+  {
     "name": "@prompt-kit",
     "homepage": "https://www.prompt-kit.com",
     "url": "https://www.prompt-kit.com/c/{name}.json",
