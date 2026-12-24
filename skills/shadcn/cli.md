@@ -27,7 +27,7 @@ Initializes shadcn/ui in an existing project or creates a new project (when `--n
 
 | Flag                    | Short | Description                                               | Default |
 | ----------------------- | ----- | --------------------------------------------------------- | ------- |
-| `--template <template>` | `-t`  | Template (next, start, vite, next-monorepo, react-router) | —       |
+| `--template <template>` | `-t`  | Template: next, start, vite, react-router, laravel, astro | —       |
 | `--preset [name]`       | `-p`  | Preset configuration (named, code, or URL)                | —       |
 | `--base <base>`         | `-b`  | Component library (`base`, `radix`, `aria`, `ui-sdk`)     | —       |
 | `--yes`                 | `-y`  | Skip confirmation prompt                                  | `true`  |
