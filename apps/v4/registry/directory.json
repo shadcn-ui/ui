@@ -4833,7 +4833,7 @@
   {
     "name": "@fenix-ui",
     "homepage": "https://fenix-ui.aminehub.com",
-    "url": "https://raw.githubusercontent.com/BenMousaAmine/Fenix-ui/main/public/r/{name}.json",
+    "url": "https://fenix-ui.aminehub.com/r/{name}.json",
     "description": "React components, blocks, effects and complete apps for Tailwind CSS 4, built on Base UI, with light and dark themes and an optional Liquid Glass mode.",
     "author": "Amine Ben Moussa",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='var(--foreground)'><path d='M10 35a22 22 0 0 1 44 0z'/><path d='M14.5 39h35a22 22 0 0 1-35 0z' opacity='.5'/></svg>"
