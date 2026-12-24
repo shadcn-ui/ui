@@ -4834,7 +4834,7 @@
     "name": "@clackables",
     "homepage": "https://clackables.com",
     "url": "https://clackables.com/r/{name}.json",
-    "description": "Interactive 3D React components with sound, built on Three.js: press, turn and throw them. 100 are free and MIT-licensed. More with a one-time Pro licence and a personal key.",
+    "description": "Interactive 3D React components with sound, built on Three.js: press, turn and throw them. 143 are free and MIT-licensed. More with a one-time Pro licence and a personal key.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2.5' y='2.5' width='19' height='19' rx='4.5'/><path d='M2.5 16.5h19'/><path d='M14.6 7.4a3.4 3.4 0 1 0 0 4.4'/></svg>"
   }
 ]
