@@ -422,6 +422,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='chewypixel-fill' x1='0' y1='3' x2='0' y2='29' gradientUnits='userSpaceOnUse'><stop stop-color='#a78bfa'/><stop offset='1' stop-color='#7c3aed'/></linearGradient><mask id='chewypixel-bite'><rect width='32' height='32' fill='white'/><circle cx='28' cy='4' r='6' fill='black'/></mask></defs><rect x='3' y='3' width='26' height='26' rx='7' fill='url(#chewypixel-fill)' mask='url(#chewypixel-bite)'/><rect x='9' y='11' width='5' height='5' rx='1.5' fill='white' fill-opacity='0.9'/></svg>"
   },
   {
+    "name": "@clackables",
+    "homepage": "https://clackables.com",
+    "url": "https://clackables.com/r/{name}.json",
+    "description": "Interactive 3D React components with sound, built on Three.js: press, turn and throw them. 143 are free and MIT-licensed. More with a one-time Pro licence and a personal key.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2.5' y='2.5' width='19' height='19' rx='4.5'/><path d='M2.5 16.5h19'/><path d='M14.6 7.4a3.4 3.4 0 1 0 0 4.4'/></svg>"
+  },
+  {
     "name": "@cloudlet",
     "homepage": "https://cloudlet.dev/toaster",
     "url": "https://cloudlet.dev/r/{name}.json",
@@ -455,6 +462,13 @@
     "url": "https://codergallery.com/r/{name}.json",
     "description": "Animated React components, page sections and full landing-page templates. Every item comes in JavaScript or TypeScript, with plain CSS or Tailwind CSS, and has zero dependencies.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='var(--foreground)'><path d='M1 10 18 1l17 9-17 9zM1 18l5.5-3L18 21l11.5-6 5.5 3-17 9zM1 26l5.5-3L18 29l11.5-6 5.5 3-17 9z'/></svg>"
+  },
+  {
+    "name": "@composa",
+    "homepage": "https://www.composa.site",
+    "url": "https://www.composa.site/r/{name}.json",
+    "description": "React and Tailwind v4 components for dashboards, apps and landing pages, with dark mode, RTL and accessibility built in. Free under MIT.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path d='M28 0H93a3 3 0 0 1 3 3V25a3 3 0 0 1-3 3H36a8 8 0 0 0-8 8V60a8 8 0 0 0 8 8H93a3 3 0 0 1 3 3V93a3 3 0 0 1-3 3H28A28 28 0 0 1 0 68V28A28 28 0 0 1 28 0Z'/><rect x='68' y='34' width='28' height='28' rx='3'/></svg>"
   },
   {
     "name": "@constella",
@@ -552,6 +566,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='var(--foreground)'><path fill-rule='evenodd' d='M5.5 2.5h9A4.5 4.5 0 0 1 19 7v6a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 1 13V7a4.5 4.5 0 0 1 4.5-4.5ZM5.2 5.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm4.2 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm4.2 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z'/></svg>"
   },
   {
+    "name": "@dahomey",
+    "homepage": "https://design.dahomey.dev",
+    "url": "https://design.dahomey.dev/r/{name}.json",
+    "description": "Thousands of components, sections and app screens, plus illustrations, icons, animations, charts, maps and sounds, in ten themes drawn from Benin. Free and MIT.",
+    "author": "Sêssi Olivier KAKPO",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 31 31' fill='var(--foreground)'><rect x='7' y='8.5' width='3' height='2' rx='0.5'/><rect x='7' y='12.5' width='3' height='2' rx='0.5'/><rect x='4' y='16.5' width='3' height='2' rx='0.5'/><rect x='10' y='16.5' width='3' height='2' rx='0.5'/><rect x='4' y='20.5' width='3' height='2' rx='0.5'/><rect x='10' y='20.5' width='3' height='2' rx='0.5'/><rect x='18' y='8.5' width='3' height='2' rx='0.5'/><rect x='24' y='8.5' width='3' height='2' rx='0.5'/><rect x='18' y='12.5' width='3' height='2' rx='0.5'/><rect x='24' y='12.5' width='3' height='2' rx='0.5'/><rect x='21' y='16.5' width='3' height='2' rx='0.5'/><rect x='21' y='20.5' width='3' height='2' rx='0.5'/></svg>"
+  },
+  {
     "name": "@dashral",
     "homepage": "https://dashral.com",
     "url": "https://dashral.com/r/{name}.json",
@@ -580,6 +602,13 @@
     "url": "https://www.dentil.dev/r/{name}.json",
     "description": "Dashboard primitives: a server-driven data table with Linear-style filters, promise-based modals and sheets, a date picker, and phone, currency, address and country inputs.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='var(--foreground)' fill-rule='evenodd' d='M4 0h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4ZM1 4v2h14V4H1Zm0 3v4h2V7H1Zm3 0v4h2V7H4Zm3 0v4h2V7H7Zm3 0v4h2V7h-2Zm3 0v4h2V7h-2Z'/></svg>"
+  },
+  {
+    "name": "@design-for-ai",
+    "homepage": "https://design.yaps.ai",
+    "url": "https://design.yaps.ai/r/{name}.json",
+    "description": "Animated React and React Native components, each with a design brief for coding agents: refracting WebGL glass, charts, AI chat and app screens. Over 100 are free under MIT; a separate Pro set is paid.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='5 5 18 18' fill='var(--foreground)'><rect x='6.5' y='6.5' width='6.5' height='6.5' rx='1.6'/><circle cx='18.25' cy='9.75' r='3.25'/><path d='M6.5 15h6.5v6.5A6.5 6.5 0 0 1 6.5 15Z'/><rect x='15' y='15' width='6.5' height='6.5' rx='3.25' opacity='.35'/></svg>"
   },
   {
     "name": "@designali",
@@ -1580,6 +1609,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -14 128 128' fill='var(--foreground)'><path d='M14 94 V44 A38 38 0 0 1 52 6 H78 V30 H52 A14 14 0 0 0 38 44 V44 H66 V64 H38 V94 Z M0 44 H14 V64 H0 Z'/><path d='M72 70 H96 V94 H72 Z'/></svg>"
   },
   {
+    "name": "@formhaven",
+    "homepage": "https://formhaven.net",
+    "url": "https://formhaven.net/r/{name}.json",
+    "description": "EU-hosted GDPR contact form blocks for Next.js and React wired to FormHaven (Hetzner Germany, zero US subprocessors, captcha-free EU proof-of-work).",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='#171717'/><path fill='#ffffff' d='M176 140h176v62H244v54h92v60h-92v80h-68z'/></svg>"
+  },
+  {
     "name": "@formscn",
     "homepage": "https://www.formscn.space",
     "url": "https://www.formscn.space/r/{name}.json",
@@ -1840,6 +1876,13 @@
     "logo": "<svg width='93' height='93' viewBox='0 0 93 93' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M46.5 93C72.1812 93 93 72.1812 93 46.5C93 20.8188 72.1812 0 46.5 0C20.8188 0 0 20.8188 0 46.5C0 72.1812 20.8188 93 46.5 93Z' fill='var(--foreground)'/><path d='M39.04 41.4L33.77 73H13.59L26.02 -1.91H45.48L40.65 27.5H41.24C43.07 23.92 45.63 21.12 48.92 19.12C52.21 17.1 55.94 16.08 60.11 16.08C64.06 16.08 67.35 16.98 69.99 18.79C72.62 20.59 74.49 23.08 75.59 26.25C76.69 29.42 76.89 33.05 76.21 37.15L70.21 73H50.02L55.29 41.4C55.73 38.62 55.38 36.44 54.23 34.85C53.11 33.27 51.27 32.47 48.71 32.47C47.05 32.47 45.54 32.84 44.17 33.57C42.83 34.28 41.71 35.3 40.8 36.64C39.92 37.96 39.34 39.54 39.04 41.39V41.4Z' fill='var(--background)'/></svg>"
   },
   {
+    "name": "@heft",
+    "homepage": "https://devzone.tools/ui",
+    "url": "https://devzone.tools/r/{name}.json",
+    "description": "Free 3D React components in plain CSS: a button that sinks, a dial, switch, slider, charts, flip counter, cards, dice and a coin. Three finishes, no 3D engine.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='5' y='20' width='54' height='36' rx='12' fill='#963a27'/><rect x='5' y='8' width='54' height='36' rx='12' fill='#ff6a4a'/><path d='M17 14h30' stroke='#ffb09f' stroke-width='4' stroke-linecap='round'/></svg>"
+  },
+  {
     "name": "@herocn",
     "homepage": "https://herocn.dev/",
     "url": "https://herocn.dev/r/{name}.json",
@@ -1852,6 +1895,13 @@
     "url": "https://www.heroicons-animated.com/r/{name}.json",
     "description": "An open-source collection of 316 beautifully animated heroicons for your projects.",
     "logo": "<svg fill='none' viewBox='0 0 156 166' xmlns='http://www.w3.org/2000/svg'><path clipRule='evenodd' d='m78.091 0 5.967 5.676c15.038 14.306 35.323 23.067 57.663 23.067.356 0 .711-.002 1.065-.006l6.363-.08 1.988 6.072a102.026 102.026 0 0 1 5.045 31.782c0 47.391-32.269 87.19-75.928 98.477l-2.163.559-2.163-.559C32.27 153.701 0 113.902 0 66.511c0-11.085 1.769-21.772 5.045-31.782l1.988-6.072 6.363.08c.354.004.71.006 1.065.006 22.34 0 42.625-8.761 57.664-23.067L78.09 0Z' fill='#8b5cf6' fillRule='evenodd'/><circle cx='58' cy='78' fill='white' r='14'/><circle cx='98' cy='78' fill='white' r='14'/><circle cx='61' cy='82' fill='black' r='5.5'/><circle cx='95' cy='82' fill='black' r='5.5'/></svg>"
+  },
+  {
+    "name": "@heroui-editor",
+    "homepage": "https://heroui-editor.tszones.com",
+    "url": "https://heroui-editor.tszones.com/r/{name}.json",
+    "description": "Toolbars, menus and block styles for heroui-editor, a rich text editor made of HeroUI v3 components.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect width='96' height='96' rx='20' fill='#0485f7'/><text x='48' y='45' text-anchor='middle' font-family='system-ui, -apple-system, Segoe UI, sans-serif' font-size='22' font-weight='700' fill='#ffffff'>HeroUI</text><text x='48' y='68' text-anchor='middle' font-family='system-ui, -apple-system, Segoe UI, sans-serif' font-size='18' font-weight='600' fill='#ffffff'>Editor</text></svg>"
   },
   {
     "name": "@heyompatil",
@@ -2186,6 +2236,14 @@
     "url": "https://kindui.dev/r/{name}.json",
     "description": "Editable React chart compositions backed by Kind UI Core, with explicit data, accessible interactions, and consumer-controlled animation.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 18V6m0 12h16M8 14l4-6 4 3 4-7'/></svg>"
+  },
+  {
+    "name": "@kinema",
+    "homepage": "https://kinemaui.com",
+    "url": "https://kinemaui.com/r/{name}.json",
+    "author": "Jeyanth",
+    "description": "Animated, accessible React components and sections for shadcn/ui. Tailwind v4, Radix and Motion, with one shared spring system.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='1' y='1' width='22' height='22' rx='7' fill='var(--foreground)'/><path d='M7 16.5c1.6-4.8 3.2-7.6 5-9 1.8 1.4 3.4 4.2 5 9' stroke='var(--background)' stroke-width='2' fill='none' stroke-linecap='round'/><circle cx='12' cy='16.5' r='1.6' fill='var(--background)'/></svg>"
   },
   {
     "name": "@kinematic",
@@ -2553,6 +2611,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='1.4' y='1.4' width='8.2' height='8.2' rx='1.1' fill='var(--foreground)'/><rect x='1.4' y='12.3' width='8.2' height='8.2' rx='1.1' fill='var(--foreground)'/><rect x='1.4' y='22.4' width='8.2' height='8.2' rx='1.1' fill='var(--foreground)'/><rect x='11.9' y='1.4' width='8.2' height='8.2' rx='1.1' fill='var(--foreground)'/><rect x='22.4' y='1.4' width='8.2' height='8.2' rx='1.1' fill='var(--foreground)'/><rect x='22.4' y='12.3' width='8.2' height='8.2' rx='1.1' fill='var(--foreground)'/><rect x='22.4' y='22.4' width='8.2' height='8.2' rx='1.1' fill='var(--foreground)'/></svg>"
   },
   {
+    "name": "@modulane",
+    "homepage": "https://www.modulane.dev",
+    "url": "https://www.modulane.dev/r/{name}.json",
+    "description": "SaaS admin components for shadcn: data table, audit log, API keys, webhooks, roles and permissions, approvals. 17 MIT-licensed components install without an account; the six larger ones need a paid plan.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='var(--foreground)'><rect x='1' y='2' width='4.5' height='16' rx='1.25'/><rect x='7.75' y='6' width='4.5' height='7' rx='1.25'/><rect x='14.5' y='2' width='4.5' height='16' rx='1.25'/></svg>"
+  },
+  {
     "name": "@moleculeui",
     "homepage": "https://www.moleculeui.design/",
     "url": "https://www.moleculeui.design/r/{name}.json",
@@ -2902,6 +2967,14 @@
     "logo": "<svg version='1.2' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' width='300' height='300'><g id='g3152'><g id='g49864'><path id='path2996' fill='currentColor' d='m148.68 296.79c-1.34-3.39-12.56-30.23-21.59-51.67-1.96-4.65-4.2-10.11-4.99-12.13l-1.42-3.68 3.54-8.66c1.95-4.76 8-19.28 13.45-32.27 5.45-12.99 10.49-25.15 11.2-27.02 1.56-4.11 1-4.93 7.78 11.38 2.85 6.86 8.77 21.03 13.15 31.5 4.39 10.47 8.54 20.44 9.21 22.16l1.24 3.13-3.87 9.21c-2.13 5.06-5.24 12.53-6.92 16.6-1.68 4.07-5.12 12.32-7.63 18.33-2.52 6.01-5.96 14.26-7.64 18.33-1.69 4.07-3.29 7.65-3.55 7.96-0.27 0.31-1.15-1.12-1.96-3.17zm-104.45-43.77c1.3-3.34 22.88-55.17 28.89-69.37 0.2-0.47 1.05-1.06 1.89-1.31 0.84-0.26 3.61-1.34 6.14-2.4 2.53-1.07 10.99-4.56 18.79-7.74 16.99-6.95 26.45-10.85 36.8-15.16 4.25-1.78 7.83-3.12 7.97-2.99 0.19 0.2-12.21 30.82-14.62 36.09-0.65 1.43-2.12 4.94-10.13 24.22l-4.5 10.83-18.75 7.72c-22.15 9.12-23.94 9.85-29.03 11.85-2.15 0.84-4.86 1.96-6.03 2.49-2.1 0.94-13.42 5.57-16.46 6.73-1.4 0.54-1.5 0.44-0.96-0.96zm209.23 0.48c-1.37-0.6-8.23-3.41-15.25-6.26-7.02-2.84-15.95-6.5-19.85-8.12-3.9-1.61-9.81-4.04-13.12-5.39-19.26-7.82-21.12-8.73-21.89-10.67-0.41-1.05-3.51-8.56-6.87-16.71-6.11-14.78-9.39-22.72-15.43-37.36-1.76-4.26-3.87-9.3-4.69-11.2-0.83-1.89-1.39-3.56-1.25-3.69 0.14-0.14 10.12 3.82 22.18 8.8 12.06 4.99 27.67 11.38 34.69 14.22 7.02 2.84 13.31 5.66 13.98 6.27 1.11 1.02 2.6 4.3 9.42 20.85 1.28 3.1 4.31 10.4 6.73 16.21 2.41 5.82 6.09 14.7 8.17 19.74 2.08 5.04 4.29 10.35 4.91 11.8 0.62 1.46 1.04 2.64 0.94 2.62-0.11-0.02-1.31-0.51-2.67-1.11zm-217.82-88.95c-19.37-8.03-35.41-14.78-35.63-15.01-0.23-0.23 5.09-2.65 11.82-5.39 22.65-9.21 29.96-12.21 32.09-13.16 1.17-0.53 5.8-2.45 10.28-4.27 4.49-1.82 9.95-4.08 12.15-5.01 2.19-0.94 4.27-1.7 4.61-1.7 0.59 0 11.67 4.41 22.95 9.14 2.93 1.23 9.63 3.98 14.89 6.12 5.27 2.14 11.65 4.77 14.19 5.84 2.53 1.08 7.88 3.3 11.87 4.95 6.33 2.61 8.87 4.26 6.58 4.26-0.37 0-3.64 1.24-7.26 2.77-3.62 1.52-12.33 5.14-19.35 8.03-7.02 2.9-19.46 8.03-27.65 11.41-8.19 3.38-15.21 6.25-15.6 6.38-0.39 0.13-16.56-6.34-35.94-14.36zm188.04 12.58c-2.54-1.08-18.17-7.59-34.75-14.45-16.57-6.86-30.39-12.73-30.71-13.03-0.52-0.5 8.91-4.59 37.45-16.25 5.46-2.23 13.91-5.71 18.79-7.73 4.87-2.02 10.14-4.15 11.7-4.75l2.83-1.08 10.64 4.39c5.85 2.41 15.58 6.43 21.63 8.93 6.04 2.5 15.93 6.56 21.98 9.02 6.04 2.47 12.43 5.11 14.18 5.88 3.14 1.37 3.16 1.41 1.42 2.11-0.98 0.39-5.92 2.45-10.99 4.58-5.07 2.12-13.69 5.67-19.15 7.88-5.46 2.21-11.68 4.77-13.82 5.69-7.73 3.31-26.18 10.89-26.38 10.84-0.12-0.03-2.29-0.94-4.82-2.03zm-91.48-37.79c-6.04-2.51-17.69-7.29-25.88-10.63-8.19-3.34-16.16-6.62-17.72-7.29-9.36-4.06-15.05-6.35-15.76-6.35-0.45 0-1.04-0.71-1.31-1.58-0.44-1.42-7.51-18.61-15.3-37.19-4.87-11.62-13.37-32.41-13.37-32.7 0-0.26 19.15 7.38 31.55 12.6 3.12 1.31 13.17 5.45 22.34 9.2 9.16 3.75 17.02 7.18 17.46 7.63 0.44 0.44 5.34 11.75 10.89 25.12 5.55 13.38 12.1 29.16 14.55 35.07 2.46 5.91 4.26 10.73 4.01 10.71-0.26-0.02-5.41-2.08-11.46-4.59zm24.11 3.88c0-0.4 1.24-3.65 2.74-7.21 1.51-3.57 7.94-19.02 14.28-34.33 6.35-15.31 11.9-28.22 12.33-28.68 0.43-0.46 5.1-2.56 10.36-4.68 5.27-2.12 11.17-4.55 13.12-5.4 1.95-0.85 9.61-4.02 17.02-7.04 7.41-3.03 17.38-7.1 22.16-9.05 4.77-1.95 8.68-3.35 8.68-3.12 0 0.44-20.28 49.41-26.2 63.26l-3.31 7.75-7.05 2.91c-3.88 1.6-13.43 5.5-21.23 8.68-7.8 3.18-14.82 6.07-15.6 6.43-1.31 0.61-16.17 6.72-23.93 9.85-1.92 0.78-3.37 1.05-3.37 0.63zm-8.49-7.48c-1.26-3.03-6.6-15.82-11.86-28.42-5.27-12.6-10.82-25.9-12.34-29.54-1.52-3.65-2.76-6.99-2.76-7.43 0-0.44 1.87-5.23 4.16-10.64 2.28-5.41 8.89-21.18 14.68-35.03 5.79-13.86 10.74-24.96 11-24.67 0.25 0.28 3.42 7.65 7.03 16.38 3.61 8.72 10.17 24.46 14.57 34.98l8.01 19.12-8.51 20.35c-4.67 11.2-9.56 22.89-10.86 25.99-1.3 3.11-4.02 9.61-6.05 14.45-2.02 4.85-3.93 9.08-4.23 9.4-0.3 0.32-1.58-1.9-2.84-4.94z'/></g></g></svg>"
   },
   {
+    "name": "@orbish",
+    "homepage": "https://orbish.rushikeshmahajan.com",
+    "url": "https://orbish.rushikeshmahajan.com/r/{name}.json",
+    "description": "64 thinking-state orbs for AI agents, drawn as shaded 3D dots on a single canvas. React and TypeScript.",
+    "author": "Rushikesh Mahajan",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='var(--foreground)'><circle cx='15' cy='14.3' r='0.31' fill-opacity='0.42'/><circle cx='10.3' cy='14.3' r='0.32' fill-opacity='0.42'/><circle cx='12.2' cy='8.7' r='0.34' fill-opacity='0.44'/><circle cx='16.9' cy='9' r='0.37' fill-opacity='0.45'/><circle cx='7.7' cy='9.3' r='0.39' fill-opacity='0.47'/><circle cx='19.3' cy='15.2' r='0.4' fill-opacity='0.47'/><circle cx='14.9' cy='19.5' r='0.4' fill-opacity='0.48'/><circle cx='10.3' cy='19.6' r='0.41' fill-opacity='0.49'/><circle cx='6.2' cy='15.4' r='0.41' fill-opacity='0.49'/><circle cx='20.8' cy='10.1' r='0.46' fill-opacity='0.52'/><circle cx='15' cy='4.5' r='0.49' fill-opacity='0.53'/><circle cx='10.3' cy='4.6' r='0.49' fill-opacity='0.54'/><circle cx='4.2' cy='10.6' r='0.51' fill-opacity='0.55'/><circle cx='18.1' cy='20.8' r='0.52' fill-opacity='0.56'/><circle cx='21.8' cy='16.8' r='0.54' fill-opacity='0.58'/><circle cx='7.7' cy='21.1' r='0.55' fill-opacity='0.58'/><circle cx='13' cy='22.8' r='0.56' fill-opacity='0.59'/><circle cx='19.3' cy='5.4' r='0.57' fill-opacity='0.59'/><circle cx='4' cy='17.1' r='0.57' fill-opacity='0.59'/><circle cx='6.2' cy='5.6' r='0.59' fill-opacity='0.6'/><circle cx='23.2' cy='11.7' r='0.62' fill-opacity='0.62'/><circle cx='2.5' cy='12.4' r='0.67' fill-opacity='0.66'/><circle cx='17.4' cy='22.7' r='0.69' fill-opacity='0.68'/><circle cx='14.9' cy='2.6' r='0.7' fill-opacity='0.68'/><circle cx='10.3' cy='2.7' r='0.71' fill-opacity='0.69'/><circle cx='9.1' cy='22.9' r='0.72' fill-opacity='0.69'/><circle cx='21.8' cy='7' r='0.72' fill-opacity='0.69'/><circle cx='22' cy='18.7' r='0.72' fill-opacity='0.69'/><circle cx='4' cy='7.3' r='0.74' fill-opacity='0.71'/><circle cx='4.2' cy='19' r='0.75' fill-opacity='0.74'/><circle cx='13.4' cy='23.6' r='0.78' fill-opacity='0.73'/><circle cx='23.5' cy='13.6' r='0.79' fill-opacity='0.74'/><circle cx='18.1' cy='3.9' r='0.82' fill-opacity='0.76'/><circle cx='2.8' cy='14.3' r='0.91'/><circle cx='7.7' cy='4.2' r='0.87' fill-opacity='0.86'/><circle cx='19.8' cy='20.4' r='0.88' fill-opacity='0.8'/><circle cx='22' cy='8.9' r='0.89' fill-opacity='0.81'/><circle cx='6.7' cy='20.6' r='0.92' fill-opacity='0.91'/><circle cx='13' cy='3.2' r='0.9' fill-opacity='0.82'/><circle cx='4.2' cy='9.2' r='1.02'/><circle cx='21.8' cy='15.4' r='0.95' fill-opacity='0.85'/><circle cx='15.7' cy='21.4' r='0.97' fill-opacity='0.86'/><circle cx='11' cy='21.5' r='0.98' fill-opacity='0.87'/><circle cx='17.4' cy='5.7' r='0.99' fill-opacity='0.88'/><circle cx='5.2' cy='15.9' r='1.05'/><circle cx='9.1' cy='6' r='1.07'/><circle cx='19.8' cy='10.6' r='1.05' fill-opacity='0.92'/><circle cx='6.7' cy='10.8' r='1.11'/><circle cx='18.3' cy='16.7' r='1.07' fill-opacity='0.93'/><circle cx='13.4' cy='6.7' r='1.08' fill-opacity='0.94'/><circle cx='9.1' cy='17' r='1.1' fill-opacity='0.96'/><circle cx='13.8' cy='17.3' r='1.12' fill-opacity='0.97'/><circle cx='15.7' cy='11.7' r='1.14'/><circle cx='11' cy='11.7' r='1.15'/></svg>"
+  },
+  {
     "name": "@organui",
     "homepage": "https://organui.com",
     "url": "https://organui.com/r/{name}.json",
@@ -3021,6 +3094,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'><path d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z' /><path d='M20 3v4' /><path d='M22 5h-4' /><path d='M4 17v2' /><path d='M5 18H3' /></svg>"
   },
   {
+    "name": "@peoplesearch",
+    "homepage": "https://peoplesearch.im/developers/embed",
+    "url": "https://peoplesearch.im/r/{name}.json",
+    "description": "People search for the users of your own ATS, CRM or sales tool: a plain-words search, a result list and each person's work email on demand, with the server route behind it. Runs on sample people until you add a key.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='16' fill='#0066FF'/><path d='M20 44 33 20M33 44 46 20' stroke='#FFFFFF' stroke-width='7.5' stroke-linecap='round' fill='none'/></svg>"
+  },
+  {
     "name": "@pestoui",
     "homepage": "https://pestoui.vercel.app",
     "url": "https://pestoui.vercel.app/r/{name}.json",
@@ -3076,6 +3156,13 @@
     "url": "https://pixikit.com/r/{name}.json",
     "description": "Animated components, effects and blocks for shadcn/ui, light and dark, styled with Tailwind CSS or plain CSS.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='2' y='2' width='9' height='9' rx='2.5' fill='var(--foreground)'/><rect x='13' y='2' width='9' height='9' rx='2.5' fill='var(--foreground)' fill-opacity='.8'/><rect x='2' y='13' width='9' height='9' rx='2.5' fill='var(--foreground)' fill-opacity='.8'/><rect x='13' y='13' width='9' height='9' rx='2.5' fill='var(--foreground)' fill-opacity='.3'/></svg>"
+  },
+  {
+    "name": "@pixilui-icons",
+    "homepage": "https://icons.pixilui.com",
+    "url": "https://icons.pixilui.com/r/{name}.json",
+    "description": "Open-source animated icons for AI products. They play on hover and follow an agent's run: waiting, working, done, failed. CSS only, with no animation library.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3.5 0 19 19' shape-rendering='crispEdges'><path fill='var(--foreground)' d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM10 10h1v1h-1zM0 11h1v1h-1zM7 11h5v1h-5zM0 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h1v1h-1zM3 13h2v1h-2zM7 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM0 15h2v1h-2zM5 15h1v1h-1zM8 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM7 18h2v1h-2z'/><path fill='#3F78FF' d='M1 2h1v1h-1zM1 3h1v1h-1z'/><path fill='#5A8BFF' d='M2 3h1v1h-1zM1 4h3v1h-3zM1 5h1v1h-1z'/><path fill='#7480FF' d='M2 5h3v1h-3zM1 6h4v1h-4zM1 7h2v1h-2z'/><path fill='#8B7BFF' d='M5 6h1v1h-1zM3 7h4v1h-4zM1 8h5v1h-5zM1 9h3v1h-3z'/><path fill='#A57FFD' d='M6 8h2v1h-2zM4 9h5v1h-5zM1 10h5v1h-5zM1 11h3v1h-3zM1 12h1v1h-1z'/><path fill='#BE84FA' d='M6 10h4v1h-4zM4 11h3v1h-3zM2 12h2v1h-2zM5 12h2v1h-2zM1 13h2v1h-2zM1 14h1v1h-1z'/><path fill='#D88AE8' d='M5 13h2v1h-2zM6 14h2v1h-2z'/><path fill='#EE93D6' d='M6 15h2v1h-2zM7 16h1v1h-1z'/><path fill='#F8A3CF' d='M8 16h1v1h-1zM7 17h2v1h-2z'/></svg>"
   },
   {
     "name": "@plate",
@@ -3257,6 +3344,13 @@
     "url": "https://react-easy-modals-docs.vercel.app/r/styles/{style}/{name}.json",
     "description": "Modal component for react-easy-modals. Integrates with shadcn Dialog for a simple, powerful modal system with TypeScript support and promise-based API.",
     "logo": "<svg width='500' height='500' viewBox='0 0 500 500' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M442.515 470.873C441.34 486.958 427.92 499.643 411.536 499.643H88.4652C72.0806 499.643 58.6595 486.958 57.4849 470.873C63.1615 473.568 69.5098 475.079 76.2115 475.079H423.788C430.49 475.079 436.838 473.568 442.515 470.873Z' fill='var(--foreground)'/><path d='M43.4246 431.686C51.0253 437.231 60.3877 440.505 70.5161 440.505H429.484C439.611 440.505 448.974 437.233 456.574 431.69C456.396 449.647 441.787 464.149 423.788 464.149H76.2115C58.2115 464.149 43.6008 449.645 43.4246 431.686Z' fill='var(--foreground)'/><path fill-rule='evenodd' clip-rule='evenodd' d='M429.484 1C448.547 1 464 16.4534 464 35.5161V394.484C464 413.547 448.547 429 429.484 429H70.5161C51.4534 429 36 413.547 36 394.484V35.5161C36 16.4534 51.4534 1 70.5161 1H429.484ZM403.315 53.5202L383.383 33.5881L371.179 45.7912L391.112 65.7234L371.179 85.6555L383.383 97.8586L403.315 77.9265L423.247 97.8586L435.45 85.6555L415.518 65.7234L435.45 45.7912L423.247 33.5881L403.315 53.5202Z' fill='var(--foreground)'/></svg>"
+  },
+  {
+    "name": "@react-juice",
+    "homepage": "https://reactjuice.dev",
+    "url": "https://reactjuice.dev/r/{name}.json",
+    "description": "Animated React components, text effects and interactive WebGL backgrounds with editable source, plus a portfolio template that works like a video timeline.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><linearGradient id='react-juice-g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffb03a'/><stop offset='.5' stop-color='#ff5a4f'/><stop offset='1' stop-color='#ff4f9a'/></linearGradient><clipPath id='react-juice-j'><path d='M13 2.5h11.5V20a9.5 9.5 0 0 1-9.5 9.5h-1A9.5 9.5 0 0 1 4.5 20v-2h7v2a2.7 2.7 0 0 0 2.7 2.7h.6a2.7 2.7 0 0 0 2.7-2.7V9H13Z'/></clipPath><rect width='32' height='32' rx='8'/><g transform='translate(5.56 4.48) scale(.72)'><g clip-path='url(#react-juice-j)'><path d='M0 0h32v32H0Z' fill='#f6f6f6'/><path d='M0 17.5c4-2.4 8-2.4 12 0s8 2.4 12 0 6-2.4 8-1V32H0Z' fill='url(#react-juice-g)'/></g></g></svg>"
   },
   {
     "name": "@react-slot",
@@ -3958,6 +4052,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#000'/><g fill='#fff'><rect x='12' y='12' width='40' height='12' rx='2'/><rect x='12' y='28' width='12' height='24' rx='2'/><rect x='28' y='28' width='24' height='24' rx='2'/></g></svg>"
   },
   {
+    "name": "@stylesheaf",
+    "homepage": "https://stylesheaf.dev",
+    "url": "https://stylesheaf.dev/r/{style}/{name}.json",
+    "description": "React and Tailwind component libraries, one per aesthetic: torn-paper Mission School and letterpress Proof, for Base UI and Radix.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='var(--foreground)'><path d='M56 5V13C56 25 48 30 36 30H8V26C8 13 17 5 30 5ZM8 59V51C8 39 16 34 28 34H56V38C56 51 47 59 34 59Z'/></svg>"
+  },
+  {
     "name": "@styleui",
     "homepage": "https://www.styleui.dev/",
     "url": "https://www.styleui.dev/r/{name}.json",
@@ -4005,6 +4106,13 @@
     "url": "https://shuip.plvo.dev/r/{style}/{name}.json",
     "description": "Business-focused React components, blocks and form fields for Next.js, built on shadcn/ui with React Hook Form, TanStack Form and TanStack Query.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M21 11A5 5 0 1 0 16 16' fill='none' stroke='var(--foreground)' stroke-width='4.5' stroke-linecap='round'/><path d='M16 16A5 5 0 1 1 11 21' fill='none' stroke='var(--foreground)' stroke-width='4.5' stroke-linecap='round' opacity='.45'/></svg>"
+  },
+  {
+    "name": "@surveyjs",
+    "homepage": "https://shadcn.demos.surveyjs.io",
+    "url": "https://shadcn.demos.surveyjs.io/r/{name}.json",
+    "description": "Multi-step form rendered from JSON, with conditional logic, dynamic rows and calculated totals, styled by your shadcn tokens. MIT-licensed.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 48 48'><rect width='48' height='48' fill='#19b394' rx='10'/><path fill='#fff' d='m38.7 24.6-.2.3H38l-.5-.3-.6-.3-.9-.1h-.8l-.5.4q-.3 0-.4.4v.6q0 .4.2.7l.6.5.8.3 2 .7.8.6q.5.3.6.9.3.5.3 1.2 0 .8-.3 1.4-.2.7-.8 1.2-.5.5-1.2.8-.8.3-1.7.3a5 5 0 0 1-2.2-.4l-1.7-1 .7-1.1.2-.2h.7l1.3.8 1 .2q1 0 1.4-.5.6-.4.5-1.2 0-.5-.2-.8-.1-.3-.6-.4l-.8-.4-2-.7-.8-.5-.7-1a4 4 0 0 1 0-2.5q.3-.7.8-1 .5-.6 1.2-.8t1.6-.3q1 0 1.9.3t1.5 1zM30.1 30l-.2 1.7q-.2.8-.8 1.4l-1.1.8q-.7.3-1.7.3l-1.7-.2.2-1.5.4-.2.3.1H27l.6-.5.3-.7.1-1.2v-7.5h2.2zm-8.2-13.6-.4.4-.5.2-.7-.3-.8-.5-1.2-.5q-.7-.2-1.6-.2t-1.5.2l-1 .5q-.6.5-.7.9l-.2 1q0 .9.4 1.4l1.1.8 1.6.7 3.7 1.3q1 .5 1.6 1.1T23 25q.4 1 .4 2.3 0 1.5-.5 2.8t-1.5 2.2a7 7 0 0 1-2.3 1.5q-1.4.5-3.2.5a10 10 0 0 1-4-.7 10 10 0 0 1-3.2-2.1l1.2-2 .4-.3.5-.1q.4 0 .8.3l2.5 1.3q.7.3 1.9.3a4 4 0 0 0 2.7-.8q.9-.8.9-2.3 0-.9-.4-1.4-.4-.6-1.2-1l-1.6-.6-3.6-1.2-1.6-1.1a5 5 0 0 1-1.2-1.7 7 7 0 0 1 0-4.8 6 6 0 0 1 1.5-2q.9-.9 2.2-1.4 1.4-.6 3-.5 2 0 3.5.6 1.6.7 2.8 1.6z'/></svg>"
   },
   {
     "name": "@svg-scroll-draw",
@@ -4185,6 +4293,14 @@
     "url": "https://toolbelt.doddi.dev/r/{name}.json",
     "description": "A composable developer toolbar for React: live readouts along the bottom of the page and a draggable window per tool. Built on Base UI, with your own tools alongside.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' fill='none'><rect x='11.5' y='13.5' width='105' height='101' rx='24.5' stroke='var(--foreground)' stroke-width='7'/><rect x='22' y='68' width='84' height='32' rx='16' fill='var(--foreground)'/><circle cx='41' cy='84' r='5.6' fill='var(--background)'/><circle cx='58.36' cy='84' r='5.6' fill='var(--background)'/></svg>"
+  },
+  {
+    "name": "@tritium",
+    "homepage": "https://tritium.bezel.new",
+    "url": "https://tritium.bezel.new/r/{name}.json",
+    "description": "Accessible React components on React Aria with plain CSS Modules: no Tailwind, neutral by default, themed entirely by CSS variables.",
+    "author": "Bezel",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 250'><rect x='8' y='8' width='234' height='234' rx='48' fill='none' stroke='var(--foreground)' stroke-width='16'/><path d='M70 76H180V92H133V178H117V92H70Z' fill='var(--foreground)' stroke='var(--foreground)' stroke-width='16' stroke-linejoin='round'/></svg>"
   },
   {
     "name": "@tuffui",
@@ -4414,6 +4530,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6.5 4.5v12.25a9.5 9.5 0 0 0 19 0V4.5' fill='none' stroke='var(--foreground)' stroke-width='4.5' stroke-linecap='round'/><rect x='12' y='9' width='8' height='8' rx='1.75' fill='var(--foreground)'/></svg>"
   },
   {
+    "name": "@uistax",
+    "homepage": "https://uistax.com/demos/parts",
+    "url": "https://uistax.com/demos/parts/r/{name}.json",
+    "description": "Form controls and widgets in one TypeScript file each: an OTP code input, a calendar heatmap you can drag over, and playful controls made of water, wax, wool and paper. No packages besides React.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='var(--foreground)'><rect x='5' y='7' width='16' height='5.4' rx='1.6'/><rect x='8' y='13.3' width='16' height='5.4' rx='1.6'/><rect x='11' y='19.6' width='16' height='5.4' rx='1.6'/></svg>"
+  },
+  {
     "name": "@uitripled",
     "homepage": "https://ui.tripled.work",
     "url": "https://ui.tripled.work/r/{name}.json",
@@ -4519,6 +4642,13 @@
     "url": "https://venusui.com/r/{name}.json",
     "description": "React components, blocks and page templates for shadcn/ui and Tailwind CSS v4, free under the MIT license.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='var(--foreground)'><rect x='1' y='1' width='8' height='8' rx='2'/><rect x='11' y='1' width='8' height='8' rx='2' opacity='.35'/><rect x='1' y='11' width='8' height='8' rx='2' opacity='.35'/><rect x='11' y='11' width='8' height='8' rx='2' opacity='.35'/></svg>"
+  },
+  {
+    "name": "@video-sound-effects",
+    "homepage": "https://anvolworks.com/guides/remotion-sound-effects",
+    "url": "https://anvolworks.com/r/{name}.json",
+    "description": "Remotion shots with the sound already in them, plus one component that lands a sound on an exact moment. MIT code, CC0 sounds.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round'><path d='M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4'/></svg>"
   },
   {
     "name": "@videojs",
@@ -4657,6 +4787,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 119 79' fill='var(--foreground)'><path fill-rule='evenodd' d='M4.04319 7.68975C9.78118 4.37389 20.1183 10.9755 29.7031 23.1293C29.4882 25.8388 29.372 28.6515 29.372 31.533C29.372 40.5731 30.4981 48.9209 32.3979 55.6731C32.6687 49.5488 33.7346 42.6417 35.6559 35.481C41.0844 15.2031 51.4169 0.0817134 59.5017 0C67.5865 0.0817134 77.9154 15.1988 83.3482 35.481C85.2652 42.6417 86.3311 49.5488 86.6019 55.6731C88.506 48.9209 89.6278 40.5731 89.6278 31.533C89.6278 28.6515 89.5113 25.8431 89.2964 23.1293C98.8813 10.9712 109.219 4.37389 114.957 7.68975C122.38 11.9776 119.293 31.2233 108.066 50.6799C98.2451 67.7065 85.4414 79.2453 77.4211 78.9959C69.3062 79.1722 58.8445 63.9692 53.3687 43.5192L53.2397 43.0332C53.1538 44.7707 53.1108 46.5383 53.1108 48.336C53.1108 55.5698 53.8325 62.3607 55.0961 68.2441C50.6432 75.0306 45.7954 79.0862 41.5831 78.9959C33.5627 79.2496 20.763 67.7065 10.9374 50.6799C-0.293621 31.2233 -3.3797 11.9776 4.04319 7.68975Z'/></svg>"
   },
   {
+    "name": "@wizardcn",
+    "homepage": "https://wizardcn.educalvolopez.com",
+    "url": "https://wizardcn.educalvolopez.com/r/{name}.json",
+    "description": "React components made of wax, ink, brass and glass: a sealed letter, a map that unfolds, potions that pour, seven familiars that act out agent states, and the everyday controls to match.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><path fill='var(--foreground)' fill-rule='evenodd' d='M98 3c23-2 31 9 49 16 20 7 37 11 43 31 5 18-5 29-3 48 2 20 10 32 0 51-10 17-28 14-44 26-14 10-25 25-45 24-20-1-27-15-44-23-18-8-36-9-44-27-9-19 4-31 3-50C12 81 1 68 9 50c8-18 28-17 43-26C68 14 77 5 98 3Zm2 27a71 71 0 1 0 0 142 71 71 0 0 0 0-142Z'/><path fill='none' stroke='var(--foreground)' stroke-width='14' stroke-linecap='round' stroke-linejoin='round' d='m53 74 24 64 23-49 23 49 24-64'/><path fill='var(--foreground)' d='M100 39q2 16 16 18-14 2-16 18-2-16-16-18 14-2 16-18Z'/></svg>"
+  },
+  {
     "name": "@wunderui",
     "homepage": "https://wunderui.com",
     "url": "https://wunderui.com/r/{name}.json",
@@ -4707,6 +4844,13 @@
     "description": "Chinese-first React components in a line-grid style: bar controls, motion graphics, charts, an AI chat panel and an app shell template. Built on Base UI.",
     "author": "Travins",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 584 584' fill='var(--foreground)'><path transform='translate(84 0)' d='M156 130 416 0 416 36 156 166ZM156 192 416 62 416 98 156 228ZM156 254 416 124 416 160 156 290ZM0 394 416 186 416 258 0 466ZM78 453 416 284 416 356 78 525ZM156 512 416 382 416 454 156 584Z'/></svg>"
+  },
+  {
+    "name": "@yolkui",
+    "homepage": "https://yolkui.com",
+    "url": "https://yolkui.com/r/{name}.json",
+    "description": "Accessible React components built on Base UI and Tailwind CSS v4, with light and dark mode and right to left support.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><path d='M129.231 0H110.769C49.593 0 0 49.593 0 110.769V129.231C0 190.407 49.593 240 110.769 240H129.231C190.407 240 240 190.407 240 129.231V110.769C240 49.593 190.407 0 129.231 0Z' fill='#fe9a00'/><path d='M120.006 18.462C130.202 18.462 138.467 26.727 138.467 36.923C138.467 46.391 131.34 54.194 122.159 55.261L120.006 55.385C111.389 55.385 103.038 57.063 95.278 60.28C87.445 63.528 80.32 68.306 74.316 74.31C68.311 80.315 63.533 87.439 60.285 95.272C56.38 104.691 45.579 109.16 36.16 105.254C26.742 101.349 22.273 90.548 26.178 81.129C31.289 68.805 38.79 57.619 48.207 48.202C57.624 38.785 68.81 31.284 81.135 26.173C93.359 21.104 106.514 18.462 120.006 18.462Z' fill='#ffffff'/></svg>"
   },
   {
     "name": "@yukihi",
