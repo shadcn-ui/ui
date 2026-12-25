@@ -67,6 +67,7 @@ export function AccountAccess() {
             hugeicons="SquareLock02Icon"
             phosphor="LockKeyIcon"
             remixicon="RiLockLine"
+            qingicon="QiLockLine"
           />
           Update Security
         </Button>
@@ -78,6 +79,7 @@ export function AccountAccess() {
               hugeicons="AlertCircleIcon"
               phosphor="WarningCircleIcon"
               remixicon="RiErrorWarningLine"
+              qingicon="QiCircleWarning"
               className="text-destructive"
             />
           </ItemMedia>
@@ -93,6 +95,7 @@ export function AccountAccess() {
             hugeicons="ArrowRight01Icon"
             phosphor="ArrowRightIcon"
             remixicon="RiArrowRightLine"
+            qingicon="QiArrowRight"
             className="size-4"
           />
         </Item>

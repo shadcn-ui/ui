@@ -467,6 +467,7 @@ function DialogChatSettings() {
                                 hugeicons="AlertCircleIcon"
                                 phosphor="InfoIcon"
                                 remixicon="RiInformationLine"
+                                qingicon="QiInformation"
                               />
                             </InputGroupButton>
                             <Tooltip className="flex items-center gap-2">

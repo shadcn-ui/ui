@@ -88,6 +88,7 @@ function NavigationMenuTrigger({
         hugeicons="ArrowDown01Icon"
         phosphor="CaretDownIcon"
         remixicon="RiArrowDownSLine"
+        qingicon="QiChevronDown"
         className="cn-navigation-menu-trigger-icon"
         aria-hidden="true"
       />

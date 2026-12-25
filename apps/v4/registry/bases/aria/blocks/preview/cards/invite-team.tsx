@@ -65,6 +65,7 @@ export function InviteTeam() {
             hugeicons="PlusSignIcon"
             phosphor="PlusIcon"
             remixicon="RiAddLine"
+            qingicon="QiCharPlusL"
             data-icon="inline-start"
           />
           Add another
@@ -86,6 +87,7 @@ export function InviteTeam() {
                   hugeicons="Copy01Icon"
                   phosphor="CopyIcon"
                   remixicon="RiFileCopyLine"
+                  qingicon="QiCopy"
                 />
               </InputGroupButton>
             </InputGroupAddon>

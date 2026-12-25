@@ -76,6 +76,7 @@ export function ActivateAgentDialog() {
                   hugeicons="CheckmarkCircle02Icon"
                   phosphor="CheckCircleIcon"
                   remixicon="RiCheckboxCircleLine"
+                  qingicon="QiCircleCheck"
                   className="size-5 fill-primary text-primary-foreground"
                 />
               </ItemMedia>

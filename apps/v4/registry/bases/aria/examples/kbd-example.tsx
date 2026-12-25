@@ -87,6 +87,7 @@ function KbdWithIcons() {
             hugeicons="DashedLineCircleIcon"
             phosphor="CircleDashedIcon"
             remixicon="RiLoaderLine"
+            qingicon="QiCircleDashedDot"
           />
         </Kbd>
         <Kbd>
@@ -96,6 +97,7 @@ function KbdWithIcons() {
             hugeicons="ArrowLeft01Icon"
             phosphor="ArrowLeftIcon"
             remixicon="RiArrowLeftLine"
+            qingicon="QiArrowLeft"
           />
         </Kbd>
         <Kbd>
@@ -105,6 +107,7 @@ function KbdWithIcons() {
             hugeicons="ArrowRight01Icon"
             phosphor="ArrowRightIcon"
             remixicon="RiArrowRightLine"
+            qingicon="QiArrowRight"
           />
         </Kbd>
       </KbdGroup>
@@ -123,6 +126,7 @@ function KbdWithIconsAndText() {
             hugeicons="ArrowLeft01Icon"
             phosphor="ArrowLeftIcon"
             remixicon="RiArrowLeftLine"
+            qingicon="QiArrowLeft"
           />
           Left
         </Kbd>
@@ -133,6 +137,7 @@ function KbdWithIconsAndText() {
             hugeicons="DashedLineCircleIcon"
             phosphor="CircleDashedIcon"
             remixicon="RiLoaderLine"
+            qingicon="QiCircleDashedDot"
           />
           Voice Enabled
         </Kbd>
@@ -165,6 +170,7 @@ function KbdInTooltip() {
             hugeicons="FloppyDiskIcon"
             phosphor="FloppyDiskIcon"
             remixicon="RiSaveLine"
+            qingicon="QiFloppyDisk"
           />
         </Button>
         <Tooltip className="pr-1.5">

@@ -28,6 +28,7 @@ function Checkbox({
           hugeicons="Tick02Icon"
           phosphor="CheckIcon"
           remixicon="RiCheckLine"
+          qingicon="QiCharCheckL"
         />
       </CheckboxIndicator>
     </CheckboxPrimitive>

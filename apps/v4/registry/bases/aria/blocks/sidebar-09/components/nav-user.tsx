@@ -53,6 +53,7 @@ export function NavUser({
               hugeicons="UnfoldMoreIcon"
               phosphor="CaretUpDownIcon"
               remixicon="RiArrowUpDownLine"
+              qingicon="QiChevronUpDown"
               className="ml-auto size-4"
             />
           </SidebarMenuButton>
@@ -82,6 +83,7 @@ export function NavUser({
                   hugeicons="SparklesIcon"
                   phosphor="SparkleIcon"
                   remixicon="RiSparklingLine"
+                  qingicon="QiSparkles"
                 />
                 Upgrade to Pro
               </DropdownMenuItem>
@@ -95,6 +97,7 @@ export function NavUser({
                   hugeicons="CheckmarkBadgeIcon"
                   phosphor="CheckCircleIcon"
                   remixicon="RiCheckboxCircleLine"
+                  qingicon="QiBadgeCheck"
                 />
                 Account
               </DropdownMenuItem>
@@ -105,6 +108,7 @@ export function NavUser({
                   hugeicons="CreditCardIcon"
                   phosphor="CreditCardIcon"
                   remixicon="RiBankCardLine"
+                  qingicon="QiCreditCard"
                 />
                 Billing
               </DropdownMenuItem>
@@ -115,6 +119,7 @@ export function NavUser({
                   hugeicons="NotificationIcon"
                   phosphor="BellIcon"
                   remixicon="RiNotificationLine"
+                  qingicon="QiBell"
                 />
                 Notifications
               </DropdownMenuItem>
@@ -127,6 +132,7 @@ export function NavUser({
                 hugeicons="LogoutIcon"
                 phosphor="SignOutIcon"
                 remixicon="RiLogoutBoxLine"
+                qingicon="QiArrowBracketRight"
               />
               Log out
             </DropdownMenuItem>

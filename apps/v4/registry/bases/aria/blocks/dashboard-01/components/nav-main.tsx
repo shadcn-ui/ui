@@ -34,6 +34,7 @@ export function NavMain({
                 hugeicons="PlusSignCircleIcon"
                 phosphor="PlusCircleIcon"
                 remixicon="RiAddCircleFill"
+                qingicon="QiCirclePlus"
               />
               <span>Quick Create</span>
             </SidebarMenuButton>
@@ -48,6 +49,7 @@ export function NavMain({
                 hugeicons="Mail01Icon"
                 phosphor="EnvelopeIcon"
                 remixicon="RiMailLine"
+                qingicon="QiMail"
               />
               <span className="sr-only">Inbox</span>
             </Button>

@@ -76,6 +76,7 @@ export function PromptInput({
                     hugeicons="PlusSignIcon"
                     phosphor="PlusIcon"
                     remixicon="RiAddLine"
+                    qingicon="QiCharPlusL"
                   />
                   <span className="sr-only">Add</span>
                 </InputGroupButton>
@@ -89,6 +90,7 @@ export function PromptInput({
                       hugeicons="AttachmentIcon"
                       phosphor="PaperclipIcon"
                       remixicon="RiAttachmentLine"
+                      qingicon="QiAttachment"
                     />
                     Add Photos and Files
                   </DropdownMenuItem>
@@ -99,6 +101,7 @@ export function PromptInput({
                       hugeicons="ComputerIcon"
                       phosphor="MonitorIcon"
                       remixicon="RiComputerLine"
+                      qingicon="QiMonitor"
                     />
                     Take a Screenshot
                   </DropdownMenuItem>
@@ -112,6 +115,7 @@ export function PromptInput({
                       hugeicons="ImageIcon"
                       phosphor="ImageIcon"
                       remixicon="RiImageLine"
+                      qingicon="QiSquareImageBig"
                     />
                     Create Image
                   </DropdownMenuItem>
@@ -122,6 +126,7 @@ export function PromptInput({
                       hugeicons="AiBrainIcon"
                       phosphor="BrainIcon"
                       remixicon="RiBrainLine"
+                      qingicon="QiBrain"
                     />
                     Deep Research
                   </DropdownMenuItem>
@@ -132,6 +137,7 @@ export function PromptInput({
                       hugeicons="Globe02Icon"
                       phosphor="GlobeIcon"
                       remixicon="RiGlobeLine"
+                      qingicon="QiEarth"
                     />
                     Web Search
                   </DropdownMenuItem>
@@ -146,6 +152,7 @@ export function PromptInput({
                         hugeicons="MoreHorizontalCircle01Icon"
                         phosphor="DotsThreeOutlineIcon"
                         remixicon="RiMoreLine"
+                        qingicon="QiMore"
                       />
                       More
                     </DropdownMenuSubTrigger>
@@ -157,6 +164,7 @@ export function PromptInput({
                           hugeicons="RoboticIcon"
                           phosphor="RobotIcon"
                           remixicon="RiRobotLine"
+                          qingicon="QiRobot"
                         />
                         Agent Mode
                       </DropdownMenuItem>
@@ -167,6 +175,7 @@ export function PromptInput({
                           hugeicons="BookOpen02Icon"
                           phosphor="BookOpenIcon"
                           remixicon="RiBookOpenLine"
+                          qingicon="QiBookOpen"
                         />
                         Add Sources
                       </DropdownMenuItem>
@@ -177,6 +186,7 @@ export function PromptInput({
                           hugeicons="Tick02Icon"
                           phosphor="CheckIcon"
                           remixicon="RiCheckLine"
+                          qingicon="QiCharCheckL"
                         />
                         Create Tasks
                       </DropdownMenuItem>
@@ -199,6 +209,7 @@ export function PromptInput({
                 hugeicons="ArrowUp02Icon"
                 phosphor="ArrowUpIcon"
                 remixicon="RiArrowUpLine"
+                qingicon="QiArrowUp"
               />
               <span className="sr-only">Send</span>
             </InputGroupButton>
@@ -215,6 +226,7 @@ export function PromptInput({
                 hugeicons="StopCircleIcon"
                 phosphor="StopCircleIcon"
                 remixicon="RiStopCircleLine"
+                qingicon="QiShapeSquare"
                 className="fill-foreground"
               />
               <span className="sr-only">Stop</span>

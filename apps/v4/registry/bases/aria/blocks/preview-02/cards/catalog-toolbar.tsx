@@ -23,6 +23,7 @@ export function CatalogToolbar() {
             hugeicons="Search01Icon"
             phosphor="MagnifyingGlassIcon"
             remixicon="RiSearchLine"
+            qingicon="QiSearch"
           />
         </InputGroupAddon>
         <InputGroupInput placeholder="Search releases or catalog..." />
@@ -34,6 +35,7 @@ export function CatalogToolbar() {
           hugeicons="Add01Icon"
           phosphor="PlusIcon"
           remixicon="RiAddLine"
+          qingicon="QiCharPlusL"
         />
         Upload New Release
       </Button>

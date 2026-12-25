@@ -141,6 +141,7 @@ function SelectWithIcons() {
             hugeicons="Chart03Icon"
             phosphor="ChartLineIcon"
             remixicon="RiLineChartLine"
+            qingicon="QiChartLineUp"
           />
           Line
         </>
@@ -156,6 +157,7 @@ function SelectWithIcons() {
             hugeicons="Chart03Icon"
             phosphor="ChartBarIcon"
             remixicon="RiBarChartLine"
+            qingicon="QiChartBar"
           />
           Bar
         </>
@@ -171,6 +173,7 @@ function SelectWithIcons() {
             hugeicons="Chart03Icon"
             phosphor="ChartPieIcon"
             remixicon="RiPieChartLine"
+            qingicon="QiChartPie"
           />
           Pie
         </>
@@ -193,6 +196,7 @@ function SelectWithIcons() {
                       hugeicons="Chart03Icon"
                       phosphor="ChartLineIcon"
                       remixicon="RiLineChartLine"
+                      qingicon="QiChartLineUp"
                     />
                     Chart Type
                   </>
@@ -224,6 +228,7 @@ function SelectWithIcons() {
                       hugeicons="Chart03Icon"
                       phosphor="ChartLineIcon"
                       remixicon="RiLineChartLine"
+                      qingicon="QiChartLineUp"
                     />
                     Chart Type
                   </>

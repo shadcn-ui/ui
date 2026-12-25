@@ -57,6 +57,7 @@ function MarkerExample() {
             hugeicons="File01Icon"
             phosphor="FileTextIcon"
             remixicon="RiFileTextLine"
+            qingicon="QiFileText"
           />
         </MarkerIcon>
         <MarkerContent>Marker with icon</MarkerContent>
@@ -86,6 +87,7 @@ function MarkerExample() {
             hugeicons="GitBranchIcon"
             phosphor="GitBranchIcon"
             remixicon="RiGitBranchLine"
+            qingicon="QiGitBranch"
           />
         </MarkerIcon>
         <MarkerContent>Marker as a link</MarkerContent>
@@ -105,6 +107,7 @@ function MarkerExample() {
             hugeicons="Clock01Icon"
             phosphor="ClockIcon"
             remixicon="RiTimeLine"
+            qingicon="QiClock"
           />
         </MarkerIcon>
         <MarkerContent className="flex-1">
@@ -117,6 +120,7 @@ function MarkerExample() {
             hugeicons="ArrowRight01Icon"
             phosphor="CaretRightIcon"
             remixicon="RiArrowRightSLine"
+            qingicon="QiChevronRight"
           />
         </MarkerIcon>
       </Marker>
@@ -128,6 +132,7 @@ function MarkerExample() {
             hugeicons="UserCircleIcon"
             phosphor="UserCircleIcon"
             remixicon="RiUserSmileLine"
+            qingicon="QiCircleUser"
           />
         </MarkerIcon>
         <MarkerContent>Rhea joined the chat</MarkerContent>
@@ -145,6 +150,7 @@ function MarkerExample() {
             hugeicons="File01Icon"
             phosphor="FileTextIcon"
             remixicon="RiFileTextLine"
+            qingicon="QiFileText"
           />
         </MarkerIcon>
         <MarkerContent>Marker with icon at the top</MarkerContent>
@@ -164,6 +170,7 @@ function MarkerBorder() {
             hugeicons="GitBranchIcon"
             phosphor="GitBranchIcon"
             remixicon="RiGitBranchLine"
+            qingicon="QiGitBranch"
           />
         </MarkerIcon>
         <MarkerContent>Switched to release-candidate</MarkerContent>
@@ -176,6 +183,7 @@ function MarkerBorder() {
             hugeicons="Search01Icon"
             phosphor="MagnifyingGlassIcon"
             remixicon="RiSearchLine"
+            qingicon="QiSearch"
           />
         </MarkerIcon>
         <MarkerContent>Reviewed 8 related files</MarkerContent>
@@ -188,6 +196,7 @@ function MarkerBorder() {
             hugeicons="File01Icon"
             phosphor="FileTextIcon"
             remixicon="RiFileTextLine"
+            qingicon="QiFileText"
           />
         </MarkerIcon>
         <MarkerContent>Opened implementation notes</MarkerContent>
@@ -219,6 +228,7 @@ function MarkerSeparator() {
             hugeicons="Tick02Icon"
             phosphor="CheckIcon"
             remixicon="RiCheckLine"
+            qingicon="QiCharCheckL"
           />
         </MarkerIcon>
         <MarkerContent>Conversation compacted</MarkerContent>
@@ -237,6 +247,7 @@ function MarkerSeparator() {
               hugeicons="GitBranchIcon"
               phosphor="GitBranchIcon"
               remixicon="RiGitBranchLine"
+              qingicon="QiGitBranch"
             />
             Button
           </Button>
@@ -260,6 +271,7 @@ function MarkerAccordion() {
                   hugeicons="Clock01Icon"
                   phosphor="ClockIcon"
                   remixicon="RiTimeLine"
+                  qingicon="QiClock"
                 />
               </MarkerIcon>
               <MarkerContent>Worked for 42s</MarkerContent>
@@ -290,6 +302,7 @@ function MarkerDrawer() {
               hugeicons="SearchIcon"
               phosphor="MagnifyingGlassIcon"
               remixicon="RiSearchLine"
+              qingicon="QiSearch"
               data-icon="inline-start"
             />
             Explored 4 files

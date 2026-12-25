@@ -101,6 +101,7 @@ function Sheet({
                 hugeicons="Cancel01Icon"
                 phosphor="XIcon"
                 remixicon="RiCloseLine"
+                qingicon="QiCharMultiplyL"
               />
               <span className="sr-only">Close</span>
             </SheetClose>

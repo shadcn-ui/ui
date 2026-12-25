@@ -41,6 +41,7 @@ const data = {
           hugeicons="NotificationIcon"
           phosphor="BellIcon"
           remixicon="RiNotificationLine"
+          qingicon="QiBell"
         />
       ),
     },
@@ -53,6 +54,7 @@ const data = {
           hugeicons="Menu09Icon"
           phosphor="ListIcon"
           remixicon="RiMenuLine"
+          qingicon="QiMenu"
         />
       ),
     },
@@ -65,6 +67,7 @@ const data = {
           hugeicons="HomeIcon"
           phosphor="HouseIcon"
           remixicon="RiHomeLine"
+          qingicon="QiHomeDot"
         />
       ),
     },
@@ -77,6 +80,7 @@ const data = {
           hugeicons="PaintBoardIcon"
           phosphor="PaletteIcon"
           remixicon="RiPaletteLine"
+          qingicon="QiBrush2"
         />
       ),
     },
@@ -89,6 +93,7 @@ const data = {
           hugeicons="MessageIcon"
           phosphor="ChatCircleIcon"
           remixicon="RiChat1Line"
+          qingicon="QiMessageCircle"
         />
       ),
     },
@@ -101,6 +106,7 @@ const data = {
           hugeicons="Globe02Icon"
           phosphor="GlobeIcon"
           remixicon="RiGlobalLine"
+          qingicon="QiEarth"
         />
       ),
     },
@@ -113,6 +119,7 @@ const data = {
           hugeicons="KeyboardIcon"
           phosphor="KeyboardIcon"
           remixicon="RiKeyboardLine"
+          qingicon="QiRectangleKeyboard"
         />
       ),
     },
@@ -125,6 +132,7 @@ const data = {
           hugeicons="Tick02Icon"
           phosphor="CheckIcon"
           remixicon="RiCheckLine"
+          qingicon="QiCharCheckL"
         />
       ),
     },
@@ -137,6 +145,7 @@ const data = {
           hugeicons="RecordIcon"
           phosphor="VideoIcon"
           remixicon="RiVideoLine"
+          qingicon="QiVideoCamera"
         />
       ),
     },
@@ -149,6 +158,7 @@ const data = {
           hugeicons="LinkIcon"
           phosphor="LinkIcon"
           remixicon="RiLinksLine"
+          qingicon="QiLink"
         />
       ),
     },
@@ -161,6 +171,7 @@ const data = {
           hugeicons="ShieldIcon"
           phosphor="LockIcon"
           remixicon="RiLockLine"
+          qingicon="QiLock"
         />
       ),
     },
@@ -173,6 +184,7 @@ const data = {
           hugeicons="SettingsIcon"
           phosphor="GearIcon"
           remixicon="RiSettingsLine"
+          qingicon="QiGear6"
         />
       ),
     },

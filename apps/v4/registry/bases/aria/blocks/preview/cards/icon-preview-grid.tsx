@@ -12,6 +12,7 @@ const PREVIEW_ICONS = [
     hugeicons: "Copy01Icon",
     phosphor: "CopyIcon",
     remixicon: "RiFileCopyLine",
+    qingicon: "QiCopy",
   },
   {
     lucide: "CircleAlertIcon",
@@ -19,6 +20,7 @@ const PREVIEW_ICONS = [
     hugeicons: "AlertCircleIcon",
     phosphor: "WarningCircleIcon",
     remixicon: "RiErrorWarningLine",
+    qingicon: "QiCircleWarning",
   },
   {
     lucide: "TrashIcon",
@@ -26,6 +28,7 @@ const PREVIEW_ICONS = [
     hugeicons: "Delete02Icon",
     phosphor: "TrashIcon",
     remixicon: "RiDeleteBinLine",
+    qingicon: "QiDeleteTrash",
   },
   {
     lucide: "ShareIcon",
@@ -33,6 +36,7 @@ const PREVIEW_ICONS = [
     hugeicons: "Share03Icon",
     phosphor: "ShareIcon",
     remixicon: "RiShareLine",
+    qingicon: "QiShare",
   },
   {
     lucide: "ShoppingBagIcon",
@@ -40,6 +44,7 @@ const PREVIEW_ICONS = [
     hugeicons: "ShoppingBag01Icon",
     phosphor: "BagIcon",
     remixicon: "RiShoppingBagLine",
+    qingicon: "QiShoppingBag",
   },
   {
     lucide: "MoreHorizontalIcon",
@@ -47,6 +52,7 @@ const PREVIEW_ICONS = [
     hugeicons: "MoreHorizontalCircle01Icon",
     phosphor: "DotsThreeIcon",
     remixicon: "RiMoreLine",
+    qingicon: "QiMoreVert",
   },
   {
     lucide: "Loader2Icon",
@@ -54,6 +60,7 @@ const PREVIEW_ICONS = [
     hugeicons: "Loading03Icon",
     phosphor: "SpinnerIcon",
     remixicon: "RiLoaderLine",
+    qingicon: "QiLoader11",
   },
   {
     lucide: "PlusIcon",
@@ -61,6 +68,7 @@ const PREVIEW_ICONS = [
     hugeicons: "PlusSignIcon",
     phosphor: "PlusIcon",
     remixicon: "RiAddLine",
+    qingicon: "QiCharPlusL",
   },
   {
     lucide: "MinusIcon",
@@ -68,6 +76,7 @@ const PREVIEW_ICONS = [
     hugeicons: "MinusSignIcon",
     phosphor: "MinusIcon",
     remixicon: "RiSubtractLine",
+    qingicon: "QiCharMinusL",
   },
   {
     lucide: "ArrowLeftIcon",
@@ -75,6 +84,7 @@ const PREVIEW_ICONS = [
     hugeicons: "ArrowLeft02Icon",
     phosphor: "ArrowLeftIcon",
     remixicon: "RiArrowLeftLine",
+    qingicon: "QiArrowLeft",
   },
   {
     lucide: "ArrowRightIcon",
@@ -82,6 +92,7 @@ const PREVIEW_ICONS = [
     hugeicons: "ArrowRight02Icon",
     phosphor: "ArrowRightIcon",
     remixicon: "RiArrowRightLine",
+    qingicon: "QiArrowRight",
   },
   {
     lucide: "CheckIcon",
@@ -89,6 +100,7 @@ const PREVIEW_ICONS = [
     hugeicons: "Tick02Icon",
     phosphor: "CheckIcon",
     remixicon: "RiCheckLine",
+    qingicon: "QiCharCheckL",
   },
   {
     lucide: "ChevronDownIcon",
@@ -96,6 +108,7 @@ const PREVIEW_ICONS = [
     hugeicons: "ArrowDown01Icon",
     phosphor: "CaretDownIcon",
     remixicon: "RiArrowDownSLine",
+    qingicon: "QiChevronDown",
   },
   {
     lucide: "ChevronRightIcon",
@@ -103,6 +116,7 @@ const PREVIEW_ICONS = [
     hugeicons: "ArrowRight01Icon",
     phosphor: "CaretRightIcon",
     remixicon: "RiArrowRightSLine",
+    qingicon: "QiChevronRight",
   },
   {
     lucide: "SearchIcon",
@@ -110,6 +124,7 @@ const PREVIEW_ICONS = [
     hugeicons: "Search01Icon",
     phosphor: "MagnifyingGlassIcon",
     remixicon: "RiSearchLine",
+    qingicon: "QiSearch",
   },
   {
     lucide: "SettingsIcon",
@@ -117,6 +132,7 @@ const PREVIEW_ICONS = [
     hugeicons: "Settings01Icon",
     phosphor: "GearIcon",
     remixicon: "RiSettingsLine",
+    qingicon: "QiGear6",
   },
 ] satisfies Record<IconLibraryName, string>[]
 
@@ -136,6 +152,7 @@ export function IconPreviewGrid() {
                 hugeicons={icon.hugeicons}
                 phosphor={icon.phosphor}
                 remixicon={icon.remixicon}
+                qingicon={icon.qingicon}
               />
             </div>
           ))}
