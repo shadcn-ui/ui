@@ -5,7 +5,9 @@ import { execa } from "execa"
 
 const GITHUB_API_URL = "https://api.github.com"
 const GITHUB_API_VERSION = "2022-11-28"
-const GITHUB_ACCEPT_RAW = "application/vnd.github.raw+json"
+// Plain raw, not raw+json: gh sanitizes responses with a JSON content type
+// and would rewrite control character escapes in file contents.
+const GITHUB_ACCEPT_RAW = "application/vnd.github.raw"
 const GITHUB_ACCEPT_JSON = "application/vnd.github+json"
 const GITHUB_SHA_PATTERN = /^[a-fA-F0-9]{40}$/
 const GITHUB_TOKEN_ENV_VARS = ["GH_TOKEN", "GITHUB_TOKEN"] as const
