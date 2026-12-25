@@ -135,6 +135,26 @@
                   "additionalProperties": {
                     "type": "string"
                   }
+                },
+                "aliases": {
+                  "type": "object",
+                  "properties": {
+                    "utils": {
+                      "type": "string"
+                    },
+                    "components": {
+                      "type": "string"
+                    },
+                    "ui": {
+                      "type": "string"
+                    },
+                    "lib": {
+                      "type": "string"
+                    },
+                    "hooks": {
+                      "type": "string"
+                    }
+                  }
                 }
               },
               "required": ["url"]

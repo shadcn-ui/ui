@@ -3,18 +3,35 @@ import { z } from "zod"
 // Note: if you edit the schema here, you must also edit the schema in the
 // apps/v4/public/schema/registry-item.json file.
 
+const aliasesSchema = z.object({
+  components: z.string(),
+  utils: z.string(),
+  ui: z.string().optional(),
+  lib: z.string().optional(),
+  hooks: z.string().optional(),
+})
+
+const resolvedAliasesSchema = z.object({
+  utils: z.string(),
+  components: z.string(),
+  lib: z.string(),
+  hooks: z.string(),
+  ui: z.string(),
+})
+
 export const registryConfigItemSchema = z.union([
   // Simple string format: "https://example.com/{name}.json"
   z.string().refine((s) => s.includes("{name}"), {
     message: "Registry URL must include {name} placeholder",
   }),
-  // Advanced object format with auth options
+  // Advanced object format with auth options and optional per-registry aliases
   z.object({
     url: z.string().refine((s) => s.includes("{name}"), {
       message: "Registry URL must include {name} placeholder",
     }),
     params: z.record(z.string(), z.string()).optional(),
     headers: z.record(z.string(), z.string()).optional(),
+    aliases: aliasesSchema.partial().optional(),
   }),
 ])
 
@@ -54,13 +71,7 @@ export const rawConfigSchema = z
       ])
       .optional(),
     menuAccent: z.enum(["subtle", "bold"]).optional(),
-    aliases: z.object({
-      components: z.string(),
-      utils: z.string(),
-      ui: z.string().optional(),
-      lib: z.string().optional(),
-      hooks: z.string().optional(),
-    }),
+    aliases: aliasesSchema,
     registries: registryConfigSchema.optional(),
   })
   .strict()
@@ -76,6 +87,7 @@ export const configSchema = rawConfigSchema.extend({
     hooks: z.string(),
     ui: z.string(),
   }),
+  resolvedRegistryPaths: z.record(z.string(), resolvedAliasesSchema).optional(),
 })
 
 export type Config = z.infer<typeof configSchema>
@@ -287,11 +299,27 @@ export const registryBaseColorSchema = z.object({
   cssVarsTemplate: z.string(),
 })
 
+const registryResolvedItemFileSchema = z.discriminatedUnion("type", [
+  z.object({
+    path: z.string(),
+    content: z.string().optional(),
+    type: z.enum(["registry:file", "registry:page"]),
+    target: z.string(),
+    registry: z.string().optional(),
+  }),
+  z.object({
+    path: z.string(),
+    content: z.string().optional(),
+    type: registryItemTypeSchema.exclude(["registry:file", "registry:page"]),
+    target: z.string().optional(),
+    registry: z.string().optional(),
+  }),
+])
+
 export const registryResolvedItemsTreeSchema = registryItemCommonSchema
   .pick({
     dependencies: true,
     devDependencies: true,
-    files: true,
     tailwind: true,
     cssVars: true,
     css: true,
@@ -299,6 +327,7 @@ export const registryResolvedItemsTreeSchema = registryItemCommonSchema
     docs: true,
   })
   .extend({
+    files: z.array(registryResolvedItemFileSchema).optional(),
     fonts: z
       .array(
         registryItemCommonSchema.extend({
