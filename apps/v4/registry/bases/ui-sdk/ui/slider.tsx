@@ -16,11 +16,8 @@ function Slider({
   max = 100,
   ...props
 }: React.ComponentProps<typeof SliderRoot>) {
-  const _values = Array.isArray(value)
-    ? value
-    : Array.isArray(defaultValue)
-      ? defaultValue
-      : [min, max]
+  const sliderValue = value ?? defaultValue
+  const thumbCount = Array.isArray(sliderValue) ? sliderValue.length : 1
 
   return (
     <SliderRoot
@@ -36,7 +33,7 @@ function Slider({
         <SliderTrack className="cn-slider-track relative grow overflow-hidden select-none">
           <SliderIndicator className="cn-slider-range select-none data-horizontal:h-full data-vertical:w-full" />
         </SliderTrack>
-        {Array.from({ length: _values.length }, (_, index) => (
+        {Array.from({ length: thumbCount }, (_, index) => (
           <SliderThumb
             key={index}
             index={index}
