@@ -286,6 +286,36 @@ describe("getRawConfig", () => {
     ).rejects.toThrowError()
   })
 
+  it("reports which key of components.json is invalid", async () => {
+    const dir = await createTempDir({
+      "components.json": JSON.stringify({
+        style: "new-york",
+        tailwind: { css: "app/globals.css", baseColor: "neutral" },
+        aliases: { components: "@/components", utils: "@/lib/utils" },
+        dependencies: { foo: "1.0.0" },
+      }),
+    })
+
+    await expect(getRawConfig(dir)).rejects.toThrowError(
+      /- Unrecognized key: "dependencies"/
+    )
+  })
+
+  it("reports built-in registry overrides", async () => {
+    const dir = await createTempDir({
+      "components.json": JSON.stringify({
+        style: "new-york",
+        tailwind: { css: "app/globals.css", baseColor: "neutral" },
+        aliases: { components: "@/components", utils: "@/lib/utils" },
+        registries: { "@shadcn": "https://example.com/r/{name}.json" },
+      }),
+    })
+
+    await expect(getRawConfig(dir)).rejects.toThrowError(
+      /"@shadcn" is a built-in registry and cannot be overridden/
+    )
+  })
+
   it("returns null for an empty components.json", async () => {
     const dir = await createTempDir({ "components.json": "" })
 
