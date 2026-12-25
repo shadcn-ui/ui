@@ -81,7 +81,7 @@ function TraceDescription({
     <span
       data-slot="trace-description"
       className={cn(
-        "cn-trace-description shrink-0 text-muted-foreground/70 tabular-nums",
+        "cn-trace-description shrink-0 text-muted-foreground tabular-nums",
         className
       )}
       {...props}
