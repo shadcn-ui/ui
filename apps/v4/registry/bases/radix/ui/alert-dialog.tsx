@@ -71,7 +71,7 @@ function AlertDialogHeader({
   return (
     <div
       data-slot="alert-dialog-header"
-      className={cn("cn-alert-dialog-header", className)}
+      className={cn("cn-alert-dialog-header min-w-0", className)}
       {...props}
     />
   )
@@ -113,7 +113,10 @@ function AlertDialogTitle({
   return (
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
-      className={cn("cn-alert-dialog-title cn-font-heading", className)}
+      className={cn(
+        "cn-alert-dialog-title cn-font-heading min-w-0 wrap-anywhere",
+        className
+      )}
       {...props}
     />
   )
@@ -126,7 +129,10 @@ function AlertDialogDescription({
   return (
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
-      className={cn("cn-alert-dialog-description", className)}
+      className={cn(
+        "cn-alert-dialog-description min-w-0 wrap-anywhere",
+        className
+      )}
       {...props}
     />
   )
