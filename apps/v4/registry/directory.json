@@ -2768,6 +2768,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none'><path d='M57.113 7.01415V57.5526L37.5592 40.6076V57.5526H7V7L57.113 7.01415ZM13.1428 51.4168H31.4164V27.1437L50.9705 44.4238V13.1482L13.1428 13.1373V51.4168Z' fill='var(--foreground)'/></svg>"
   },
   {
+    "name": "@nepali",
+    "homepage": "https://nepali-ui.vercel.app",
+    "url": "https://nepali-ui.vercel.app/r/{name}.json",
+    "description": "Form fields for Nepal: Bikram Sambat date pickers, a fiscal year picker, an address picker down to the ward, and rupee and phone inputs.",
+    "author": "Himanchal Khatiwada",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='var(--foreground)'><path transform='translate(11.15 61.5) scale(0.0335)' d='M1130 -1119H786V0H1130ZM738 -1033H1295L1278 -1287H721ZM1195 -1033 1178 -1287H-55L-37 -1033ZM923 -799H371V-523H923ZM208 -210H496V-799H199L45 -694Q52 -600 74 -514Q96 -428 130 -352Q165 -275 208 -210ZM144 -1781V-1747L332 -1571Q391 -1515 440 -1474Q490 -1432 540 -1401Q590 -1370 648 -1346Q707 -1321 782 -1299V-1235H1092V-1273Q1062 -1301 1010 -1352Q959 -1402 896 -1463Q833 -1524 770 -1586Q707 -1647 654 -1698Q602 -1750 571 -1781Z'/><path d='M0 18.28h64v8.71H0z'/></svg>"
+  },
+  {
     "name": "@nessra-ui",
     "homepage": "https://nessra-ui.vercel.app",
     "url": "https://nessra-ui.vercel.app/r/{name}.json",
