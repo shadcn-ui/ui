@@ -243,6 +243,35 @@ describe("transformCss", () => {
     `)
   })
 
+  it("keeps the layer order statement before imports when adding rules", async () => {
+    const input = `@layer widgets;
+@import "tailwindcss";`
+    const css = { "@layer widgets": { ".card": { color: "red" } } }
+
+    const result = await transformCss(input, css)
+
+    expect(result).toContain(input)
+    expect(result).toContain("@layer widgets {")
+    expect(result).toContain("color: red")
+    expect(await transformCss(result, css)).toBe(result)
+  })
+
+  it("updates the matching layer block after an order statement", async () => {
+    const input = `@layer base;
+@import "tailwindcss";
+@layer base {
+  body {
+    color: red;
+  }
+}`
+
+    const result = await transformCss(input, {
+      "@layer base": { body: { color: "blue" } },
+    })
+
+    expect(result).toBe(input.replace("red", "blue"))
+  })
+
   it("should prepend a bodiless @layer statement before imports", async () => {
     const input = `@import "tailwindcss";
 @import "tw-animate-css";
