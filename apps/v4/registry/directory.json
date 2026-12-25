@@ -2853,6 +2853,13 @@
     "logo": "<svg width='40' height='40' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='4' width='28' height='22' rx='0' fill='var(--foreground)'/><rect x='8' y='6' width='24' height='18' rx='0' fill='var(--background)'/><rect x='15' y='27' width='10' height='3' rx='0' fill='var(--foreground)'/><rect x='11' y='30' width='18' height='2' rx='0' fill='var(--foreground)'/><rect x='12' y='8' width='16' height='2' rx='0' fill='var(--foreground)'/></svg>"
   },
   {
+    "name": "@notches",
+    "homepage": "https://ui.amanziconnexions.com",
+    "url": "https://ui.amanziconnexions.com/r/{name}.json",
+    "description": "React components whose edge curves around whatever sits in them: a frame and tiles that make room for their controls, with buttons, tabs, menus and seven themes. Tailwind CSS v4, MIT.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='var(--foreground)'><path d='M38 8h10a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V38a6 6 0 0 1 6-6h12a6 6 0 0 0 6-6V14a6 6 0 0 1 6-6z'/><circle cx='16.5' cy='16.5' r='8.5'/></svg>"
+  },
+  {
     "name": "@notionic",
     "homepage": "https://notionic.dev",
     "url": "https://notionic.dev/r/{name}.json",
