@@ -166,6 +166,7 @@ type MessageScrollerRegisterMessage = (
 
 // Internal context wiring the parts together. Not part of the public API.
 type MessageScrollerContextValue = {
+  endOpeningHold: () => void
   handleContentChange: () => void
   handleResize: () => void
   observeVisibility: () => void

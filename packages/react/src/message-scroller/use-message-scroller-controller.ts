@@ -81,6 +81,7 @@ function useMessageScrollerController({
     lastScrollTopRef,
     messageElementsRef,
     modeRef,
+    openingEndHeightRef,
     pendingScrollFrameRef,
     pendingScrollToMessageRef,
     prependRestoreRef,
@@ -156,6 +157,11 @@ function useMessageScrollerController({
         scrollTop < lastScrollTopRef.current - SCROLL_POSITION_EPSILON
 
       lastScrollTopRef.current = scrollTop
+
+      // The same scroll away ends the opening hold (see holdOpeningEnd).
+      if (scrollable.end && scrolledUp && !autoscrollingRef.current) {
+        openingEndHeightRef.current = null
+      }
 
       if (
         autoScrollRef.current &&
@@ -334,6 +340,7 @@ function useMessageScrollerController({
     }
 
     let handled = false
+    let openedAtEnd = false
 
     if (defaultScrollPosition === "last-anchor") {
       const content = contentRef.current
@@ -347,6 +354,7 @@ function useMessageScrollerController({
 
       if (!content || !viewport || !anchor) {
         handled = scrollToEnd({ behavior: "auto" })
+        openedAtEnd = true
       } else {
         const anchorTop = getElementTop(anchor, viewport)
         const contentBottom = getContentBottom({
@@ -365,12 +373,14 @@ function useMessageScrollerController({
               { align: "start" },
               { keepPreviousPeek: true }
             )
+        openedAtEnd = lastTurnFits
       }
     } else {
       handled =
         defaultScrollPosition === "end"
           ? scrollToEnd({ behavior: "auto" })
           : scrollToStart({ behavior: "auto" })
+      openedAtEnd = defaultScrollPosition === "end"
     }
 
     if (!handled) {
@@ -378,6 +388,14 @@ function useMessageScrollerController({
     }
 
     markDefaultScrollPositionApplied(refs)
+
+    // Rows can keep growing after this scroll (markdown, code highlighting,
+    // late images or fonts). handleResize keeps the end until the reader or the
+    // content moves on; see holdOpeningEnd. autoScroll already follows the end.
+    openingEndHeightRef.current =
+      openedAtEnd && !autoScrollRef.current
+        ? (viewportRef.current?.scrollHeight ?? null)
+        : null
 
     return true
   }, [defaultScrollPosition, scrollToElement, scrollToEnd, scrollToStart])
@@ -395,6 +413,12 @@ function useMessageScrollerController({
 
     itemCountRef.current = items.length
     firstItemRef.current = items[0] ?? null
+
+    // An appended or prepended row is new content, not the opening transcript
+    // settling, so it ends the opening hold.
+    if (previousItemCount > 0 && items.length !== previousItemCount) {
+      openingEndHeightRef.current = null
+    }
 
     // Reconcile the scroll position with the new content. Every path re-captures
     // the prepend anchor afterward, so each branch just returns.
@@ -578,6 +602,32 @@ function useMessageScrollerController({
     return false
   }, [scrollToEnd, setTailSpacerHeight])
 
+  // Keeps the end an untouched transcript opened at while its existing rows
+  // finish growing. Only a taller scrollHeight re-pins: a height-only viewport
+  // resize moves the fold, not the content, and is left alone as before.
+  const holdOpeningEnd = React.useCallback(() => {
+    const viewport = viewportRef.current
+    const pinnedHeight = openingEndHeightRef.current
+
+    if (
+      !viewport ||
+      pinnedHeight === null ||
+      modeRef.current !== "free-scrolling"
+    ) {
+      return false
+    }
+
+    if (viewport.scrollHeight <= pinnedHeight) {
+      openingEndHeightRef.current = viewport.scrollHeight
+      return false
+    }
+
+    scrollToEnd({ behavior: "auto" })
+    openingEndHeightRef.current = viewport.scrollHeight
+
+    return true
+  }, [scrollToEnd])
+
   const handleResize = React.useCallback(() => {
     if (modeRef.current === "following-bottom" && autoScrollRef.current) {
       scrollToEnd({ behavior: "auto" })
@@ -613,10 +663,15 @@ function useMessageScrollerController({
       return
     }
 
+    if (holdOpeningEnd()) {
+      return
+    }
+
     scheduleStateCommit()
     scheduleVisibilitySync()
   }, [
     drainReleasedSpacer,
+    holdOpeningEnd,
     reanchorToAnchoredMessage,
     scheduleStateCommit,
     scheduleVisibilitySync,
@@ -713,7 +768,16 @@ function useMessageScrollerController({
     [schedulePendingScrollToMessageFlush, scheduleVisibilitySync]
   )
 
+  // Any press or focus inside the viewport ends the opening hold: the reader may
+  // be expanding a row or selecting text, and growth they caused must not move
+  // them to the end.
+  const endOpeningHold = React.useCallback(() => {
+    openingEndHeightRef.current = null
+  }, [])
+
   const userScrollIntent = React.useCallback(() => {
+    endOpeningHold()
+
     if (
       modeRef.current === "following-bottom" ||
       modeRef.current === "anchored-to-message" ||
@@ -724,7 +788,7 @@ function useMessageScrollerController({
       streamingTurnRef.current = null
       modeRef.current = "free-scrolling"
     }
-  }, [])
+  }, [endOpeningHold])
 
   const mirrorStateAttributes = React.useCallback(
     () => writeStateAttributes(stateStore.getSnapshot()),
@@ -767,6 +831,7 @@ function useMessageScrollerController({
 
   const context = React.useMemo<MessageScrollerContextValue>(
     () => ({
+      endOpeningHold,
       handleContentChange,
       handleResize,
       observeVisibility,
@@ -787,6 +852,7 @@ function useMessageScrollerController({
       visibilityStore,
     }),
     [
+      endOpeningHold,
       handleContentChange,
       handleResize,
       observeVisibility,
