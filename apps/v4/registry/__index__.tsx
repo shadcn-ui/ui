@@ -6479,6 +6479,22 @@ export const Index: Record<string, Record<string, any>> = {
       categories: undefined,
       meta: undefined,
     },
+    "toggle-group-vertical": {
+      name: "toggle-group-vertical",
+      title: "undefined",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["toggle-group"],
+      files: [
+        {
+          path: "registry/new-york-v4/examples/toggle-group-vertical.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      meta: undefined,
+    },
     "toggle-demo": {
       name: "toggle-demo",
       title: "undefined",
