@@ -5,6 +5,7 @@
     "laravel",
     "react-router",
     "remix",
+    "remix-v2",
     "astro",
     "tanstack",
     "tanstack-router",

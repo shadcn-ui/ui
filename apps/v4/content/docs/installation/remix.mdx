@@ -1,11 +1,11 @@
 ---
 title: Remix
-description: Install and configure shadcn/ui for Remix.
+description: Install shadcn/ui components in Remix 3 from the community RemixCN registry.
 ---
 
 <Callout>
 
-**Note:** This guide is for Remix. For React Router, see the [React Router](/docs/installation/react-router) guide.
+**Note:** This guide is for [Remix 3](https://remix.run/). Remix 3 doesn't use React, so shadcn/ui's React components don't run in it. [RemixCN](https://remixcn.com) ports them to Remix 3 and serves them as the `@remixcn` registry from the [registry directory](/docs/directory), so the `shadcn` CLI installs them. For Remix v2, see the [Remix v2](/docs/installation/remix-v2) guide.
 
 </Callout>
 
@@ -13,40 +13,79 @@ description: Install and configure shadcn/ui for Remix.
 
 ### Create project
 
-Start by creating a new Remix project using `create-remix`:
+Start by creating a new Remix 3 project:
 
 ```bash
-npx create-remix@latest my-app
+npx remix@latest new my-app
 ```
 
-### Run the CLI
+### Configure components.json
 
-Run the `shadcn` init command to set up your project:
+Create a `components.json` file in the root of your project. RemixCN components don't use Tailwind, so its `tailwind` paths stay empty:
 
-```bash
-npx shadcn@latest init
+```json title="components.json"
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "#remixcn/components",
+    "utils": "#remixcn/lib/utils",
+    "ui": "#remixcn/ui",
+    "lib": "#remixcn/lib"
+  }
+}
 ```
 
-### That's it
+### Add the import aliases
+
+The installed files import each other through `#remixcn/` aliases. Add them to your `package.json`:
+
+```json title="package.json"
+{
+  "imports": {
+    "#remixcn/ui/*": "./app/ui/public/components/ui/*",
+    "#remixcn/lib/*": "./app/ui/public/lib/*",
+    "#remixcn/components/*": "./app/ui/public/components/*"
+  }
+}
+```
+
+### Update tsconfig.json
+
+Remove `"rewriteRelativeImportExtensions": true` from your `tsconfig.json`. With it, TypeScript reports error TS2877 for every `#remixcn/` import.
+
+### Add components
 
 You can now start adding components to your project.
 
 ```bash
-npx shadcn@latest add button
+npx shadcn@latest add @remixcn/button
 ```
 
-The command above will add the `Button` component to your project. You can then import it like this:
+The command above will add the `button` mixin to your project. Mix it into your own elements like this:
 
-```tsx {1,6} showLineNumbers title="app/routes/index.tsx"
-import { Button } from "~/components/ui/button"
+```tsx {1,5} showLineNumbers title="app/actions/invoice-actions.tsx"
+import { button } from "#remixcn/ui/button.tsx"
 
-export default function Home() {
-  return (
-    <div>
-      <Button>Click me</Button>
-    </div>
+export function InvoiceActions() {
+  return () => (
+    <button type="submit" mix={button()}>
+      Save invoice
+    </button>
   )
 }
 ```
+
+### Link the theme
+
+Link the theme and start the browser runtime as the [RemixCN installation guide](https://remixcn.com/docs/installation/) shows.
 
 </Steps>

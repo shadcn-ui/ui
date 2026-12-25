@@ -21,7 +21,7 @@ export const FRAMEWORKS = {
     name: "remix",
     label: "Remix",
     links: {
-      installation: `${SHADCN_URL}/docs/installation/remix`,
+      installation: `${SHADCN_URL}/docs/installation/remix-v2`,
       tailwind: "https://tailwindcss.com/docs/guides/remix",
     },
   },
