@@ -1,0 +1,16 @@
+{
+  "name": "shadcn",
+  "owner": {
+    "name": "shadcn"
+  },
+  "metadata": {
+    "description": "UI component and design system framework. Search registries, install components as source code, and audit your project."
+  },
+  "plugins": [
+    {
+      "name": "shadcn",
+      "source": "skills",
+      "description": "UI component and design system framework. Search registries, install components as source code, and audit your project."
+    }
+  ]
+}
