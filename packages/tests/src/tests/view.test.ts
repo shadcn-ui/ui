@@ -1,7 +1,16 @@
+import { once } from "node:events"
+import { setTimeout } from "node:timers/promises"
+import { execa } from "execa"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { createFixtureTestDirectory, npxShadcn } from "../utils/helpers"
+import {
+  createFixtureTestDirectory,
+  npxShadcn,
+  SHADCN_CLI_PATH,
+} from "../utils/helpers"
 import { configureRegistries, createRegistryServer } from "../utils/registry"
+
+const largeContent = "hello world\n".repeat(80000)
 
 const registryShadcn = await createRegistryServer(
   [
@@ -30,6 +39,18 @@ const registryShadcn = await createRegistryServer(
           content:
             "export function Card() {\n  return <div>Card Component</div>\n}",
           type: "registry:ui",
+        },
+      ],
+    },
+    {
+      name: "large-file",
+      type: "registry:file",
+      files: [
+        {
+          path: "large.txt",
+          target: "large.txt",
+          type: "registry:file",
+          content: largeContent,
         },
       ],
     },
@@ -217,6 +238,29 @@ describe("shadcn view", () => {
         ]),
       },
     ])
+  })
+
+  it("preserves large JSON output when stdout is piped", async () => {
+    const fixturePath = await createFixtureTestDirectory("next-app")
+    const child = execa(
+      process.execPath,
+      [SHADCN_CLI_PATH, "view", "http://localhost:9080/r/large-file.json"],
+      { cwd: fixturePath, buffer: false, timeout: 10000 }
+    )
+    const stdout = child.stdout!
+    const output = async () => {
+      await Promise.race([once(stdout, "readable"), child])
+      // Delay reading once output starts so the CLI must drain a full pipe.
+      await setTimeout(100)
+      const chunks: Buffer[] = []
+      for await (const chunk of stdout) {
+        chunks.push(chunk)
+      }
+      return Buffer.concat(chunks).toString()
+    }
+
+    const [result] = await Promise.all([output(), child])
+    expect(JSON.parse(result)[0].files[0].content).toBe(largeContent)
   })
 
   it("should view component from URL without needing config", async () => {
