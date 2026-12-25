@@ -142,20 +142,40 @@ function stripQuotes(str: string) {
   return str.replace(/^["']|["']$/g, "")
 }
 
+// A direction can follow other variants (md:rtl:hover:...). Colons in
+// arbitrary selectors, such as [&[data-state='a:rtl:b']], are not separators.
+function hasDirectionVariant(variants: string) {
+  let depth = 0
+  let start = 0
+  for (let i = 0; i <= variants.length; i++) {
+    const char = variants[i]
+    if (char === "\\") {
+      i++
+    } else if (char === "[" || char === "(") {
+      depth++
+    } else if (char === "]" || char === ")") {
+      depth--
+    } else if (depth === 0 && (char === ":" || i === variants.length)) {
+      const variant = variants.slice(start, i)
+      if (variant === "rtl" || variant === "ltr") {
+        return true
+      }
+      start = i + 1
+    }
+  }
+  return false
+}
+
 export function applyRtlMapping(input: string) {
   return input
     .split(" ")
     .flatMap((className) => {
-      if (className.startsWith("rtl:") || className.startsWith("ltr:")) {
-        return [className]
-      }
-
       if (className === RTL_FLIP_MARKER) {
         return ["rtl:rotate-180"]
       }
       const [variant, value, modifier] = splitClassName(className)
 
-      if (!value) {
+      if (!value || (variant && hasDirectionVariant(variant))) {
         return [className]
       }
 
