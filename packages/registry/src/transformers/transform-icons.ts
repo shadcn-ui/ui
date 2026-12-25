@@ -11,6 +11,7 @@ import {
   removeJsxAttributes,
 } from "@/src/codemod/jsx-attributes"
 import {
+  addNamedImport,
   getNamedImportNames,
   removeNamedImport,
 } from "@/src/codemod/named-imports"
@@ -112,14 +113,120 @@ export const transformIcons: Transformer = (code, { config }) => {
       (edit) => edit.end <= importEdit.start || edit.start >= importEdit.end
     )
   ) {
-    return applyEdits(code, [importEdit, ...jsxEdits])
+    return transformComponentType(
+      applyEdits(code, [importEdit, ...jsxEdits]),
+      transformedIcons,
+      libraryConfig
+    )
   }
 
   const jsxCode = applyEdits(code, jsxEdits)
-  return applyEditsInTurn(
-    jsxCode,
-    transformImports(jsxCode, transformedIcons, libraryConfig)
+  return transformComponentType(
+    applyEditsInTurn(
+      jsxCode,
+      transformImports(jsxCode, transformedIcons, libraryConfig)
+    ),
+    transformedIcons,
+    libraryConfig
   )
+}
+
+// For a library with a componentType, such as remixicon, each
+// React.ComponentProps<"svg"> of a function that renders a transformed icon
+// becomes React.ComponentProps<componentType>, and the type is imported.
+function transformComponentType(
+  code: string,
+  transformedIcons: string[],
+  libraryConfig: IconLibrary
+) {
+  if (transformedIcons.length === 0 || !("componentType" in libraryConfig)) {
+    return code
+  }
+  const { componentType } = libraryConfig
+
+  const file = parseTransformInput(code)
+  if (!file) {
+    return code
+  }
+
+  const contains = (outer: t.Node, inner: t.Node) =>
+    outer.start! <= inner.start! && inner.end! <= outer.end!
+  const functions = getDescendants(file, (node): node is t.Function =>
+    t.isFunction(node)
+  )
+  const icons = getDescendants(
+    file,
+    (node): node is t.JSXElement =>
+      node.type === "JSXElement" &&
+      transformedIcons.includes(getText(code, node.openingElement.name))
+  )
+  const rendersIcon = (typeRef: t.Node) => {
+    // The innermost function around the type is the one it types.
+    const owners = functions.filter((fn) => contains(fn, typeRef))
+    const owner = owners[owners.length - 1]
+    return !!owner && icons.some((icon) => contains(owner, icon))
+  }
+
+  const typeRefs = getDescendants(
+    file,
+    (node): node is t.TSTypeReference =>
+      node.type === "TSTypeReference" &&
+      /^React\.ComponentProps<["']svg["']>$/.test(getText(code, node))
+  ).filter(rendersIcon)
+  if (typeRefs.length === 0) {
+    return code
+  }
+
+  const edited = applyEdits(
+    code,
+    typeRefs.map((typeRef) => ({
+      start: typeRef.start!,
+      end: typeRef.end!,
+      text: `React.ComponentProps<${componentType}>`,
+    }))
+  )
+
+  const declarations = getImportDeclarations(
+    parseTransformInput(edited)!
+  ).filter((declaration) => declaration.source.value === libraryConfig.export)
+  if (
+    declarations.some((declaration) =>
+      declaration.specifiers.some(
+        (specifier) =>
+          specifier.type === "ImportSpecifier" &&
+          specifier.local.name === componentType
+      )
+    )
+  ) {
+    return edited
+  }
+
+  // A namespace import takes no named import, and a type-only one no `type`.
+  const withNamedImports = declarations.filter((declaration) =>
+    declaration.specifiers.some(
+      (specifier) => specifier.type === "ImportSpecifier"
+    )
+  )
+  const valueImport = withNamedImports.find(
+    (declaration) => declaration.importKind !== "type"
+  )
+  if (valueImport) {
+    return addNamedImport(edited, valueImport, `type ${componentType}`)
+  }
+  // transformImports adds a value import first today; these keep a reorder of the pipeline safe.
+  const typeImport = withNamedImports.find(
+    (declaration) => declaration.importKind === "type"
+  )
+  if (typeImport) {
+    return addNamedImport(edited, typeImport, componentType)
+  }
+
+  return applyEdits(edited, [
+    getImportDeclarationInsertion(
+      edited,
+      `import type { ${componentType} } from "${libraryConfig.export}"`
+    ),
+  ])
 }
 
 // The placeholder's new text with the library's icon, or undefined when the
