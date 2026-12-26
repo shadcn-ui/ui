@@ -38,7 +38,7 @@ function CommandInline() {
     <Example title="Inline">
       <Card className="w-full p-0">
         <CardContent className="p-0">
-          <Command>
+          <Command label="Search commands">
             <CommandInput placeholder="Type a command or search..." />
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
@@ -132,7 +132,7 @@ function CommandBasic() {
           Open Menu
         </Button>
         <CommandDialog open={open} onOpenChange={setOpen}>
-          <Command>
+          <Command label="Search commands">
             <CommandInput placeholder="Type a command or search..." />
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
@@ -163,7 +163,7 @@ function CommandWithShortcuts() {
           Open Menu
         </Button>
         <CommandDialog open={open} onOpenChange={setOpen}>
-          <Command>
+          <Command label="Search commands">
             <CommandInput placeholder="Type a command or search..." />
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
@@ -224,7 +224,7 @@ function CommandWithGroups() {
           Open Menu
         </Button>
         <CommandDialog open={open} onOpenChange={setOpen}>
-          <Command>
+          <Command label="Search commands">
             <CommandInput placeholder="Type a command or search..." />
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
@@ -318,7 +318,7 @@ function CommandManyItems() {
           Open Menu
         </Button>
         <CommandDialog open={open} onOpenChange={setOpen}>
-          <Command>
+          <Command label="Search commands">
             <CommandInput placeholder="Type a command or search..." />
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
