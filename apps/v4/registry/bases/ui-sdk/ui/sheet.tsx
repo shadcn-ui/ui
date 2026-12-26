@@ -7,10 +7,21 @@ import { cn } from "cn"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
+const SheetContext = React.createContext<{
+  modal: React.ComponentProps<typeof SheetPrimitive.Dialog>["modal"]
+}>({ modal: true })
+
 function Sheet({
+  modal = true,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Dialog>) {
-  return <SheetPrimitive.Dialog {...props} />
+  const contextValue = React.useMemo(() => ({ modal }), [modal])
+
+  return (
+    <SheetContext.Provider value={contextValue}>
+      <SheetPrimitive.Dialog modal={modal} {...props} />
+    </SheetContext.Provider>
+  )
 }
 
 function SheetTrigger({
@@ -55,9 +66,11 @@ function SheetContent({
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
 }) {
+  const { modal } = React.useContext(SheetContext)
+
   return (
     <>
-      <SheetOverlay />
+      {modal === true && <SheetOverlay />}
       <SheetPrimitive.DialogContent
         data-side={side}
         className={cn(
