@@ -1,6 +1,18 @@
+import { getShadcnRegistryIndex } from "@shadcn/registry/internal/registry/api"
 import { describe, expect, it, vi } from "vitest"
 
 import { docs, normalizeLinks, resolveDocsBase } from "./docs"
+
+vi.mock("@shadcn/registry/internal/get-config", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@shadcn/registry/internal/get-config")
+  >()),
+  getConfig: vi.fn(async () => null),
+}))
+
+vi.mock("@shadcn/registry/internal/registry/api", () => ({
+  getShadcnRegistryIndex: vi.fn(),
+}))
 
 vi.mock(
   "@shadcn/registry/internal/registry/constants",
@@ -49,4 +61,39 @@ describe("normalizeLinks", () => {
     }
     expect(normalizeLinks(links)).toEqual(links)
   })
+})
+
+it("keeps docs JSON parseable when a component has no documentation links", async () => {
+  vi.mocked(getShadcnRegistryIndex).mockResolvedValue([
+    { name: "example", type: "registry:ui" },
+    {
+      name: "button",
+      type: "registry:ui",
+      meta: { links: { radix: { docs: "https://example.com/button" } } },
+    },
+  ])
+  const stdout = vi.spyOn(console, "log").mockImplementation(() => {})
+  const stderr = vi.spyOn(console, "warn").mockImplementation(() => {})
+  try {
+    await docs.parseAsync(["example", "button", "--base", "radix", "--json"], {
+      from: "user",
+    })
+    const output = stdout.mock.calls.map((args) => args.join(" ")).join("\n")
+    expect(JSON.parse(output)).toEqual({
+      base: "radix",
+      results: [
+        {
+          component: "button",
+          base: "radix",
+          links: { docs: "https://example.com/button" },
+        },
+      ],
+    })
+    expect(stderr).toHaveBeenCalledWith(
+      expect.stringContaining("No documentation links available")
+    )
+  } finally {
+    stdout.mockRestore()
+    stderr.mockRestore()
+  }
 })
