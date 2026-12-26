@@ -100,6 +100,15 @@ toast.add({
 })
 ```
 
+For UI SDK projects, render `Toaster` once in the app root and call `toast()` from the same component. See [ui-sdk.md](./ui-sdk.md#toast).
+
+```tsx
+import { toast } from "@/components/ui/toast"
+
+toast("Changes saved.")
+toast.error("Something went wrong.")
+```
+
 For Radix and React Aria projects, use Sonner:
 
 ```tsx

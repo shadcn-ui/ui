@@ -2,7 +2,7 @@ import dedent from "dedent"
 import {
   registryItemFileSchema,
   registryItemSchema,
-  type configSchema,
+  type Config,
   type RegistryItem,
 } from "shadcn/schema"
 import {
@@ -12,11 +12,11 @@ import {
   transformRender,
 } from "shadcn/utils"
 import { Project, ScriptKind, type SourceFile } from "ts-morph"
-import { z } from "zod"
 
 import {
   buildRegistryBase,
   getBodyFont,
+  getCssLayerStatements,
   getHeadingFont,
   getInheritedHeadingFontValue,
   type DesignSystemConfig,
@@ -163,7 +163,7 @@ type V0Transformer = (opts: {
   filename: string
   raw: string
   sourceFile: SourceFile
-  config: z.infer<typeof configSchema>
+  config: Config
   supportedFontMarkers?: string[]
 }) => Promise<unknown>
 
@@ -268,11 +268,15 @@ function buildGlobalsCss(
 }
   `
 
+  const layerStatements = getCssLayerStatements(registryBase.css)
+
   return registryItemFileSchema.parse({
     path: "app/globals.css",
     type: "registry:file",
     target: "app/globals.css",
-    content,
+    content: layerStatements.length
+      ? `${layerStatements.join("\n")}\n\n${content}`
+      : content,
   })
 }
 
@@ -536,7 +540,7 @@ async function buildComponentFiles(designSystemConfig: DesignSystemConfig) {
 
   files.push(pageFile)
 
-  return z.array(registryItemFileSchema).parse(files)
+  return registryItemFileSchema.array().parse(files)
 }
 
 function buildTransformConfig(designSystemConfig: DesignSystemConfig) {
@@ -566,13 +570,13 @@ function buildTransformConfig(designSystemConfig: DesignSystemConfig) {
       hooks: "./hooks",
       ui: "./components/ui",
     },
-  } satisfies z.infer<typeof configSchema>
+  } satisfies Config
 }
 
 async function getRegistryItemFile(
   name: string,
   designSystemConfig: DesignSystemConfig,
-  config: z.infer<typeof configSchema>
+  config: Config
 ) {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_APP_URL}/r/styles/${getStyle(designSystemConfig)}/${name}.json`
@@ -603,10 +607,7 @@ async function getRegistryItemFile(
   }
 }
 
-async function transformFileContent(
-  content: string,
-  config: z.infer<typeof configSchema>
-) {
+async function transformFileContent(content: string, config: Config) {
   const project = new Project({ compilerOptions: {} })
   const sourceFile = project.createSourceFile("component.tsx", content, {
     scriptKind: ScriptKind.TSX,

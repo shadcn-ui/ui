@@ -24,6 +24,7 @@ const eventSchema = z.object({
     "copy_apply_command",
     "copy_typeset_css",
     "copy_typeset_prompt",
+    "copy_create_prompt",
   ]),
   // declare type AllowedPropertyValues = string | number | boolean | null
   properties: z
