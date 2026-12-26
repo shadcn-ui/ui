@@ -73,7 +73,7 @@ const RTL_TRANSLATE_X_MAPPINGS: [string, string][] = [
 // Classes that need rtl:*-reverse (no logical equivalents).
 const RTL_REVERSE_MAPPINGS: [string, string][] = [
   ["space-x-", "space-x-reverse"],
-  ["divide-x-", "divide-x-reverse"],
+  ["divide-x-", "divide-x-reverse"],  ["divide-x", "divide-x-reverse"],
 ]
 
 // Classes that need rtl: variant with swapped value.
@@ -172,7 +172,7 @@ export function applyRtlMapping(input: string) {
 
       // Check for space-x/divide-x patterns (add rtl:*-reverse variant).
       for (const [prefix, reverseClass] of RTL_REVERSE_MAPPINGS) {
-        if (value.startsWith(prefix)) {
+        if (value === prefix || (prefix.endsWith("-") && value.startsWith(prefix))) {
           const rtlClass = variant
             ? `rtl:${variant}:${reverseClass}`
             : `rtl:${reverseClass}`
