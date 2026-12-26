@@ -1777,6 +1777,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><clipPath id='glint-ui-head'><rect x='1.5' y='4' width='29' height='24' rx='6'/></clipPath></defs><rect x='1.5' y='4' width='29' height='24' rx='6' fill='#b5e61d'/><rect x='1.5' y='6.2' width='29' height='2.4' fill='#f4b860' clip-path='url(#glint-ui-head)'/><rect x='4.5' y='10.5' width='23' height='14.5' rx='3.2' fill='#141a0f'/><circle cx='11.2' cy='16.3' r='4.1' fill='#0b0f08' stroke='#cfd3c5' stroke-width='0.9'/><circle cx='20.8' cy='16.3' r='4.1' fill='#0b0f08' stroke='#cfd3c5' stroke-width='0.9'/><circle cx='11.2' cy='16.3' r='2.5' fill='#d9ff6b'/><circle cx='20.8' cy='16.3' r='2.5' fill='#d9ff6b'/><circle cx='11.2' cy='16.3' r='0.8' fill='#141a0f'/><circle cx='20.8' cy='16.3' r='0.8' fill='#141a0f'/><circle cx='13.6' cy='22.4' r='0.75' fill='#d9ff6b'/><circle cx='16' cy='22.4' r='0.75' fill='#d9ff6b'/><circle cx='18.4' cy='22.4' r='0.75' fill='#d9ff6b'/></svg>"
   },
   {
+    "name": "@glowyx",
+    "homepage": "https://glowyx-ui.com",
+    "url": "https://glowyx-ui.com/r/{name}.json",
+    "description": "Accessible React components, many built on Base UI, with charts, animated effects, hooks and fonts, for Tailwind CSS v4 and your own shadcn/ui theme. Free, MIT.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='var(--foreground)'/><path fill='var(--background)' d='M15.47 24.49Q10.49 24.49 8 22.39Q5.5 20.29 5.5 16.01Q5.5 13.2 6.8 11.31Q8.09 9.42 10.55 8.46Q13.01 7.51 16.45 7.51Q18.59 7.51 20.41 7.89Q22.23 8.27 23.6 9.04Q24.96 9.8 25.72 10.96Q26.48 12.12 26.48 13.67H21.75Q21.75 13.01 21.34 12.51Q20.93 12.02 20.21 11.71Q19.5 11.41 18.59 11.26Q17.67 11.11 16.66 11.11Q15.23 11.11 14.08 11.4Q12.94 11.68 12.13 12.26Q11.32 12.84 10.9 13.7Q10.48 14.57 10.48 15.71V16.28Q10.48 17.9 11.16 18.91Q11.83 19.93 13.12 20.41Q14.41 20.89 16.26 20.89Q17.95 20.89 19.18 20.59Q20.41 20.29 21.07 19.7Q21.74 19.11 21.74 18.3V18.16H16V15.04H26.5V24.21H23.66L23.2 22.24Q22.28 23.01 21.09 23.51Q19.91 24.02 18.5 24.25Q17.09 24.49 15.47 24.49Z'/></svg>"
+  },
+  {
     "name": "@goodui",
     "homepage": "https://goodui.dev",
     "url": "https://goodui.dev/r/{name}.json",
