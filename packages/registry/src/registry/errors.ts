@@ -1,4 +1,4 @@
-import { SHADCN_URL } from "@/src/registry/constants"
+import { REGISTRY_URL, SHADCN_URL } from "@/src/registry/constants"
 import { z } from "zod"
 
 // Error codes for programmatic error handling
@@ -89,10 +89,52 @@ export class RegistryNotFoundError extends RegistryError {
       cause,
       context: { url },
       suggestion:
+        getLegacyStyleSuggestion(url) ??
         "Check if the item name is correct and the registry URL is accessible.",
     })
     this.name = "RegistryNotFoundError"
   }
+}
+
+// The "default" and Tailwind v3 "new-york" styles are no longer updated, so
+// components added since then 404 there. Say so instead of a generic hint.
+function getLegacyStyleSuggestion(url: string) {
+  let pathname: string
+  let stylesPath: string
+  try {
+    const itemUrl = new URL(url)
+    const registryUrl = new URL(REGISTRY_URL)
+    if (itemUrl.origin !== registryUrl.origin) {
+      return null
+    }
+    pathname = itemUrl.pathname
+    stylesPath = `${registryUrl.pathname.replace(/\/$/, "")}/styles/`
+  } catch {
+    return null
+  }
+
+  if (!pathname.startsWith(stylesPath)) {
+    return null
+  }
+
+  const match = pathname
+    .slice(stylesPath.length)
+    .match(/^(default|new-york)\/([^/]+)\.json$/)
+  if (!match) {
+    return null
+  }
+
+  const [, style, encodedName] = match
+  let name = encodedName
+  try {
+    name = decodeURIComponent(encodedName)
+  } catch {}
+
+  if (style === "default") {
+    return `Check if the item name is correct. If "${name}" is a newer component, it is not published for the deprecated "default" style. See ${SHADCN_URL}/docs/components-json#style.`
+  }
+
+  return `Check if the item name is correct. If "${name}" is a newer component, it is only published for Tailwind v4. The CLI uses the Tailwind v3 "new-york" style while "tailwind.config" is set in components.json, so leave it blank on Tailwind v4. See ${SHADCN_URL}/docs/tailwind-v4.`
 }
 
 export class RegistryGoneError extends RegistryError {
