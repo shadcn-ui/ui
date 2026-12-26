@@ -1325,7 +1325,7 @@
   }
 
   .cn-tabs-list {
-    @apply p-1 group-data-horizontal/tabs:h-10;
+    @apply p-1 [--tabs-list-height:--spacing(10)];
   }
 
   .cn-tabs-trigger {

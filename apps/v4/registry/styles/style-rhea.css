@@ -431,7 +431,7 @@
   }
 
   .cn-tabs-list {
-    @apply rounded-2xl p-[3px] group-data-horizontal/tabs:h-8 data-[variant=line]:rounded-none group-data-vertical/tabs:p-1;
+    @apply rounded-2xl p-[3px] [--tabs-list-height:--spacing(8)] data-[variant=line]:rounded-none group-data-vertical/tabs:p-1;
   }
 
   .cn-tabs-trigger {
