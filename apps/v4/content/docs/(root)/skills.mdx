@@ -35,7 +35,7 @@ The skill provides your AI assistant with the following knowledge:
 
 ### Project Context
 
-On every interaction, the skill runs `shadcn info --json` to get your project's configuration: framework, Tailwind version, aliases, base library (`base`, `radix`, or `aria`), icon library, installed components, and resolved file paths.
+The skill tells your AI assistant to run `shadcn info --json` to get your project's configuration: framework, Tailwind version, aliases, base library (`base`, `radix`, or `aria`), icon library, installed components, and resolved file paths.
 
 ### CLI Commands
 
@@ -58,7 +58,7 @@ Setup and tools for the shadcn MCP server, which lets AI assistants search, brow
 ## How It Works
 
 1. **Project detection** — The skill activates when it finds a `components.json` file in your project.
-2. **Context injection** — It runs `shadcn info --json` to read your project configuration and injects the result into the assistant's context.
+2. **Project context** — The assistant runs `shadcn info --json` to read your project configuration before making changes.
 3. **Pattern enforcement** — The assistant follows shadcn/ui composition rules: using `FieldGroup` for forms, `ToggleGroup` for option sets, semantic colors, and correct base-specific APIs.
 4. **Component discovery** — The assistant uses `shadcn docs`, `shadcn search`, or MCP tools to find components and their documentation before generating code.
 
