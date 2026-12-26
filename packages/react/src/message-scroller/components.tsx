@@ -15,6 +15,18 @@ import type {
 import { useMessageScrollerController } from "./use-message-scroller-controller"
 import { useLatest } from "./utils"
 
+const VISUALLY_HIDDEN_STYLE: React.CSSProperties = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  padding: 0,
+  margin: -1,
+  overflow: "hidden",
+  clip: "rect(0, 0, 0, 0)",
+  whiteSpace: "nowrap",
+  border: 0,
+}
+
 const MessageScrollerContext =
   React.createContext<MessageScrollerContextValue | null>(null)
 const MessageScrollerItemContext =
@@ -250,6 +262,11 @@ function MessageScrollerContent({
     setSpacerElement,
   } = useMessageScrollerContext()
   const contentRef = React.useRef<HTMLDivElement | null>(null)
+  const announcementIdRef = React.useRef(0)
+  const [announcement, setAnnouncement] = React.useState<{
+    id: number
+    text: string
+  } | null>(null)
 
   const setContentRef = React.useCallback(
     (element: HTMLDivElement | null) => {
@@ -273,8 +290,27 @@ function MessageScrollerContent({
       return
     }
 
-    const observer = new MutationObserver(() => {
+    const observer = new MutationObserver((mutations) => {
       handleContentChange()
+
+      // VoiceOver stops announcing additions to a long `role="log"` region, so
+      // the transcript is not a live region (see the `aria-live="off"` below).
+      // Announce newly added rows from a dedicated status region instead.
+      const addedText = mutations
+        .flatMap((mutation) => Array.from(mutation.addedNodes))
+        .filter(
+          (node): node is HTMLElement =>
+            node instanceof HTMLElement &&
+            !node.hasAttribute("data-message-scroller-spacer")
+        )
+        .map((node) => node.textContent?.trim() ?? "")
+        .filter(Boolean)
+        .join(" ")
+
+      if (addedText) {
+        announcementIdRef.current += 1
+        setAnnouncement({ id: announcementIdRef.current, text: addedText })
+      }
     })
 
     observer.observe(content, { childList: true })
@@ -308,21 +344,36 @@ function MessageScrollerContent({
   }, [handleResize])
 
   return (
-    <div
-      ref={setContentRef}
-      role={role ?? "log"}
-      aria-relevant={ariaRelevant ?? "additions"}
-      {...props}
-    >
-      {children}
+    <>
       <div
-        ref={setSpacerElement}
-        aria-hidden="true"
-        data-message-scroller-spacer=""
-        hidden
-        className={spacerClassName}
-      />
-    </div>
+        ref={setContentRef}
+        role={role ?? "log"}
+        aria-relevant={ariaRelevant ?? "additions"}
+        aria-live="off"
+        {...props}
+      >
+        {children}
+        <div
+          ref={setSpacerElement}
+          aria-hidden="true"
+          data-message-scroller-spacer=""
+          hidden
+          className={spacerClassName}
+        />
+      </div>
+      <div
+        role="status"
+        aria-live="polite"
+        data-message-scroller-announcer=""
+        style={VISUALLY_HIDDEN_STYLE}
+      >
+        {announcement ? (
+          <React.Fragment key={announcement.id}>
+            {announcement.text}
+          </React.Fragment>
+        ) : null}
+      </div>
+    </>
   )
 }
 
