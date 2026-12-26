@@ -212,7 +212,7 @@ describe("applyRtlMapping", () => {
   })
 
   it("adds rtl:divide-x-reverse for divide-x classes", () => {
-    expect(applyRtlMapping("divide-x-2")).toBe(
+    expect(applyRtlMapping("divide-x")).toBe("divide-x rtl:divide-x-reverse") expect(applyRtlMapping("divide-x-2")).toBe(
       "divide-x-2 rtl:divide-x-reverse"
     )
     expect(applyRtlMapping("divide-x-0")).toBe(
