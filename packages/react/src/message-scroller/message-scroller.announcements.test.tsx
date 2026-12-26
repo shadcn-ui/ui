@@ -19,12 +19,24 @@ class NoopResizeObserver {
   disconnect() {}
 }
 
-function Harness({ messages }: { messages: string[] }) {
+function Harness({
+  busy,
+  live,
+  messages,
+}: {
+  busy?: boolean | "true"
+  live?: "off" | "polite"
+  messages: string[]
+}) {
   return (
     <MessageScrollerProvider>
       <MessageScroller>
         <MessageScrollerViewport data-testid="viewport">
-          <MessageScrollerContent data-testid="content">
+          <MessageScrollerContent
+            aria-busy={busy}
+            aria-live={live}
+            data-testid="content"
+          >
             {messages.map((message) => (
               <MessageScrollerItem key={message} messageId={message}>
                 {message}
@@ -126,5 +138,102 @@ describe("MessageScroller announcements", () => {
     )!
     expect(content.getAttribute("role")).toBe("list")
     expect(content.getAttribute("aria-live")).toBe("polite")
+    expect(
+      container.querySelector("[data-message-scroller-announcer]")
+    ).toBeNull()
+  })
+
+  it("does not announce when aria-live is set to off", async () => {
+    act(() => root.render(<Harness live="off" messages={["message-1"]} />))
+
+    const content = container.querySelector<HTMLElement>(
+      "[data-testid=content]"
+    )!
+    expect(content.getAttribute("aria-live")).toBe("off")
+    expect(
+      container.querySelector("[data-message-scroller-announcer]")
+    ).toBeNull()
+
+    await act(async () => {
+      root.render(
+        <Harness live="off" messages={["message-1", "message-2"]} />
+      )
+      await Promise.resolve()
+    })
+    expect(
+      container.querySelector("[data-message-scroller-announcer]")
+    ).toBeNull()
+  })
+
+  it("announces text added inside an existing message", async () => {
+    act(() =>
+      root.render(
+        <MessageScrollerProvider>
+          <MessageScroller>
+            <MessageScrollerViewport>
+              <MessageScrollerContent data-testid="content">
+                <MessageScrollerItem messageId="message-1">
+                  {"message-1"}
+                </MessageScrollerItem>
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+          </MessageScroller>
+        </MessageScrollerProvider>
+      )
+    )
+
+    await act(async () => {
+      root.render(
+        <MessageScrollerProvider>
+          <MessageScroller>
+            <MessageScrollerViewport>
+              <MessageScrollerContent data-testid="content">
+                <MessageScrollerItem messageId="message-1">
+                  {"message-1 plus more"}
+                </MessageScrollerItem>
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+          </MessageScroller>
+        </MessageScrollerProvider>
+      )
+      await Promise.resolve()
+    })
+
+    const announcer = container.querySelector<HTMLElement>(
+      "[data-message-scroller-announcer]"
+    )!
+    expect(announcer.textContent).toBe("message-1 plus more")
+  })
+
+  it("defers announcements while the content is busy", async () => {
+    act(() =>
+      root.render(
+        <Harness busy={true} messages={["message-1"]} />
+      )
+    )
+
+    const content = container.querySelector<HTMLElement>(
+      "[data-testid=content]"
+    )!
+    expect(content.getAttribute("aria-busy")).toBe("true")
+    const announcer = container.querySelector<HTMLElement>(
+      "[data-message-scroller-announcer]"
+    )!
+    expect(announcer.textContent).toBe("")
+
+    await act(async () => {
+      root.render(
+        <Harness busy={true} messages={["message-1", "message-2"]} />
+      )
+      await Promise.resolve()
+    })
+    expect(announcer.textContent).toBe("")
+
+    await act(async () => {
+      root.render(<Harness messages={["message-1", "message-2"]} />)
+      await Promise.resolve()
+    })
+    expect(content.getAttribute("aria-busy")).toBeNull()
+    expect(announcer.textContent).toBe("message-2")
   })
 })
