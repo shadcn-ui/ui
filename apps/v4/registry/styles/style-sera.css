@@ -9,7 +9,7 @@
   }
 
   .cn-accordion-content {
-    @apply data-open:animate-accordion-down data-closed:animate-accordion-up text-sm;
+    @apply text-sm;
   }
 
   .cn-accordion-content-inner {
