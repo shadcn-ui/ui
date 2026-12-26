@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { composeRefs } from "../use-render"
+import { attachRef } from "../use-render"
 import { useQuestionnaireItemContext } from "./context"
 import type { QuestionnaireInputProps, QuestionnaireInputState } from "./types"
 import { getAnswerKeyShortcuts, hasInputValue } from "./utils"
@@ -120,7 +120,13 @@ function useQuestionnaireInput({
   const setInputRef = React.useCallback(
     (element: HTMLInputElement | null) => {
       inputRef.current = element
-      composeRefs(ref)?.(element)
+      return attachRef(
+        () => {
+          inputRef.current = null
+        },
+        ref,
+        element
+      )
     },
     [ref]
   )
