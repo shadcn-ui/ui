@@ -57,7 +57,7 @@ function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.DialogContent
         className={cn(
-          "cn-dialog-content fixed top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 outline-none data-closed:fill-mode-forwards",
+          "cn-dialog-content fixed top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 text-start outline-none data-closed:fill-mode-forwards",
           className
         )}
         {...props}
