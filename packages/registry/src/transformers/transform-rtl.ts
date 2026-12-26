@@ -172,7 +172,10 @@ export function applyRtlMapping(input: string) {
 
       // Check for space-x/divide-x patterns (add rtl:*-reverse variant).
       for (const [prefix, reverseClass] of RTL_REVERSE_MAPPINGS) {
-        if (value === prefix || (prefix.endsWith("-") && value.startsWith(prefix))) {
+        if (
+      value === prefix ||
+      (prefix.endsWith("-") && value.startsWith(prefix))
+    ) {
           const rtlClass = variant
             ? `rtl:${variant}:${reverseClass}`
             : `rtl:${reverseClass}`
