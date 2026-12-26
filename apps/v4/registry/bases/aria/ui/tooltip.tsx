@@ -51,14 +51,14 @@ function Tooltip({
       offset={offset}
       crossOffset={crossOffset}
       className={cn(
-        "cn-tooltip-content-aria z-50 w-fit max-w-xs origin-(--trigger-anchor-point) bg-foreground text-background",
+        "cn-tooltip-content-aria isolate z-50 w-fit max-w-xs origin-(--trigger-anchor-point) bg-foreground text-background",
         className
       )}
       {...props}
     >
       {children}
       <OverlayArrow
-        className="cn-tooltip-arrow z-50 bg-foreground fill-foreground"
+        className="cn-tooltip-arrow -z-10 bg-foreground fill-foreground"
         style={({ placement, defaultStyle }) => ({
           ...defaultStyle,
           rotate: "0deg",

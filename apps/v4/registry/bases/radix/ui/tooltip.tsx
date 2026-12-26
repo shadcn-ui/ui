@@ -41,13 +41,16 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "cn-tooltip-content z-50 w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin) bg-foreground text-background",
+          "cn-tooltip-content isolate z-50 w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin) bg-foreground text-background [&>span:has(>[data-slot=tooltip-arrow])]:-z-10",
           className
         )}
         {...props}
       >
         {children}
-        <TooltipPrimitive.Arrow className="cn-tooltip-arrow z-50 translate-y-[calc(-50%_-_2px)] bg-foreground fill-foreground" />
+        <TooltipPrimitive.Arrow
+          data-slot="tooltip-arrow"
+          className="cn-tooltip-arrow translate-y-[calc(-50%_-_2px)] bg-foreground fill-foreground"
+        />
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
   )
