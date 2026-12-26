@@ -326,6 +326,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' id='beamline-favicon' viewBox='0 0 100 100' aria-hidden='true'><style>#beamline-favicon .lb polygon,#beamline-favicon .rb polygon{fill:#17181c}@media (prefers-color-scheme:dark){#beamline-favicon .lb polygon,#beamline-favicon .rb polygon{fill:#f4f4f6}}</style><defs><linearGradient id='fv-g1' x1='42.5' y1='84' x2='57.5' y2='16' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#0065c1'/><stop offset='0.5' stop-color='#009eb9'/><stop offset='1' stop-color='#e6581b'/></linearGradient></defs><g class='lb'><polygon points='25.41,19.76 -2.51,50 25.41,80.24 34.59,71.76 12.31,50 34.59,28.24' fill='#0f0f11'/></g><g class='rb'><polygon points='65.41,28.24 87.69,50 65.41,71.76 74.59,80.24 102.51,50 74.59,19.76' fill='#0f0f11'/></g><line class='bm' x1='42.5' y1='84' x2='57.5' y2='16' stroke='url(#fv-g1)' stroke-width='9.4' pathLength='1'/></svg>"
   },
   {
+    "name": "@bearer",
+    "homepage": "https://www.bearerop.in/craft",
+    "url": "https://www.bearerop.in/r/{name}.json",
+    "description": "Crafted React components with purposeful motion: folders, memory boards, pixel-art footers, peek cards and more.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='80' fill='var(--foreground)'/><path fill='var(--background)' transform='translate(48.60 351.71) scale(0.33524 -0.33524)' d='M225 -12Q141 -12 89.0 26.5Q37 65 37 134Q37 205 81.5 243.5Q126 282 213 300L386 334Q386 439 295 439Q212 439 197 362L46 369Q61 457 125.5 502.5Q190 548 295 548Q415 548 475.5 490.5Q536 433 536 324V141Q536 118 543.5 110.5Q551 103 566 103H581V0Q574 -2 558.5 -4.0Q543 -6 528 -6Q487 -6 454.5 11.5Q422 29 412 77L410 82Q390 39 342.0 13.5Q294 -12 225 -12ZM261 91Q317 91 351.5 124.0Q386 157 386 214V240L264 214Q191 200 191 148Q191 91 261 91ZM614.1666666664642 -150V-38H685.1666666664642Q711.1666666664642 -38 723.1666666664642 -30.5Q735.1666666664642 -23 743.1666666664642 -4L754.1666666664642 27H713.1666666664642L525.1666666664642 536H678.1666666664642L801.1666666664642 167L916.1666666664642 536H1069.1666666664642L863.1666666664642 -51Q845.1666666664642 -104 811.1666666664642 -127.0Q777.1666666664642 -150 716.1666666664642 -150ZM1037.3333333329283 0V153H1200.3333333329283V0Z'/></svg>"
+  },
+  {
     "name": "@bender",
     "homepage": "https://ui.benderai.app",
     "url": "https://ui.benderai.app/r/{name}.json",
