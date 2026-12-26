@@ -48,6 +48,42 @@ describe("shadcn add", () => {
     ).toBe(true)
   })
 
+  it("should fail when the overwrite prompt cannot be answered", async () => {
+    const fixturePath = await createFixtureTestDirectory("next-app")
+    await npxShadcn(fixturePath, ["init", "--defaults"])
+    const buttonPath = path.join(fixturePath, "components/ui/button.tsx")
+    await fs.appendFile(buttonPath, "// local edit\n")
+
+    const result = await npxShadcn(
+      fixturePath,
+      ["add", "button", "card", "-y"],
+      { input: "" }
+    )
+
+    expect(result.exitCode).toBe(1)
+    expect(result.stdout).toContain("--overwrite")
+    expect(await fs.readFile(buttonPath, "utf-8")).toContain("// local edit")
+  })
+
+  it("should accept a piped answer to the overwrite prompt", async () => {
+    const fixturePath = await createFixtureTestDirectory("next-app")
+    await npxShadcn(fixturePath, ["init", "--defaults"])
+    const buttonPath = path.join(fixturePath, "components/ui/button.tsx")
+    await fs.appendFile(buttonPath, "// local edit\n")
+
+    const result = await npxShadcn(
+      fixturePath,
+      ["add", "button", "card", "-y"],
+      { input: "n\n" }
+    )
+
+    expectCommandSuccess(result)
+    expect(await fs.readFile(buttonPath, "utf-8")).toContain("// local edit")
+    expect(
+      await fs.pathExists(path.join(fixturePath, "components/ui/card.tsx"))
+    ).toBe(true)
+  })
+
   it("should install cn for a pre-existing project that never had it", async () => {
     // next-app-init models a project initialized before the `cn` package
     // existed: it has a components.json, clsx/tailwind-merge, but no cn
