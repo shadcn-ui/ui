@@ -119,6 +119,14 @@
   syntax: "*";
   inherits: false;
 }
+@property --scroll-fade-block {
+  syntax: "*";
+  inherits: false;
+}
+@property --scroll-fade-inline {
+  syntax: "*";
+  inherits: false;
+}
 
 @theme inline {
   @keyframes scroll-fade-reveal-t {
