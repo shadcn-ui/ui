@@ -4015,6 +4015,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'><rect width='64' height='64' rx='18' fill='var(--foreground)'/><path d='M48 6h46v28H48v10h46v22a28 28 0 0 1-28 28H20V66h46V56H20V34A28 28 0 0 1 48 6Z' fill='var(--background)' transform='translate(6.35 9.5) scale(.45)'/></svg>"
   },
   {
+    "name": "@starkui",
+    "homepage": "https://starkui.com",
+    "url": "https://starkui.com/r/{name}.json",
+    "description": "React components for AI products, from the prompt box to teams of agents, with answers, sources, approvals and run history.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='var(--foreground)'><path fill-rule='evenodd' d='M9.6 0h12.8A9.6 9.6 0 0 1 32 9.6v12.8a9.6 9.6 0 0 1-9.6 9.6H9.6A9.6 9.6 0 0 1 0 22.4V9.6A9.6 9.6 0 0 1 9.6 0ZM16 9.6a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.8Z'/></svg>"
+  },
+  {
     "name": "@starseam",
     "homepage": "https://starseam.astroicers.link",
     "url": "https://starseam.astroicers.link/r/{name}.json",
