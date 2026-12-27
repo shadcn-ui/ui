@@ -1518,6 +1518,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='black'/><g transform='translate(7.36 7.36) scale(.77)'><rect x='13' y='7' width='6' height='50' rx='3' fill='white'/><path d='M19 15c8-2 14-4 22-2 7 2 10 5 17 3v23c-7 3-12 0-18-2-8-3-13-1-21 1V15Z' fill='white'/></g></svg>"
   },
   {
+    "name": "@flashboard",
+    "homepage": "https://nexusfox88.github.io/FlashBoard/components/",
+    "url": "https://nexusfox88.github.io/FlashBoard/r/{name}.json",
+    "description": "React charts, funnels, retention tables and SaaS dashboards for your own data. Includes keyboard controls and optional tenant-scoped queries.",
+    "author": "NexusFox88",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path d='M7 56 19 9Q20 3 26 3H89L81 20H44L27 38H67L13 93 26 56Z'/></svg>"
+  },
+  {
     "name": "@flick",
     "homepage": "https://flick-ui.vercel.app",
     "url": "https://flick-ui.vercel.app/r/{name}.json",
