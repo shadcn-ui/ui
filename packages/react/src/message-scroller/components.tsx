@@ -335,9 +335,15 @@ function MessageScrollerContent({
       // during streaming). The status region is outside the busy boundary, so
       // it must wait for the caller to clear `aria-busy` itself.
       if (busyRef.current) {
-        pendingAnnouncementRef.current = pendingAnnouncementRef.current
-          ? `${pendingAnnouncementRef.current} ${addedText}`
-          : addedText
+        // Streaming updates repeat the growing text of the same message, so
+        // keep the newest snapshot instead of stacking every intermediate one.
+        const pending = pendingAnnouncementRef.current
+        pendingAnnouncementRef.current =
+          !pending || addedText.startsWith(pending)
+            ? addedText
+            : pending.startsWith(addedText)
+              ? pending
+              : `${pending} ${addedText}`
         return
       }
 

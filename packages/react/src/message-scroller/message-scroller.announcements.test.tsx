@@ -236,4 +236,40 @@ describe("MessageScroller announcements", () => {
     expect(content.getAttribute("aria-busy")).toBeNull()
     expect(announcer.textContent).toBe("message-2")
   })
+
+  it("announces only the final snapshot of a streaming message", async () => {
+    const render = (busy: boolean, text: string) => (
+      <MessageScrollerProvider>
+        <MessageScroller>
+          <MessageScrollerViewport>
+            <MessageScrollerContent aria-busy={busy} data-testid="content">
+              <MessageScrollerItem messageId="message-1">
+                {text}
+              </MessageScrollerItem>
+            </MessageScrollerContent>
+          </MessageScrollerViewport>
+        </MessageScroller>
+      </MessageScrollerProvider>
+    )
+
+    act(() => root.render(render(true, "Hel")))
+
+    await act(async () => {
+      root.render(render(true, "Hello"))
+      await Promise.resolve()
+    })
+    await act(async () => {
+      root.render(render(true, "Hello world"))
+      await Promise.resolve()
+    })
+    await act(async () => {
+      root.render(render(false, "Hello world"))
+      await Promise.resolve()
+    })
+
+    const announcer = container.querySelector<HTMLElement>(
+      "[data-message-scroller-announcer]"
+    )!
+    expect(announcer.textContent).toBe("Hello world")
+  })
 })
