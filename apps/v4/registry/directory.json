@@ -1518,6 +1518,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='black'/><g transform='translate(7.36 7.36) scale(.77)'><rect x='13' y='7' width='6' height='50' rx='3' fill='white'/><path d='M19 15c8-2 14-4 22-2 7 2 10 5 17 3v23c-7 3-12 0-18-2-8-3-13-1-21 1V15Z' fill='white'/></g></svg>"
   },
   {
+    "name": "@flamingoui",
+    "homepage": "https://flamingoui.vercel.app",
+    "url": "https://flamingoui.vercel.app/r/{name}.json",
+    "description": "React components styled like an open-world game's pause menu: slanted tabs, setting rows, hold buttons and cards. Built on Base UI. MIT.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='#1d1b2c' d='M0 0h32v32H0z'/><path fill='#f77dab' d='M9 6h17l-3 20H6z'/></svg>"
+  },
+  {
     "name": "@flick",
     "homepage": "https://flick-ui.vercel.app",
     "url": "https://flick-ui.vercel.app/r/{name}.json",
