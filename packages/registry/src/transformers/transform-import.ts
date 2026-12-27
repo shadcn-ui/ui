@@ -246,9 +246,9 @@ function updateImportAliases(
     return moduleSpecifier.replace(/^@\//, `${alias}/`)
   }
 
-  if (moduleSpecifier.match(/^@\/registry\/(.+)\/ui/)) {
+  if (moduleSpecifier.match(/^@\/registry\/(.+)\/ui(?=\/|$)/)) {
     return moduleSpecifier.replace(
-      /^@\/registry\/(.+)\/ui/,
+      /^@\/registry\/(.+)\/ui(?=\/|$)/,
       config.aliases.ui ?? `${config.aliases.components}/ui`
     )
   }
@@ -262,27 +262,30 @@ function updateImportAliases(
 
   if (
     config.aliases.components &&
-    moduleSpecifier.match(/^@\/registry\/(.+)\/components/)
+    moduleSpecifier.match(/^@\/registry\/(.+)\/components(?=\/|$)/)
   ) {
     return moduleSpecifier.replace(
-      /^@\/registry\/(.+)\/components/,
+      /^@\/registry\/(.+)\/components(?=\/|$)/,
       config.aliases.components
     )
   }
 
-  if (config.aliases.lib && moduleSpecifier.match(/^@\/registry\/(.+)\/lib/)) {
+  if (
+    config.aliases.lib &&
+    moduleSpecifier.match(/^@\/registry\/(.+)\/lib(?=\/|$)/)
+  ) {
     return moduleSpecifier.replace(
-      /^@\/registry\/(.+)\/lib/,
+      /^@\/registry\/(.+)\/lib(?=\/|$)/,
       config.aliases.lib
     )
   }
 
   if (
     config.aliases.hooks &&
-    moduleSpecifier.match(/^@\/registry\/(.+)\/hooks/)
+    moduleSpecifier.match(/^@\/registry\/(.+)\/hooks(?=\/|$)/)
   ) {
     return moduleSpecifier.replace(
-      /^@\/registry\/(.+)\/hooks/,
+      /^@\/registry\/(.+)\/hooks(?=\/|$)/,
       config.aliases.hooks
     )
   }

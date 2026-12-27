@@ -969,24 +969,34 @@ import { Button } from "@/registry/new-york/ui/button"
     `)
   })
 
-  it("registry /ui match has no segment boundary", async () => {
-    // Current behavior: "/ui" also matches the start of "/uikit".
+  it("matches registry aliases only on complete path segments", async () => {
     expect(
       await transform({
         filename: "page.tsx",
         raw: `import { Kit } from "@/registry/new-york/components/uikit"
+import { Cards } from "@/registry/new-york/components/components-list"
+import { Library } from "@/registry/new-york/lib/library"
+export { uiUtils } from "@/registry/new-york/lib/ui-utils"
+import { useList } from "@/registry/new-york/hooks/hooks-list"
+import { Button } from "@/registry/new-york/blocks/header/ui/button"
+import { UI } from "@/registry/new-york/ui"
 `,
         config: {
-          tsx: true,
+          ...config,
           aliases: {
-            components: "~/components",
+            ...config.aliases,
             ui: "~/ui",
-            utils: "~/lib/utils",
           },
         } as Config,
       })
     ).toMatchInlineSnapshot(`
-      "import { Kit } from "~/uikit"
+      "import { Kit } from "~/components/uikit"
+      import { Cards } from "~/components/components-list"
+      import { Library } from "~/lib/library"
+      export { uiUtils } from "~/lib/ui-utils"
+      import { useList } from "~/hooks/hooks-list"
+      import { Button } from "~/ui/button"
+      import { UI } from "~/ui"
       "
     `)
   })
