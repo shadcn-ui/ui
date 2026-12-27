@@ -4080,6 +4080,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path d='M19.2 22.2h57.6a12 12 0 0 1 12 12v27.6a12 12 0 0 1-12 12H19.2a12 12 0 0 1-12-12V34.2a12 12 0 0 1 12-12Zm0 6.6a5.4 5.4 0 0 0-5.4 5.4v27.6a5.4 5.4 0 0 0 5.4 5.4h57.6a5.4 5.4 0 0 0 5.4-5.4V34.2a5.4 5.4 0 0 0-5.4-5.4H19.2Z'/><rect x='31.2' y='34.2' width='14.4' height='14.4' rx='3.6'/><rect x='50.4' y='34.2' width='14.4' height='14.4' rx='3.6' opacity='.6'/><rect x='31.2' y='53.4' width='14.4' height='14.4' rx='3.6' opacity='.6'/><rect x='50.4' y='53.4' width='14.4' height='14.4' rx='3.6'/></svg>"
   },
   {
+    "name": "@sugar-high",
+    "homepage": "https://sugar-high.vercel.app",
+    "url": "https://sugar-high.vercel.app/r/{name}.json",
+    "description": "Code blocks, streaming code for AI chat, and diffs with syntax highlighting in 33 languages. Works in Server Components.",
+    "logo": "<svg viewBox='0 0 64 64' fill='none' stroke='var(--foreground)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M24 20L10 32L24 44'/><path d='M40 20L54 32L40 44'/><path d='M12 44L28 30.29' stroke='#f47067'/></svg>"
+  },
+  {
     "name": "@sunui",
     "homepage": "https://sunui.synvize.com",
     "url": "https://sunui.synvize.com/r/{name}.json",
