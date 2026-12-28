@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { composeRefs } from "../use-render"
+import { attachRef } from "../use-render"
 import {
   createQuestionnaireCollection,
   getCollectionDefinitionWarnings,
@@ -504,7 +504,7 @@ function useQuestionnaireRoot({
   const setRootRef = React.useCallback(
     (element: HTMLFormElement | null) => {
       setRootElement(element)
-      composeRefs(ref)?.(element)
+      return attachRef(() => setRootElement(null), ref, element)
     },
     [ref]
   )
