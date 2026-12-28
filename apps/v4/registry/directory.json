@@ -3280,6 +3280,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 24 24'><path fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M5.061 20.045C6.375 21 8.251 21 12 21s5.625 0 6.939-.955a5 5 0 0 0 1.106-1.106C21 17.625 21 15.749 21 12s0-5.625-.955-6.939a5 5 0 0 0-1.106-1.106C17.625 3 15.749 3 12 3s-5.625 0-6.939.955A5 5 0 0 0 3.955 5.06C3 6.375 3 8.251 3 12s0 5.625.955 6.939a5 5 0 0 0 1.106 1.106M17 18l1-1m-5 1l5-5m-9 5l9-9'/></svg>"
   },
   {
+    "name": "@pwa-ui",
+    "homepage": "https://pwaui.com",
+    "url": "https://pwaui.com/r/{name}.json",
+    "description": "Mobile-first React components for progressive web apps, including safe-area layouts, keyboard-aware forms, tab bars, and install and update prompts.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='#111312'/><circle cx='370' cy='142' r='74' fill='#c9ff3d'/><path d='M135 112h127c90 0 137 45 137 120 0 78-54 125-143 125h-40v67h-81V112Zm81 70v106h34c43 0 66-19 66-54 0-34-21-52-63-52h-37Z' fill='#f3f4ee'/></svg>"
+  },
+  {
     "name": "@qrdx",
     "homepage": "https://qrdx.dev/docs/developers/shadcn",
     "url": "https://qrdx.dev/r/{name}.json",
