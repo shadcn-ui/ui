@@ -32,7 +32,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "tailwindcss": "^4",
-    "tw-animate-css": "^1.3.6",
+    "tw-animate-css": "^1.5.0",
     "typescript": "^5"
   }
 }
