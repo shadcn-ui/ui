@@ -15,8 +15,8 @@ importers:
         specifier: ^0.8.1
         version: 0.8.1(prettier@3.10.3)
       turbo:
-        specifier: ^2.11.14
-        version: 2.11.14
+        specifier: ^2.11.17
+        version: 2.11.17
       typescript:
         specifier: ^6.0.2
         version: 6.0.3
@@ -25,10 +25,10 @@ importers:
     dependencies:
       '@tailwindcss/vite':
         specifier: ^4
-        version: 4.3.5(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+        version: 4.3.5(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       '@tanstack/react-devtools':
         specifier: latest
-        version: 0.10.15(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.10.17(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-router':
         specifier: latest
         version: 1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -37,7 +37,7 @@ importers:
         version: 1.167.5(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/router-core@1.172.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-start':
         specifier: latest
-        version: 1.170.1(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@7.2.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+        version: 1.170.1(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       '@workspace/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -53,7 +53,7 @@ importers:
     devDependencies:
       '@tanstack/devtools-vite':
         specifier: latest
-        version: 0.8.7(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+        version: 0.8.8(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       '@tanstack/eslint-config':
         specifier: latest
         version: 0.5.0(@typescript-eslint/utils@8.72.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
@@ -65,13 +65,13 @@ importers:
         version: 22.20.8
       '@types/react':
         specifier: ^19
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-dom':
         specifier: ^19
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
         specifier: ^6
-        version: 6.3.1(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+        version: 6.3.1(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       eslint:
         specifier: ^10
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -80,7 +80,7 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8
-        version: 8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
+        version: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
 
   packages/ui:
     dependencies:
@@ -96,22 +96,22 @@ importers:
     devDependencies:
       '@tailwindcss/vite':
         specifier: ^4
-        version: 4.3.5(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+        version: 4.3.5(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       '@tanstack/eslint-config':
         specifier: latest
         version: 0.5.0(@typescript-eslint/utils@8.72.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       '@turbo/gen':
-        specifier: ^2.11.14
-        version: 2.11.14(@types/node@22.20.8)
+        specifier: ^2.11.17
+        version: 2.11.17(@types/node@22.20.8)
       '@types/node':
         specifier: ^22
         version: 22.20.8
       '@types/react':
         specifier: ^19
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-dom':
         specifier: ^19
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       eslint:
         specifier: ^10
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -724,9 +724,6 @@ packages:
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
     engines: {node: '>=6.0.0'}
 
-  '@jridgewell/sourcemap-codec@1.5.5':
-    resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
-
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
 
@@ -897,106 +894,106 @@ packages:
   '@oxc-project/types@0.120.0':
     resolution: {integrity: sha512-k1YNu55DuvAip/MGE1FTsIuU3FUCn6v/ujG9V7Nq5Df/kX2CWb13hhwD0lmJGMGqE+bE1MXvv9SZVnMzEXlWcg==}
 
-  '@oxc-project/types@0.161.0':
-    resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
+  '@oxc-project/types@0.163.0':
+    resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
 
-  '@rolldown/binding-android-arm-eabi@1.4.0':
-    resolution: {integrity: sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q==}
+  '@rolldown/binding-android-arm-eabi@1.5.1':
+    resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [android]
 
-  '@rolldown/binding-android-arm64@1.4.0':
-    resolution: {integrity: sha512-Yp+iVZ3jPyljcLjH+0uJvcWZ4Gn92+hSoWyEJ76YL7LlPT1D5jxIdhi7tFdAJcszVVHn0bE3XnjWtoeMrQnGjA==}
+  '@rolldown/binding-android-arm64@1.5.1':
+    resolution: {integrity: sha512-ZGDeOW5VTJjqNGBccaRLQ2xCU8FmeZ/7uKLGt8ud2CrhCtOf77ejZvVqifZPfKDtVd3DLC+zRYuRj3VDpFcGbw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
 
-  '@rolldown/binding-darwin-arm64@1.4.0':
-    resolution: {integrity: sha512-vROGxLbehwpEJznzoVmAt6unArrRCBVTXAaBnldxHCASDhenMULoPjqZzkWwnQ3/20C/pERj/adTTr9PQynl6w==}
+  '@rolldown/binding-darwin-arm64@1.5.1':
+    resolution: {integrity: sha512-rLXMSLD/YiQp+rvjB8lQZXILCLvt1fXTUkHF72tkCo0YaKA4zHD/L3KltDIWybiiFCixlfFeZxcC/wNnTNRzuA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
 
-  '@rolldown/binding-darwin-x64@1.4.0':
-    resolution: {integrity: sha512-A12NhHpNYUBQn6zyQ3Di58VvGdcJID2Knd0+fjOiEA9AnOYl/A4D61skc/J/2DNU4XUB6v59ALhuJQwPUFxXXw==}
+  '@rolldown/binding-darwin-x64@1.5.1':
+    resolution: {integrity: sha512-0jj1HVC0M+ofl/6/URm/LtD3YvOhyUsVjBtVvJyaNE4OAY8xLTz7M0+25YxHTPV/ryiAyEvGOSv1HTnUNd2DXQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
 
-  '@rolldown/binding-freebsd-x64@1.4.0':
-    resolution: {integrity: sha512-JQEGbCIyh3JiOZwWd4R4AJUSo0g6f4jdsJIkgFizVqw/57rc8j4a3VAw8gJUehSXTH0ZDPSUJWTvuexqZj63lQ==}
+  '@rolldown/binding-freebsd-x64@1.5.1':
+    resolution: {integrity: sha512-pkyga8EVQe6g6JlPm8Qsx1UQSPKKV56b3FsZi7Gwm6ojrZYgsuxiqLsFlFmTT3yy3IqIJKgG+NHfUwocCtODxg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [freebsd]
 
-  '@rolldown/binding-linux-arm-gnueabihf@1.4.0':
-    resolution: {integrity: sha512-uIqIOaVL+fXepn9456vCfc6kd1Vej9juCiQHP55tifjtKOvl6k4zVTeEUNcJUHXCSSmDgcTuvMtQU8o9SaDQrQ==}
+  '@rolldown/binding-linux-arm-gnueabihf@1.5.1':
+    resolution: {integrity: sha512-rZmS50ekyXBRBIiVCIV1PJT/JBnaON/5wTHJprgz1vXGo8c+MsFviaR0BV9oveelE+uc1pg3cW/nPBrTAk7lgQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@rolldown/binding-linux-arm64-gnu@1.4.0':
-    resolution: {integrity: sha512-OLLIjbthXdV25tvt0t/Jg1lOQb3BIIBRd3FwBpIR8w5pLJW5RkWwEEU6izcmh8kTBFOz79MKukqNrt5BNuYLCw==}
+  '@rolldown/binding-linux-arm64-gnu@1.5.1':
+    resolution: {integrity: sha512-vvm+sVfYdnlvOS4dnwQcbb073UofKXT/zKkexXfOpo1JvYfLjQZypfQoKNLCmuft1+T4uvcNvmJKVAPox2gXbQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-arm64-musl@1.4.0':
-    resolution: {integrity: sha512-m82cq/8eVjEwNHiqY50PWlMUH7H41PJVuj4B5i6oHjRLvst5uelqfE4ssd+pOcRW0bFn4cyzZ50gXimZghlwSg==}
+  '@rolldown/binding-linux-arm64-musl@1.5.1':
+    resolution: {integrity: sha512-JSgb8j4QgWrgy7jAahyXi9rzDO7NBWVcUsuQXm+D7EDMii26mmUzPgHdEHkHuSioRPMr294zYw6lE7biBM70wQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@rolldown/binding-linux-ppc64-gnu@1.4.0':
-    resolution: {integrity: sha512-PE0c4F0YSFEu8Ce0QnCoI63gtFQqT2WrJM2PGN3lcR0iXL6CNLMx9h2NrGf4nOWurIvjKBUx8SJ0ol11jNvj+Q==}
+  '@rolldown/binding-linux-ppc64-gnu@1.5.1':
+    resolution: {integrity: sha512-czYIoOm19bvWk25s7SANOyC7qVQsOXY53jB9qS2T78cR01JtuK4L0XITSatoc+/35HnigrKFIA/aIhzhm/TvTA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-s390x-gnu@1.4.0':
-    resolution: {integrity: sha512-dZdyz6Jopus+HPoGUnFu+y2zJoBdueWw+WV1B3nOaKi//sUnxp6gjLNYlb/srfPnFR/aSX4n3JbdhclzZgDRDA==}
+  '@rolldown/binding-linux-s390x-gnu@1.5.1':
+    resolution: {integrity: sha512-RIlcvgIY44YYm+BpfnMjA8q99+5mXB+ZCmD51hQgva4Hvly1sGxsMEvfYdW+dVlxlvw2xkW7u2LrxSK1MP/ofA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-x64-gnu@1.4.0':
-    resolution: {integrity: sha512-ORhO42q6+vHmpu9jns2WB3WoBYGLJLJYqtFJLRow0J+WqdGls0W6WTfYIPS6U0/j4JRzkcdH/KEAi1Pa83mcjQ==}
+  '@rolldown/binding-linux-x64-gnu@1.5.1':
+    resolution: {integrity: sha512-yzBS3zezW2JNz2r7yaMNafe5A6bJ+Tno/ZaKPsNDF6Kocor7Km+Hom+OBOw00FwtwfFT7d0uIlT+7S8yT+D45Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-x64-musl@1.4.0':
-    resolution: {integrity: sha512-7vfFdVAExGFf2Kh9RDJKtID/M/p/BDohXjWXHonANmFu+cPgYqpTFjsm7KgBkKnBo1LYcz4yTn1QISl+W9GGzw==}
+  '@rolldown/binding-linux-x64-musl@1.5.1':
+    resolution: {integrity: sha512-kdjVQjMca17YQINBABfgA8VTjD+T99DEtIqvRfb7RSOuzNu1L0X7SqPJ05uAVkMX9U3TddfWB4dGiBhNwZo1jg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@rolldown/binding-openharmony-arm64@1.4.0':
-    resolution: {integrity: sha512-xR9cPk5OrPYlvVfbnI9VdomeeGweeuVAlcZ+KepplkhRkmG3+ySWW7tAvdPCfH0qXprZUSYUrK5zeGH8/YsyEw==}
+  '@rolldown/binding-openharmony-arm64@1.5.1':
+    resolution: {integrity: sha512-MuRe65OibGqW1SaXKIZHnnVqMYlbXeSWZyHs5eKjCDVtY/iQGNsK8Tuz2DphcZI9XXBKccpEPQXw2tFwoPmgHQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
 
-  '@rolldown/binding-wasm32-wasi@1.4.0':
-    resolution: {integrity: sha512-Bi7qc/VJz4duyeXTJ1nI0HO/D+maonNcInrCFx3llXWWVJvZWRWpWUPNnGcdmf9X+cZtX0vJaFWC7dVUKFGpvw==}
+  '@rolldown/binding-wasm32-wasi@1.5.1':
+    resolution: {integrity: sha512-Uo9BtMJVVStHrMSkvo2Q2vzPt5lfpUyQe1QYP9qBQhJP2uYmJNrCY+uZjoc79qSJS3b7zDZKgXAWjS0nbqrQqg==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
     cpu: [wasm32]
 
-  '@rolldown/binding-win32-arm64-msvc@1.4.0':
-    resolution: {integrity: sha512-/MMbq8Mi+juPmbS28EBuGF9ehP3iN2ExyxuZFae8msWHV0bOsxGD4/9GS/awOTy351CakTPUMBWRHFXdKYjFgw==}
+  '@rolldown/binding-win32-arm64-msvc@1.5.1':
+    resolution: {integrity: sha512-69FF2FOqQQRH/HOyqBmhYrjc9bm4nJC78xT4dd+CBtulJR7Srzo1wDAzonfR3aPR9F1BMINQPI4ktAZ9genu7A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
 
-  '@rolldown/binding-win32-x64-msvc@1.4.0':
-    resolution: {integrity: sha512-5o9rlhYacTJjg6lmW/FxDNzVUhXja0OIsEZ0eexT5aauCaFlWu4bv5zCt2ZcXq3Wq2C6RWSEHjBemldmwIOj4A==}
+  '@rolldown/binding-win32-x64-msvc@1.5.1':
+    resolution: {integrity: sha512-I2xXFSIQL7tWyHfSSlDvzPH/wi9dF4vUNtMjKwQHQxCenDcRKeOjPNquunqPk6hbHDMkMp5nsz3laQ6WXU0Kig==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
@@ -1103,8 +1100,8 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tanstack/devtools-bundler-core@0.1.4':
-    resolution: {integrity: sha512-NaDbpESGyGLV4XPbLsL1b7XeGnYovbnRjoTZ9LoAwllaaposdcrgtBsAcbdr0n4p+mltEVrUB6AFpvAmjj0VGQ==}
+  '@tanstack/devtools-bundler-core@0.1.5':
+    resolution: {integrity: sha512-a/Gru04UJk3Hsd9AXB1RY8ocv5MOqTcntdCMuDyb81B5g76J6LlJfOYkbrTN8OMM1c+Cifk54/KEz/Fr+jGdnw==}
     engines: {node: '>=18'}
 
   '@tanstack/devtools-client@0.0.8':
@@ -1120,15 +1117,15 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@tanstack/devtools-vite@0.8.7':
-    resolution: {integrity: sha512-usKCkvLFmm/4JUIPRO7a+inv2pHeB0MtJ/P+CgWhiAeJQHq/Sx9XJSb1nvGELIg4VSDFsuPSQ2FqxQSZONV2kQ==}
+  '@tanstack/devtools-vite@0.8.8':
+    resolution: {integrity: sha512-6awOQOq8jogBG23dL6W2QFKONkPrTPGlrHatXKp3kQF7ZPxHDskxaKmKVvhKDicFAfLHYI63SWXQtCTcZhaAQA==}
     engines: {node: '>=18'}
     hasBin: true
     peerDependencies:
       vite: ^6.0.0 || ^7.0.0 || ^8.0.0
 
-  '@tanstack/devtools@0.17.0':
-    resolution: {integrity: sha512-k0ElL62mtlJQ9hY8eSEBH67rG8my0a3WBEoYLH+RaKygqGrkuhtBVEf0WkgxooVsTY9inmBDrjDRL0VY5kUoYw==}
+  '@tanstack/devtools@0.17.2':
+    resolution: {integrity: sha512-Ga64Q5aClZPe7GyhhfHFjs4y5jqB5AVW+1xY5IVwyx2dyY1QF9W8CjbRtNgRK7I2qeqNKPmN9TB1oSeFYX3SMw==}
     engines: {node: '>=18'}
 
   '@tanstack/eslint-config@0.5.0':
@@ -1141,8 +1138,8 @@ packages:
     resolution: {integrity: sha512-w1+YvwmTkwt5n8yUqEH3IWZ9DsmorCZW/EQ3KYHnqEgIkOZpH54NvW6/Epq3Dzb8H0ifIeYX8PExvrNLIH5FIA==}
     engines: {node: '>=20.19'}
 
-  '@tanstack/react-devtools@0.10.15':
-    resolution: {integrity: sha512-/PmIRlJfGDfkdgHIEUSw9Q8Eb+2o15MVhFzfujdbR9gj9DR/dDDctz7mWNp1bzy//WYaLFIisXC6SUGtcFPeZA==}
+  '@tanstack/react-devtools@0.10.17':
+    resolution: {integrity: sha512-rOyrMvzGxFvZda6RibQMAQ/1+Duifcvhhfg73rC+ZSB1z//NOAhDZ+qMq0xnul1fsFlzTpW7llFUNpnvxoxbsg==}
     engines: {node: '>=18'}
     peerDependencies:
       '@types/react': '>=16.8'
@@ -1306,37 +1303,37 @@ packages:
     resolution: {integrity: sha512-uhOeFyxLcU41HzvrxsGpiWdcMbScY1EDgbZ5K7DVRMYInbLYWAC0EA/kx9wXAoSM8q82bUG2hRl8+EAjE6XAbA==}
     engines: {node: '>=20.19'}
 
-  '@turbo/darwin-64@2.11.14':
-    resolution: {integrity: sha512-ti7YYdhZf2RemBVwDAl1fp3GfpnmSX/mT6tfMzAroFhg6r/b4fB+bTUGLCH8sHDe4Bg2uy91mM4ASsrc84NDRg==}
+  '@turbo/darwin-64@2.11.17':
+    resolution: {integrity: sha512-MpAFeWLH3DSXtT/N47Ix8LceqMuFXiPc9PBkRSu7vcx+0rUcQwzWP0SOfhxeceKxcoyT15H4LTxKb8JCwtrE8Q==}
     cpu: [x64]
     os: [darwin]
 
-  '@turbo/darwin-arm64@2.11.14':
-    resolution: {integrity: sha512-4kT3JrXkyn9DHvBmwkFJBxN1uz83cXoHl/JSlwyi2QADpVhb63Wj8ItRFNssOQcIl5siU44EL0eiXz7JIBQrng==}
+  '@turbo/darwin-arm64@2.11.17':
+    resolution: {integrity: sha512-vlLEfRblrxKhhe+V2GjogzaLK0r1KmHljcnll+ZPtfJ8Ywt9RANhey1i7P6wFgxU30My0MBW2Ud+aYiyXe0Gig==}
     cpu: [arm64]
     os: [darwin]
 
-  '@turbo/gen@2.11.14':
-    resolution: {integrity: sha512-AARR5MHeAwk+LmfzMWCzR3Tb1pA55Zx8e1GirO6fwJUFqhDQhhTbrSMmUBqABVgJ/JWjsIxZUW91DlewEzFlLg==}
+  '@turbo/gen@2.11.17':
+    resolution: {integrity: sha512-U9eyjIJ2akcYF3kiR6IHZ+iH/4Ck5J8nty6AKD6eVvUj66Aebv3yVptI/QcI2yLJH97SljeVrvxoc72T/pNYSw==}
     hasBin: true
 
-  '@turbo/linux-64@2.11.14':
-    resolution: {integrity: sha512-AqmDeAQy8w4ABe4PQ9letFbE6OW/2VZu+O6yG9mxTPoXtc4kMR3sG6k4oJnzrt01bc7S5csVgxL80zqbp8NMOA==}
+  '@turbo/linux-64@2.11.17':
+    resolution: {integrity: sha512-5mMPoTqd0t/ysG/C8MwVzGtYvEd6D5X7TfUfLho7sgHwVkpo4qZCuK2xvkpA03dr54yVSDS0PDqdiR8eDylEaA==}
     cpu: [x64]
     os: [android, linux]
 
-  '@turbo/linux-arm64@2.11.14':
-    resolution: {integrity: sha512-iOWbqKASlqtE0hvOAgvdxZkAeC/oeZIzkGNpwjXFHZh+VpGo83PkB5e+LHY04f0/0xxOfCTD75fQ4QCKjGk6Mw==}
+  '@turbo/linux-arm64@2.11.17':
+    resolution: {integrity: sha512-Zn6KWvQHJXdhionK/dshA7AQSdu6x/vwpG2COXWJo6za3b93bHVYJnHilKbGtTuom+X1qMtmyySC2iLnKtW/Lw==}
     cpu: [arm64]
     os: [android, linux]
 
-  '@turbo/windows-64@2.11.14':
-    resolution: {integrity: sha512-Yg1b0RZLzcahJiaJKkYdPkFzZjrNBoffe+3moSXsXlHQQD5SW7hrn6xLhwtRdUCjK3wmQbaM9Dt/vKoNun2O5Q==}
+  '@turbo/windows-64@2.11.17':
+    resolution: {integrity: sha512-KMDGd+pWezbzjY8u7ThpDTUdAjMq0joj+SlfjgFCiMTf0vuQgvFE1YEd4vQydeHWYao7MZrvYIf2fJMrkA9IUw==}
     cpu: [x64]
     os: [win32]
 
-  '@turbo/windows-arm64@2.11.14':
-    resolution: {integrity: sha512-jPN+YTn5XkP7OY8Wh2qhdbF4XuBCFjIJDAwse2Vp3hHVCxGnosnKYr4bf7Mm1qECxWdeipFObb9WMhA3fvhEAA==}
+  '@turbo/windows-arm64@2.11.17':
+    resolution: {integrity: sha512-5/uqWt1QcGV9uMcIhAwVmr3iN4KiQNV6a16+MgXjl77Qqcg+guwerDfwvWoJ6vqEIz3oY6srD+NLbUWSNcGScQ==}
     cpu: [arm64]
     os: [win32]
 
@@ -1360,8 +1357,8 @@ packages:
     peerDependencies:
       '@types/react': ^19.3.0
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@typescript-eslint/eslint-plugin@8.72.1':
     resolution: {integrity: sha512-5CokTWXpmbylfFabsbvHC0CAw3XLaGnoa+nFJX5FR592h/LoZsENUE6p/rg5xvkKrFEXz6pYmgI29AgXc2N3BQ==}
@@ -2225,8 +2222,8 @@ packages:
   resolve-pkg-maps@1.0.0:
     resolution: {integrity: sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw==}
 
-  rolldown@1.4.0:
-    resolution: {integrity: sha512-Ta8smLdthVphb6Zmlyv4YisqDiIYDEbBq1YredOKKeZ2BiA20iQNdXH2Ox6k8y0g+sqH3JOu46rvnaU2MmO8nQ==}
+  rolldown@1.5.1:
+    resolution: {integrity: sha512-KWyt0TfYKmhdnGQk1+fXT2KWrH6bwdBL3hbUk4or2hA5NO3pVaKSY4905CwzntZi1pXIp9tcKNazviqlm0JAwQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -2334,8 +2331,8 @@ packages:
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  turbo@2.11.14:
-    resolution: {integrity: sha512-Gbr1JioMrSQDTDOsDiyTslb5SHtmsoG51U9N10umeX/in6wvQL0Ph978WyMR1e4nc6L9j/xPFLdq/wMJRuEHbw==}
+  turbo@2.11.17:
+    resolution: {integrity: sha512-ISA2d/v3zKaj1OCzV+KX6kAzjU44x0+1p6YrP+NYWzxm7L4CoXwxFAJhzpWEsMmTwOs8bFiV8ms8olpu8QTY0w==}
     hasBin: true
 
   type-check@0.4.0:
@@ -2413,8 +2410,8 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  vite@8.4.3:
-    resolution: {integrity: sha512-mnTcDbQ162pSk9n/6RODI/jK0pz5CbqL23sIqwq6QUB3yseRLQZQX0lzrKP73vccwiE0aKCcI/WDQVX2dlp2Yg==}
+  vite@8.4.5:
+    resolution: {integrity: sha512-D1pBGmAqvuYEVw9z3VK+O6fJfBwr5/C8DFo7oTls79y0gf3lLyXI1zGn8T1mQMenZtdcSPtsB6ag0VsX3sLAhA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -2981,7 +2978,7 @@ snapshots:
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
       '@jridgewell/trace-mapping': 0.3.31
 
   '@jridgewell/remapping@2.3.5':
@@ -2991,14 +2988,12 @@ snapshots:
 
   '@jridgewell/resolve-uri@3.1.2': {}
 
-  '@jridgewell/sourcemap-codec@1.5.5': {}
-
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@jridgewell/trace-mapping@0.3.31':
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   '@keyv/bigmap@1.3.1(keyv@5.6.0)':
     dependencies:
@@ -3101,56 +3096,56 @@ snapshots:
 
   '@oxc-project/types@0.120.0': {}
 
-  '@oxc-project/types@0.161.0': {}
+  '@oxc-project/types@0.163.0': {}
 
-  '@rolldown/binding-android-arm-eabi@1.4.0':
+  '@rolldown/binding-android-arm-eabi@1.5.1':
     optional: true
 
-  '@rolldown/binding-android-arm64@1.4.0':
+  '@rolldown/binding-android-arm64@1.5.1':
     optional: true
 
-  '@rolldown/binding-darwin-arm64@1.4.0':
+  '@rolldown/binding-darwin-arm64@1.5.1':
     optional: true
 
-  '@rolldown/binding-darwin-x64@1.4.0':
+  '@rolldown/binding-darwin-x64@1.5.1':
     optional: true
 
-  '@rolldown/binding-freebsd-x64@1.4.0':
+  '@rolldown/binding-freebsd-x64@1.5.1':
     optional: true
 
-  '@rolldown/binding-linux-arm-gnueabihf@1.4.0':
+  '@rolldown/binding-linux-arm-gnueabihf@1.5.1':
     optional: true
 
-  '@rolldown/binding-linux-arm64-gnu@1.4.0':
+  '@rolldown/binding-linux-arm64-gnu@1.5.1':
     optional: true
 
-  '@rolldown/binding-linux-arm64-musl@1.4.0':
+  '@rolldown/binding-linux-arm64-musl@1.5.1':
     optional: true
 
-  '@rolldown/binding-linux-ppc64-gnu@1.4.0':
+  '@rolldown/binding-linux-ppc64-gnu@1.5.1':
     optional: true
 
-  '@rolldown/binding-linux-s390x-gnu@1.4.0':
+  '@rolldown/binding-linux-s390x-gnu@1.5.1':
     optional: true
 
-  '@rolldown/binding-linux-x64-gnu@1.4.0':
+  '@rolldown/binding-linux-x64-gnu@1.5.1':
     optional: true
 
-  '@rolldown/binding-linux-x64-musl@1.4.0':
+  '@rolldown/binding-linux-x64-musl@1.5.1':
     optional: true
 
-  '@rolldown/binding-openharmony-arm64@1.4.0':
+  '@rolldown/binding-openharmony-arm64@1.5.1':
     optional: true
 
-  '@rolldown/binding-wasm32-wasi@1.4.0':
+  '@rolldown/binding-wasm32-wasi@1.5.1':
     dependencies:
-      '@oxc-project/types': 0.161.0
+      '@oxc-project/types': 0.163.0
     optional: true
 
-  '@rolldown/binding-win32-arm64-msvc@1.4.0':
+  '@rolldown/binding-win32-arm64-msvc@1.5.1':
     optional: true
 
-  '@rolldown/binding-win32-x64-msvc@1.4.0':
+  '@rolldown/binding-win32-x64-msvc@1.5.1':
     optional: true
 
   '@rolldown/pluginutils@1.1.1': {}
@@ -3226,14 +3221,14 @@ snapshots:
       '@tailwindcss/oxide-win32-arm64-msvc': 4.3.5
       '@tailwindcss/oxide-win32-x64-msvc': 4.3.5
 
-  '@tailwindcss/vite@4.3.5(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
+  '@tailwindcss/vite@4.3.5(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
     dependencies:
       '@tailwindcss/node': 4.3.5
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
-      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
+      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
 
-  '@tanstack/devtools-bundler-core@0.1.4(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
+  '@tanstack/devtools-bundler-core@0.1.5(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
     dependencies:
       '@tanstack/devtools-client': 0.0.8
       '@tanstack/devtools-event-bus': 0.4.3
@@ -3261,20 +3256,20 @@ snapshots:
 
   '@tanstack/devtools-event-client@0.5.0': {}
 
-  '@tanstack/devtools-vite@0.8.7(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
+  '@tanstack/devtools-vite@0.8.8(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
     dependencies:
-      '@tanstack/devtools-bundler-core': 0.1.4(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)
+      '@tanstack/devtools-bundler-core': 0.1.5(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)
       '@tanstack/devtools-client': 0.0.8
       '@tanstack/devtools-event-bus': 0.4.3
       chalk: 5.6.2
-      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
+      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
       - bufferutil
       - utf-8-validate
 
-  '@tanstack/devtools@0.17.0(csstype@3.2.3)':
+  '@tanstack/devtools@0.17.2(csstype@3.2.3)':
     dependencies:
       '@neodrag/core': 3.0.0-next.11
       '@tanstack/devtools-client': 0.0.8
@@ -3304,11 +3299,11 @@ snapshots:
 
   '@tanstack/history@1.162.5': {}
 
-  '@tanstack/react-devtools@0.10.15(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-devtools@0.10.17(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/devtools': 0.17.0(csstype@3.2.3)
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      '@tanstack/devtools': 0.17.2(csstype@3.2.3)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
@@ -3344,14 +3339,14 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@tanstack/react-start-rsc@0.1.70(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@7.2.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
+  '@tanstack/react-start-rsc@0.1.70(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
     dependencies:
       '@tanstack/react-router': 1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/router-core': 1.172.0
       '@tanstack/router-utils': 1.163.0(supports-color@7.2.0)
       '@tanstack/start-client-core': 1.170.40
       '@tanstack/start-fn-stubs': 1.162.0
-      '@tanstack/start-plugin-core': 1.173.1(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.4.0)(supports-color@7.2.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+      '@tanstack/start-plugin-core': 1.173.1(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       '@tanstack/start-storage-context': 1.167.42
       pathe: 2.0.3
       react: 19.3.1
@@ -3377,21 +3372,21 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@tanstack/react-start@1.170.1(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@7.2.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
+  '@tanstack/react-start@1.170.1(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
     dependencies:
       '@tanstack/react-router': 1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-start-client': 1.168.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-start-rsc': 0.1.70(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@7.2.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+      '@tanstack/react-start-rsc': 0.1.70(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       '@tanstack/react-start-server': 1.167.53(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/router-utils': 1.163.0(supports-color@7.2.0)
       '@tanstack/start-client-core': 1.170.40
-      '@tanstack/start-plugin-core': 1.173.1(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.4.0)(supports-color@7.2.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+      '@tanstack/start-plugin-core': 1.173.1(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       '@tanstack/start-server-core': 1.169.46
       pathe: 2.0.3
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
-      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
+      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rspack/core'
@@ -3446,7 +3441,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@tanstack/router-plugin@1.170.1(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.4.0)(supports-color@7.2.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
+  '@tanstack/router-plugin@1.170.1(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
       '@babel/template': 7.29.7
@@ -3455,11 +3450,11 @@ snapshots:
       '@tanstack/router-generator': 1.169.1(supports-color@7.2.0)
       '@tanstack/router-utils': 1.163.0(supports-color@7.2.0)
       chokidar: 5.0.0
-      unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.4.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+      unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       zod: 4.6.7
     optionalDependencies:
       '@tanstack/react-router': 1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
+      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rspack/core'
@@ -3492,7 +3487,7 @@ snapshots:
 
   '@tanstack/start-fn-stubs@1.162.0': {}
 
-  '@tanstack/start-plugin-core@1.173.1(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.4.0)(supports-color@7.2.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
+  '@tanstack/start-plugin-core@1.173.1(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
     dependencies:
       '@babel/code-frame': 7.29.7
       '@babel/core': 7.29.7(supports-color@7.2.0)
@@ -3500,7 +3495,7 @@ snapshots:
       '@jridgewell/remapping': 2.3.5
       '@tanstack/router-core': 1.172.0
       '@tanstack/router-generator': 1.169.1(supports-color@7.2.0)
-      '@tanstack/router-plugin': 1.170.1(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.4.0)(supports-color@7.2.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+      '@tanstack/router-plugin': 1.170.1(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       '@tanstack/router-utils': 1.163.0(supports-color@7.2.0)
       '@tanstack/start-server-core': 1.169.46
       exsolve: 1.2.0
@@ -3512,11 +3507,11 @@ snapshots:
       srvx: 1.0.6
       tinyglobby: 0.2.17
       ufo: 1.6.4
-      vitefu: 1.1.3(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
+      vitefu: 1.1.3(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))
       xmlbuilder2: 4.0.3
       zod: 4.6.7
     optionalDependencies:
-      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
+      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rspack/core'
@@ -3548,29 +3543,29 @@ snapshots:
 
   '@tanstack/virtual-file-routes@1.162.0': {}
 
-  '@turbo/darwin-64@2.11.14':
+  '@turbo/darwin-64@2.11.17':
     optional: true
 
-  '@turbo/darwin-arm64@2.11.14':
+  '@turbo/darwin-arm64@2.11.17':
     optional: true
 
-  '@turbo/gen@2.11.14(@types/node@22.20.8)':
+  '@turbo/gen@2.11.17(@types/node@22.20.8)':
     dependencies:
       '@inquirer/prompts': 7.10.1(@types/node@22.20.8)
       esbuild: 0.28.2
     transitivePeerDependencies:
       - '@types/node'
 
-  '@turbo/linux-64@2.11.14':
+  '@turbo/linux-64@2.11.17':
     optional: true
 
-  '@turbo/linux-arm64@2.11.14':
+  '@turbo/linux-arm64@2.11.17':
     optional: true
 
-  '@turbo/windows-64@2.11.14':
+  '@turbo/windows-64@2.11.17':
     optional: true
 
-  '@turbo/windows-arm64@2.11.14':
+  '@turbo/windows-arm64@2.11.17':
     optional: true
 
   '@tybys/wasm-util@0.10.2':
@@ -3588,11 +3583,11 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
-  '@types/react-dom@19.3.0(@types/react@19.3.3)':
+  '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.3
 
@@ -3759,10 +3754,10 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
 
-  '@vitejs/plugin-react@6.3.1(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
+      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
 
   acorn-jsx@5.3.2(acorn@8.16.0):
     dependencies:
@@ -4259,7 +4254,7 @@ snapshots:
 
   magic-string@0.30.21:
     dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   magic-string@1.4.5:
     dependencies:
@@ -4375,27 +4370,27 @@ snapshots:
 
   resolve-pkg-maps@1.0.0: {}
 
-  rolldown@1.4.0:
+  rolldown@1.5.1:
     dependencies:
-      '@oxc-project/types': 0.161.0
+      '@oxc-project/types': 0.163.0
       '@rolldown/pluginutils': 1.1.1
     optionalDependencies:
-      '@rolldown/binding-android-arm-eabi': 1.4.0
-      '@rolldown/binding-android-arm64': 1.4.0
-      '@rolldown/binding-darwin-arm64': 1.4.0
-      '@rolldown/binding-darwin-x64': 1.4.0
-      '@rolldown/binding-freebsd-x64': 1.4.0
-      '@rolldown/binding-linux-arm-gnueabihf': 1.4.0
-      '@rolldown/binding-linux-arm64-gnu': 1.4.0
-      '@rolldown/binding-linux-arm64-musl': 1.4.0
-      '@rolldown/binding-linux-ppc64-gnu': 1.4.0
-      '@rolldown/binding-linux-s390x-gnu': 1.4.0
-      '@rolldown/binding-linux-x64-gnu': 1.4.0
-      '@rolldown/binding-linux-x64-musl': 1.4.0
-      '@rolldown/binding-openharmony-arm64': 1.4.0
-      '@rolldown/binding-wasm32-wasi': 1.4.0
-      '@rolldown/binding-win32-arm64-msvc': 1.4.0
-      '@rolldown/binding-win32-x64-msvc': 1.4.0
+      '@rolldown/binding-android-arm-eabi': 1.5.1
+      '@rolldown/binding-android-arm64': 1.5.1
+      '@rolldown/binding-darwin-arm64': 1.5.1
+      '@rolldown/binding-darwin-x64': 1.5.1
+      '@rolldown/binding-freebsd-x64': 1.5.1
+      '@rolldown/binding-linux-arm-gnueabihf': 1.5.1
+      '@rolldown/binding-linux-arm64-gnu': 1.5.1
+      '@rolldown/binding-linux-arm64-musl': 1.5.1
+      '@rolldown/binding-linux-ppc64-gnu': 1.5.1
+      '@rolldown/binding-linux-s390x-gnu': 1.5.1
+      '@rolldown/binding-linux-x64-gnu': 1.5.1
+      '@rolldown/binding-linux-x64-musl': 1.5.1
+      '@rolldown/binding-openharmony-arm64': 1.5.1
+      '@rolldown/binding-wasm32-wasi': 1.5.1
+      '@rolldown/binding-win32-arm64-msvc': 1.5.1
+      '@rolldown/binding-win32-x64-msvc': 1.5.1
 
   safer-buffer@2.1.2: {}
 
@@ -4475,14 +4470,14 @@ snapshots:
       fsevents: 2.3.3
     optional: true
 
-  turbo@2.11.14:
+  turbo@2.11.17:
     optionalDependencies:
-      '@turbo/darwin-64': 2.11.14
-      '@turbo/darwin-arm64': 2.11.14
-      '@turbo/linux-64': 2.11.14
-      '@turbo/linux-arm64': 2.11.14
-      '@turbo/windows-64': 2.11.14
-      '@turbo/windows-arm64': 2.11.14
+      '@turbo/darwin-64': 2.11.17
+      '@turbo/darwin-arm64': 2.11.17
+      '@turbo/linux-64': 2.11.17
+      '@turbo/linux-arm64': 2.11.17
+      '@turbo/windows-64': 2.11.17
+      '@turbo/windows-arm64': 2.11.17
 
   type-check@0.4.0:
     dependencies:
@@ -4505,7 +4500,7 @@ snapshots:
 
   undici-types@6.21.0: {}
 
-  unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.4.0)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)):
+  unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@rolldown/pluginutils': 1.1.1
@@ -4513,8 +4508,8 @@ snapshots:
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
       esbuild: 0.28.2
-      rolldown: 1.4.0
-      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
+      rolldown: 1.5.1
+      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
 
   unrs-resolver@1.12.2:
     dependencies:
@@ -4557,12 +4552,12 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0):
+  vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
       postcss: 8.5.35
-      rolldown: 1.4.0
+      rolldown: 1.5.1
       tinyglobby: 0.2.17
     optionalDependencies:
       '@types/node': 22.20.8
@@ -4572,9 +4567,9 @@ snapshots:
       napi-windows-process-start-time: 0.1.0
       tsx: 4.21.0
 
-  vitefu@1.1.3(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)):
+  vitefu@1.1.3(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)):
     optionalDependencies:
-      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
+      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)
 
   vue-eslint-parser@10.4.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:

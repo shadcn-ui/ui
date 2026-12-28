@@ -9,16 +9,16 @@
     "./react-internal": "./react-internal.js"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.7",
-    "@babel/eslint-parser": "^8.1.7",
-    "@babel/preset-typescript": "^8.1.5",
+    "@babel/core": "^8.1.9",
+    "@babel/eslint-parser": "^8.1.8",
+    "@babel/preset-typescript": "^8.1.8",
     "@eslint/js": "^10",
-    "@next/eslint-plugin-next": "^16.5.1",
+    "@next/eslint-plugin-next": "^16.5.3",
     "eslint": "^10",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-only-warn": "^1.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-turbo": "^2.11.14",
+    "eslint-plugin-turbo": "^2.11.17",
     "globals": "^17.15.0"
   }
 }
