@@ -1028,7 +1028,7 @@
   }
 
   .cn-select-item-text {
-    @apply flex flex-1 gap-2;
+    @apply flex flex-1 items-center gap-2;
   }
 
   .cn-select-separator {
