@@ -2510,6 +2510,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='1.5' y='9' width='21' height='6' rx='3' fill='var(--foreground)' opacity='0.18'/><rect x='1.5' y='9' width='12' height='6' rx='3' fill='var(--foreground)'/><rect x='9.25' y='5.25' width='13.5' height='13.5' rx='6.75' fill='var(--background)' fill-opacity='0.55' stroke='var(--foreground)' stroke-width='1.5'/></svg>"
   },
   {
+    "name": "@liquid-glass-ui",
+    "homepage": "https://liquid-glass-ui.andongmin.com",
+    "url": "https://liquid-glass-ui.andongmin.com/r/{name}.json",
+    "description": "Scoped liquid glass components, accessible controls, typed charts and interactive templates for React, built with Glisse and Base UI.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none'><defs><linearGradient id='lgu-blue' x2='.28' y2='1'><stop stop-color='#78C6FF'/><stop offset='.46' stop-color='#1A70F6'/><stop offset='1' stop-color='#00269C'/></linearGradient><linearGradient id='lgu-edge' x2='.34' y2='1'><stop stop-color='white' stop-opacity='.78'/><stop offset='.8' stop-color='white' stop-opacity='.16'/><stop offset='1' stop-color='#AEDFFF' stop-opacity='.6'/></linearGradient><linearGradient id='lgu-pane' x2='1' y2='1'><stop stop-color='#F7FCFF'/><stop offset='.31' stop-color='#BFD7F7'/><stop offset='.63' stop-color='#8DB2E9' stop-opacity='.84'/><stop offset='1' stop-color='#DBEDFF' stop-opacity='.94'/></linearGradient><linearGradient id='lgu-shine' x2='.83' y2='1'><stop stop-color='white'/><stop offset='.58' stop-color='#B8DEFF' stop-opacity='.58'/><stop offset='1' stop-color='white'/></linearGradient><filter id='lgu-soft' x='-25%' y='-25%' width='150%' height='150%'><feGaussianBlur stdDeviation='2.3'/></filter><pattern id='lgu-lines' width='10' height='9' patternUnits='userSpaceOnUse'><path stroke='#031974' stroke-opacity='.1' stroke-width='3' d='M0 4h10'/></pattern></defs><rect width='300' height='300' rx='75' fill='url(#lgu-blue)'/><rect width='300' height='300' rx='75' fill='url(#lgu-lines)'/><rect x='6' y='6' width='288' height='288' rx='69' stroke='url(#lgu-edge)' stroke-width='12'/><rect x='109.5' y='109.5' width='123' height='123' rx='34' fill='#234AAB' fill-opacity='.32' stroke='url(#lgu-shine)' stroke-width='3'/><rect x='66.5' y='66.5' width='124' height='124' rx='35' fill='url(#lgu-pane)' stroke='url(#lgu-shine)' stroke-width='3'/><path d='M110 189v-45a34 34 0 0 1 34-34h45' stroke='white' stroke-opacity='.42' stroke-width='4' filter='url(#lgu-soft)'/></svg>"
+  },
+  {
     "name": "@liquikit",
     "homepage": "https://liquikit.dev",
     "description": "Liquid glass components for React with physically based refraction that works in Chrome, Safari and Firefox. Built on Base UI.",
