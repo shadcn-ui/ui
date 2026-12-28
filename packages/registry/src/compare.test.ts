@@ -91,6 +91,19 @@ export function Component() {
       expect(isContentSame(content1, content2)).toBe(true)
     })
 
+    it("should normalize aliases for default and namespace imports together", () => {
+      const original = `import Button, * as parts from "@/components/ui/button"`
+      const workspace = `import Button, * as parts from "@workspace/ui/button"`
+      const relative = `import Button, * as parts from "./button"`
+
+      expect(isContentSame(original, workspace, { ignoreImports: true })).toBe(
+        true
+      )
+      expect(isContentSame(original, relative, { ignoreImports: true })).toBe(
+        false
+      )
+    })
+
     it("should handle mixed default and named imports", () => {
       const content1 = `import React, { useState } from "react"`
       const content2 = `import React, { useState } from "react"`
