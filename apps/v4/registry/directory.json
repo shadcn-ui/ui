@@ -4644,6 +4644,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='var(--foreground)'><rect x='1' y='1' width='8' height='8' rx='2'/><rect x='11' y='1' width='8' height='8' rx='2' opacity='.35'/><rect x='1' y='11' width='8' height='8' rx='2' opacity='.35'/><rect x='11' y='11' width='8' height='8' rx='2' opacity='.35'/></svg>"
   },
   {
+    "name": "@vibefather",
+    "homepage": "https://vibefather.ai/components",
+    "url": "https://vibefather.ai/r/{name}.json",
+    "description": "Original design systems, interactive UI components, and 60fps motion effects for vibe coding. 80 style themes and 88 components & motion blocks are free to install; more with a Pro key.",
+    "author": "VibeFather",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#5cf2b0'/><path d='M6.5 9 13 23 19.5 9' fill='none' stroke='#03150d' stroke-width='3.6' stroke-linecap='square'/><rect x='21' y='19.6' width='5' height='3.4' fill='#03150d'/></svg>"
+  },
+  {
     "name": "@video-sound-effects",
     "homepage": "https://anvolworks.com/guides/remotion-sound-effects",
     "url": "https://anvolworks.com/r/{name}.json",
