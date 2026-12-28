@@ -28,7 +28,7 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
-        "cn-progress-track relative flex w-full items-center overflow-x-hidden",
+        "cn-progress-track relative flex w-full items-center overflow-x-hidden forced-colors:outline",
         className
       )}
       data-slot="progress-track"
@@ -44,7 +44,10 @@ function ProgressIndicator({
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("cn-progress-indicator h-full transition-all", className)}
+      className={cn(
+        "cn-progress-indicator h-full transition-all forced-colors:bg-[Highlight]",
+        className
+      )}
       {...props}
     />
   )
