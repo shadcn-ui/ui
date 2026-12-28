@@ -2849,7 +2849,7 @@
     "name": "@nostalgia-ui",
     "homepage": "https://nostalgia-ui.com",
     "url": "https://nostalgia-ui.com/r/{name}.json",
-    "description": "Mac OS 9 styled components for React. 60 retro UI primitives with platinum bevels, system fonts, and pixel-perfect details. Pure CSS, zero images.",
+    "description": "Mac OS 9 styled components for React. 86 components and 13 blocks with platinum bevels and system fonts. Pure CSS, zero images.",
     "logo": "<svg width='40' height='40' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='4' width='28' height='22' rx='0' fill='var(--foreground)'/><rect x='8' y='6' width='24' height='18' rx='0' fill='var(--background)'/><rect x='15' y='27' width='10' height='3' rx='0' fill='var(--foreground)'/><rect x='11' y='30' width='18' height='2' rx='0' fill='var(--foreground)'/><rect x='12' y='8' width='16' height='2' rx='0' fill='var(--foreground)'/></svg>"
   },
   {
