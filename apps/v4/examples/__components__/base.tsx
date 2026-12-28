@@ -1750,6 +1750,14 @@ export const Components: Record<string, any> = {
       ) || "drawer-dialog"
     return { default: mod.default || mod[exportName] }
   }),
+  "drawer-form": React.lazy(async () => {
+    const mod = await import("@/examples/base/drawer-form")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "drawer-form"
+    return { default: mod.default || mod[exportName] }
+  }),
   "drawer-nested": React.lazy(async () => {
     const mod = await import("@/examples/base/drawer-nested")
     const exportName =

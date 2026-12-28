@@ -206,6 +206,22 @@ You can combine the `Dialog` and `Drawer` components to create a responsive dial
 
 <ComponentPreview styleName="aria-nova" name="drawer-dialog" />
 
+## Mobile Form
+
+Keep the fields in a scrollable region between `DrawerHeader` and `DrawerFooter`. Use `min-h-0` on the form so it can shrink when space is limited. The footer stays in view while the fields scroll.
+
+<ComponentPreview styleName="aria-nova" name="drawer-form" />
+
+Base UI's `Drawer.VirtualKeyboardProvider` sets `--drawer-keyboard-inset` when the keyboard opens. Use that value to move the drawer above the keyboard and reduce its maximum height.
+
+After the errors render, focus the first invalid input and call `scrollIntoView` so the user can see the field and its message.
+
+On iOS Safari and Android Chrome, check that you can complete the form with the keyboard open.
+
+- Tap **Postal code** to open the keyboard. Check that you can see the input and reach both buttons.
+- Fill in the other fields, leave **Postal code** empty, and tap **Save address**. Check that the field receives focus and its error is visible.
+- Correct the error and save. Reopen the drawer and check that **Cancel** closes it without submitting.
+
 ## Migrating from Vaul
 
 The Aria drawer now uses [Base UI](https://base-ui.com/react/components/drawer)

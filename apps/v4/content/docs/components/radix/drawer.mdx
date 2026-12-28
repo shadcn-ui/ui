@@ -120,6 +120,22 @@ You can combine the `Dialog` and `Drawer` components to create a responsive dial
 
 <ComponentPreview styleName="radix-nova" name="drawer-dialog" />
 
+## Mobile Form
+
+Keep the fields in a scrollable region between `DrawerHeader` and `DrawerFooter`. Use `min-h-0` on the form so it can shrink when space is limited. The footer stays in view while the fields scroll.
+
+<ComponentPreview styleName="radix-nova" name="drawer-form" />
+
+Vaul repositions the drawer when the keyboard opens. Use a `ResizeObserver` on the scrollable region to bring the focused input back into view when the region shrinks.
+
+After the errors render, focus the first invalid input and call `scrollIntoView` so the user can see the field and its message.
+
+On iOS Safari and Android Chrome, check that you can complete the form with the keyboard open.
+
+- Tap **Postal code** to open the keyboard. Check that you can see the input and reach both buttons.
+- Fill in the other fields, leave **Postal code** empty, and tap **Save address**. Check that the field receives focus and its error is visible.
+- Correct the error and save. Reopen the drawer and check that **Cancel** closes it without submitting.
+
 ## RTL
 
 To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).

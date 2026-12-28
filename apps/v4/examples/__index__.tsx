@@ -877,6 +877,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       name: "drawer-dialog",
       filePath: "examples/base/drawer-dialog.tsx",
     },
+    "drawer-form": {
+      name: "drawer-form",
+      filePath: "examples/base/drawer-form.tsx",
+    },
     "drawer-nested": {
       name: "drawer-nested",
       filePath: "examples/base/drawer-nested.tsx",
@@ -3251,6 +3255,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       name: "drawer-dialog",
       filePath: "examples/aria/drawer-dialog.tsx",
     },
+    "drawer-form": {
+      name: "drawer-form",
+      filePath: "examples/aria/drawer-form.tsx",
+    },
     "drawer-nested": {
       name: "drawer-nested",
       filePath: "examples/aria/drawer-nested.tsx",
@@ -5600,6 +5608,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
     "drawer-dialog": {
       name: "drawer-dialog",
       filePath: "examples/radix/drawer-dialog.tsx",
+    },
+    "drawer-form": {
+      name: "drawer-form",
+      filePath: "examples/radix/drawer-form.tsx",
     },
     "drawer-rtl": {
       name: "drawer-rtl",
