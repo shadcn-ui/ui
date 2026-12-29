@@ -781,6 +781,73 @@ describe("shadcn init - existing components.json", () => {
     expect(await fs.pathExists(componentsJsonPath + ".bak")).toBe(false)
   })
 
+  it("should switch bases without prompting when -y is passed", async () => {
+    const fixturePath = await createFixtureTestDirectory("next-app")
+    await npxShadcn(fixturePath, ["init", "--defaults"])
+
+    const result = await npxShadcn(
+      fixturePath,
+      ["init", "-b", "radix", "-p", "nova", "--force", "--no-reinstall", "-y"],
+      { input: "" }
+    )
+
+    expect(result.exitCode).toBe(0)
+    expect(result.stdout).toContain("You are switching from")
+    expect(result.stdout).not.toContain("Would you like to continue?")
+    const config = await fs.readJson(path.join(fixturePath, "components.json"))
+    expect(config.style).toBe("radix-nova")
+  })
+
+  it("should fail when the base switch prompt cannot be answered", async () => {
+    const fixturePath = await createFixtureTestDirectory("next-app")
+    await npxShadcn(fixturePath, ["init", "--defaults"])
+    const configPath = path.join(fixturePath, "components.json")
+    const configBefore = await fs.readJson(configPath)
+
+    const result = await npxShadcn(
+      fixturePath,
+      ["init", "-b", "radix", "-p", "nova", "--force", "--no-reinstall"],
+      { input: "" }
+    )
+
+    expect(result.exitCode).toBe(1)
+    expect(result.stdout).toContain("Would you like to continue?")
+    expect(result.stdout).toContain("--yes")
+    expect(await fs.readJson(configPath)).toEqual(configBefore)
+  })
+
+  it("should not let -y confirm a base that only came from --defaults", async () => {
+    const fixturePath = await createFixtureTestDirectory("next-app")
+    await npxShadcn(fixturePath, ["init", "--defaults", "-b", "radix"])
+    const configPath = path.join(fixturePath, "components.json")
+    const configBefore = await fs.readJson(configPath)
+    expect(configBefore.style).toBe("radix-nova")
+
+    const result = await npxShadcn(
+      fixturePath,
+      ["init", "--defaults", "--force", "-y"],
+      { input: "" }
+    )
+
+    expect(result.exitCode).toBe(1)
+    expect(result.stdout).toContain("Would you like to continue?")
+    expect(result.stdout).toContain("--base")
+    expect(await fs.readJson(configPath)).toEqual(configBefore)
+  })
+
+  it("should name the reinstall flags when that prompt cannot be answered", async () => {
+    const fixturePath = await createFixtureTestDirectory("next-app")
+    await npxShadcn(fixturePath, ["init", "--defaults"])
+
+    const result = await npxShadcn(fixturePath, ["init", "--force", "-y"], {
+      input: "",
+    })
+
+    expect(result.exitCode).toBe(1)
+    expect(result.stdout).toContain("--reinstall, --no-reinstall")
+    expect(result.stdout).toContain("--help")
+  })
+
   it("should preserve registries in components.json when using --force", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
 
