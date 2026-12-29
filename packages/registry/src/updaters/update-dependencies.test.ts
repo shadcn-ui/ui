@@ -173,7 +173,7 @@ describe("updateDependencies", () => {
       expectedDevArgs: ["add", "-D", "--", "fourth"],
     },
     {
-      description: "pnpm uses pnpm",
+      description: "pnpm skips the workspace root check (#9178)",
       dependencies: ["first", "second", "third"],
       devDependencies: ["fourth"],
       config: {
@@ -182,8 +182,21 @@ describe("updateDependencies", () => {
         },
       },
       expectedPackageManager: "pnpm",
-      expectedArgs: ["add", "--", "first", "second", "third"],
-      expectedDevArgs: ["add", "-D", "--", "fourth"],
+      expectedArgs: [
+        "add",
+        "--ignore-workspace-root-check",
+        "--",
+        "first",
+        "second",
+        "third",
+      ],
+      expectedDevArgs: [
+        "add",
+        "--ignore-workspace-root-check",
+        "-D",
+        "--",
+        "fourth",
+      ],
     },
     {
       description: "deduplicates input dependencies",
@@ -266,12 +279,18 @@ describe("updateDependencies", () => {
     expect(execa).toHaveBeenCalledTimes(2)
     expect(execa).toHaveBeenCalledWith(
       "pnpm",
-      ["add", "--", "react-is", "recharts@3.8.0"],
+      [
+        "add",
+        "--ignore-workspace-root-check",
+        "--",
+        "react-is",
+        "recharts@3.8.0",
+      ],
       { cwd }
     )
     expect(execa).toHaveBeenCalledWith(
       "pnpm",
-      ["add", "-D", "--", "typescript"],
+      ["add", "--ignore-workspace-root-check", "-D", "--", "typescript"],
       {
         cwd,
       }
@@ -291,7 +310,13 @@ describe("updateDependencies", () => {
     expect(execa).toHaveBeenCalledTimes(1)
     expect(execa).toHaveBeenCalledWith(
       "pnpm",
-      ["add", "--", "recharts@3.8.0", "@base-ui/react@1.4.1"],
+      [
+        "add",
+        "--ignore-workspace-root-check",
+        "--",
+        "recharts@3.8.0",
+        "@base-ui/react@1.4.1",
+      ],
       { cwd }
     )
   })
@@ -363,9 +388,11 @@ describe("dependency commands", () => {
 
     await installDependencies(cwd, ["cn"])
 
-    expect(execa).toHaveBeenCalledWith("pnpm", ["add", "--", "cn"], {
-      cwd,
-    })
+    expect(execa).toHaveBeenCalledWith(
+      "pnpm",
+      ["add", "--ignore-workspace-root-check", "--", "cn"],
+      { cwd }
+    )
   })
 
   it("removes only dependencies declared by the project", async () => {
