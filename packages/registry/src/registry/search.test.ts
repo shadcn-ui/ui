@@ -1143,7 +1143,7 @@ describe("searchRegistries with dynamic registries", () => {
 
     await searchRegistries(["@acme"], {
       query: "button",
-      types: ["ui", "registry:block"],
+      types: ["ui", "registry:block", "HOOK", "registry:Component"],
       limit: 20,
       offset: 40,
     })
@@ -1153,7 +1153,12 @@ describe("searchRegistries with dynamic registries", () => {
       expect.objectContaining({
         searchParams: {
           query: "button",
-          types: ["registry:ui", "registry:block"],
+          types: [
+            "registry:ui",
+            "registry:block",
+            "registry:hook",
+            "registry:component",
+          ],
           limit: 20,
           offset: 40,
         },

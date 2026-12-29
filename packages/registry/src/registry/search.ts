@@ -388,7 +388,10 @@ export function formatSearchResultType(type?: string) {
 // Inverse of formatSearchResultType. Normalizes a type filter to the full
 // namespaced form for the wire, e.g. "ui" -> "registry:ui".
 export function toRegistryItemType(type: string) {
-  return type.startsWith("registry:") ? type : `registry:${type}`
+  const normalized = type.toLowerCase()
+  return normalized.startsWith("registry:")
+    ? normalized
+    : `registry:${normalized}`
 }
 
 // Internal-only types that should not be offered as a --type filter.
