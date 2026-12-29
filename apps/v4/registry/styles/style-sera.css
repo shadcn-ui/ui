@@ -509,7 +509,7 @@
   }
 
   .cn-drawer-handle {
-    @apply bg-muted mx-auto mt-4 hidden h-1.5 w-[100px] shrink-0 rounded-none;
+    @apply bg-muted! mx-auto! mt-4! hidden! h-1.5! w-[100px]! shrink-0! rounded-none! opacity-100!;
   }
 
   .cn-drawer-swipe-handle {
