@@ -35,7 +35,7 @@ function HoverCardContent({
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "cn-hover-card-content origin-(--transform-origin) outline-hidden",
+        "cn-hover-card-content origin-(--transform-origin) outline-hidden transition-none",
         className
       )}
       {...props}
