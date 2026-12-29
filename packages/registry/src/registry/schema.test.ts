@@ -25,6 +25,43 @@ describe("registryConfigSchema", () => {
     expect(result.success).toBe(true)
   })
 
+  it("should accept per-registry aliases", () => {
+    const validConfig = {
+      "@acme": {
+        url: "https://acme.com/{name}.json",
+        aliases: {
+          components: "@/vendor/acme",
+          ui: "@/vendor/acme/ui",
+          lib: "@/vendor/acme/lib",
+          hooks: "@/vendor/acme/hooks",
+        },
+      },
+      "@partial": {
+        url: "https://partial.com/{name}.json",
+        aliases: {
+          ui: "@/vendor/partial/ui",
+        },
+      },
+    }
+
+    const result = registryConfigSchema.safeParse(validConfig)
+    expect(result.success).toBe(true)
+  })
+
+  it("should reject invalid per-registry alias values", () => {
+    const invalidConfig = {
+      "@acme": {
+        url: "https://acme.com/{name}.json",
+        aliases: {
+          ui: 123,
+        },
+      },
+    }
+
+    const result = registryConfigSchema.safeParse(invalidConfig)
+    expect(result.success).toBe(false)
+  })
+
   it("should reject registry names not starting with @", () => {
     const invalidConfig = {
       v0: "https://v0.dev/{name}.json",

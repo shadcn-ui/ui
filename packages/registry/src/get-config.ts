@@ -91,6 +91,19 @@ export async function resolveConfigPaths(
     hooks: resolvedHooks,
   })
 
+  const resolvedRegistryPaths = await resolveRegistryConfigPaths(
+    cwd,
+    config,
+    tsConfig,
+    {
+      components: resolvedComponents!,
+      utils: resolvedUtils!,
+      ui: resolvedUi!,
+      lib: resolvedLib!,
+      hooks: resolvedHooks!,
+    }
+  )
+
   return configSchema.parse({
     ...config,
     resolvedPaths: {
@@ -107,7 +120,153 @@ export async function resolveConfigPaths(
       lib: resolvedLib,
       hooks: resolvedHooks,
     },
+    ...(Object.keys(resolvedRegistryPaths).length > 0
+      ? { resolvedRegistryPaths }
+      : {}),
   })
+}
+
+export async function resolveRegistryConfigPaths(
+  cwd: string,
+  config: Pick<z.infer<typeof rawConfigSchema>, "aliases" | "registries">,
+  tsConfig?: Pick<ConfigLoaderSuccessResult, "absoluteBaseUrl" | "paths">,
+  baseResolved?: Record<"components" | "utils" | "ui" | "lib" | "hooks", string>
+) {
+  const resolvedRegistryPaths: NonNullable<Config["resolvedRegistryPaths"]> = {}
+
+  if (!config.registries) {
+    return resolvedRegistryPaths
+  }
+
+  let loadedTsConfig = tsConfig
+  const basePaths = baseResolved
+
+  for (const [registryName, registryConfig] of Object.entries(
+    config.registries
+  )) {
+    if (
+      typeof registryConfig === "string" ||
+      !registryConfig.aliases ||
+      Object.keys(registryConfig.aliases).length === 0
+    ) {
+      continue
+    }
+
+    if (!loadedTsConfig) {
+      const result = loadConfig(cwd)
+      if (result.resultType === "failed") {
+        throw new Error(
+          `Failed to load tsconfig/jsconfig.json. ${result.message ?? ""}`.trim()
+        )
+      }
+      loadedTsConfig = result
+    }
+
+    const registryAliases = registryConfig.aliases
+    const resolvedUtils = registryAliases.utils
+      ? await resolveAliasPath(
+          "utils",
+          registryAliases.utils,
+          cwd,
+          loadedTsConfig
+        )
+      : (basePaths?.utils ?? null)
+    const resolvedComponents = registryAliases.components
+      ? await resolveAliasPath(
+          "components",
+          registryAliases.components,
+          cwd,
+          loadedTsConfig
+        )
+      : (basePaths?.components ?? null)
+    const resolvedUi = registryAliases.ui
+      ? await resolveAliasPath("ui", registryAliases.ui, cwd, loadedTsConfig)
+      : !config.aliases.ui && registryAliases.components
+        ? path.resolve(resolvedComponents ?? cwd, "ui")
+        : (basePaths?.ui ?? path.resolve(resolvedComponents ?? cwd, "ui"))
+    const resolvedLib = registryAliases.lib
+      ? await resolveAliasPath("lib", registryAliases.lib, cwd, loadedTsConfig)
+      : !config.aliases.lib && registryAliases.utils
+        ? path.resolve(resolvedUtils ?? cwd, "..")
+        : (basePaths?.lib ?? path.resolve(resolvedUtils ?? cwd, ".."))
+    const resolvedHooks = registryAliases.hooks
+      ? await resolveAliasPath(
+          "hooks",
+          registryAliases.hooks,
+          cwd,
+          loadedTsConfig
+        )
+      : (basePaths?.hooks ??
+        path.resolve(resolvedComponents ?? cwd, "..", "hooks"))
+
+    assertResolvedAliases(
+      cwd,
+      {
+        components: resolvedComponents,
+        utils: resolvedUtils,
+        ui: resolvedUi,
+        lib: resolvedLib,
+        hooks: resolvedHooks,
+      },
+      registryName
+    )
+
+    resolvedRegistryPaths[registryName] = {
+      components: resolvedComponents!,
+      utils: resolvedUtils!,
+      ui: resolvedUi!,
+      lib: resolvedLib!,
+      hooks: resolvedHooks!,
+    }
+  }
+
+  return resolvedRegistryPaths
+}
+
+export function hasRegistryAliases(config: Config, registry?: string) {
+  if (!registry || !config?.registries) {
+    return false
+  }
+
+  const registryConfig = config.registries[registry]
+  return (
+    typeof registryConfig === "object" &&
+    registryConfig !== null &&
+    !!registryConfig.aliases &&
+    Object.keys(registryConfig.aliases).length > 0
+  )
+}
+
+export function resolveConfigForRegistry(
+  config: Config,
+  registry?: string
+): Config {
+  if (!registry) {
+    return config
+  }
+
+  const registryConfig = config.registries?.[registry]
+  const registryAliases =
+    typeof registryConfig === "object" && registryConfig !== null
+      ? registryConfig.aliases
+      : undefined
+  const registryResolvedPaths = config.resolvedRegistryPaths?.[registry]
+
+  if (!registryAliases && !registryResolvedPaths) {
+    return config
+  }
+
+  return {
+    ...config,
+    aliases: {
+      ...config.aliases,
+      ...(registryAliases ?? {}),
+    },
+    resolvedPaths: {
+      ...config.resolvedPaths,
+      ...(registryResolvedPaths ?? {}),
+    },
+  }
 }
 
 async function resolveAliasPath(
@@ -162,7 +321,8 @@ function assertResolvedAliases(
   resolvedAliases: Record<
     "components" | "utils" | "ui" | "lib" | "hooks",
     string | null
-  >
+  >,
+  registryName?: string
 ) {
   const missingAliases = ["components", "ui", "lib", "hooks", "utils"].filter(
     (key) => !resolvedAliases[key as keyof typeof resolvedAliases]
@@ -172,9 +332,13 @@ function assertResolvedAliases(
     return
   }
 
+  const registryScope = registryName
+    ? ` for registry ${highlighter.info(registryName)}`
+    : ""
+
   throw new Error(
     [
-      `Could not resolve the following aliases in ${highlighter.info(cwd)}: ${highlighter.info(
+      `Could not resolve the following aliases${registryScope} in ${highlighter.info(cwd)}: ${highlighter.info(
         missingAliases.join(", ")
       )}.`,
       `Configure path aliases in ${highlighter.info(
@@ -380,6 +544,13 @@ export function createConfig(partial?: DeepPartial<Config>): Config {
         ...defaultConfig.registries,
         ...(partial.registries || {}),
       },
+      ...(partial.resolvedRegistryPaths
+        ? {
+            resolvedRegistryPaths: partial.resolvedRegistryPaths as NonNullable<
+              Config["resolvedRegistryPaths"]
+            >,
+          }
+        : {}),
     }
   }
 

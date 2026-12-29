@@ -332,6 +332,28 @@ For private registries that require authentication:
 
 Environment variables in the format `${VAR_NAME}` are automatically expanded from your environment.
 
+### Per-Registry Aliases
+
+You can override top-level `aliases` for an individual registry to install its items into a dedicated directory (for example, vendoring third-party registries separately from your own components):
+
+```json title="components.json"
+{
+  "registries": {
+    "@acme": {
+      "url": "https://registry.acme.com/{name}.json",
+      "aliases": {
+        "components": "@/vendor/acme",
+        "ui": "@/vendor/acme/ui",
+        "lib": "@/vendor/acme/lib",
+        "hooks": "@/vendor/acme/hooks"
+      }
+    }
+  }
+}
+```
+
+Any omitted alias keys inherit from your top-level `aliases` (for example, `utils` continues to resolve to `@/lib/utils`). Imports within registry items are rewritten automatically, and transitive dependencies from other registries (such as `@shadcn`) continue to install to their own configured locations.
+
 ### Using Namespaced Registries
 
 Once configured, install resources using the namespace syntax:

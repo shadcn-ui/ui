@@ -1,5 +1,8 @@
 import path from "path"
-import { Config } from "@shadcn/registry/internal/get-config"
+import {
+  Config,
+  resolveRegistryConfigPaths,
+} from "@shadcn/registry/internal/get-config"
 import {
   getPackageJsonRegistries,
   getRegistriesIndex,
@@ -95,12 +98,50 @@ export async function ensureRegistriesInConfig(
     )
   )
 
+  const hasPackageJsonAliases = Object.values(packageJsonRegistries).some(
+    (entry) =>
+      typeof entry === "object" &&
+      entry !== null &&
+      !!entry.aliases &&
+      Object.keys(entry.aliases).length > 0
+  )
+
+  let resolvedRegistryPaths = config.resolvedRegistryPaths
+  if (
+    hasPackageJsonAliases &&
+    config.resolvedPaths.cwd &&
+    config.resolvedPaths.components
+  ) {
+    const packageJsonResolvedPaths = await resolveRegistryConfigPaths(
+      config.resolvedPaths.cwd,
+      {
+        aliases: config.aliases,
+        registries: packageJsonRegistries,
+      },
+      undefined,
+      {
+        components: config.resolvedPaths.components,
+        utils: config.resolvedPaths.utils,
+        ui: config.resolvedPaths.ui,
+        lib: config.resolvedPaths.lib,
+        hooks: config.resolvedPaths.hooks,
+      }
+    )
+    if (Object.keys(packageJsonResolvedPaths).length > 0) {
+      resolvedRegistryPaths = {
+        ...resolvedRegistryPaths,
+        ...packageJsonResolvedPaths,
+      }
+    }
+  }
+
   const newConfigWithRegistries = {
     ...config,
     registries: {
       ...existingRegistries,
       ...foundRegistries,
     },
+    ...(resolvedRegistryPaths ? { resolvedRegistryPaths } : {}),
   }
 
   // Only registries discovered from the registries index are persisted.

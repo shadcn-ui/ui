@@ -415,13 +415,14 @@ vi.mock("../get-project-info", () => ({
 
 vi.mock("../resolve-file-path", () => ({
   findCommonRoot: vi.fn().mockImplementation(() => ""),
-  resolveFilePath: vi.fn().mockImplementation((file) => {
+  resolveFilePath: vi.fn().mockImplementation((file, config) => {
     const typeMap: Record<string, string> = {
-      "registry:ui": "components/ui",
-      "registry:lib": "lib",
-      "registry:hook": "hooks",
+      "registry:ui": config?.resolvedPaths?.ui || "components/ui",
+      "registry:lib": config?.resolvedPaths?.lib || "lib",
+      "registry:hook": config?.resolvedPaths?.hooks || "hooks",
     }
-    const baseDir = typeMap[file.type] || "components"
+    const baseDir =
+      typeMap[file.type] || config?.resolvedPaths?.components || "components"
 
     if (file.target) {
       return file.target
@@ -615,6 +616,59 @@ describe("deduplicateFilesByTarget", () => {
 
     expect(result).toHaveLength(1)
     expect(result[0].content).toBe("Third")
+  })
+
+  test("should keep same-named files from registries with distinct per-registry aliases", async () => {
+    const baseConfig = createMockConfig()
+    const config: Config = {
+      ...baseConfig,
+      registries: {
+        "@acme": {
+          url: "https://acme.com/r/{name}.json",
+          aliases: {
+            ui: "@/vendor/acme/ui",
+          },
+        },
+      },
+      resolvedRegistryPaths: {
+        "@acme": {
+          ...baseConfig.resolvedPaths,
+          ui: "/test/project/vendor/acme/ui",
+        },
+      },
+    }
+
+    const filesArrays = [
+      [
+        {
+          path: "ui/button.tsx",
+          content: "Shadcn Button",
+          type: "registry:ui" as const,
+        },
+      ],
+      [
+        {
+          path: "ui/button.tsx",
+          content: "Acme Button",
+          type: "registry:ui" as const,
+          registry: "@acme",
+        },
+      ],
+    ]
+
+    const result = await deduplicateFilesByTarget(filesArrays, config)
+
+    expect(result).toHaveLength(2)
+    expect(result[0]).toMatchObject({
+      path: "ui/button.tsx",
+      content: "Shadcn Button",
+    })
+    expect(result[0].registry).toBeUndefined()
+    expect(result[1]).toMatchObject({
+      path: "ui/button.tsx",
+      content: "Acme Button",
+      registry: "@acme",
+    })
   })
 })
 
