@@ -595,6 +595,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='4' fill='#0d0f12'/><path d='M44 20H24v24h20' fill='none' stroke='#b5f23d' stroke-width='7'/></svg>"
   },
   {
+    "name": "@cropskit",
+    "homepage": "https://cropskit.vercel.app",
+    "url": "https://cropskit.vercel.app/r/{name}.json",
+    "description": "Ethereum wallet connection blocks for wagmi and viem: connect modal, account popover, inline panels, and network switcher.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -6 32 32' fill='var(--foreground)'><path d='M0 0h12l2 4H2zm14 0h12l-2 4h-8zM4 8h18l-2 4H6zm4 8h10l-2 4h-6z'/></svg>"
+  },
+  {
     "name": "@crucible",
     "homepage": "https://crucibleui.com",
     "url": "https://crucibleui.com/r/{name}.json",
