@@ -139,7 +139,9 @@ function MessageScroller({ children, ...props }: MessageScrollerProps) {
 function MessageScrollerViewport({
   "aria-label": ariaLabel,
   children,
+  onFocus,
   onKeyDown,
+  onPointerDown,
   onScroll,
   onTouchMove,
   onWheel,
@@ -150,6 +152,7 @@ function MessageScrollerViewport({
   ...props
 }: MessageScrollerViewportProps) {
   const {
+    endOpeningHold,
     handleResize,
     preserveScrollOnPrependRef,
     setViewportElement,
@@ -192,6 +195,16 @@ function MessageScrollerViewport({
     onKeyDown?.(event)
   }
 
+  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    endOpeningHold()
+    onPointerDown?.(event)
+  }
+
+  function handleFocus(event: React.FocusEvent<HTMLDivElement>) {
+    endOpeningHold()
+    onFocus?.(event)
+  }
+
   React.useEffect(() => {
     const viewport = viewportRef.current
 
@@ -223,7 +236,9 @@ function MessageScrollerViewport({
       role={role ?? "region"}
       aria-label={ariaLabel ?? "Messages"}
       tabIndex={tabIndex ?? 0}
+      onFocus={handleFocus}
       onKeyDown={handleKeyDown}
+      onPointerDown={handlePointerDown}
       onScroll={handleScroll}
       onTouchMove={handleTouchMove}
       onWheel={handleWheel}

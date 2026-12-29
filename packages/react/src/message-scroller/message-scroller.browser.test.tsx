@@ -62,6 +62,7 @@ function Thread({
   scrollPreviousItemPeek,
   showButton = false,
   showJumpButton = false,
+  showStartButton = false,
   showVisibility = false,
 }: {
   autoScroll?: boolean
@@ -72,6 +73,7 @@ function Thread({
   scrollPreviousItemPeek?: number
   showButton?: boolean
   showJumpButton?: boolean
+  showStartButton?: boolean
   showVisibility?: boolean
 }) {
   return (
@@ -109,6 +111,11 @@ function Thread({
           </MessageScrollerButton>
         ) : null}
         {showJumpButton ? <JumpButton messageId="m5" /> : null}
+        {showStartButton ? (
+          <MessageScrollerButton behavior="auto" direction="start">
+            Scroll to start
+          </MessageScrollerButton>
+        ) : null}
         {showVisibility ? <VisibilityProbe /> : null}
       </MessageScroller>
     </MessageScrollerProvider>
@@ -425,6 +432,168 @@ test("does not keep the end pinned when appending after the default bottom open"
 
   expect(getScrollTop(viewport)).toBe(scrollTop)
   expect(getDistanceToBottom(viewport)).toBeGreaterThan(0)
+})
+
+function growItem(items: TestItem[], id: string, height: number) {
+  return items.map((item) => (item.id === id ? { ...item, height } : item))
+}
+
+test("keeps the end while the opened transcript's rows finish growing", async () => {
+  const initial = createItems(6)
+
+  await renderThread({ items: initial })
+
+  const viewport = getViewport()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+
+  // Rows that settle after the opening scroll (markdown, code highlighting,
+  // late images or fonts) must not leave an untouched transcript short of
+  // the end it opened at.
+  const grown = growItem(growItem(initial, "m2", 160), "m5", 240)
+
+  flushSync(() => {
+    root!.render(<Thread items={grown} />)
+  })
+  await settle()
+
+  expect(getDistanceToBottom(viewport)).toBeLessThanOrEqual(1)
+})
+
+test("stops holding the opening end after user scroll intent", async () => {
+  const initial = createItems(6)
+
+  await renderThread({ items: initial })
+
+  const viewport = getViewport()
+
+  viewport.dispatchEvent(
+    new WheelEvent("wheel", { bubbles: true, deltaY: -20 })
+  )
+  viewport.scrollTop -= 20
+  viewport.dispatchEvent(new Event("scroll", { bubbles: true }))
+  await settle()
+
+  const scrollTop = getScrollTop(viewport)
+
+  flushSync(() => {
+    root!.render(<Thread items={growItem(initial, "m5", 240)} />)
+  })
+  await settle()
+
+  expect(getScrollTop(viewport)).toBe(scrollTop)
+})
+
+test("stops holding the opening end after a scrollbar drag", async () => {
+  const initial = createItems(6)
+
+  await renderThread({ items: initial })
+
+  const viewport = getViewport()
+
+  // Let the opening scroll's autoscrolling window close, as a reader would.
+  await new Promise((resolve) => setTimeout(resolve, 250))
+
+  // A scrollbar drag fires scroll events with no wheel, touch or key intent.
+  viewport.scrollTop -= 20
+  viewport.dispatchEvent(new Event("scroll", { bubbles: true }))
+  await settle()
+
+  const scrollTop = getScrollTop(viewport)
+
+  flushSync(() => {
+    root!.render(<Thread items={growItem(initial, "m5", 240)} />)
+  })
+  await settle()
+
+  expect(getScrollTop(viewport)).toBe(scrollTop)
+})
+
+test("stops holding the opening end once a message is appended", async () => {
+  const initial = createItems(6)
+
+  await renderThread({ items: initial })
+
+  const viewport = getViewport()
+  const appended = [...initial, { id: "new" }]
+
+  flushSync(() => {
+    root!.render(<Thread items={appended} />)
+  })
+  await settle()
+
+  const scrollTop = getScrollTop(viewport)
+
+  flushSync(() => {
+    root!.render(<Thread items={growItem(appended, "new", 240)} />)
+  })
+  await settle()
+
+  expect(getScrollTop(viewport)).toBe(scrollTop)
+})
+
+test("stops holding the opening end after scrolling to a message", async () => {
+  const initial = createItems(8)
+
+  await renderThread({ items: initial, showJumpButton: true })
+
+  const viewport = getViewport()
+
+  ;(document.querySelector("button") as HTMLButtonElement).click()
+  await settle()
+
+  const offset = viewportOffsetOf("m5", viewport)
+
+  flushSync(() => {
+    root!.render(<Thread items={growItem(initial, "m7", 240)} showJumpButton />)
+  })
+  await settle()
+
+  expect(viewportOffsetOf("m5", viewport)).toBe(offset)
+})
+
+test("stops holding the opening end after scrolling to the start", async () => {
+  const initial = createItems(8)
+
+  await renderThread({ items: initial, showStartButton: true })
+
+  const viewport = getViewport()
+
+  ;(document.querySelector("button") as HTMLButtonElement).click()
+  await settle()
+
+  expect(getScrollTop(viewport)).toBe(0)
+
+  flushSync(() => {
+    root!.render(
+      <Thread items={growItem(initial, "m7", 240)} showStartButton />
+    )
+  })
+  await settle()
+
+  expect(getScrollTop(viewport)).toBe(0)
+})
+
+test("stops holding the opening end when the reader presses inside", async () => {
+  const initial = createItems(6)
+
+  await renderThread({ items: initial })
+
+  const viewport = getViewport()
+  const scrollTop = getScrollTop(viewport)
+
+  // Expanding a row (a disclosure, a tool call) starts with a press inside the
+  // transcript; growth the reader caused must not move them to the end.
+  document
+    .querySelector('[data-message-id="m3"]')!
+    .dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }))
+
+  flushSync(() => {
+    root!.render(<Thread items={growItem(initial, "m3", 240)} />)
+  })
+  await settle()
+
+  expect(getScrollTop(viewport)).toBe(scrollTop)
 })
 
 test("scroll button moves the viewport to the end", async () => {
