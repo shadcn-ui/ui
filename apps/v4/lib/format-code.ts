@@ -12,8 +12,8 @@ import { Project, ScriptKind, type SourceFile } from "ts-morph"
 import { BASES } from "@/registry/bases"
 
 function getStyleFromStyleName(styleName: string) {
-  const parts = styleName.split("-")
-  return parts.length > 1 ? parts.slice(1).join("-") : styleName
+  const base = BASES.find((base) => styleName.startsWith(`${base.name}-`))
+  return base ? styleName.slice(base.name.length + 1) : styleName
 }
 
 function buildDisplayConfig(styleName: string) {
@@ -88,6 +88,8 @@ export async function formatCode(code: string, styleName: string) {
   code = code.replaceAll("@/registry/new-york-v4/", "@/components/")
 
   for (const base of BASES) {
+    code = code.replaceAll(`@/registry/bases/${base.name}/hooks/`, "@/hooks/")
+    code = code.replaceAll(`@/registry/bases/${base.name}/lib/`, "@/lib/")
     code = code.replaceAll(`@/registry/bases/${base.name}/`, "@/components/")
     code = code.replaceAll(
       `@/examples/${base.name}/ui-rtl/`,

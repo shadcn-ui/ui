@@ -1,4 +1,4 @@
-import { REGISTRY_URL } from "@/src/registry/constants"
+import { REGISTRY_URL } from "@shadcn/registry/internal/registry/constants"
 import prompts from "prompts"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
@@ -46,6 +46,7 @@ describe("promptForBase", () => {
         choices: [
           { title: "Base UI (Recommended)", value: "base" },
           { title: "React Aria", value: "aria" },
+          { title: "UI SDK", value: "ui-sdk" },
           { title: "Radix UI", value: "radix" },
         ],
       })

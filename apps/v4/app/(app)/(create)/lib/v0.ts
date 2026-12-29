@@ -2,7 +2,7 @@ import dedent from "dedent"
 import {
   registryItemFileSchema,
   registryItemSchema,
-  type configSchema,
+  type Config,
   type RegistryItem,
 } from "shadcn/schema"
 import {
@@ -12,11 +12,11 @@ import {
   transformRender,
 } from "shadcn/utils"
 import { Project, ScriptKind, type SourceFile } from "ts-morph"
-import { z } from "zod"
 
 import {
   buildRegistryBase,
   getBodyFont,
+  getCssLayerStatements,
   getHeadingFont,
   getInheritedHeadingFontValue,
   type DesignSystemConfig,
@@ -163,7 +163,7 @@ type V0Transformer = (opts: {
   filename: string
   raw: string
   sourceFile: SourceFile
-  config: z.infer<typeof configSchema>
+  config: Config
   supportedFontMarkers?: string[]
 }) => Promise<unknown>
 
@@ -268,11 +268,15 @@ function buildGlobalsCss(
 }
   `
 
+  const layerStatements = getCssLayerStatements(registryBase.css)
+
   return registryItemFileSchema.parse({
     path: "app/globals.css",
     type: "registry:file",
     target: "app/globals.css",
-    content,
+    content: layerStatements.length
+      ? `${layerStatements.join("\n")}\n\n${content}`
+      : content,
   })
 }
 
@@ -314,8 +318,7 @@ function buildPackageJson(dependencies: string[]) {
     "react-dom": "^19.2.4",
     // Utility deps.
     "class-variance-authority": "^0.7.1",
-    clsx: "^2.1.1",
-    "tailwind-merge": "^3.3.1",
+    cn: "^0.2.4",
     // Component peer deps.
     "date-fns": "4.1.0",
     "embla-carousel-react": "8.5.1",
@@ -366,7 +369,7 @@ function buildPackageJson(dependencies: string[]) {
         "prettier-plugin-tailwindcss": "^0.7.2",
         postcss: "^8",
         tailwindcss: "^4.1.18",
-        "tw-animate-css": "^1.3.4",
+        "tw-animate-css": "^1.5.0",
         typescript: "^5.9.3",
       },
     },
@@ -537,7 +540,7 @@ async function buildComponentFiles(designSystemConfig: DesignSystemConfig) {
 
   files.push(pageFile)
 
-  return z.array(registryItemFileSchema).parse(files)
+  return registryItemFileSchema.array().parse(files)
 }
 
 function buildTransformConfig(designSystemConfig: DesignSystemConfig) {
@@ -567,13 +570,13 @@ function buildTransformConfig(designSystemConfig: DesignSystemConfig) {
       hooks: "./hooks",
       ui: "./components/ui",
     },
-  } satisfies z.infer<typeof configSchema>
+  } satisfies Config
 }
 
 async function getRegistryItemFile(
   name: string,
   designSystemConfig: DesignSystemConfig,
-  config: z.infer<typeof configSchema>
+  config: Config
 ) {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_APP_URL}/r/styles/${getStyle(designSystemConfig)}/${name}.json`
@@ -604,10 +607,7 @@ async function getRegistryItemFile(
   }
 }
 
-async function transformFileContent(
-  content: string,
-  config: z.infer<typeof configSchema>
-) {
+async function transformFileContent(content: string, config: Config) {
   const project = new Project({ compilerOptions: {} })
   const sourceFile = project.createSourceFile("component.tsx", content, {
     scriptKind: ScriptKind.TSX,
