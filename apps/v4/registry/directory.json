@@ -3231,6 +3231,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='16' fill='#0066FF'/><path d='M20 44 33 20M33 44 46 20' stroke='#FFFFFF' stroke-width='7.5' stroke-linecap='round' fill='none'/></svg>"
   },
   {
+    "name": "@perceptionui",
+    "homepage": "https://perceptionui.dev",
+    "url": "https://perceptionui.dev/r/{name}.json",
+    "description": "Components for people who notice. React components on Base UI and Tailwind CSS v4, where every animation can be interrupted and every color is an OKLCH token.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='12 12 76 76' fill='var(--foreground)'><rect x='36' y='14' width='50' height='50' rx='13' fill-opacity='.42'/><path fill-rule='evenodd' d='M27 36H51A13 13 0 0 1 64 49V73A13 13 0 0 1 51 86H27A13 13 0 0 1 14 73V49A13 13 0 0 1 27 36ZM40 50A10 10 0 1 0 60 50A10 10 0 1 0 40 50Z'/></svg>"
+  },
+  {
     "name": "@pestoui",
     "homepage": "https://pestoui.vercel.app",
     "url": "https://pestoui.vercel.app/r/{name}.json",
