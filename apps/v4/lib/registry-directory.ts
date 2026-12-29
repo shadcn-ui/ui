@@ -12,6 +12,10 @@ const registryDirectoryEntrySchema = z
       .refine((url) => url.includes("{name}"), {
         message: "URL must include {name} placeholder",
       }),
+    style: z
+      .string()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)+$/)
+      .optional(),
     description: z.string(),
     author: z.string().optional(),
     logo: z.string(),

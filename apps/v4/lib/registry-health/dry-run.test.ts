@@ -23,36 +23,47 @@ describe("getDryRunEnvironment", () => {
 })
 
 describe("runLocalCliDryRun", () => {
-  it("creates a TypeScript project the CLI can load", async () => {
-    const directory = await fs.mkdtemp(
-      path.join(os.tmpdir(), "registry-health-cli-test-")
-    )
-    const cliPath = path.join(directory, "cli.mjs")
-    await fs.writeFile(
-      cliPath,
-      `
+  it.each([
+    { style: undefined, expectedStyle: "radix-vega" },
+    { style: "base-vega", expectedStyle: "base-vega" },
+  ])(
+    "creates a TypeScript project using $expectedStyle",
+    async ({ style, expectedStyle }) => {
+      const directory = await fs.mkdtemp(
+        path.join(os.tmpdir(), "registry-health-cli-test-")
+      )
+      const cliPath = path.join(directory, "cli.mjs")
+      await fs.writeFile(
+        cliPath,
+        `
         import { readFileSync } from "node:fs"
 
         const tsconfig = JSON.parse(readFileSync("tsconfig.json", "utf8"))
-        if (tsconfig.compilerOptions.paths["@/*"][0] !== "./*") {
+        const config = JSON.parse(readFileSync("components.json", "utf8"))
+        if (
+          tsconfig.compilerOptions.paths["@/*"][0] !== "./*" ||
+          config.style !== ${JSON.stringify(expectedStyle)}
+        ) {
           process.exit(1)
         }
       `
-    )
+      )
 
-    try {
-      await expect(
-        runLocalCliDryRun({
-          namespace: "@acme",
-          item: "button",
-          registryUrl: "https://acme.example.com/r/{name}.json",
-          cliPath,
-        })
-      ).resolves.toMatchObject({ success: true })
-    } finally {
-      await fs.rm(directory, { recursive: true, force: true })
+      try {
+        await expect(
+          runLocalCliDryRun({
+            namespace: "@acme",
+            item: "button",
+            registryUrl: "https://acme.example.com/r/{name}.json",
+            cliPath,
+            style,
+          })
+        ).resolves.toMatchObject({ success: true })
+      } finally {
+        await fs.rm(directory, { recursive: true, force: true })
+      }
     }
-  })
+  )
 
   it("captures bounded sanitized CLI errors", async () => {
     const directory = await fs.mkdtemp(
