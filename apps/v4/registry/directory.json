@@ -5320,7 +5320,7 @@
     "name": "@cesco",
     "homepage": "https://ui.cescovalle.com",
     "url": "https://ui.cescovalle.com/r/{style}/{name}.json",
-    "description": "Accessible React components for shadcn/ui, each in Base UI, Radix and React Aria: multi select, label picker, phone, password, number and money fields, date and date range pickers, a rich text editor, a file dropzone, copy button, toggletip and truncated text.",
+    "description": "Accessible React components for shadcn/ui, each shipped in Base UI, Radix and React Aria, with form library examples and a server-safe path.",
     "author": "Francisco Valle",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='var(--foreground)'/><path d='M21.36 11.5A7 7 0 1 0 21.36 20.5' fill='none' stroke='var(--background)' stroke-width='3.5' stroke-linecap='round'/></svg>"
   }
