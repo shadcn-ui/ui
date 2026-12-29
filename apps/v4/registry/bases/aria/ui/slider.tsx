@@ -24,7 +24,7 @@ function Slider<T extends SliderValue = SliderValue>({
   return (
     <SliderPrimitive
       className={cn(
-        "cn-slider group relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col",
+        "cn-slider group relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
         className
       )}
       data-slot="slider"
@@ -39,7 +39,7 @@ function Slider<T extends SliderValue = SliderValue>({
             >
               <SliderFill
                 data-slot="slider-range"
-                className="cn-slider-range absolute select-none data-horizontal:h-full data-vertical:w-full"
+                className="cn-slider-range absolute select-none data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
               />
             </SliderTrack>
             {state.values.map((_, index) => (
@@ -47,7 +47,7 @@ function Slider<T extends SliderValue = SliderValue>({
                 data-slot="slider-thumb"
                 key={index}
                 index={index}
-                className="cn-slider-thumb block shrink-0 select-none group-data-horizontal:top-[50%] group-data-vertical:left-[50%] disabled:pointer-events-none disabled:opacity-50"
+                className="cn-slider-thumb block shrink-0 select-none group-data-[orientation=horizontal]:top-[50%] group-data-[orientation=vertical]:left-[50%] disabled:pointer-events-none disabled:opacity-50"
               />
             ))}
           </>
