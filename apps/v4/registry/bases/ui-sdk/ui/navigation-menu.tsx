@@ -102,7 +102,7 @@ function NavigationMenuContent({
   return (
     <NavigationMenuPrimitive.NavigationMenuContent
       className={cn(
-        "cn-navigation-menu-content h-full w-auto **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
+        "cn-navigation-menu-content absolute start-0 top-0 w-max **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
         className
       )}
       {...props}
