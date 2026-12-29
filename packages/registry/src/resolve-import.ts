@@ -1,4 +1,8 @@
-import { getPatternWildcardValue } from "@/src/import-matcher"
+import path from "path"
+import {
+  applyWildcardTarget,
+  getPatternWildcardValue,
+} from "@/src/import-matcher"
 import {
   resolvePackageImport,
   type ImportEmitMode,
@@ -88,6 +92,35 @@ function resolveFromTsconfigPaths(
   importPath: string,
   config: ResolveImportConfig
 ) {
+  // tsconfig-paths does not match an empty wildcard. Directory aliases in
+  // components.json still need the root of e.g. "@/components/*".
+  if (!config.paths[importPath]?.length) {
+    for (const [key, targets] of Object.entries(config.paths)) {
+      if (
+        !key.endsWith("/*") ||
+        getPatternWildcardValue(importPath, key, {
+          allowBareAliasBase: true,
+        }) !== ""
+      ) {
+        continue
+      }
+
+      const target = targets[0]
+      if (target === undefined) {
+        continue
+      }
+
+      const matchedTarget = applyWildcardTarget(target, "")
+      return {
+        path: path.resolve(config.absoluteBaseUrl, matchedTarget),
+        source: "tsconfig_paths",
+        matchedAlias: key,
+        matchedTarget,
+        emitMode: "strip_extension",
+      }
+    }
+  }
+
   const matchedPath = createMatchPath(config.absoluteBaseUrl, config.paths)(
     importPath,
     undefined,

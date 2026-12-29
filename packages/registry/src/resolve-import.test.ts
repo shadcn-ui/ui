@@ -235,3 +235,67 @@ describe("resolve workspace package exports", () => {
     )
   })
 })
+
+describe("resolve tsconfig wildcard directory roots", () => {
+  const absoluteBaseUrl = path.resolve("test-project")
+
+  it.each(["@/components", "@/components/"])(
+    "resolves %s without a literal @ directory",
+    async (alias) => {
+      expect(
+        await resolveImportWithMetadata(alias, {
+          absoluteBaseUrl,
+          paths: { "@/components/*": ["./components/*"] },
+        })
+      ).toEqual({
+        path: path.resolve(absoluteBaseUrl, "components"),
+        source: "tsconfig_paths",
+        matchedAlias: "@/components/*",
+        matchedTarget: "./components",
+        emitMode: "strip_extension",
+      })
+    }
+  )
+
+  it("keeps a specific wildcard root ahead of the generic mapping", async () => {
+    expect(
+      await resolveImport("@/components", {
+        absoluteBaseUrl,
+        paths: {
+          "@/*": ["./src/*"],
+          "@/components/*": ["./components/*"],
+        },
+      })
+    ).toBe(path.resolve(absoluteBaseUrl, "components"))
+  })
+
+  it("preserves an explicit root mapping", async () => {
+    expect(
+      await resolveImport("@/components", {
+        absoluteBaseUrl,
+        paths: {
+          "@/components/*": ["./components/*"],
+          "@/components": ["./custom/components"],
+        },
+      })
+    ).toBe(path.resolve(absoluteBaseUrl, "custom/components"))
+  })
+
+  it("keeps descendants on their existing wildcard path", async () => {
+    expect(
+      await resolveImport("@/components/ui/button", {
+        absoluteBaseUrl,
+        paths: { "@/components/*": ["./components/*"] },
+      })
+    ).toBe(path.resolve(absoluteBaseUrl, "components/ui/button"))
+  })
+
+  it("does not treat an unrelated scoped package as an alias root", async () => {
+    expect(
+      await resolveImport("@other/components", {
+        absoluteBaseUrl,
+        paths: { "@/components/*": ["./components/*"] },
+      })
+    ).toBeNull()
+  })
+})
