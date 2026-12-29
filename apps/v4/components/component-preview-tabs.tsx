@@ -17,6 +17,7 @@ import { DirectionProvider as BaseDirectionProvider } from "@/registry/bases/bas
 import { DirectionProvider as RadixDirectionProvider } from "@/registry/bases/radix/ui/direction"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import { Separator } from "@/registry/new-york-v4/ui/separator"
+import { STYLES } from "@/registry/styles"
 import {
   Popover,
   PopoverContent,
@@ -48,6 +49,8 @@ export function ComponentPreviewTabs({
 }) {
   const [isMobileCodeVisible, setIsMobileCodeVisible] = React.useState(false)
   const base = styleName?.match(/^(base|radix|aria)-/)?.[1] || "radix"
+  const style = STYLES.find((s) => styleName?.endsWith(`-${s.name}`))
+  const styleLabel = style && style.name !== "nova" ? style.title : undefined
 
   return (
     <div
@@ -102,6 +105,7 @@ export function ComponentPreviewTabs({
             align={align}
             chromeLessOnMobile={chromeLessOnMobile}
             previewClassName={previewClassName}
+            styleLabel={styleLabel}
           >
             <DirectionProviderWrapper base={base}>
               {component}
@@ -114,6 +118,7 @@ export function ComponentPreviewTabs({
             align={align}
             chromeLessOnMobile={chromeLessOnMobile}
             previewClassName={previewClassName}
+            styleLabel={styleLabel}
             dir="ltr"
           >
             {component}
@@ -211,12 +216,14 @@ function PreviewWrapper({
   align,
   chromeLessOnMobile,
   previewClassName,
+  styleLabel,
   dir: explicitDir,
   children,
 }: {
   align: "center" | "start" | "end"
   chromeLessOnMobile: boolean
   previewClassName?: string
+  styleLabel?: string
   dir?: "ltr" | "rtl"
   children: React.ReactNode
 }) {
@@ -230,7 +237,16 @@ function PreviewWrapper({
       data-slot="preview"
       dir={dir}
       data-lang={dir === "rtl" ? translation.language : undefined}
+      className="relative"
     >
+      {styleLabel && (
+        <span
+          data-slot="preview-style"
+          className="pointer-events-none absolute end-2 top-2 z-10 hidden rounded-md border bg-background px-1.5 py-1 text-xs leading-none text-muted-foreground sm:block"
+        >
+          {styleLabel} style
+        </span>
+      )}
       <div
         data-align={align}
         data-chromeless={chromeLessOnMobile}
