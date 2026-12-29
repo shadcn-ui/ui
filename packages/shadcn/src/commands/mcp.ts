@@ -101,7 +101,7 @@ export const mcp = new Command()
       // Serves both the 2026-07-28 protocol and the 2025 `initialize`
       // handshake. The client's first message picks the version.
       // Stdout carries the protocol, so report transport errors on stderr.
-      serveStdio(createServer, {
+      serveStdio(() => createServer({ cwd: options.cwd }), {
         onerror: (error) => console.error(error),
       })
     } catch (error) {
