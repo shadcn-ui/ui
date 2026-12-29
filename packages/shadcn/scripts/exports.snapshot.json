@@ -162,6 +162,7 @@
   "./utils": {
     "runtime": {
       "createStyleMap": "function",
+      "cssVarsToCss": "function",
       "transformDirection": "function",
       "transformFont": "function",
       "transformIcons": "function",
@@ -171,6 +172,8 @@
     },
     "types": {
       "createStyleMap": "value",
+      "cssVarsToCss": "value",
+      "CssVarsToCssOptions": "type",
       "transformDirection": "value",
       "transformFont": "value",
       "transformIcons": "value",
