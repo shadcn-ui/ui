@@ -84,7 +84,7 @@ function AccordionContent({
   return (
     <AccordionContentPrimitive
       data-slot="accordion-content"
-      className="cn-accordion-content h-(--disclosure-panel-height) overflow-clip transition-[height]"
+      className="cn-accordion-content h-(--disclosure-panel-height) overflow-clip transition-[height] data-open:animate-accordion-down data-closed:animate-accordion-up"
       {...props}
     >
       <div
