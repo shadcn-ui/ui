@@ -30,6 +30,7 @@ const translations: Translations = {
     dir: "ltr",
     values: {
       placeholder: "Type a command or search...",
+      label: "Search commands",
       empty: "No results found.",
       suggestions: "Suggestions",
       calendar: "Calendar",
@@ -44,6 +45,7 @@ const translations: Translations = {
     dir: "rtl",
     values: {
       placeholder: "اكتب أمرًا أو ابحث...",
+      label: "البحث في الأوامر",
       empty: "لم يتم العثور على نتائج.",
       suggestions: "اقتراحات",
       calendar: "التقويم",
@@ -58,6 +60,7 @@ const translations: Translations = {
     dir: "rtl",
     values: {
       placeholder: "הקלד פקודה או חפש...",
+      label: "חיפוש פקודות",
       empty: "לא נמצאו תוצאות.",
       suggestions: "הצעות",
       calendar: "לוח שנה",
@@ -74,7 +77,7 @@ export function CommandRtl() {
   const { dir, t } = useTranslation(translations, "ar")
 
   return (
-    <Command className="max-w-sm rounded-lg border" dir={dir}>
+    <Command label={t.label} className="max-w-sm rounded-lg border" dir={dir}>
       <CommandInput placeholder={t.placeholder} dir={dir} />
       <CommandList>
         <CommandEmpty>{t.empty}</CommandEmpty>

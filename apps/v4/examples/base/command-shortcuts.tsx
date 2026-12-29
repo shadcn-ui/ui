@@ -24,7 +24,7 @@ export function CommandWithShortcuts() {
         Open Menu
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <Command>
+        <Command label="Search commands">
           <CommandInput placeholder="Type a command or search..." />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
