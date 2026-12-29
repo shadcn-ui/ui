@@ -10,7 +10,11 @@ import {
 } from "@shadcn/registry/schema"
 import { z } from "zod"
 
-const SHADCN_CLI_COMMAND = "shadcn@latest"
+import packageJson from "../../package.json"
+
+// Pin returned commands to the CLI version serving the MCP server, the same
+// version `shadcn --version` prints, instead of whatever `latest` is today.
+const SHADCN_CLI_COMMAND = `shadcn@${packageJson.version || "latest"}`
 
 export async function npxShadcn(command: string) {
   const packageRunner = await getPackageRunner(process.cwd())

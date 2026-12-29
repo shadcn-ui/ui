@@ -6,12 +6,14 @@ import type {
 import { describe, expect, it, vi } from "vitest"
 import { z } from "zod"
 
+import packageJson from "../../package.json"
 import {
   findUnknownTypesMessage,
   formatItemExamples,
   formatRegistryItems,
   formatSearchResultsWithPagination,
   formatSkippedRegistries,
+  npxShadcn,
 } from "./utils"
 
 vi.mock("@shadcn/registry/internal/get-package-manager", () => ({
@@ -34,11 +36,20 @@ const minimalResults: SearchResults = {
   pagination: { total: 1, offset: 0, limit: 10, hasMore: false },
 }
 
+describe("npxShadcn", () => {
+  it("uses the version of the running CLI", async () => {
+    expect(packageJson.version).toMatch(/^\d+\.\d+\.\d+/)
+    expect(await npxShadcn("add @shadcn/button")).toBe(
+      `npx shadcn@${packageJson.version} add @shadcn/button`
+    )
+  })
+})
+
 describe("formatSearchResultsWithPagination", () => {
   it("renders a runnable add command", async () => {
     const output = await formatSearchResultsWithPagination(minimalResults)
     expect(output).toContain(
-      "Add command: `npx shadcn@latest add @shadcn/button`"
+      `Add command: \`npx shadcn@${packageJson.version} add @shadcn/button\``
     )
   })
 
