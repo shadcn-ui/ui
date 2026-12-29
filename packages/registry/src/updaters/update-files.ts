@@ -14,6 +14,7 @@ import { getProjectInfo, ProjectInfo } from "@/src/get-project-info"
 import { highlighter } from "@/src/highlighter"
 import { logger } from "@/src/logger"
 import { resolvePackageImport } from "@/src/package-imports"
+import { hasProjectCn, isUtilsFile } from "@/src/project-cn"
 import { getRegistryBaseColor } from "@/src/registry/api"
 import { RegistryItem } from "@/src/registry/schema"
 import { findCommonRoot, resolveFilePath } from "@/src/resolve-file-path"
@@ -90,6 +91,7 @@ export async function updateFiles(
       : Promise.resolve(undefined),
   ])
   const tsConfig = loadConfig(config.resolvedPaths.cwd)
+  const projectCn = await hasProjectCn(config)
   const plannedFilePaths = getPlannedFilePaths(
     options.plannedFiles ?? files,
     config,
@@ -179,6 +181,7 @@ export async function updateFiles(
               transformJsx: !config.tsx,
               isRemote: options.isRemote,
               supportedFontMarkers: options.supportedFontMarkers,
+              hasProjectCn: projectCn && !isUtilsFile(filePath, config),
             },
             [
               transformImport,

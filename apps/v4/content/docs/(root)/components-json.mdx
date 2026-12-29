@@ -237,6 +237,11 @@ Import alias for your utility functions.
 }
 ```
 
+Components import `cn` from the [`cn`](/docs/changelog/2026-09-cn) package. If the
+file behind this alias defines and exports its own configured `cn`, built with
+`extendTailwindMerge`, `createTailwindMerge` or `cn/config`, components import
+`cn` from this alias instead, so your merge configuration applies.
+
 ### aliases.components
 
 Import alias for your components.
