@@ -775,6 +775,18 @@ describe("buildRegistryItemNameFromRegistry", () => {
       registry: "@myorg",
       expected: "@myorg/card",
     },
+    {
+      name: "namespace with an explicit /registry suffix",
+      itemName: "forms/button",
+      registry: "@acme/registry",
+      expected: "@acme/forms/button",
+    },
+    {
+      name: "GitHub repository named registry",
+      itemName: "button",
+      registry: "acme/registry",
+      expected: "acme/registry/button",
+    },
 
     // URL with registry in path
     {

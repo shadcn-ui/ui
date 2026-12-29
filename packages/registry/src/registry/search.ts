@@ -16,6 +16,13 @@ import { getRegistry } from "./api"
 import { BUILTIN_REGISTRIES } from "./constants"
 import { withRegistryContext } from "./context"
 
+// getRegistry accepts both "@acme" and "@acme/registry" for the same catalog.
+export function normalizeSearchRegistry(registry: string) {
+  return registry.startsWith("@")
+    ? registry.replace(/\/registry$/, "")
+    : registry
+}
+
 // Resolves which registries a search should target. When none are provided
 // explicitly, returns every registry configured in the project, excluding
 // builtin registries (e.g. @shadcn) — "search all" means the registries the
@@ -325,7 +332,7 @@ export function buildRegistryItemNameFromRegistry(
   }
 
   if (!isUrl(registry)) {
-    return `${registry}/${name}`
+    return `${normalizeSearchRegistry(registry)}/${name}`
   }
 
   // Find where the host part ends in the original string.
