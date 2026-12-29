@@ -2729,7 +2729,7 @@
     "name": "@modulane",
     "homepage": "https://www.modulane.dev",
     "url": "https://www.modulane.dev/r/{name}.json",
-    "description": "SaaS admin components for shadcn: data table, audit log, API keys, webhooks, roles and permissions, approvals. 17 MIT-licensed components install without an account; the six larger ones need a paid plan.",
+    "description": "SaaS admin screens for shadcn: app layout, settings, data table, audit log, API keys, webhooks, roles and permissions, approvals and a Next.js admin starter. Free MIT building blocks; the larger parts need a paid plan.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='var(--foreground)'><rect x='1' y='2' width='4.5' height='16' rx='1.25'/><rect x='7.75' y='6' width='4.5' height='7' rx='1.25'/><rect x='14.5' y='2' width='4.5' height='16' rx='1.25'/></svg>"
   },
   {
