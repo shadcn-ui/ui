@@ -193,6 +193,11 @@ export function resolvePageTarget(
   }
 
   if (framework === "next-pages") {
+    const rootPage = target.match(/^app\/page(\.[jt]sx?)$/)
+    if (rootPage) {
+      return `pages/index${rootPage[1]}`
+    }
+
     let result = target.replace(/^app\//, "pages/")
     result = result.replace(/\/page(\.[jt]sx?)$/, "$1")
 
