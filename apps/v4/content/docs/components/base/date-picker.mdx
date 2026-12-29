@@ -75,6 +75,14 @@ A basic date picker component.
 
 <ComponentPreview styleName="base-nova" name="date-picker-basic" />
 
+## Persian Calendar
+
+Follow the [Persian calendar guide](/docs/components/base/calendar#persian--hijri--jalali-calendar) to configure the `Calendar` component. Use the Persian locale when formatting the selected date in the trigger, and set the direction to RTL on the trigger and popover.
+
+```tsx
+date?.toLocaleDateString("fa-IR-u-ca-persian", { dateStyle: "long" })
+```
+
 ## Range Picker
 
 A date picker component for selecting a range of dates.

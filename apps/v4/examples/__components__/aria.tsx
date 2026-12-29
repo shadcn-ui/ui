@@ -1630,6 +1630,14 @@ export const Components: Record<string, any> = {
       ) || "date-picker-natural-language"
     return { default: mod.default || mod[exportName] }
   }),
+  "date-picker-persian": React.lazy(async () => {
+    const mod = await import("@/examples/aria/date-picker-persian")
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "date-picker-persian"
+    return { default: mod.default || mod[exportName] }
+  }),
   "date-picker-range": React.lazy(async () => {
     const mod = await import("@/examples/aria/date-picker-range")
     const exportName =

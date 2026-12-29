@@ -820,6 +820,7 @@ const shards: Record<
       "date-picker-dob",
       "date-picker-input",
       "date-picker-natural-language",
+      "date-picker-persian",
       "date-picker-range",
       "date-picker-rtl",
       "date-picker-time",

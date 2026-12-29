@@ -3207,6 +3207,10 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       name: "date-picker-natural-language",
       filePath: "examples/aria/date-picker-natural-language.tsx",
     },
+    "date-picker-persian": {
+      name: "date-picker-persian",
+      filePath: "examples/aria/date-picker-persian.tsx",
+    },
     "date-picker-range": {
       name: "date-picker-range",
       filePath: "examples/aria/date-picker-range.tsx",
