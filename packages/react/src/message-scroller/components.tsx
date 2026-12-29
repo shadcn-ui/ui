@@ -139,6 +139,7 @@ function MessageScroller({ children, ...props }: MessageScrollerProps) {
 function MessageScrollerViewport({
   "aria-label": ariaLabel,
   children,
+  onClick,
   onKeyDown,
   onScroll,
   onTouchMove,
@@ -154,6 +155,7 @@ function MessageScrollerViewport({
     preserveScrollOnPrependRef,
     setViewportElement,
     syncAfterScroll,
+    userActivationIntent,
     userScrollIntent,
     viewportRef,
   } = useMessageScrollerContext()
@@ -175,7 +177,9 @@ function MessageScrollerViewport({
   }
 
   function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
-    userScrollIntent()
+    userScrollIntent(
+      event.deltaY > 0 ? "end" : event.deltaY < 0 ? "start" : undefined
+    )
     onWheel?.(event)
   }
 
@@ -184,9 +188,20 @@ function MessageScrollerViewport({
     onTouchMove?.(event)
   }
 
+  function handleClick(event: React.MouseEvent<HTMLDivElement>) {
+    userActivationIntent(event.target)
+    onClick?.(event)
+  }
+
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (USER_SCROLL_KEYS.has(event.key)) {
-      userScrollIntent()
+    const direction = USER_SCROLL_KEYS.get(event.key)
+
+    if (direction) {
+      userScrollIntent(
+        event.key === " " && event.shiftKey ? "start" : direction
+      )
+    } else if (event.key === "Enter") {
+      userActivationIntent(event.target)
     }
 
     onKeyDown?.(event)
@@ -223,6 +238,7 @@ function MessageScrollerViewport({
       role={role ?? "region"}
       aria-label={ariaLabel ?? "Messages"}
       tabIndex={tabIndex ?? 0}
+      onClick={handleClick}
       onKeyDown={handleKeyDown}
       onScroll={handleScroll}
       onTouchMove={handleTouchMove}
