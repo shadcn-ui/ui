@@ -1813,6 +1813,35 @@ export function Button() {
     ).resolves.toBe(first)
   })
 
+  it("should tell the user when a page file has no target in this project", async () => {
+    const config = (await getConfig(getFixturesDir("vite-with-tailwind")))!
+    const logSpy = vi.spyOn(logger, "log").mockImplementation(() => {})
+
+    const result = await updateFiles(
+      [
+        {
+          path: "app/login/page.tsx",
+          type: "registry:page",
+          target: "app/login/page.tsx",
+          content: "export default function Page() {\n  return null\n}\n",
+        },
+      ],
+      config,
+      {
+        overwrite: true,
+      }
+    )
+
+    expect(result.filesCreated).toEqual([])
+    expect(logSpy).toHaveBeenCalledWith("  - app/login/page.tsx")
+    expect(logSpy).toHaveBeenCalledWith(
+      expect.stringContaining("Next.js, React Router and Laravel")
+    )
+    expect(fs.writeFile).not.toHaveBeenCalled()
+
+    logSpy.mockRestore()
+  })
+
   it("should mark .env file as created when it doesn't exist", async () => {
     const config = (await getConfig(getFixturesDir("vite-with-tailwind")))!
 
