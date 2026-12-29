@@ -49,6 +49,7 @@ function Carousel({
   plugins,
   className,
   children,
+  onKeyDownCapture,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
   const [carouselRef, api] = useEmblaCarousel(
@@ -119,7 +120,10 @@ function Carousel({
       }}
     >
       <div
-        onKeyDownCapture={handleKeyDown}
+        onKeyDownCapture={(event) => {
+          onKeyDownCapture?.(event)
+          handleKeyDown(event)
+        }}
         className={cn("relative", className)}
         role="region"
         aria-roledescription="carousel"
@@ -175,6 +179,7 @@ function CarouselPrevious({
   className,
   variant = "outline",
   size = "icon",
+  onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
@@ -192,7 +197,10 @@ function CarouselPrevious({
         className
       )}
       disabled={!canScrollPrev}
-      onClick={scrollPrev}
+      onClick={(event) => {
+        onClick?.(event)
+        scrollPrev()
+      }}
       {...props}
     >
       <ArrowLeft />
@@ -205,6 +213,7 @@ function CarouselNext({
   className,
   variant = "outline",
   size = "icon",
+  onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
@@ -222,7 +231,10 @@ function CarouselNext({
         className
       )}
       disabled={!canScrollNext}
-      onClick={scrollNext}
+      onClick={(event) => {
+        onClick?.(event)
+        scrollNext()
+      }}
       {...props}
     >
       <ArrowRight />
