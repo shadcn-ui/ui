@@ -3,7 +3,10 @@ import { AsyncLocalStorage } from "async_hooks"
 interface RegistryContext {
   headers: Record<string, Record<string, string>>
   tokens: Record<string, string>
-  namespaceUrls: string[]
+  // Namespace that each resolved URL was built from.
+  urlNamespaces: Record<string, string>
+  // Namespace of the items that depend on each URL, null when they disagree.
+  parentNamespaces: Record<string, string | null>
   env?: NodeJS.ProcessEnv
   onGitHubAuthNotice?: (message: string) => void | Promise<void>
 }
@@ -12,7 +15,8 @@ const registryContext = new AsyncLocalStorage<RegistryContext>()
 const fallbackContext: RegistryContext = {
   headers: {},
   tokens: {},
-  namespaceUrls: [],
+  urlNamespaces: {},
+  parentNamespaces: {},
 }
 
 export function withRegistryContext<T>(
@@ -28,7 +32,8 @@ export function withRegistryContext<T>(
     {
       headers: {},
       tokens: {},
-      namespaceUrls: [],
+      urlNamespaces: {},
+      parentNamespaces: {},
       env: options.env ?? parentContext?.env,
       onGitHubAuthNotice:
         options.onGitHubAuthNotice ?? parentContext?.onGitHubAuthNotice,
@@ -66,16 +71,32 @@ export function getRegistryTokenFromContext(url: string): string | undefined {
   return context.tokens[url]
 }
 
-export function addNamespaceUrls(urls: string[]) {
+export function setUrlNamespace(url: string, namespace: string) {
   const context = registryContext.getStore() ?? fallbackContext
 
-  context.namespaceUrls = [...context.namespaceUrls, ...urls]
+  context.urlNamespaces = { ...context.urlNamespaces, [url]: namespace }
 }
 
-export function isNamespaceUrl(url: string) {
+export function getUrlNamespace(url: string): string | undefined {
   const context = registryContext.getStore() ?? fallbackContext
 
-  return context.namespaceUrls.includes(url)
+  return context.urlNamespaces[url]
+}
+
+export function addParentNamespace(url: string, namespace: string) {
+  const context = registryContext.getStore() ?? fallbackContext
+  const current = context.parentNamespaces[url]
+
+  context.parentNamespaces = {
+    ...context.parentNamespaces,
+    [url]: current === undefined || current === namespace ? namespace : null,
+  }
+}
+
+export function getParentNamespace(url: string) {
+  const context = registryContext.getStore() ?? fallbackContext
+
+  return context.parentNamespaces[url]
 }
 
 export function getRegistryEnvFromContext(key: string): string | undefined {
@@ -93,5 +114,6 @@ export function clearRegistryContext() {
 
   context.headers = {}
   context.tokens = {}
-  context.namespaceUrls = []
+  context.urlNamespaces = {}
+  context.parentNamespaces = {}
 }

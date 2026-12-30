@@ -258,6 +258,27 @@ describe("credentials for URLs of a configured registry", () => {
     })
   })
 
+  it("should not add the headers of a more specific registry to a namespace item", async () => {
+    items = {
+      [`${ACME}/parent.json`]: { dependencies: ["@root/team/child"] },
+      [`${ACME}/team/child.json`]: {},
+    }
+
+    await resolveRegistryItems(["@root/parent"], {
+      config: {
+        registries: {
+          "@root": `${ACME}/{name}.json`,
+          "@team": {
+            url: `${ACME}/team/{name}.json`,
+            headers: { Authorization: "Bearer team" },
+          },
+        },
+      },
+    })
+
+    expect(findRequest("/r/team/child.json")?.authorization).toBeNull()
+  })
+
   it("should use the most specific registry for a URL dependency", async () => {
     items = {
       [`${ACME}/parent.json`]: { dependencies: [`${ACME}/team/child.json`] },
@@ -373,6 +394,143 @@ describe("credentials for URLs of a configured registry", () => {
     })
 
     expect(requests[0].authorization).toBe("Bearer b")
+  })
+
+  describe("when registries differ only by credentials", () => {
+    const url = `${ACME}/{name}.json`
+    const withHeaders = {
+      "@a": { url, headers: { Authorization: "a" } },
+      "@b": { url, headers: { Authorization: "b" } },
+    }
+    const withParams = {
+      "@a": { url, params: { org: "a" } },
+      "@b": { url, params: { org: "b" } },
+    }
+
+    it.each([
+      ["headers", withHeaders, "", "b"],
+      ["params", withParams, "?org=b", null],
+    ])(
+      "should use the registry of the parent for %s, at any depth",
+      async (_label, registries, query, authorization) => {
+        items = {
+          [`${ACME}/parent.json`]: { dependencies: [`${ACME}/child.json`] },
+          [`${ACME}/child.json`]: { dependencies: [`${ACME}/grandchild.json`] },
+          [`${ACME}/grandchild.json`]: {},
+        }
+
+        await resolveRegistryItems(["@b/parent"], { config: { registries } })
+
+        expect(requests).toEqual(
+          ["parent", "child", "grandchild"].map((name) => ({
+            url: `${ACME}/${name}.json${query}`,
+            authorization,
+          }))
+        )
+      }
+    )
+
+    it("should use the registry of a parent that is itself a dependency", async () => {
+      items = {
+        "https://public.test/start.json": { dependencies: ["@b/parent"] },
+        [`${ACME}/parent.json`]: { dependencies: [`${ACME}/child.json`] },
+        [`${ACME}/child.json`]: {},
+      }
+
+      await resolveRegistryItems(["https://public.test/start.json"], {
+        config: { registries: withHeaders },
+      })
+
+      expect(findRequest("/r/child.json")?.authorization).toBe("b")
+    })
+
+    it("should keep parents apart when both registries have the same item", async () => {
+      server.use(
+        http.get(`${ACME}/button.json`, ({ request }) => {
+          const org = request.headers.get("authorization")
+          return HttpResponse.json({
+            name: `button-${org}`,
+            type: "registry:ui",
+            registryDependencies: [`${ACME}/only-${org}.json`],
+          })
+        })
+      )
+      items = {
+        [`${ACME}/only-a.json`]: {},
+        [`${ACME}/only-b.json`]: {},
+      }
+
+      const urlWithOrg = (org: string) => ({
+        url: `${url}?org=${org}`,
+        headers: { Authorization: org },
+      })
+      await resolveRegistryItems(["@a/button", "@b/button"], {
+        config: {
+          registries: { "@a": urlWithOrg("a"), "@b": urlWithOrg("b") },
+        },
+      })
+      server.resetHandlers()
+
+      expect(findRequest("/r/only-a.json")?.authorization).toBe("a")
+      expect(findRequest("/r/only-b.json")?.authorization).toBe("b")
+    })
+
+    it("should record the parent by the namespace that was asked for", async () => {
+      items = {
+        [`${ACME}/button.json`]: { dependencies: [`${ACME}/child.json`] },
+        [`${ACME}/child.json`]: {},
+      }
+
+      await resolveRegistryItems(["@a/button", "@b/button"], {
+        config: { registries: withHeaders },
+      })
+
+      expect(findRequest("/r/child.json")?.authorization).toBeNull()
+    })
+
+    it("should use the credentials when tied registries have the same ones", async () => {
+      items = { [`${ACME}/child.json`]: {} }
+
+      await resolveRegistryItems([`${ACME}/child.json`], {
+        config: {
+          registries: {
+            "@acme": withHeaders["@a"],
+            "@acme-alias": withHeaders["@a"],
+          },
+        },
+      })
+
+      expect(requests[0].authorization).toBe("a")
+    })
+
+    it("should send no credentials when the parent is from no registry", async () => {
+      items = {
+        "https://public.test/start.json": {
+          dependencies: [`${ACME}/child.json`],
+        },
+        [`${ACME}/child.json`]: {},
+      }
+
+      await resolveRegistryItems(["https://public.test/start.json"], {
+        config: { registries: withHeaders },
+      })
+
+      expect(findRequest("/r/child.json")?.authorization).toBeNull()
+    })
+
+    it("should send no credentials when parents from both need the URL", async () => {
+      items = {
+        [`${ACME}/one.json`]: { dependencies: [`${ACME}/child.json`] },
+        [`${ACME}/two.json`]: { dependencies: [`${ACME}/child.json`] },
+        [`${ACME}/child.json`]: {},
+      }
+
+      await resolveRegistryItems(["@a/one", "@b/two"], {
+        config: { registries: withHeaders },
+      })
+
+      expect(findRequest("/r/child.json")?.authorization).toBeNull()
+    })
   })
 
   it("should prefer the registry whose URL query the dependency has", async () => {

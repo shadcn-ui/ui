@@ -1,14 +1,16 @@
 import { afterEach, describe, expect, it } from "vitest"
 
 import {
-  addNamespaceUrls,
+  addParentNamespace,
   clearRegistryContext,
   getRegistryEnvFromContext,
   getRegistryHeadersFromContext,
   getRegistryTokenFromContext,
-  isNamespaceUrl,
+  getParentNamespace,
+  getUrlNamespace,
   setRegistryHeaders,
   setRegistryTokens,
+  setUrlNamespace,
   withRegistryContext,
 } from "./context"
 
@@ -85,14 +87,16 @@ async function runConcurrently<T>(
 }
 
 describe("registry tokens", () => {
-  it("should forget tokens and namespace URLs when the context is cleared", () => {
+  it("should forget tokens and namespaces when the context is cleared", () => {
     const url = "https://acme.test/r/button.json"
     setRegistryTokens({ [url]: "secret" })
-    addNamespaceUrls([url])
+    setUrlNamespace(url, "@acme")
+    addParentNamespace(url, "@acme")
 
     clearRegistryContext()
 
     expect(getRegistryTokenFromContext(url)).toBeUndefined()
-    expect(isNamespaceUrl(url)).toBe(false)
+    expect(getUrlNamespace(url)).toBeUndefined()
+    expect(getParentNamespace(url)).toBeUndefined()
   })
 })

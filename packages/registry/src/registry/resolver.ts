@@ -11,10 +11,10 @@ import {
   buildUrlAndHeadersForRegistryItem,
   resolveRegistryUrl,
 } from "@/src/registry/builder"
-import { addNamespaceUrls, setRegistryHeaders } from "@/src/registry/context"
+import { setRegistryHeaders, setUrlNamespace } from "@/src/registry/context"
 import {
   authenticateRegistryUrl,
-  inheritRegistryToken,
+  inheritCredentials,
 } from "@/src/registry/dependency-auth"
 import {
   RegistryNotConfiguredError,
@@ -40,6 +40,8 @@ import {
 import { buildTailwindThemeColorsFromCssVars } from "@/src/tailwind-theme-colors"
 import deepmerge from "deepmerge"
 import { z } from "zod"
+
+const DEFAULT_NAMESPACE = "@shadcn"
 
 type RegistryFetchOptions = {
   requireUniversal?: boolean
@@ -67,8 +69,12 @@ export function resolveRegistryItemsFromRegistries(
     const resolved = buildUrlAndHeadersForRegistryItem(resolvedItems[i], config)
 
     if (resolved) {
+      const { registry } = parseRegistryAndItemFromString(resolvedItems[i])
+      setUrlNamespace(
+        resolveRegistryUrl(resolved.url),
+        registry ?? DEFAULT_NAMESPACE
+      )
       resolvedItems[i] = resolved.url
-      addNamespaceUrls([resolveRegistryUrl(resolved.url)])
 
       if (Object.keys(resolved.headers).length > 0) {
         registryHeaders[resolved.url] = resolved.headers
@@ -112,7 +118,7 @@ export async function fetchRegistryItems(
         })
         try {
           const registryItem = registryItemSchema.parse(result)
-          inheritRegistryToken(item, registryItem.registryDependencies)
+          inheritCredentials(item, registryItem.registryDependencies, config)
           return registryItem
         } catch (error) {
           throw new RegistryParseError(item, error)
@@ -123,7 +129,14 @@ export async function fetchRegistryItems(
         const paths = resolveRegistryItemsFromRegistries([item], config)
         const [result] = await fetchRegistry(paths, options)
         try {
-          return registryItemSchema.parse(result)
+          const registryItem = registryItemSchema.parse(result)
+          inheritCredentials(
+            paths[0],
+            registryItem.registryDependencies,
+            config,
+            parseRegistryAndItemFromString(item).registry
+          )
+          return registryItem
         } catch (error) {
           throw new RegistryParseError(item, error)
         }
