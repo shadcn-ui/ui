@@ -718,9 +718,9 @@ export function toAliasedImport(
 
   let suffix = noExt === "" ? "" : `/${noExt}`
 
-  // The alias already covers /src.
-  if (!useAliasRoot) {
-    suffix = suffix.replace("/src", "")
+  // Check the original relative path so a file named src.ts keeps its name.
+  if (aliasKey === "cwd" && !useAliasRoot && rel.startsWith("src/")) {
+    suffix = suffix.slice("/src".length)
   }
 
   return `${aliasBase}${suffix}${keepExt}`
