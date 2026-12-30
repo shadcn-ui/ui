@@ -1,0 +1,51 @@
+name: Packed MCP CLI
+
+on:
+  pull_request:
+    paths:
+      - "packages/shadcn/**"
+      - "packages/registry/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/mcp-package.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  mcp:
+    name: Compare the built and installed CLI
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          run_install: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+        with:
+          enable-cache: false
+      - run: pnpm --filter shadcn... install --frozen-lockfile
+      - run: pnpm --filter shadcn... build
+      - name: Check MCP discovery from the packed CLI
+        run: |
+          # Install both tarballs together so a registry change can land in the same PR.
+          packages=$(mktemp -d)
+          pnpm --filter @shadcn/registry pack --pack-destination "$packages"
+          pnpm --filter shadcn pack --pack-destination "$packages"
+          cd "$(mktemp -d)"
+          npm install --ignore-scripts --no-audit --no-fund "$packages"/*.tgz
+          for revision in 2025-11-25 2026-07-28; do
+            uvx --python 3.12 mcp-statecheck@0.2.0 check --protocol-version "$revision" \
+              --output build.json --stdio -- node "$GITHUB_WORKSPACE/packages/shadcn/dist/index.js" mcp
+            uvx --python 3.12 mcp-statecheck@0.2.0 check --protocol-version "$revision" \
+              --output installed.json --stdio -- ./node_modules/.bin/shadcn mcp
+            jq -e '[.normalized_events[].payload.tools[]?.name] | index("view_items_in_registries") != null' installed.json
+            uvx --python 3.12 mcp-statecheck@0.2.0 compare build.json installed.json
+          done
