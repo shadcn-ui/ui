@@ -3614,6 +3614,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'><rect width='24' height='24' rx='6' fill='#1f5b40'/><g transform='translate(3 3) scale(.75)'><path fill='#fff' d='M12 2 6.5 9h3L5 15h4.5L4 21h7v1h2v-1h7l-5.5-6H19l-4.5-6h3z'/></g></svg>"
   },
   {
+    "name": "@rubro",
+    "homepage": "https://rubro-ui.pages.dev",
+    "url": "https://rubro-ui.pages.dev/r/{name}.json",
+    "description": "UI components for the Blood language, on phones with Blood Native and on the web with blood-web.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='var(--foreground)' d='M50.00 0A50 50 0 0 1 50.00 100A50 50 0 0 1 50.00 0ZM50.00 17A33 33 0 0 0 50.00 83A33 33 0 0 0 50.00 17ZM22.96 45C32.00 35 41.00 37 50.00 45S68.00 55 77.04 45A27.5 27.5 0 1 1 22.96 45Z'/></svg>"
+  },
+  {
     "name": "@s7ui",
     "homepage": "https://s7ui.nijland.cc",
     "url": "https://s7ui.nijland.cc/r/{name}.json",
