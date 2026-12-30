@@ -9,7 +9,10 @@ import {
   registryItemTailwindSchema,
 } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
-import { transformCssVars } from "@/src/updaters/update-css-vars"
+import {
+  hasCustomVariant,
+  transformCssVars,
+} from "@/src/updaters/update-css-vars"
 import { twMerge } from "cn"
 import postcss from "postcss"
 import AtRule from "postcss/lib/at-rule"
@@ -32,10 +35,10 @@ export async function updateCss(
     tailwindConfig?: z.infer<typeof registryItemTailwindSchema>["config"]
   }
 ) {
-  const hasCss = css && Object.keys(css).length > 0
+  const selectors = Object.keys(css ?? {})
   const hasCssVars = Object.keys(options.cssVars ?? {}).length > 0
 
-  if (!config.resolvedPaths.tailwindCss || (!hasCss && !hasCssVars)) {
+  if (!config.resolvedPaths.tailwindCss || (!selectors.length && !hasCssVars)) {
     return
   }
 
@@ -60,6 +63,10 @@ export async function updateCss(
 
   if (hasCssVars) {
     output = await transformCssVars(output, options.cssVars!, config, {
+      // The registry's dark variant will be merged with the rest of its CSS below.
+      addDefaultDarkVariant: !selectors.some((selector) =>
+        /^@custom-variant\s+dark(?:\s|$)/.test(selector)
+      ),
       cleanupDefaultNextStyles: options.cleanupDefaultNextStyles,
       tailwindVersion: options.tailwindVersion,
       tailwindConfig: options.tailwindConfig,
@@ -67,7 +74,7 @@ export async function updateCss(
     })
   }
 
-  if (hasCss) {
+  if (selectors.length) {
     output = await transformCss(output, css!)
   }
 
@@ -118,7 +125,15 @@ function updateCssPlugin(css: z.infer<typeof registryItemCssSchema>) {
           const atRuleMatch = selector.match(/@([a-zA-Z-]+)\s*(.*)/)
           if (!atRuleMatch) continue
 
-          const [, name, params] = atRuleMatch
+          const [, name, rawParams] = atRuleMatch
+          const params =
+            name === "custom-variant"
+              ? rawParams.replace(/;\s*$/, "")
+              : rawParams
+
+          if (name === "custom-variant" && hasCustomVariant(root, params)) {
+            continue
+          }
 
           // Special handling for imports - place them at the top.
           if (name === "import") {

@@ -63,6 +63,7 @@ export async function transformCssVars(
   cssVars: z.infer<typeof registryItemCssVarsSchema>,
   config: Config,
   options: {
+    addDefaultDarkVariant?: boolean
     cleanupDefaultNextStyles?: boolean
     tailwindVersion?: TailwindVersion
     tailwindConfig?: z.infer<typeof registryItemTailwindSchema>["config"]
@@ -91,7 +92,9 @@ export async function transformCssVars(
   if (options.tailwindVersion === "v4") {
     plugins = []
 
-    plugins.push(addCustomVariant({ params: "dark (&:is(.dark *))" }))
+    if (options.addDefaultDarkVariant !== false) {
+      plugins.push(addCustomVariant({ params: "dark (&:is(.dark *))" }))
+    }
 
     if (options.cleanupDefaultNextStyles) {
       plugins.push(cleanupDefaultNextStylesPlugin())
@@ -510,16 +513,22 @@ function upsertThemeNode(root: Root): AtRule {
   return themeNode
 }
 
+export function hasCustomVariant(root: Root, params: string) {
+  // A variant's name identifies it, even when its selector differs.
+  const [variant] = params.split(/\s+/, 1)
+  return root.nodes.some(
+    (node) =>
+      node.type === "atrule" &&
+      node.name === "custom-variant" &&
+      node.params.split(/\s+/, 1)[0] === variant
+  )
+}
+
 function addCustomVariant({ params }: { params: string }) {
   return {
     postcssPlugin: "add-custom-variant",
     Once(root: Root) {
-      const customVariant = root.nodes.find(
-        (node): node is AtRule =>
-          node.type === "atrule" && node.name === "custom-variant"
-      )
-
-      if (!customVariant) {
+      if (!hasCustomVariant(root, params)) {
         const importNodes = root.nodes.filter(
           (node): node is AtRule =>
             node.type === "atrule" && node.name === "import"
