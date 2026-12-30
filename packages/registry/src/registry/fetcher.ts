@@ -4,6 +4,7 @@ import { homedir } from "os"
 import path from "path"
 import { resolveRegistryUrl } from "@/src/registry/builder"
 import { getRegistryHeadersFromContext } from "@/src/registry/context"
+import type { RegistryItemSource } from "@/src/registry/dependency-auth"
 import {
   RegistryFetchError,
   RegistryForbiddenError,
@@ -27,7 +28,7 @@ export async function fetchRegistry(
   paths: string[],
   options: {
     useCache?: boolean
-    authenticate?: (url: string) => string
+    source?: RegistryItemSource | null
   } = {}
 ) {
   options = {
@@ -38,8 +39,9 @@ export async function fetchRegistry(
   const results = await Promise.all(
     paths.map(async (path) => {
       const url = resolveRegistryUrl(path)
-      const requestUrl = options.authenticate?.(url) ?? url
-      const headers = getRegistryHeadersFromContext(requestUrl)
+      const requestUrl = options.source?.requestUrl ?? url
+      const headers =
+        options.source?.headers ?? getRegistryHeadersFromContext(url)
       const cacheKey = getRegistryCacheKey(requestUrl, headers)
 
       if (options.useCache && registryCache.has(cacheKey)) {

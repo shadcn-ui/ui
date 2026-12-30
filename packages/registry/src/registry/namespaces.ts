@@ -1,8 +1,14 @@
 import { Config } from "@/src/get-config"
 import { BUILTIN_REGISTRIES } from "@/src/registry/constants"
+import {
+  getRegistryItemKey,
+  getRegistryItemSource,
+  type RegistryItemSource,
+} from "@/src/registry/dependency-auth"
 import { RegistryNotConfiguredError } from "@/src/registry/errors"
 import { parseRegistryAndItemFromString } from "@/src/registry/parser"
 import { fetchRegistryItems } from "@/src/registry/resolver"
+import { isUrl } from "@/src/registry/utils"
 
 // Recursively discovers all registry namespaces including nested ones.
 export async function resolveRegistryNamespaces(
@@ -11,15 +17,19 @@ export async function resolveRegistryNamespaces(
 ) {
   const discoveredNamespaces = new Set<string>()
   const visitedItems = new Set<string>()
-  const itemsToProcess = [...components]
+  const itemsToProcess: {
+    address: string
+    source?: RegistryItemSource | null
+  }[] = components.map((address) => ({ address }))
 
   while (itemsToProcess.length > 0) {
-    const currentItem = itemsToProcess.shift()!
+    const { address: currentItem, source } = itemsToProcess.shift()!
 
-    if (visitedItems.has(currentItem)) {
+    const key = getRegistryItemKey(currentItem, source)
+    if (visitedItems.has(key)) {
       continue
     }
-    visitedItems.add(currentItem)
+    visitedItems.add(key)
 
     const { registry } = parseRegistryAndItemFromString(currentItem)
     if (registry && !BUILTIN_REGISTRIES[registry]) {
@@ -29,6 +39,7 @@ export async function resolveRegistryNamespaces(
     try {
       const [item] = await fetchRegistryItems([currentItem], config, {
         useCache: true,
+        source,
       })
 
       if (item?.registryDependencies) {
@@ -38,9 +49,16 @@ export async function resolveRegistryNamespaces(
             discoveredNamespaces.add(depRegistry)
           }
 
-          if (!visitedItems.has(dep)) {
-            itemsToProcess.push(dep)
-          }
+          itemsToProcess.push({
+            address: dep,
+            source: isUrl(dep)
+              ? getRegistryItemSource(
+                  dep,
+                  config,
+                  source ?? getRegistryItemSource(currentItem, config)
+                )
+              : undefined,
+          })
         }
       }
     } catch (error) {

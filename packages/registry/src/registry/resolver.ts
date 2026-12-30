@@ -11,10 +11,11 @@ import {
   buildUrlAndHeadersForRegistryItem,
   resolveRegistryUrl,
 } from "@/src/registry/builder"
-import { setRegistryHeaders, setUrlNamespace } from "@/src/registry/context"
+import { setRegistryHeaders } from "@/src/registry/context"
 import {
-  authenticateRegistryUrl,
-  inheritCredentials,
+  getRegistryItemKey,
+  getRegistryItemSource,
+  type RegistryItemSource,
 } from "@/src/registry/dependency-auth"
 import {
   RegistryNotConfiguredError,
@@ -41,12 +42,15 @@ import { buildTailwindThemeColorsFromCssVars } from "@/src/tailwind-theme-colors
 import deepmerge from "deepmerge"
 import { z } from "zod"
 
-const DEFAULT_NAMESPACE = "@shadcn"
-
 type RegistryFetchOptions = {
   requireUniversal?: boolean
   useCache?: boolean
   sourceCache?: Map<string, Promise<string>>
+}
+
+type RegistryDependency = {
+  address: string
+  source: RegistryItemSource | null
 }
 
 export function resolveRegistryItemsFromRegistries(
@@ -69,11 +73,6 @@ export function resolveRegistryItemsFromRegistries(
     const resolved = buildUrlAndHeadersForRegistryItem(resolvedItems[i], config)
 
     if (resolved) {
-      const { registry } = parseRegistryAndItemFromString(resolvedItems[i])
-      setUrlNamespace(
-        resolveRegistryUrl(resolved.url),
-        registry ?? DEFAULT_NAMESPACE
-      )
       resolvedItems[i] = resolved.url
 
       if (Object.keys(resolved.headers).length > 0) {
@@ -92,7 +91,7 @@ export function resolveRegistryItemsFromRegistries(
 export async function fetchRegistryItems(
   items: string[],
   config: Config,
-  options: RegistryFetchOptions = {}
+  options: RegistryFetchOptions & { source?: RegistryItemSource | null } = {}
 ) {
   options = {
     ...options,
@@ -114,12 +113,10 @@ export async function fetchRegistryItems(
       if (isUrl(item)) {
         const [result] = await fetchRegistry([item], {
           ...options,
-          authenticate: (url) => authenticateRegistryUrl(url, config),
+          source: options.source ?? getRegistryItemSource(item, config),
         })
         try {
-          const registryItem = registryItemSchema.parse(result)
-          inheritCredentials(item, registryItem.registryDependencies, config)
-          return registryItem
+          return registryItemSchema.parse(result)
         } catch (error) {
           throw new RegistryParseError(item, error)
         }
@@ -129,14 +126,7 @@ export async function fetchRegistryItems(
         const paths = resolveRegistryItemsFromRegistries([item], config)
         const [result] = await fetchRegistry(paths, options)
         try {
-          const registryItem = registryItemSchema.parse(result)
-          inheritCredentials(
-            paths[0],
-            registryItem.registryDependencies,
-            config,
-            parseRegistryAndItemFromString(item).registry
-          )
-          return registryItem
+          return registryItemSchema.parse(result)
         } catch (error) {
           throw new RegistryParseError(item, error)
         }
@@ -201,8 +191,6 @@ export async function resolveRegistryTree(
     payload.push(itemWithSource)
 
     if (item.registryDependencies) {
-      let resolvedDependencies = item.registryDependencies
-
       if (!config?.registries) {
         const namespacedDeps = item.registryDependencies.filter((dep: string) =>
           dep.startsWith("@")
@@ -211,15 +199,14 @@ export async function resolveRegistryTree(
           const { registry } = parseRegistryAndItemFromString(namespacedDeps[0])
           throw new RegistryNotConfiguredError(registry)
         }
-      } else {
-        resolvedDependencies = resolveRegistryItemsFromRegistries(
-          item.registryDependencies,
-          config
-        )
       }
 
       const { items, registryNames } = await resolveDependenciesRecursively(
-        resolvedDependencies,
+        resolveDependencies(
+          item.registryDependencies,
+          config,
+          getRegistryItemSource(sourceName, config)
+        ),
         config,
         options,
         new Set(uniqueNames)
@@ -404,8 +391,25 @@ export async function resolveRegistryTree(
   return parsed
 }
 
-async function resolveDependenciesRecursively(
+function resolveDependencies(
   dependencies: string[],
+  config: Config,
+  parent: RegistryItemSource | null
+): RegistryDependency[] {
+  const addresses = config?.registries
+    ? resolveRegistryItemsFromRegistries(dependencies, config)
+    : dependencies
+
+  return addresses.map((address, index) => ({
+    address,
+    source: isUrl(address)
+      ? getRegistryItemSource(dependencies[index], config, parent)
+      : null,
+  }))
+}
+
+async function resolveDependenciesRecursively(
+  dependencies: RegistryDependency[],
   config: Config,
   options: RegistryFetchOptions = {},
   visited: Set<string> = new Set()
@@ -413,11 +417,19 @@ async function resolveDependenciesRecursively(
   const items: z.infer<typeof registryItemWithSourceSchema>[] = []
   const registryNames: string[] = []
 
-  for (const dep of dependencies) {
-    if (visited.has(dep)) {
+  for (const { address: dep, source } of dependencies) {
+    const key = getRegistryItemKey(dep, source)
+    if (visited.has(dep) || visited.has(key)) {
       continue
     }
-    visited.add(dep)
+    visited.add(key)
+    // An item fetched with credentials is not needed again without them.
+    visited.add(
+      getRegistryItemKey(
+        dep,
+        source && { ...source, requestUrl: source.url, headers: {} }
+      )
+    )
 
     const resolvedAddress = resolveItemAddress(dep)
 
@@ -429,12 +441,11 @@ async function resolveDependenciesRecursively(
           _source: dep,
         })
         if (item.registryDependencies) {
-          const resolvedDeps = config?.registries
-            ? resolveRegistryItemsFromRegistries(
-                item.registryDependencies,
-                config
-              )
-            : item.registryDependencies
+          const resolvedDeps = resolveDependencies(
+            item.registryDependencies,
+            config,
+            source
+          )
 
           const nested = await resolveDependenciesRecursively(
             resolvedDeps,
@@ -449,20 +460,21 @@ async function resolveDependenciesRecursively(
     }
     // Handle URLs and local files directly.
     else if (isUrl(dep) || isLocalFile(dep)) {
-      const [item] = await fetchRegistryItems([dep], config, options)
+      const [item] = await fetchRegistryItems([dep], config, {
+        ...options,
+        source,
+      })
       if (item) {
         items.push({
           ...item,
           _source: dep,
         })
         if (item.registryDependencies) {
-          // Resolve namespaced dependencies to set proper headers.
-          const resolvedDeps = config?.registries
-            ? resolveRegistryItemsFromRegistries(
-                item.registryDependencies,
-                config
-              )
-            : item.registryDependencies
+          const resolvedDeps = resolveDependencies(
+            item.registryDependencies,
+            config,
+            source
+          )
 
           const nested = await resolveDependenciesRecursively(
             resolvedDeps,
@@ -488,13 +500,11 @@ async function resolveDependenciesRecursively(
       if (item) {
         items.push(item)
         if (item.registryDependencies) {
-          // Resolve namespaced dependencies to set proper headers.
-          const resolvedDeps = config?.registries
-            ? resolveRegistryItemsFromRegistries(
-                item.registryDependencies,
-                config
-              )
-            : item.registryDependencies
+          const resolvedDeps = resolveDependencies(
+            item.registryDependencies,
+            config,
+            source
+          )
 
           const nested = await resolveDependenciesRecursively(
             resolvedDeps,
@@ -515,13 +525,11 @@ async function resolveDependenciesRecursively(
         try {
           const [item] = await fetchRegistryItems([dep], config, options)
           if (item && item.registryDependencies) {
-            // Resolve namespaced dependencies to set proper headers.
-            const resolvedDeps = config?.registries
-              ? resolveRegistryItemsFromRegistries(
-                  item.registryDependencies,
-                  config
-                )
-              : item.registryDependencies
+            const resolvedDeps = resolveDependencies(
+              item.registryDependencies,
+              config,
+              source
+            )
 
             const nested = await resolveDependenciesRecursively(
               resolvedDeps,
@@ -553,7 +561,7 @@ async function resolveRegistryDependencies(
   }
 
   const { registryNames } = await resolveDependenciesRecursively(
-    [url],
+    [{ address: url, source: null }],
     config,
     options,
     new Set()

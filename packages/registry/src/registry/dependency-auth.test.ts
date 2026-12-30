@@ -210,6 +210,160 @@ describe("credentials for URLs of a configured registry", () => {
     expect(findRequest("/r/child.json")?.authorization).toBe("Bearer two")
   })
 
+  it("should not send the headers when a name leaves the registry folder", async () => {
+    items = {
+      [`${ACME}/parent.json`]: { dependencies: ["@acme/../other/child"] },
+      "https://acme.test/other/child.json": {},
+    }
+
+    await resolveRegistryItems(["@acme/parent"], { config: withHeaders })
+
+    expect(findRequest("/other/child.json")?.authorization).toBeNull()
+  })
+
+  it("should prefer the deeper registry folder over a longer URL ending", async () => {
+    items = {
+      [`${ACME}/parent.json`]: { dependencies: [`${ACME}/team/child.json`] },
+      [`${ACME}/team/child.json`]: {},
+    }
+
+    await resolveRegistryItems(["@root/parent"], {
+      config: {
+        registries: {
+          "@root": {
+            url: `${ACME}/{name}.json`,
+            headers: { Authorization: "root" },
+          },
+          "@team": {
+            url: `${ACME}/team/{name}`,
+            headers: { Authorization: "team" },
+          },
+        },
+      },
+    })
+
+    expect(findRequest("/r/team/child.json")?.authorization).toBe("team")
+  })
+
+  it("should prefer the longer URL ending inside the same folder", async () => {
+    items = { [`${ACME}/child.json`]: {} }
+
+    await resolveRegistryItems([`${ACME}/child.json`], {
+      config: {
+        registries: {
+          "@any": { url: `${ACME}/{name}`, headers: { Authorization: "any" } },
+          "@json": {
+            url: `${ACME}/{name}.json`,
+            headers: { Authorization: "json" },
+          },
+        },
+      },
+    })
+
+    expect(requests[0].authorization).toBe("json")
+  })
+
+  it("should not match a URL that repeats a registry param with another value", async () => {
+    items = { [`${ACME}/child.json`]: {} }
+
+    await resolveRegistryItems([`${ACME}/child.json?team=a&team=b`], {
+      config: {
+        registries: {
+          "@acme": {
+            url: `${ACME}/{name}.json`,
+            params: { team: "a" },
+            headers: { Authorization: "a" },
+          },
+        },
+      },
+    })
+
+    expect(requests[0].authorization).toBeNull()
+  })
+
+  it("should not use a registry whose variable is missing", async () => {
+    vi.stubEnv("ACME_TEAM", "")
+    items = { [`${ACME}/child.json`]: {} }
+
+    await resolveRegistryItems([`${ACME}/child.json?team=other`], {
+      config: {
+        registries: {
+          "@acme": {
+            url: `${ACME}/{name}.json`,
+            params: { team: "${ACME_TEAM}" },
+            headers: { Authorization: "a" },
+          },
+        },
+      },
+    })
+
+    expect(requests[0].authorization).toBeNull()
+  })
+
+  it("should support an encoded slash in the registry URL", async () => {
+    const folder = "https://git.test/projects/acme%2Fui/files"
+    items = {
+      [`${folder}/parent.json/raw`]: {
+        name: "parent",
+        dependencies: [
+          `${folder}/child.json/raw`,
+          `${folder}/..%2Fsecret.json/raw`,
+        ],
+      },
+      [`${folder}/child.json/raw`]: { name: "child" },
+      [`${folder}/..%2Fsecret.json/raw`]: { name: "secret" },
+    }
+
+    await resolveRegistryItems(["@git/parent"], {
+      config: {
+        registries: {
+          "@git": {
+            url: `${folder}/{name}.json/raw`,
+            headers: { Authorization: "git" },
+          },
+        },
+      },
+    })
+
+    expect(requests.map(({ authorization }) => authorization)).toEqual([
+      "git",
+      "git",
+      null,
+    ])
+  })
+
+  it("should not fetch an item again when it was already resolved by name", async () => {
+    const url = "https://api.test/item"
+    server.use(
+      http.get(url, ({ request }) => {
+        const name = new URL(request.url).searchParams.get("name")
+        return request.headers.get("authorization")
+          ? HttpResponse.json({
+              name,
+              type: "registry:ui",
+              registryDependencies: {
+                parent: ["@api/shared", "@api/other"],
+                other: [`${url}?name=shared`],
+              }[name!],
+            })
+          : HttpResponse.json({}, { status: 401 })
+      })
+    )
+
+    const tree = resolveRegistryItems(["@api/parent"], {
+      config: {
+        registries: {
+          "@api": {
+            url: `${url}?name={name}`,
+            headers: { Authorization: "api" },
+          },
+        },
+      },
+    })
+    await expect(tree).resolves.toBeTruthy()
+    server.resetHandlers()
+  })
+
   it("should not mix the query of a registry sharing the same URL", async () => {
     items = {
       [`${ACME}/parent.json`]: { dependencies: ["@second/child"] },
@@ -407,6 +561,11 @@ describe("credentials for URLs of a configured registry", () => {
       "@b": { url, params: { org: "b" } },
     }
 
+    const authorizationsFor = (name: string) =>
+      requests
+        .filter(({ url }) => url === `${ACME}/${name}.json`)
+        .map(({ authorization }) => authorization)
+
     it.each([
       ["headers", withHeaders, "", "b"],
       ["params", withParams, "?org=b", null],
@@ -475,7 +634,32 @@ describe("credentials for URLs of a configured registry", () => {
       expect(findRequest("/r/only-b.json")?.authorization).toBe("b")
     })
 
-    it("should record the parent by the namespace that was asked for", async () => {
+    it("should discover namespaces behind each registry's item at one URL", async () => {
+      server.use(
+        http.get(`${ACME}/shared.json`, ({ request }) =>
+          HttpResponse.json({
+            name: "shared",
+            type: "registry:ui",
+            registryDependencies: [
+              `@only-${request.headers.get("authorization")}/button`,
+            ],
+          })
+        )
+      )
+      items = {
+        [`${ACME}/one.json`]: { dependencies: [`${ACME}/shared.json`] },
+        [`${ACME}/two.json`]: { dependencies: [`${ACME}/shared.json`] },
+      }
+
+      const namespaces = await resolveRegistryNamespaces(["@a/one", "@b/two"], {
+        registries: withHeaders,
+      } as unknown as Parameters<typeof resolveRegistryNamespaces>[1])
+      server.resetHandlers()
+
+      expect(namespaces).toEqual(["@a", "@b", "@only-a", "@only-b"])
+    })
+
+    it("should use each parent when both registries have the same item", async () => {
       items = {
         [`${ACME}/button.json`]: { dependencies: [`${ACME}/child.json`] },
         [`${ACME}/child.json`]: {},
@@ -485,7 +669,7 @@ describe("credentials for URLs of a configured registry", () => {
         config: { registries: withHeaders },
       })
 
-      expect(findRequest("/r/child.json")?.authorization).toBeNull()
+      expect(authorizationsFor("child")).toEqual(["a", "b"])
     })
 
     it("should use the credentials when tied registries have the same ones", async () => {
@@ -518,18 +702,68 @@ describe("credentials for URLs of a configured registry", () => {
       expect(findRequest("/r/child.json")?.authorization).toBeNull()
     })
 
-    it("should send no credentials when parents from both need the URL", async () => {
+    it.each([
+      ["direct", `${ACME}/shared.json`, `${ACME}/shared.json`],
+      ["mixed with a namespace", "@a/shared", `${ACME}/shared.json`],
+    ])(
+      "should give each parent its own item when both need one URL, %s",
+      async (_label, first, second) => {
+        items = {
+          [`${ACME}/one.json`]: { dependencies: [first] },
+          [`${ACME}/two.json`]: { dependencies: [`${ACME}/middle.json`] },
+          [`${ACME}/middle.json`]: { dependencies: [second] },
+          [`${ACME}/shared.json`]: {},
+        }
+
+        await resolveRegistryItems(["@a/one", "@b/two"], {
+          config: { registries: withHeaders },
+        })
+        expect(authorizationsFor("shared")).toEqual(["a", "b"])
+
+        requests = []
+        await resolveRegistryItems(["@b/two", "@a/one"], {
+          config: { registries: withHeaders },
+        })
+        expect(authorizationsFor("shared")).toEqual(["b", "a"])
+      }
+    )
+
+    it.each([
+      ["headers", withHeaders, ["a", "b"]],
+      ["params", withParams, ["?org=a", "?org=b"]],
+    ])(
+      "should give each parent its own item inside one tree, %s",
+      async (_label, registries, expected) => {
+        items = {
+          [`${ACME}/one.json`]: {
+            dependencies: [`${ACME}/shared.json`, "@b/two"],
+          },
+          [`${ACME}/two.json`]: { dependencies: [`${ACME}/shared.json`] },
+          [`${ACME}/shared.json`]: {},
+        }
+
+        await resolveRegistryItems(["@a/one"], { config: { registries } })
+
+        const shared = requests.filter(({ url }) => url.includes("/shared."))
+        expect(
+          shared.map(
+            ({ url, authorization }) => authorization ?? new URL(url).search
+          )
+        ).toEqual(expected)
+      }
+    )
+
+    it("should not fetch a dependency again when it was also requested", async () => {
       items = {
-        [`${ACME}/one.json`]: { dependencies: [`${ACME}/child.json`] },
-        [`${ACME}/two.json`]: { dependencies: [`${ACME}/child.json`] },
-        [`${ACME}/child.json`]: {},
+        [`${ACME}/one.json`]: { dependencies: [`${ACME}/shared.json`] },
+        [`${ACME}/shared.json`]: {},
       }
 
-      await resolveRegistryItems(["@a/one", "@b/two"], {
+      await resolveRegistryItems(["@a/one", `${ACME}/shared.json`], {
         config: { registries: withHeaders },
       })
 
-      expect(findRequest("/r/child.json")?.authorization).toBeNull()
+      expect(authorizationsFor("shared")).toEqual([null])
     })
   })
 
@@ -642,6 +876,24 @@ describe("credentials for URLs of a configured registry", () => {
 })
 
 describe("token of a pasted URL", () => {
+  it("should keep the tokens of two pasted URLs apart", async () => {
+    items = {
+      [`${ACME}/one.json`]: { dependencies: [`${ACME}/shared.json`] },
+      [`${ACME}/two.json`]: { dependencies: [`${ACME}/shared.json`] },
+      [`${ACME}/shared.json`]: {},
+    }
+
+    await resolveRegistryItems([
+      `${ACME}/one.json?token=1`,
+      `${ACME}/two.json?token=2`,
+    ])
+
+    expect(requests.slice(2).map(({ url }) => url)).toEqual([
+      `${ACME}/shared.json?token=1`,
+      `${ACME}/shared.json?token=2`,
+    ])
+  })
+
   it("should pass the token down to nested URL dependencies", async () => {
     items = {
       [`${ACME}/parent.json`]: { dependencies: [`${ACME}/ui/child.json`] },
@@ -672,6 +924,96 @@ describe("token of a pasted URL", () => {
     expect(findRequest("/r/child.json")?.url).toBe(
       `${ACME}/child.json?token=pasted`
     )
+  })
+
+  it.each([
+    ["param", { params: { v: "2" } }],
+    ["header", { headers: { "X-Client": "cli" } }],
+  ])(
+    "should pass the token when the registry has its own %s",
+    async (_label, settings) => {
+      items = {
+        [`${ACME}/parent.json`]: { dependencies: [`${ACME}/child.json`] },
+        [`${ACME}/child.json`]: {},
+      }
+
+      await resolveRegistryItems([`${ACME}/parent.json?token=secret`], {
+        config: {
+          registries: { "@acme": { url: `${ACME}/{name}.json`, ...settings } },
+        },
+      })
+
+      const { searchParams } = new URL(findRequest("/r/child.json")!.url)
+      expect(searchParams.get("token")).toBe("secret")
+    }
+  )
+
+  it("should add the token once when the registry has the same one", async () => {
+    items = {
+      [`${ACME}/parent.json`]: { dependencies: [`${ACME}/child.json`] },
+      [`${ACME}/child.json`]: {},
+    }
+
+    await resolveRegistryItems([`${ACME}/parent.json?token=secret`], {
+      config: {
+        registries: {
+          "@acme": { url: `${ACME}/{name}.json`, params: { token: "secret" } },
+        },
+      },
+    })
+
+    expect(requests[1].url).toBe(`${ACME}/child.json?token=secret`)
+  })
+
+  it("should not pass the token to a registry with a missing variable", async () => {
+    vi.stubEnv("TEAM_TOKEN", "")
+    items = {
+      [`${ACME}/parent.json`]: { dependencies: [`${ACME}/team/child.json`] },
+      [`${ACME}/team/child.json`]: {},
+    }
+
+    await resolveRegistryItems([`${ACME}/parent.json?token=secret`], {
+      config: {
+        registries: {
+          "@team": {
+            url: `${ACME}/team/{name}.json`,
+            headers: { Authorization: "${TEAM_TOKEN}" },
+          },
+        },
+      },
+    })
+
+    expect(requests[1].url).toBe(`${ACME}/team/child.json`)
+  })
+
+  it("should not fetch an item again without the token", async () => {
+    items = {
+      [`${ACME}/parent.json`]: {
+        dependencies: [`${ACME}/child.json`, "https://public.test/other.json"],
+      },
+      "https://public.test/other.json": {
+        dependencies: [`${ACME}/child.json`],
+      },
+      [`${ACME}/child.json`]: {},
+    }
+
+    await resolveRegistryItems([`${ACME}/parent.json?token=secret`])
+
+    expect(
+      requests.map(({ url }) => url).filter((url) => url.includes("child"))
+    ).toEqual([`${ACME}/child.json?token=secret`])
+  })
+
+  it("should pass the token when the folder has an encoded slash", async () => {
+    const folder = "https://git.test/acme%2Fui"
+    items = {
+      [`${folder}/parent.json`]: { dependencies: [`${folder}/child.json`] },
+      [`${folder}/child.json`]: {},
+    }
+
+    await resolveRegistryItems([`${folder}/parent.json?token=secret`])
+
+    expect(requests[1].url).toBe(`${folder}/child.json?token=secret`)
   })
 
   it("should pass only the token and keep the dependency query", async () => {

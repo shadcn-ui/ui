@@ -1,89 +1,109 @@
 import { Config } from "@/src/get-config"
 import {
   buildHeadersFromRegistryConfig,
+  buildUrlAndHeadersForRegistryItem,
   buildUrlFromRegistryConfig,
   resolveRegistryUrl,
 } from "@/src/registry/builder"
-import {
-  addParentNamespace,
-  getParentNamespace,
-  getRegistryTokenFromContext,
-  getUrlNamespace,
-  setRegistryHeaders,
-  setRegistryTokens,
-} from "@/src/registry/context"
+import { getRegistryEnvFromContext } from "@/src/registry/context"
+import { parseRegistryAndItemFromString } from "@/src/registry/parser"
 import { isUrl } from "@/src/registry/utils"
+import { extractEnvVarsFromRegistryConfig } from "@/src/registry/validator"
 
 const TOKEN_PARAM = "token"
 const ITEM_MARKER = "__registry_item__"
+// Some servers read these as `../`, which would escape the folder.
 const HIDDEN_TRAVERSAL_PATTERN = /%(?:25|2f|5c)|(?:\.|%2e){2};/i
 
-export function authenticateRegistryUrl(itemUrl: string, config?: Config) {
-  const url = resolveRegistryUrl(itemUrl)
-  // A URL built from a namespace already carries that registry's credentials.
-  if (getUrlNamespace(url)) {
-    return url
-  }
-
-  // Some servers read these as `../`, which would escape the folder.
-  if (HIDDEN_TRAVERSAL_PATTERN.test(new URL(url).pathname)) {
-    return url
-  }
-
-  const registry = findRegistryForUrl(url, config)
-  const hasHeaders = Object.keys(registry?.headers ?? {}).length > 0
-  if (!registry || (!hasHeaders && !registry.params.length)) {
-    const token = getRegistryTokenFromContext(url)
-    return token ? addMissingParams(url, [[TOKEN_PARAM, token]]) : url
-  }
-
-  const authenticatedUrl = addMissingParams(url, registry.params)
-  if (hasHeaders) {
-    setRegistryHeaders({ [authenticatedUrl]: registry.headers })
-  }
-  return authenticatedUrl
+// Where an item is fetched from. Its dependencies use it to find their own.
+export type RegistryItemSource = {
+  url: string
+  requestUrl: string
+  headers: Record<string, string>
+  namespace?: string
+  token?: string
 }
 
-// Remembers where the dependencies of an item come from, for when they are fetched.
-export function inheritCredentials(
-  itemUrl: string,
-  dependencies: string[] = [],
+// Returns null for addresses that are not fetched from a registry URL.
+export function getRegistryItemSource(
+  address: string,
   config?: Config,
-  itemNamespace?: string | null
-) {
-  const url = resolveRegistryUrl(itemUrl)
-  const dependencyUrls = dependencies.filter(isUrl).map(resolveRegistryUrl)
-
-  const namespace =
-    itemNamespace ??
-    getUrlNamespace(url) ??
-    findRegistryForUrl(url, config)?.namespace
-  if (namespace) {
-    dependencyUrls.forEach((dependency) =>
-      addParentNamespace(dependency, namespace)
-    )
+  parent?: RegistryItemSource | null
+): RegistryItemSource | null {
+  if (isUrl(address)) {
+    return getUrlSource(resolveRegistryUrl(address), config, parent)
   }
 
-  const parent = new URL(url)
-  const token =
-    parent.searchParams.get(TOKEN_PARAM) ?? getRegistryTokenFromContext(url)
-  // Dependencies of a configured registry get its credentials from the config.
-  if (!token || getUrlNamespace(url)) {
-    return
+  const resolved = config?.registries
+    ? buildUrlAndHeadersForRegistryItem(address, config)
+    : null
+  if (!resolved) {
+    return null
   }
 
-  // Another origin or folder may have another owner, so it never gets the token.
-  const folder = parent.pathname.slice(0, parent.pathname.lastIndexOf("/") + 1)
-  const ownedUrls = dependencyUrls.filter((dependency) => {
-    const { origin, pathname } = new URL(dependency)
-    return origin === parent.origin && pathname.startsWith(folder)
-  })
-  setRegistryTokens(
-    Object.fromEntries(ownedUrls.map((dependency) => [dependency, token]))
-  )
+  const url = resolveRegistryUrl(resolved.url)
+  return {
+    url,
+    requestUrl: url,
+    // A name such as `../other/item` leads out of the registry folder.
+    headers: url === resolved.url ? resolved.headers : {},
+    namespace: parseRegistryAndItemFromString(address).registry ?? undefined,
+  }
 }
 
-function findRegistryForUrl(itemUrl: string, config?: Config) {
+// The same URL can be a different item for each registry it is requested from.
+export function getRegistryItemKey(
+  address: string,
+  source?: RegistryItemSource | null
+): string {
+  return source ? JSON.stringify([source.requestUrl, source.headers]) : address
+}
+
+function getUrlSource(
+  url: string,
+  config?: Config,
+  parent?: RegistryItemSource | null
+): RegistryItemSource {
+  const registry = findRegistryForUrl(url, config, parent?.namespace)
+  const params = registry?.params ?? []
+  const isParentRegistry = !registry || registry.namespace === parent?.namespace
+  const token =
+    new URL(url).searchParams.get(TOKEN_PARAM) ??
+    (isParentRegistry ? getParentToken(url, parent) : undefined)
+  const hasOwnToken = params.some(([key]) => key === TOKEN_PARAM)
+  const tokenParams: [string, string][] =
+    token && !hasOwnToken ? [[TOKEN_PARAM, token]] : []
+
+  return {
+    url,
+    requestUrl: addMissingParams(url, [...params, ...tokenParams]),
+    headers: registry?.headers ?? {},
+    namespace: registry?.namespace,
+    token,
+  }
+}
+
+// Another origin, folder or registry may have another owner, so it never gets the token.
+function getParentToken(itemUrl: string, parent?: RegistryItemSource | null) {
+  if (!parent?.token) {
+    return undefined
+  }
+
+  const url = new URL(itemUrl)
+  const { origin, pathname } = new URL(parent.url)
+  const folder = pathname.slice(0, pathname.lastIndexOf("/") + 1)
+  return url.origin === origin &&
+    url.pathname.startsWith(folder) &&
+    !HIDDEN_TRAVERSAL_PATTERN.test(url.pathname.slice(folder.length))
+    ? parent.token
+    : undefined
+}
+
+function findRegistryForUrl(
+  itemUrl: string,
+  config?: Config,
+  parentNamespace?: string
+) {
   const matches = Object.entries(config?.registries ?? {}).flatMap(
     ([namespace, registry]) => {
       const template = buildUrlFromRegistryConfig(ITEM_MARKER, registry, config)
@@ -93,22 +113,31 @@ function findRegistryForUrl(itemUrl: string, config?: Config) {
   )
 
   const [closest] = matches.sort(
-    (a, b) => b.pathLength - a.pathLength || b.sharedParams - a.sharedParams
+    (a, b) =>
+      b.prefixLength - a.prefixLength ||
+      b.suffixLength - a.suffixLength ||
+      b.sharedParams - a.sharedParams
   )
   const candidates = matches
     .filter(
       (match) =>
-        match.pathLength === closest.pathLength &&
+        match.prefixLength === closest.prefixLength &&
+        match.suffixLength === closest.suffixLength &&
         match.sharedParams === closest.sharedParams
     )
-    .map(({ namespace, registry, params }) => ({
-      namespace,
-      headers: buildHeadersFromRegistryConfig(registry),
-      params: params.filter(([, value]) => value),
-    }))
+    .map(({ namespace, registry, params }) =>
+      extractEnvVarsFromRegistryConfig(registry).every(
+        getRegistryEnvFromContext
+      )
+        ? {
+            namespace,
+            headers: buildHeadersFromRegistryConfig(registry),
+            params,
+          }
+        : { namespace, headers: {}, params: [] }
+    )
 
   // Registries can share a URL and differ only by credentials. Never guess.
-  const parentNamespace = getParentNamespace(itemUrl)
   const credentials = candidates.map(({ headers, params }) =>
     JSON.stringify([headers, params])
   )
@@ -127,14 +156,19 @@ function matchRegistryUrl(itemUrl: string, template: string) {
   const { origin, pathname, searchParams } = new URL(template)
   const [prefix, suffix] = pathname.split(ITEM_MARKER)
   const params = Array.from(searchParams)
+  const name = url.pathname.slice(
+    prefix.length,
+    url.pathname.length - (suffix?.length ?? 0)
+  )
   const isMatch =
     suffix !== undefined &&
     origin === url.origin &&
     url.pathname.length > prefix.length + suffix.length &&
+    !HIDDEN_TRAVERSAL_PATTERN.test(name) &&
     url.pathname.startsWith(prefix) &&
     url.pathname.endsWith(suffix) &&
-    params.every(
-      ([key, value]) => (url.searchParams.get(key) ?? value) === value
+    params.every(([key, value]) =>
+      url.searchParams.getAll(key).every((current) => current === value)
     )
   if (!isMatch) {
     return null
@@ -142,7 +176,8 @@ function matchRegistryUrl(itemUrl: string, template: string) {
 
   return {
     params,
-    pathLength: prefix.length + suffix.length,
+    prefixLength: prefix.length,
+    suffixLength: suffix.length,
     sharedParams: params.filter(([key]) => url.searchParams.has(key)).length,
   }
 }
