@@ -185,6 +185,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='10' fill='#18181b'/><path d='M16 8 L22 24 L19 24 L16 14.5 L13 24 L10 24 Z' fill='white' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>"
   },
   {
+    "name": "@akshittiwarii",
+    "homepage": "https://akshittiwari.cv/animations",
+    "url": "https://akshittiwari.cv/r/{name}.json",
+    "description": "Motion Lab by Akshit Tiwari. Interactive React components with live demos, from spring controls and data visualizations to WebGL scenes.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect width='32' height='32' rx='8' fill='#141414'/><path d='M6 22 13 9l7 13M10 17h6M17 9h10m-5 0v13' stroke='#fffaf0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+  },
+  {
     "name": "@akssoraui",
     "homepage": "https://ui.akssora.com",
     "url": "https://ui.akssora.com/r/{name}.json",
