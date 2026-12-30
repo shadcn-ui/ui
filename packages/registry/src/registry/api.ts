@@ -2,7 +2,10 @@ import { existsSync } from "fs"
 import path from "path"
 import { Config, explorer } from "@/src/get-config"
 import { createJsonConfigExplorer } from "@/src/json-config"
-import { resolveGitHubRegistrySource } from "@/src/registry/address"
+import {
+  resolveGitHubNamespace,
+  resolveGitHubRegistrySource,
+} from "@/src/registry/address"
 import { buildUrlAndHeadersForRegistryItem } from "@/src/registry/builder"
 import { configWithDefaults } from "@/src/registry/config"
 import {
@@ -113,7 +116,9 @@ async function getRegistryWithContext(
 
   // GitHub registries are raw files. There is no server to run a search, so
   // search params are not forwarded and filtering happens locally.
-  const githubSource = resolveGitHubRegistrySource(name)
+  const githubSource =
+    resolveGitHubRegistrySource(name) ??
+    resolveGitHubNamespace(name.replace(/\/registry$/, ""), config)
   if (githubSource) {
     return fetchGitHubRegistryCatalog(githubSource, { useCache })
   }

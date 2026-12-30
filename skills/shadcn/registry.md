@@ -211,6 +211,8 @@ Rules:
 - The source entrypoint is always root `registry.json`.
 - GitHub registries are source registries consumed directly by the CLI. They do
   not require `shadcn build` or generated item JSON files.
+- A namespace can point at one: `"@acme": "acme/ui"` or `"acme/ui#v1.2.0"` in
+  `registries`. Then `@acme/button` resolves to `acme/ui/button`.
 - `include` follows the same source-registry rules as local registries.
 - Currently, GitHub addresses support public `github.com` repositories only.
 - Private repos and GitHub Enterprise require explicit product decisions.

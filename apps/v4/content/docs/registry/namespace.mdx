@@ -160,19 +160,22 @@ The pattern for referencing resources is: `@namespace/resource-name`
 
 GitHub registry addresses and namespaces solve different problems.
 
-Use a GitHub address when the registry is a public GitHub repository and you
-want users to install without configuring `components.json`.
+Use a GitHub address when the registry is a GitHub repository and you want users
+to install without configuring `components.json`.
 
 ```bash
 npx shadcn@latest add acme/ui/button
 ```
 
-Use a namespace when you want a stable alias, custom hosting, authentication,
-request headers, query parameters or private registry support.
+Use a namespace when you want a stable alias, custom hosting, request headers or
+query parameters.
 
 ```bash
 npx shadcn@latest add @acme/button
 ```
+
+A namespace can also point at a GitHub registry. See
+[GitHub Registries](#github-registries).
 
 See the [GitHub registry](/docs/registry/github) docs for more information.
 
@@ -198,6 +201,21 @@ The simplest way to configure a registry is with a URL template string:
 ```
 
 > **Note:** The `{name}` placeholder in the URL is automatically parsed and replaced with the resource name when you run `npx shadcn@latest add @namespace/resource-name`. For example, `@acme/button` becomes `https://registry.acme.com/resources/button.json`. See [URL Pattern System](#url-pattern-system) for more details.
+
+### GitHub Registries
+
+Use `owner/repo` to point a namespace at a [GitHub registry](/docs/registry/github):
+
+```json title="components.json"
+{
+  "registries": {
+    "@acme": "acme/ui",
+    "@acme-stable": "acme/ui#v1.2.0"
+  }
+}
+```
+
+`@acme/button` installs `acme/ui/button`, with the same support for [private repositories](/docs/registry/github#private-repositories). Add `#ref` to use a branch, tag or commit SHA by default. A ref on the item, such as `@acme/button#v1.3.0`, takes precedence. As with GitHub addresses, dependencies written as `owner/repo/item` do not inherit the ref.
 
 ### Advanced Configuration
 

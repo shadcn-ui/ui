@@ -2,6 +2,7 @@ import path from "path"
 import { handleError } from "@/src/utils/handle-error"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
+import { isGitHubRegistrySource } from "@shadcn/registry/internal/registry/github-source"
 import { getRegistries } from "@shadcn/registry/internal/registry/api"
 import { BUILTIN_REGISTRIES } from "@shadcn/registry/internal/registry/constants"
 import { spinner } from "@shadcn/registry/internal/spinner"
@@ -20,7 +21,7 @@ export const add = new Command()
   .description("add registries to your project")
   .argument(
     "[registries...]",
-    "registries (@namespace) or registry URLs (@namespace=url)"
+    "registries (@namespace), registry URLs (@namespace=url) or GitHub registries (@namespace=owner/repo)"
   )
   .option(
     "-c, --cwd <cwd>",
@@ -119,13 +120,13 @@ export async function addRegistriesToConfig(
     }
 
     if (url) {
-      if (!url.includes("{name}")) {
+      if (!url.includes("{name}") && !isGitHubRegistrySource(url)) {
         throw new Error(
           `Invalid registry URL for ${highlighter.info(
             namespace
           )}. URL must include {name} placeholder. Example: ${highlighter.info(
             `${namespace}=https://example.com/r/{name}.json`
-          )}`
+          )} or ${highlighter.info(`${namespace}=owner/repo`)}`
         )
       }
       registriesToAdd[namespace] = url

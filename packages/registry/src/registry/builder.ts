@@ -1,5 +1,8 @@
 import { Config } from "@/src/get-config"
-import { isGitHubItemAddress } from "@/src/registry/address"
+import {
+  isGitHubItemAddress,
+  resolveGitHubNamespace,
+} from "@/src/registry/address"
 import { BUILTIN_REGISTRIES, REGISTRY_URL } from "@/src/registry/constants"
 import { expandEnvVars } from "@/src/registry/env"
 import { RegistryNotConfiguredError } from "@/src/registry/errors"
@@ -43,6 +46,10 @@ export function buildUrlAndHeadersForRegistryItem(
   const registryConfig = registries[registry]
   if (!registryConfig) {
     throw new RegistryNotConfiguredError(registry)
+  }
+
+  if (resolveGitHubNamespace(registry, { registries })) {
+    return null
   }
 
   // TODO: I don't like this here.
