@@ -3855,6 +3855,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='var(--foreground, #0a0a0a)'><path d='M0 5.2c4-3 8-3 12 0s8 3 12 0v3.4c-4 3-8 3-12 0s-8-3-12 0z' fill-opacity='.35'/><path d='M0 11.4c4-3 8-3 12 0s8 3 12 0v3.4c-4 3-8 3-12 0s-8-3-12 0z' fill-opacity='.65'/><path d='M0 17.6c4-3 8-3 12 0s8 3 12 0V21c-4 3-8 3-12 0s-8-3-12 0z'/></svg>"
   },
   {
+    "name": "@shakeeb",
+    "homepage": "https://mdshakeeb.vercel.app/docs",
+    "url": "https://mdshakeeb.vercel.app/r/{name}.json",
+    "description": "Interactive React components for navigating conversations and long pages and comparing work schedules.",
+    "author": "Shakeebul Islam",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='var(--foreground)'><path d='M0 19 8 5h5L5 19Zm6 4L16 5h5L11 23Zm8 0 8-14h5l-8 14Z'/></svg>"
+  },
+  {
     "name": "@shark",
     "homepage": "https://shark.vini.one",
     "url": "https://shark.vini.one/r/{name}.json",
