@@ -272,4 +272,41 @@ describe("MessageScroller announcements", () => {
     )!
     expect(announcer.textContent).toBe("Hello world")
   })
+
+  it("announces only the final snapshot when a busy formatted message updates several text nodes", async () => {
+    const render = (busy: boolean, lead: string, tail: string) => (
+      <MessageScrollerProvider>
+        <MessageScroller>
+          <MessageScrollerViewport>
+            <MessageScrollerContent aria-busy={busy} data-testid="content">
+              <MessageScrollerItem messageId="message-1">
+                <strong>{lead}</strong>
+                <span>{tail}</span>
+              </MessageScrollerItem>
+            </MessageScrollerContent>
+          </MessageScrollerViewport>
+        </MessageScroller>
+      </MessageScrollerProvider>
+    )
+
+    act(() => root.render(render(true, "hel", " wor")))
+
+    await act(async () => {
+      root.render(render(true, "Hel", " world"))
+      await Promise.resolve()
+    })
+    await act(async () => {
+      root.render(render(true, "HEL", " world!"))
+      await Promise.resolve()
+    })
+    await act(async () => {
+      root.render(render(false, "HEL", " world!"))
+      await Promise.resolve()
+    })
+
+    const announcer = container.querySelector<HTMLElement>(
+      "[data-message-scroller-announcer]"
+    )!
+    expect(announcer.textContent).toBe("HEL world!")
+  })
 })
