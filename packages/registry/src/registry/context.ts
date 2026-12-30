@@ -2,6 +2,8 @@ import { AsyncLocalStorage } from "async_hooks"
 
 interface RegistryContext {
   headers: Record<string, Record<string, string>>
+  tokens: Record<string, string>
+  namespaceUrls: string[]
   env?: NodeJS.ProcessEnv
   onGitHubAuthNotice?: (message: string) => void | Promise<void>
 }
@@ -9,6 +11,8 @@ interface RegistryContext {
 const registryContext = new AsyncLocalStorage<RegistryContext>()
 const fallbackContext: RegistryContext = {
   headers: {},
+  tokens: {},
+  namespaceUrls: [],
 }
 
 export function withRegistryContext<T>(
@@ -23,6 +27,8 @@ export function withRegistryContext<T>(
   return registryContext.run(
     {
       headers: {},
+      tokens: {},
+      namespaceUrls: [],
       env: options.env ?? parentContext?.env,
       onGitHubAuthNotice:
         options.onGitHubAuthNotice ?? parentContext?.onGitHubAuthNotice,
@@ -48,6 +54,30 @@ export function getRegistryHeadersFromContext(
   return context.headers[url] || {}
 }
 
+export function setRegistryTokens(tokens: Record<string, string>) {
+  const context = registryContext.getStore() ?? fallbackContext
+
+  context.tokens = { ...context.tokens, ...tokens }
+}
+
+export function getRegistryTokenFromContext(url: string): string | undefined {
+  const context = registryContext.getStore() ?? fallbackContext
+
+  return context.tokens[url]
+}
+
+export function addNamespaceUrls(urls: string[]) {
+  const context = registryContext.getStore() ?? fallbackContext
+
+  context.namespaceUrls = [...context.namespaceUrls, ...urls]
+}
+
+export function isNamespaceUrl(url: string) {
+  const context = registryContext.getStore() ?? fallbackContext
+
+  return context.namespaceUrls.includes(url)
+}
+
 export function getRegistryEnvFromContext(key: string): string | undefined {
   const context = registryContext.getStore()
 
@@ -62,4 +92,6 @@ export function clearRegistryContext() {
   const context = registryContext.getStore() ?? fallbackContext
 
   context.headers = {}
+  context.tokens = {}
+  context.namespaceUrls = []
 }

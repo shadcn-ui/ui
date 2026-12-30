@@ -11,7 +11,11 @@ import {
   buildUrlAndHeadersForRegistryItem,
   resolveRegistryUrl,
 } from "@/src/registry/builder"
-import { setRegistryHeaders } from "@/src/registry/context"
+import { addNamespaceUrls, setRegistryHeaders } from "@/src/registry/context"
+import {
+  authenticateRegistryUrl,
+  inheritRegistryToken,
+} from "@/src/registry/dependency-auth"
 import {
   RegistryNotConfiguredError,
   RegistryParseError,
@@ -64,6 +68,7 @@ export function resolveRegistryItemsFromRegistries(
 
     if (resolved) {
       resolvedItems[i] = resolved.url
+      addNamespaceUrls([resolveRegistryUrl(resolved.url)])
 
       if (Object.keys(resolved.headers).length > 0) {
         registryHeaders[resolved.url] = resolved.headers
@@ -101,9 +106,14 @@ export async function fetchRegistryItems(
       }
 
       if (isUrl(item)) {
-        const [result] = await fetchRegistry([item], options)
+        const [result] = await fetchRegistry([item], {
+          ...options,
+          authenticate: (url) => authenticateRegistryUrl(url, config),
+        })
         try {
-          return registryItemSchema.parse(result)
+          const registryItem = registryItemSchema.parse(result)
+          inheritRegistryToken(item, registryItem.registryDependencies)
+          return registryItem
         } catch (error) {
           throw new RegistryParseError(item, error)
         }

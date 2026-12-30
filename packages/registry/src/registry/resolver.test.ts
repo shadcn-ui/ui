@@ -27,6 +27,10 @@ vi.mock("./context", () => ({
   setRegistryHeaders: vi.fn(),
   clearRegistryContext: vi.fn(),
   getRegistryHeadersFromContext: vi.fn(() => ({})),
+  setRegistryTokens: vi.fn(),
+  getRegistryTokenFromContext: vi.fn(),
+  addNamespaceUrls: vi.fn(),
+  isNamespaceUrl: vi.fn(() => false),
   getRegistryEnvFromContext: vi.fn((key: string) => process.env[key]),
   withRegistryContext: vi.fn((callback: () => unknown) => callback()),
 }))
