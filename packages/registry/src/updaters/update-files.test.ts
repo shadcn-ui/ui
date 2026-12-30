@@ -3683,6 +3683,66 @@ describe("toAliasedImport", () => {
     expect(toAliasedImport(filePath, config, projectInfo)).toBe("@/pages/home")
   })
 
+  it("should only strip a leading src segment for the cwd alias", () => {
+    const config = {
+      resolvedPaths: {
+        cwd: "/foo/bar",
+        components: "/foo/bar/src/components",
+        ui: "/foo/bar/src/components/ui",
+        lib: "/foo/bar/src/lib",
+      },
+      aliases: {
+        components: "@/components",
+        ui: "@/components/ui",
+        lib: "@/lib",
+      },
+    } as Config
+    const projectInfo = {
+      aliasPrefix: "@",
+    } as any
+
+    // `src-*` names under a non-cwd alias are not the src directory.
+    expect(
+      toAliasedImport(
+        "src/components/src-utils/button.tsx",
+        config,
+        projectInfo
+      )
+    ).toBe("@/components/src-utils/button")
+    expect(
+      toAliasedImport("src/components/ui/src-button.tsx", config, projectInfo)
+    ).toBe("@/components/ui/src-button")
+    expect(
+      toAliasedImport("src/components/src.tsx", config, projectInfo)
+    ).toBe("@/components/src")
+    // Same for the cwd alias outside a leading src segment.
+    expect(
+      toAliasedImport("lib/src-helpers.ts", config, projectInfo)
+    ).toBe("@/lib/src-helpers")
+    expect(toAliasedImport("src.tsx", config, projectInfo)).toBe("@/src")
+    // The intended case still strips the leading src segment.
+    expect(
+      toAliasedImport("src/lib/utils.ts", config, projectInfo)
+    ).toBe("@/lib/utils")
+    expect(
+      toAliasedImport("src/src-utils/button.tsx", config, projectInfo)
+    ).toBe("@/src-utils/button")
+    // `src/index` collapses to the alias root when no src alias root
+    // can be inferred from the configured aliases.
+    const rootConfig = {
+      resolvedPaths: {
+        cwd: "/foo/bar",
+        components: "/foo/bar/components",
+      },
+      aliases: {
+        components: "@/components",
+      },
+    } as Config
+    expect(toAliasedImport("src/index.tsx", rootConfig, projectInfo)).toBe(
+      "@"
+    )
+  })
+
   it("should preserve extensions for package imports that target bare wildcards", () => {
     const filePath = "src/components/ui/button.tsx"
     const config = {
