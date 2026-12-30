@@ -219,6 +219,7 @@ describe("applyRtlMapping", () => {
     expect(applyRtlMapping("divide-x-0")).toBe(
       "divide-x-0 rtl:divide-x-reverse"
     )
+    expect(applyRtlMapping("divide-xyz")).toBe("divide-xyz")
   })
 
   it("handles space-x and divide-x with variant prefixes", () => {
