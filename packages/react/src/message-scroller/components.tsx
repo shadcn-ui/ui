@@ -265,7 +265,8 @@ function MessageScrollerContent({
   } = useMessageScrollerContext()
   const contentRef = React.useRef<HTMLDivElement | null>(null)
   const announcementIdRef = React.useRef(0)
-  const pendingAnnouncementRef = React.useRef("")
+  // Newest snapshot of each row's text, keyed by its DOM element.
+  const pendingAnnouncementRef = React.useRef(new Map<Element, string>())
   const [announcement, setAnnouncement] = React.useState<{
     id: number
     text: string
@@ -299,10 +300,58 @@ function MessageScrollerContent({
       return
     }
 
+    // A row is the element that carries a message id, or the direct child of
+    // the content that holds the changed node.
+    const getRowElement = (node: Node): Element | null => {
+      const content = contentRef.current
+      const element = node instanceof Element ? node : node.parentElement
+      if (!content || !element || !content.contains(element)) {
+        return null
+      }
+      const row = element.closest("[data-message-id]")
+      if (row) {
+        return row
+      }
+      let child: Element = element
+      while (child.parentElement && child.parentElement !== content) {
+        child = child.parentElement
+      }
+      return child.parentElement === content ? child : null
+    }
+
     const observer = new MutationObserver((mutations) => {
       handleContentChange()
 
       if (hasCustomLiveRegion) {
+        return
+      }
+
+      // Defer announcements while the transcript is marked busy (for example,
+      // during streaming). The status region is outside the busy boundary, so
+      // it must wait for the caller to clear `aria-busy` itself. Keep the
+      // newest snapshot per row, so a formatted message that updates several
+      // text nodes replaces its previous snapshot instead of repeating it.
+      if (busyRef.current) {
+        const pending = pendingAnnouncementRef.current
+        for (const mutation of mutations) {
+          const nodes =
+            mutation.type === "characterData"
+              ? [mutation.target]
+              : Array.from(mutation.addedNodes)
+          for (const node of nodes) {
+            if (
+              node instanceof HTMLElement &&
+              node.hasAttribute("data-message-scroller-spacer")
+            ) {
+              continue
+            }
+            const row = getRowElement(node)
+            const text = row?.textContent?.trim()
+            if (row && text) {
+              pending.set(row, text)
+            }
+          }
+        }
         return
       }
 
@@ -331,22 +380,6 @@ function MessageScrollerContent({
         return
       }
 
-      // Defer announcements while the transcript is marked busy (for example,
-      // during streaming). The status region is outside the busy boundary, so
-      // it must wait for the caller to clear `aria-busy` itself.
-      if (busyRef.current) {
-        // Streaming updates repeat the growing text of the same message, so
-        // keep the newest snapshot instead of stacking every intermediate one.
-        const pending = pendingAnnouncementRef.current
-        pendingAnnouncementRef.current =
-          !pending || addedText.startsWith(pending)
-            ? addedText
-            : pending.startsWith(addedText)
-              ? pending
-              : `${pending} ${addedText}`
-        return
-      }
-
       announcementIdRef.current += 1
       setAnnouncement({ id: announcementIdRef.current, text: addedText })
     })
@@ -361,12 +394,15 @@ function MessageScrollerContent({
   }, [handleContentChange, hasCustomLiveRegion])
 
   React.useEffect(() => {
-    if (busy || hasCustomLiveRegion || !pendingAnnouncementRef.current) {
+    if (busy || hasCustomLiveRegion || pendingAnnouncementRef.current.size === 0) {
       return
     }
 
-    const text = pendingAnnouncementRef.current
-    pendingAnnouncementRef.current = ""
+    const text = Array.from(pendingAnnouncementRef.current.values()).join(" ")
+    pendingAnnouncementRef.current.clear()
+    if (!text) {
+      return
+    }
     announcementIdRef.current += 1
     setAnnouncement({ id: announcementIdRef.current, text })
   }, [busy, hasCustomLiveRegion])
