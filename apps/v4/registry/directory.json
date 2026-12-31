@@ -2414,6 +2414,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024' role='img' aria-labelledby='title'> <title id='title'>Krave logo</title> <rect width='1024' height='1024' fill'#fff'/> <path fill='#111827' transform='translate(58 925) scale(1.25 -1.25)' d='M78 0V660H204V358Q274 386 333.5 433.5Q393 481 435.5 540Q478 599 495 660H639Q618 591 572.5 527Q527 463 469 414Q411 365 352 339V326Q447 325 504 279.5Q561 234 598 138L648 0H505L473 109Q455 162 430 195.5Q405 229 365 245Q325 261 263 261H204V0Z' /> </svg>"
   },
   {
+    "name": "@kujaku-ui",
+    "homepage": "https://kujaku-ui.frsk.dev",
+    "url": "https://kujaku-ui.frsk.dev/r/{name}.json",
+    "description": "An accessible shadcn/ui registry for building inclusive, barrier-free websites.",
+    "author": "furisake",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='#0b4856'/><g fill='#f7f8f9' transform='translate(8 8) scale(.75)'><path d='M32 41c-5-9-8-19-8-27 0-6 3-10 8-10s8 4 8 10c0 8-3 18-8 27Z'/><path d='M27 45C15 40 8 31 8 22c0-6 5-9 9-6 6 4 5 17 10 29Z'/><path d='M27 45C15 40 8 31 8 22c0-6 5-9 9-6 6 4 5 17 10 29Z' transform='translate(64) scale(-1 1)'/><path d='M23 51C14 55 3 50 3 42c0-4 3-6 6-5 4 6 9 10 14 14Z'/><path d='M23 51C14 55 3 50 3 42c0-4 3-6 6-5 4 6 9 10 14 14Z' transform='translate(64) scale(-1 1)'/><path d='M32 46c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9Z'/></g></svg>"
+  },
+  {
     "name": "@kumi",
     "homepage": "https://kumi-ui.pages.dev",
     "url": "https://kumi-ui.pages.dev/r/{name}.json",
