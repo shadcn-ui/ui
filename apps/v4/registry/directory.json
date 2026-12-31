@@ -5318,7 +5318,7 @@
   },
   {
     "name": "@workhorse-cart",
-    "homepage": "https://github.com/workhorse/workhorse-cart",
+    "homepage": "https://wrkhrs.co/tools/workhorse-cart",
     "url": "https://raw.githubusercontent.com/workhorse/workhorse-cart/main/r/{name}.json",
     "description": "A complete shopping cart for shadcn/ui: nav cart, drawer, popover, notification, cart page and add buttons, for any checkout. AI assistants can fill it.",
     "author": "Workhorse",
