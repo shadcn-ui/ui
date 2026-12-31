@@ -200,7 +200,7 @@ function useMessageScrollerController({
     // that have already moved: it would report the reader as away from the end
     // for the very reflow the resize pass is about to undo. Skipping it leaves
     // the last honest answer in place, and the pass re-arms the width.
-    const width = viewportRef.current?.clientWidth ?? null
+    const width = viewportRef.current?.offsetWidth ?? null
 
     if (
       viewportWidthRef.current === null ||
@@ -530,6 +530,8 @@ function useMessageScrollerController({
   // growing and content being rewrapped arrive through the same observers, and
   // they mean opposite things: one is the transcript getting longer, the other
   // is the same transcript in a new shape. Only a width change can rewrap it.
+  // The outer width is the one compared: a scrollbar arriving with new content
+  // narrows clientWidth, and that is growth.
   // Measured on every pass, including the ones that return early, so the stored
   // width never goes stale enough to report a rewrap that did not happen.
   const didViewportRewrap = React.useCallback(() => {
@@ -540,7 +542,7 @@ function useMessageScrollerController({
     }
 
     const previous = viewportWidthRef.current
-    const next = viewport.clientWidth
+    const next = viewport.offsetWidth
 
     viewportWidthRef.current = next
 

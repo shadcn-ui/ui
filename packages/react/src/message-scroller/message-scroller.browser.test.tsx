@@ -489,6 +489,24 @@ test("holds the end when the narrowing lands in the frame the scroller mounted i
   expect(getDistanceToBottom(getViewport())).toBeLessThanOrEqual(1)
 })
 
+test("does not follow an append whose overflow brings in a scrollbar", async () => {
+  await renderThread({ items: createItems(1), viewportWidth: 480 })
+
+  const viewport = getViewport()
+
+  // Headless Chromium hides scrollbars, so a border arriving with the overflow
+  // stands in for one: both take width from the content, not the viewport.
+  flushSync(() => {
+    root!.render(<Thread items={createItems(12)} viewportWidth={480} />)
+    viewport.style.boxSizing = "border-box"
+    viewport.style.borderRight = "15px solid"
+  })
+  await settle()
+
+  expect(viewport.clientWidth).toBe(465)
+  expect(getDistanceToBottom(viewport)).toBeGreaterThan(0)
+})
+
 test("leaves a reader parked mid-transcript where they are when the viewport resizes", async () => {
   const items = createWrappingItems(8)
 

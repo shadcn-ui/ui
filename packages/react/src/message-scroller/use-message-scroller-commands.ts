@@ -173,7 +173,7 @@ function useMessageScrollerCommands({
       // commit lands a frame later, and a resize in between would read a stale
       // answer for a scroller that is, by definition, at the end.
       atEndRef.current = true
-      viewportWidthRef.current = viewport.clientWidth
+      viewportWidthRef.current = viewport.offsetWidth
       scrollToPosition(getMaxScrollTop(viewport), {
         autoscrolling: true,
         behavior,
