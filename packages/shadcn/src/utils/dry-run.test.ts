@@ -1094,6 +1094,23 @@ describe("formatDryRunResult --diff", () => {
     expect(output).toContain("@@")
   })
 
+  it("should match CSS paths with Windows separators", () => {
+    const result = createResult({
+      css: {
+        path: "app/globals.css",
+        existingContent: "body { color: red; }",
+        content: "body { color: blue; }",
+        action: "update",
+        cssVarsCount: 0,
+      },
+    })
+
+    const output = formatDryRunResult(result, ["button"], {
+      diff: "app\\globals.css",
+    })
+    expect(output).toContain("blue")
+  })
+
   it("should show CSS diff when path matches CSS file", () => {
     const result = createResult({
       files: [
@@ -1742,6 +1759,13 @@ describe("resolveFilterPath", () => {
       type: "registry:hook",
     },
   ]
+
+  it("should prefer an exact Windows path over a partial match", () => {
+    const nested = { ...files[0], path: "src/components/ui/button.tsx" }
+    expect(
+      resolveFilterPath([...files, nested], "components\\ui\\button.tsx")
+    ).toEqual([files[0]])
+  })
 
   it("should match exact path", () => {
     const result = resolveFilterPath(files, "components/ui/button.tsx")

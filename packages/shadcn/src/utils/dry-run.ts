@@ -129,6 +129,10 @@ export async function dryRunComponents(
   return result
 }
 
+function relativeDryRunPath(cwd: string, filePath: string) {
+  return path.relative(cwd, filePath).split(path.sep).join("/")
+}
+
 async function processFiles(
   tree: z.infer<typeof registryResolvedItemsTreeSchema>,
   config: Config,
@@ -185,7 +189,7 @@ async function processFiles(
     }
 
     const existingFile = existsSync(filePath)
-    const relativePath = path.relative(config.resolvedPaths.cwd, filePath)
+    const relativePath = relativeDryRunPath(config.resolvedPaths.cwd, filePath)
 
     // Run transformers (same as update-files.ts).
     const isUniversalItemFile =
@@ -265,7 +269,7 @@ async function processCss(
 
   const cssFilepath = config.resolvedPaths.tailwindCss
   const existingFile = existsSync(cssFilepath)
-  const relativePath = path.relative(config.resolvedPaths.cwd, cssFilepath)
+  const relativePath = relativeDryRunPath(config.resolvedPaths.cwd, cssFilepath)
 
   const existingContent = existingFile
     ? await fs.readFile(cssFilepath, "utf8")
@@ -314,7 +318,7 @@ function processEnvVars(
 
   const envFilePath = path.join(config.resolvedPaths.cwd, ".env.local")
   const existingFile = existsSync(envFilePath)
-  const relativePath = path.relative(config.resolvedPaths.cwd, envFilePath)
+  const relativePath = relativeDryRunPath(config.resolvedPaths.cwd, envFilePath)
 
   result.envVars = {
     path: relativePath,
