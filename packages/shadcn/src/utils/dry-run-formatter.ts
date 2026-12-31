@@ -750,7 +750,7 @@ function normalizeLine(line: string) {
     .replace(/\s+/g, " ") // Collapse whitespace.
     .trim()
     .replace(/['"]/g, "'") // Normalize quotes.
-    .replace(/;/g, "") // Remove all semicolons.
+    .replace(/;$/, "") // Remove trailing semicolons.
     .replace(/,$/, "") // Remove trailing commas.
 }
 
