@@ -21,12 +21,18 @@ import { Command } from "commander"
 import fsExtra from "fs-extra"
 import { z } from "zod"
 
+const paginationOption = z
+  .string()
+  .regex(/^\d+$/, "Expected a non-negative integer")
+  .transform(Number)
+  .pipe(z.int())
+
 const searchOptionsSchema = z.object({
   cwd: z.string(),
   query: z.string().optional(),
   types: z.array(z.string()).optional(),
-  limit: z.number().optional(),
-  offset: z.number().optional(),
+  limit: paginationOption,
+  offset: paginationOption,
 })
 
 // TODO: We're duplicating logic for shadowConfig here.
@@ -64,8 +70,8 @@ export const search = new Command()
               .map((type: string) => type.trim())
               .filter(Boolean)
           : undefined,
-        limit: opts.limit ? parseInt(opts.limit, 10) : undefined,
-        offset: opts.offset ? parseInt(opts.offset, 10) : undefined,
+        limit: opts.limit,
+        offset: opts.offset,
       })
 
       // Validate type filters up front so an unknown type fails clearly
