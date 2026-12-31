@@ -2531,6 +2531,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 48' fill='var(--foreground)'><path d='m18.5002 22.9265 17.2647-9.9611-17.2647-9.9654-17.26515 9.9654z'/><path d='m17.265 25.0653-17.265-9.961v19.9303l17.265 9.9654z'/><path d='m19.7363 25.0652v19.9348l17.2646-9.9654v-19.9304z' opacity='.5'/></svg>"
   },
   {
+    "name": "@llvasconcellos",
+    "homepage": "https://llvasconcellos2.github.io/shadcn-clock-time-picker/",
+    "url": "https://llvasconcellos2.github.io/shadcn-clock-time-picker/r/{name}.json",
+    "description": "An analog clock time picker for shadcn/ui, with 24-hour and 12-hour dials and drag, typing and keyboard input. Works with Radix and Base UI.",
+    "author": "Leonardo Vasconcellos",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 6v6l4 2'/></svg>"
+  },
+  {
     "name": "@lmscn",
     "homepage": "https://lmscn.vercel.app",
     "url": "https://lmscn.vercel.app/r/{name}.json",
