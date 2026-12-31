@@ -398,8 +398,14 @@ function MessageScrollerContent({
       return
     }
 
-    const text = Array.from(pendingAnnouncementRef.current.values()).join(" ")
-    pendingAnnouncementRef.current.clear()
+    const pending = pendingAnnouncementRef.current
+    // A queued message can be removed before the busy state clears. Drop
+    // snapshots for rows that left the content so they are not announced.
+    const text = Array.from(pending)
+      .filter(([row]) => row.isConnected)
+      .map(([, snapshot]) => snapshot)
+      .join(" ")
+    pending.clear()
     if (!text) {
       return
     }

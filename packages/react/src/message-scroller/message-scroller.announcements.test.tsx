@@ -308,5 +308,30 @@ describe("MessageScroller announcements", () => {
       "[data-message-scroller-announcer]"
     )!
     expect(announcer.textContent).toBe("HEL world!")
+
+  })
+
+  it("does not announce a queued message removed before the busy state clears", async () => {
+    act(() => root.render(<Harness busy={true} messages={["message-1"]} />))
+
+    await act(async () => {
+      root.render(
+        <Harness busy={true} messages={["message-1", "message-2"]} />
+      )
+      await Promise.resolve()
+    })
+    await act(async () => {
+      root.render(<Harness busy={true} messages={["message-1"]} />)
+      await Promise.resolve()
+    })
+    await act(async () => {
+      root.render(<Harness messages={["message-1"]} />)
+      await Promise.resolve()
+    })
+
+    const announcer = container.querySelector<HTMLElement>(
+      "[data-message-scroller-announcer]"
+    )!
+    expect(announcer.textContent).toBe("")
   })
 })
