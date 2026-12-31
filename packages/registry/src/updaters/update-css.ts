@@ -10,6 +10,7 @@ import {
 } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
 import {
+  getCustomVariantName,
   hasCustomVariant,
   transformCssVars,
 } from "@/src/updaters/update-css-vars"
@@ -64,9 +65,13 @@ export async function updateCss(
   if (hasCssVars) {
     output = await transformCssVars(output, options.cssVars!, config, {
       // The registry's dark variant will be merged with the rest of its CSS below.
-      addDefaultDarkVariant: !selectors.some((selector) =>
-        /^@custom-variant\s+dark(?:\s|$)/.test(selector)
-      ),
+      addDefaultDarkVariant: !selectors.some((selector) => {
+        const rule = parseAtRule(selector)
+        return (
+          rule?.name === "custom-variant" &&
+          getCustomVariantName(rule.params) === "dark"
+        )
+      }),
       cleanupDefaultNextStyles: options.cleanupDefaultNextStyles,
       tailwindVersion: options.tailwindVersion,
       tailwindConfig: options.tailwindConfig,
@@ -115,21 +120,25 @@ export async function transformCss(
   return output
 }
 
+function parseAtRule(selector: string) {
+  const match = selector.match(/^\s*@([a-zA-Z-]+)\s*(.*)/)
+  if (!match) return
+
+  const [, name, params] = match
+  return {
+    name,
+    params: name === "custom-variant" ? params.replace(/;\s*$/, "") : params,
+  }
+}
+
 function updateCssPlugin(css: z.infer<typeof registryItemCssSchema>) {
   return {
     postcssPlugin: "update-css",
     Once(root: Root) {
       for (const [selector, properties] of Object.entries(css)) {
-        if (selector.startsWith("@")) {
-          // Handle at-rules (@layer, @utility, etc.)
-          const atRuleMatch = selector.match(/@([a-zA-Z-]+)\s*(.*)/)
-          if (!atRuleMatch) continue
-
-          const [, name, rawParams] = atRuleMatch
-          const params =
-            name === "custom-variant"
-              ? rawParams.replace(/;\s*$/, "")
-              : rawParams
+        const rule = parseAtRule(selector)
+        if (rule) {
+          const { name, params } = rule
 
           if (name === "custom-variant" && hasCustomVariant(root, params)) {
             continue

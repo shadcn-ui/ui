@@ -8,6 +8,7 @@ import { transformCss, updateCss } from "./update-css"
 
 describe("updateCss", () => {
   const customDark = "@custom-variant dark (&:where(.dark, .dark *));"
+  const compactDark = "@custom-variant dark(&:where(.dark, .dark *));"
   const existingDark = '@custom-variant dark (&:where([data-theme="dark"] *));'
   const otherVariant = "@custom-variant dark-mode (&:is(.night *));"
 
@@ -17,6 +18,30 @@ describe("updateCss", () => {
       existing: [],
       css: { [customDark]: {} },
       expected: customDark,
+    },
+    {
+      name: "recognizes a padded registry variant",
+      existing: [],
+      css: { [`  ${customDark}  `]: {} },
+      expected: customDark,
+    },
+    {
+      name: "recognizes a variant name followed by a semicolon",
+      existing: [],
+      css: { "@custom-variant dark;": {} },
+      expected: "@custom-variant dark;",
+    },
+    {
+      name: "recognizes a variant without a space before its selector",
+      existing: [],
+      css: { [compactDark]: {} },
+      expected: compactDark,
+    },
+    {
+      name: "preserves a compact handwritten variant on reinstall",
+      existing: [compactDark],
+      css: { [customDark]: {} },
+      expected: compactDark,
     },
     {
       name: "preserves a handwritten dark variant alongside other variants",
@@ -50,7 +75,7 @@ describe("updateCss", () => {
     await install()
     const output = await fs.readFile(tailwindCss, "utf8")
     expect(output).toContain("--background: white")
-    expect(output.match(/@custom-variant dark\s.+/g)).toEqual([expected])
+    expect(output.match(/@custom-variant dark[\s(;].*/g)).toEqual([expected])
     for (const variant of existing) {
       expect(output).toContain(variant)
     }

@@ -513,14 +513,18 @@ function upsertThemeNode(root: Root): AtRule {
   return themeNode
 }
 
+export function getCustomVariantName(params: string) {
+  return params.split(/[\s(;]/, 1)[0]
+}
+
 export function hasCustomVariant(root: Root, params: string) {
   // A variant's name identifies it, even when its selector differs.
-  const [variant] = params.split(/\s+/, 1)
+  const variant = getCustomVariantName(params)
   return root.nodes.some(
     (node) =>
       node.type === "atrule" &&
       node.name === "custom-variant" &&
-      node.params.split(/\s+/, 1)[0] === variant
+      getCustomVariantName(node.params) === variant
   )
 }
 
