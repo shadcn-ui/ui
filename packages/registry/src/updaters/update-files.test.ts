@@ -3927,6 +3927,11 @@ describe("toAliasedImport", () => {
       filePath: "src/hooks/data.json",
       expected: "../hooks/data.json",
     },
+    {
+      importerPath: "src/components/example-card.tsx",
+      filePath: "src/hooks/data/index.json",
+      expected: "../hooks/data/index.json",
+    },
   ])(
     "should fall back to $expected for exact package-import subpaths",
     ({ importerPath, filePath, expected }) => {
@@ -4043,6 +4048,14 @@ export function LoginForm() {
   return <Button />
 }
 `)
+  })
+
+  it("keeps the index filename when relocating a stylesheet", async () => {
+    expect(
+      await rewrite('import "@/components/theme/index.css"', {
+        filePaths: ["components/ui/theme/index.css"],
+      })
+    ).toBe('import "@/components/ui/theme/index.css"')
   })
 
   it("keeps single quotes", async () => {

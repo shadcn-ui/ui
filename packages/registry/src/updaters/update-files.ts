@@ -712,7 +712,7 @@ export function toAliasedImport(
   const keepExt = CODE_EXTENSIONS.includes(ext) ? "" : ext
   let noExt = rel.slice(0, rel.length - ext.length)
 
-  if (noExt.endsWith("/index")) {
+  if (!keepExt && noExt.endsWith("/index")) {
     noExt = noExt.slice(0, -"/index".length)
   }
 
@@ -877,7 +877,7 @@ function toRelativeImport(fromFilePath: string, targetFilePath: string) {
   const keepExt = CODE_EXTENSIONS.includes(ext) ? "" : ext
   let noExt = rel.slice(0, rel.length - ext.length)
 
-  if (noExt.endsWith("/index")) {
+  if (!keepExt && noExt.endsWith("/index")) {
     noExt = noExt.slice(0, -"/index".length)
   }
 
