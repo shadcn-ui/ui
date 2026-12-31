@@ -2743,7 +2743,7 @@
     "name": "@monchi",
     "homepage": "https://www.kartikmouli.me/components",
     "url": "https://www.kartikmouli.me/r/{name}.json",
-    "description": "Form drawers, data tables, file uploads, multi-step forms and a team scheduler, for shadcn/ui on Radix or Base UI.",
+    "description": "React components for shadcn/ui and Tailwind CSS v4 that work with both Radix and Base UI. MIT licensed.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='var(--foreground)' d='M3 28V4h7.5L16 14l5.5-10H29v24h-7V15.5L16 26l-6-10.5V28z'/></svg>"
   },
   {
