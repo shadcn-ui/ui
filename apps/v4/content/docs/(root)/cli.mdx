@@ -287,6 +287,18 @@ Or search multiple registries at once:
 npx shadcn@latest search @shadcn @v0 @acme
 ```
 
+Omit the registry to search all registries configured in `components.json`:
+
+```bash
+npx shadcn@latest search
+```
+
+Filter by item type, or output the results as JSON:
+
+```bash
+npx shadcn@latest search @shadcn -q "button" --type ui --json
+```
+
 The `list` command is an alias for `search`:
 
 ```bash
@@ -296,19 +308,22 @@ npx shadcn@latest list @acme
 **Options**
 
 ```bash
-Usage: shadcn search|list [options] <registries...>
+Usage: shadcn search|list [options] [registries...]
 
 search items from registries
 
 Arguments:
-  registries             the registry names or urls to search items from. Names
-                         must be prefixed with @.
+  registries             the registry addresses to search. Supports namespaces,
+                         GitHub sources and URLs. When omitted, searches all
+                         registries configured in components.json.
 
 Options:
   -c, --cwd <cwd>        the working directory. defaults to the current directory.
   -q, --query <query>    query string
-  -l, --limit <number>   maximum number of items to display per registry (default: "100")
+  -t, --type <type>      filter by item type, e.g. ui, block, hook. Comma-separated for multiple.
+  -l, --limit <number>   maximum number of items to display (default: "100")
   -o, --offset <number>  number of items to skip (default: "0")
+  --json                 output as JSON. (default: false)
   -h, --help             display help for command
 ```
 
