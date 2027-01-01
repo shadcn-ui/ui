@@ -653,6 +653,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='122 89.5 256.41 316.24' fill='var(--foreground)'><path fill-rule='evenodd' d='M281.5 397.28C292.59 394.71 308.22 388.28 307.8 386.45C307.47 385 295.71 372.83 242.56 318.95C149.06 224.18 147.44 222.43 134.81 203.05L128 192.61L128 296.36L128 400.12L200.25 399.74C269.12 399.37 272.92 399.26 281.5 397.28Z M348.14 353C368.76 324.11 377.67 286.78 372.41 251.33C367.79 220.26 354.73 193.04 334.7 172.73C305.77 143.4 270.12 129.41 213 124.98C178.45 122.3 159.82 114.47 147.13 97.32C138.1 85.11 138.83 85.29 139.55 95.5C143.16 147.11 182.39 199.85 245.32 237.68C273.23 254.46 284.83 262.9 298.52 276.42C316.55 294.21 327.23 312.39 331.04 331.8C332.6 339.72 331.77 357.29 329.45 365.5C326.15 377.21 326.08 377.17 334.42 369C338.63 364.88 344.8 357.68 348.14 353Z'/></svg>"
   },
   {
+    "name": "@deckle-ui",
+    "homepage": "https://deckle-ui.pages.dev",
+    "url": "https://deckle-ui.pages.dev/r/{name}.json",
+    "description": "Accessible React 19, Tailwind CSS v4, and Base UI Swiss-paper light-mode tokens, 7-state shape-plus-letter status marks, switches, and skeletons with enforced WCAG 2.1 contrast guardrails. MIT core.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' rx='6' fill='var(--foreground)'/><circle cx='16' cy='16' r='5' fill='var(--background)'/></svg>"
+  },
+  {
     "name": "@delta-ui",
     "homepage": "https://deltaui.vercel.app",
     "url": "https://deltaui-registry.vercel.app/r/{name}.json",
