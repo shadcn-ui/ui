@@ -63,7 +63,9 @@ function InputGroupAddon({
         if (popup && e.currentTarget.contains(popup)) {
           return
         }
-        e.currentTarget.parentElement?.querySelector("input")?.focus()
+        e.currentTarget.parentElement
+          ?.querySelector<HTMLElement>('[data-slot="input-group-control"]')
+          ?.focus()
       }}
       {...props}
     />
