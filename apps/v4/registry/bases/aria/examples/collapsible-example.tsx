@@ -106,6 +106,7 @@ function CollapsibleFileTree() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
+              qingicon="QiChevronRight"
               className="transition-transform group-aria-expanded:rotate-90"
             />
             <IconPlaceholder
@@ -114,6 +115,7 @@ function CollapsibleFileTree() {
               hugeicons="Folder01Icon"
               phosphor="FolderIcon"
               remixicon="RiFolderLine"
+              qingicon="QiFolder"
             />
             {fileItem.name}
           </CollapsibleTrigger>
@@ -138,6 +140,7 @@ function CollapsibleFileTree() {
           hugeicons="File01Icon"
           phosphor="FileIcon"
           remixicon="RiFileLine"
+          qingicon="QiFile"
         />
         <span>{fileItem.name}</span>
       </Button>
@@ -221,6 +224,7 @@ function CollapsibleSettings() {
                   hugeicons="MinusSignIcon"
                   phosphor="MinusIcon"
                   remixicon="RiSubtractLine"
+                  qingicon="QiCollapse"
                 />
               ) : (
                 <IconPlaceholder
@@ -229,6 +233,7 @@ function CollapsibleSettings() {
                   hugeicons="PlusSignIcon"
                   phosphor="PlusIcon"
                   remixicon="RiAddLine"
+                  qingicon="QiExpand"
                 />
               )}
             </CollapsibleTrigger>

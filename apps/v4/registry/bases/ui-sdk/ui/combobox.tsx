@@ -55,6 +55,7 @@ function ComboboxTrigger({
         hugeicons="ArrowDown01Icon"
         phosphor="CaretDownIcon"
         remixicon="RiArrowDownSLine"
+        qingicon="QiChevronDown"
         className="cn-combobox-trigger-icon pointer-events-none"
       />
     </ComboboxPrimitive.ComboboxTrigger>
@@ -77,6 +78,7 @@ function ComboboxClear({
         hugeicons="Cancel01Icon"
         phosphor="XIcon"
         remixicon="RiCloseLine"
+        qingicon="QiCharMultiplyL"
         className="cn-combobox-clear-icon pointer-events-none"
       />
     </ComboboxPrimitive.ComboboxClear>
@@ -120,6 +122,7 @@ function ComboboxInput({
               hugeicons="ArrowDown01Icon"
               phosphor="CaretDownIcon"
               remixicon="RiArrowDownSLine"
+              qingicon="QiChevronDown"
               className="cn-combobox-trigger-icon pointer-events-none"
             />
           </ComboboxPrimitive.ComboboxTrigger>
@@ -220,6 +223,7 @@ function ComboboxItem({
           hugeicons="Tick02Icon"
           phosphor="CheckIcon"
           remixicon="RiCheckLine"
+          qingicon="QiCharCheckL"
           className="cn-combobox-item-indicator-icon pointer-events-none"
         />
       </ComboboxPrimitive.ComboboxItemIndicator>
@@ -321,6 +325,7 @@ function ComboboxChip({
             hugeicons="Cancel01Icon"
             phosphor="XIcon"
             remixicon="RiCloseLine"
+            qingicon="QiCharMultiplyL"
             className="cn-combobox-chip-indicator-icon pointer-events-none"
           />
         </ComboboxPrimitive.ComboboxChipRemove>

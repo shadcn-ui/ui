@@ -280,6 +280,7 @@ function SidebarTrigger({
         hugeicons="SidebarLeftIcon"
         phosphor="SidebarIcon"
         remixicon="RiSideBarLine"
+        qingicon="QiLayout2ColumnsLeft"
         className="cn-rtl-flip"
       />
       <span className="sr-only">Toggle Sidebar</span>

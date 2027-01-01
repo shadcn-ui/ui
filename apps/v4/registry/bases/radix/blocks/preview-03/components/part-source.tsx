@@ -41,6 +41,7 @@ export function PartSource({
             hugeicons="LinkSquare02Icon"
             phosphor="ArrowSquareOutIcon"
             remixicon="RiExternalLinkLine"
+            qingicon="QiExternalLink"
             className="size-4"
           />
         </span>
@@ -76,6 +77,7 @@ export function PartSource({
             hugeicons="FileSearchIcon"
             phosphor="FileSearchIcon"
             remixicon="RiFileSearchLine"
+            qingicon="QiFileSearch"
             className="size-4"
           />
         </span>

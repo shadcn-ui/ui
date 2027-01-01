@@ -53,6 +53,7 @@ export function NavProjects({
                   hugeicons="MoreHorizontalCircle01Icon"
                   phosphor="DotsThreeOutlineIcon"
                   remixicon="RiMoreLine"
+                  qingicon="QiMore"
                 />
                 <span className="sr-only">More</span>
               </DropdownMenuTrigger>
@@ -68,6 +69,7 @@ export function NavProjects({
                     hugeicons="FolderIcon"
                     phosphor="FolderIcon"
                     remixicon="RiFolderLine"
+                    qingicon="QiFolder"
                     className="text-muted-foreground"
                   />
                   <span>View Project</span>
@@ -79,6 +81,7 @@ export function NavProjects({
                     hugeicons="Share03Icon"
                     phosphor="ShareIcon"
                     remixicon="RiShareLine"
+                    qingicon="QiShare"
                     className="text-muted-foreground"
                   />
                   <span>Share Project</span>
@@ -91,6 +94,7 @@ export function NavProjects({
                     hugeicons="Delete02Icon"
                     phosphor="TrashIcon"
                     remixicon="RiDeleteBinLine"
+                    qingicon="QiDeleteTrash2"
                     className="text-muted-foreground"
                   />
                   <span>Delete Project</span>
@@ -107,6 +111,7 @@ export function NavProjects({
               hugeicons="MoreHorizontalCircle01Icon"
               phosphor="DotsThreeOutlineIcon"
               remixicon="RiMoreLine"
+              qingicon="QiMore"
             />
             <span>More</span>
           </SidebarMenuButton>

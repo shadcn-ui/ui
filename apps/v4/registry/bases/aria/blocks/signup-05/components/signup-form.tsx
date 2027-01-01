@@ -33,6 +33,7 @@ export function SignupForm({
                   hugeicons="LayoutBottomIcon"
                   phosphor="RowsIcon"
                   remixicon="RiGalleryLine"
+                  qingicon="QiAlbum"
                   className="size-6"
                 />
               </div>

@@ -95,6 +95,7 @@ export function KitchenIsland() {
                 hugeicons="Sun03Icon"
                 phosphor="SunIcon"
                 remixicon="RiSunLine"
+                qingicon="QiSun"
               />
             </ItemMedia>
             <ItemContent className="flex-row items-center gap-3">
@@ -120,6 +121,7 @@ export function KitchenIsland() {
                 hugeicons="ThermometerWarmIcon"
                 phosphor="ThermometerIcon"
                 remixicon="RiThermometerLine"
+                qingicon="QiThermometer"
               />
             </ItemMedia>
             <ItemContent className="flex-row items-center gap-3">
@@ -144,6 +146,7 @@ export function KitchenIsland() {
                 hugeicons="VolumeHighIcon"
                 phosphor="SpeakerHighIcon"
                 remixicon="RiVolumeUpLine"
+                qingicon="QiVolumeHigh"
               />
             </ItemMedia>
             <ItemContent className="flex-row items-center gap-3">
@@ -168,6 +171,7 @@ export function KitchenIsland() {
                 hugeicons="Clock03Icon"
                 phosphor="TimerIcon"
                 remixicon="RiTimerLine"
+                qingicon="QiTimer"
               />
             </ItemMedia>
             <ItemContent className="flex-row items-center gap-3">

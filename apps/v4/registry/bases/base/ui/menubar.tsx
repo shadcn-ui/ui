@@ -131,6 +131,7 @@ function MenubarCheckboxItem({
             hugeicons="Tick02Icon"
             phosphor="CheckIcon"
             remixicon="RiCheckLine"
+            qingicon="QiCharCheckL"
           />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
@@ -171,6 +172,7 @@ function MenubarRadioItem({
             hugeicons="Tick02Icon"
             phosphor="CheckIcon"
             remixicon="RiCheckLine"
+            qingicon="QiCharCheckL"
           />
         </MenuPrimitive.RadioItemIndicator>
       </span>

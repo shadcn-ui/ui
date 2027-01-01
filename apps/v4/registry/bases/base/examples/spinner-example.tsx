@@ -141,6 +141,7 @@ function SpinnerInEmpty() {
               hugeicons="ArrowRight02Icon"
               phosphor="ArrowRightIcon"
               remixicon="RiArrowRightLine"
+              qingicon="QiArrowRight"
             />
           </Button>
         </EmptyContent>

@@ -46,6 +46,7 @@ export function NavDocuments({
                   hugeicons="MoreHorizontalCircle01Icon"
                   phosphor="DotsThreeOutlineIcon"
                   remixicon="RiMoreLine"
+                  qingicon="QiMore"
                 />
                 <span className="sr-only">More</span>
               </SidebarMenuAction>
@@ -60,6 +61,7 @@ export function NavDocuments({
                     hugeicons="Folder01Icon"
                     phosphor="FolderIcon"
                     remixicon="RiFolderLine"
+                    qingicon="QiFolder"
                   />
                   <span>Open</span>
                 </DropdownMenuItem>
@@ -70,6 +72,7 @@ export function NavDocuments({
                     hugeicons="Share01Icon"
                     phosphor="ShareIcon"
                     remixicon="RiShareLine"
+                    qingicon="QiShare"
                   />
                   <span>Share</span>
                 </DropdownMenuItem>
@@ -81,6 +84,7 @@ export function NavDocuments({
                     hugeicons="Delete02Icon"
                     phosphor="TrashIcon"
                     remixicon="RiDeleteBinLine"
+                    qingicon="QiDeleteTrash2"
                   />
                   <span>Delete</span>
                 </DropdownMenuItem>
@@ -96,6 +100,7 @@ export function NavDocuments({
               hugeicons="MoreHorizontalCircle01Icon"
               phosphor="DotsThreeOutlineIcon"
               remixicon="RiMoreLine"
+              qingicon="QiMore"
               className="text-sidebar-foreground/70"
             />
             <span>More</span>

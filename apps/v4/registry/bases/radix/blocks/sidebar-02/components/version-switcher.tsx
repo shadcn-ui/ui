@@ -40,6 +40,7 @@ export function VersionSwitcher({
                   hugeicons="LayoutBottomIcon"
                   phosphor="RowsIcon"
                   remixicon="RiGalleryLine"
+                  qingicon="QiAlbum"
                   className="size-4"
                 />
               </div>
@@ -53,6 +54,7 @@ export function VersionSwitcher({
                 hugeicons="UnfoldMoreIcon"
                 phosphor="CaretUpDownIcon"
                 remixicon="RiArrowUpDownLine"
+                qingicon="QiChevronUpDown"
                 className="ml-auto"
               />
             </SidebarMenuButton>
@@ -74,6 +76,7 @@ export function VersionSwitcher({
                     hugeicons="Tick02Icon"
                     phosphor="CheckIcon"
                     remixicon="RiCheckLine"
+                    qingicon="QiCharCheckL"
                     className="ml-auto"
                   />
                 )}

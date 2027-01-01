@@ -16,6 +16,7 @@ export default function LoginPage() {
                 hugeicons="LayoutBottomIcon"
                 phosphor="RowsIcon"
                 remixicon="RiGalleryLine"
+                qingicon="QiAlbum"
                 className="size-4"
               />
             </div>

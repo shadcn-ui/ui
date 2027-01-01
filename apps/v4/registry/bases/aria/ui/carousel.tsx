@@ -201,6 +201,7 @@ function CarouselPrevious({
         hugeicons="ArrowLeft01Icon"
         phosphor="CaretLeftIcon"
         remixicon="RiArrowLeftSLine"
+        qingicon="QiChevronLeft"
         className="cn-rtl-flip"
       />
       <span className="sr-only">Previous slide</span>
@@ -238,6 +239,7 @@ function CarouselNext({
         hugeicons="ArrowRight01Icon"
         phosphor="CaretRightIcon"
         remixicon="RiArrowRightSLine"
+        qingicon="QiChevronRight"
         className="cn-rtl-flip"
       />
       <span className="sr-only">Next slide</span>

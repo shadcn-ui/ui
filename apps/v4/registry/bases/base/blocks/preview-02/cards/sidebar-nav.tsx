@@ -34,6 +34,7 @@ export function SidebarNav() {
                           hugeicons="DashboardSquare01Icon"
                           phosphor="SquaresFourIcon"
                           remixicon="RiDashboardLine"
+                          qingicon="QiLayoutDashboard"
                         />
                         Dashboard
                       </SidebarMenuButton>
@@ -46,6 +47,7 @@ export function SidebarNav() {
                           hugeicons="ArrowDataTransferHorizontalIcon"
                           phosphor="ArrowsLeftRightIcon"
                           remixicon="RiArrowLeftRightLine"
+                          qingicon="QiArrowLeftRight"
                         />
                         Transactions
                       </SidebarMenuButton>
@@ -58,6 +60,7 @@ export function SidebarNav() {
                           hugeicons="AnalyticsUpIcon"
                           phosphor="TrendUpIcon"
                           remixicon="RiLineChartLine"
+                          qingicon="QiTrendingUp"
                         />
                         Investments
                       </SidebarMenuButton>
@@ -70,6 +73,7 @@ export function SidebarNav() {
                           hugeicons="BankIcon"
                           phosphor="BankIcon"
                           remixicon="RiBankLine"
+                          qingicon="QiBuildingGlass"
                         />
                         Accounts
                       </SidebarMenuButton>
@@ -82,6 +86,7 @@ export function SidebarNav() {
                           hugeicons="PieChartIcon"
                           phosphor="ChartPieIcon"
                           remixicon="RiPieChartLine"
+                          qingicon="QiChartPie5"
                         />
                         Spending
                       </SidebarMenuButton>
@@ -102,6 +107,7 @@ export function SidebarNav() {
                           hugeicons="Target02Icon"
                           phosphor="TargetIcon"
                           remixicon="RiFocus3Line"
+                          qingicon="QiInteraction"
                         />
                         Goals
                       </SidebarMenuButton>
@@ -114,6 +120,7 @@ export function SidebarNav() {
                           hugeicons="Wallet01Icon"
                           phosphor="WalletIcon"
                           remixicon="RiWalletLine"
+                          qingicon="QiWallet"
                         />
                         Budget
                       </SidebarMenuButton>
@@ -126,6 +133,7 @@ export function SidebarNav() {
                           hugeicons="ChartBarLineIcon"
                           phosphor="ChartBarIcon"
                           remixicon="RiBarChartLine"
+                          qingicon="QiFileChart"
                         />
                         Reports
                       </SidebarMenuButton>
@@ -138,6 +146,7 @@ export function SidebarNav() {
                           hugeicons="File02Icon"
                           phosphor="FileTextIcon"
                           remixicon="RiFileTextLine"
+                          qingicon="QiFileText"
                         />
                         Documents
                       </SidebarMenuButton>
@@ -165,6 +174,7 @@ export function SidebarNav() {
                           hugeicons="UserIcon"
                           phosphor="UserIcon"
                           remixicon="RiUserLine"
+                          qingicon="QiUser"
                         />
                         Profile
                       </SidebarMenuButton>
@@ -177,6 +187,7 @@ export function SidebarNav() {
                           hugeicons="CreditCardIcon"
                           phosphor="CreditCardIcon"
                           remixicon="RiBankCardLine"
+                          qingicon="QiCreditCard"
                         />
                         Billing
                       </SidebarMenuButton>
@@ -189,6 +200,7 @@ export function SidebarNav() {
                           hugeicons="Notification03Icon"
                           phosphor="BellIcon"
                           remixicon="RiBellLine"
+                          qingicon="QiBell"
                         />
                         Notifications
                       </SidebarMenuButton>
@@ -201,6 +213,7 @@ export function SidebarNav() {
                           hugeicons="ShieldIcon"
                           phosphor="ShieldIcon"
                           remixicon="RiShieldLine"
+                          qingicon="QiShieldCheck"
                         />
                         Security
                       </SidebarMenuButton>
@@ -213,6 +226,7 @@ export function SidebarNav() {
                           hugeicons="PaintBoardIcon"
                           phosphor="PaletteIcon"
                           remixicon="RiPaletteLine"
+                          qingicon="QiBrush2"
                         />
                         Appearance
                       </SidebarMenuButton>
@@ -233,6 +247,7 @@ export function SidebarNav() {
                           hugeicons="HelpCircleIcon"
                           phosphor="QuestionIcon"
                           remixicon="RiQuestionLine"
+                          qingicon="QiQuestion"
                         />
                         Help Center
                       </SidebarMenuButton>
@@ -245,6 +260,7 @@ export function SidebarNav() {
                           hugeicons="Message01Icon"
                           phosphor="ChatIcon"
                           remixicon="RiChat1Line"
+                          qingicon="QiMessageSquare"
                         />
                         Contact Us
                       </SidebarMenuButton>
@@ -257,6 +273,7 @@ export function SidebarNav() {
                           hugeicons="BookOpen02Icon"
                           phosphor="BookOpenIcon"
                           remixicon="RiBookOpenLine"
+                          qingicon="QiBookOpen"
                         />
                         Documentation
                       </SidebarMenuButton>
@@ -269,6 +286,7 @@ export function SidebarNav() {
                           hugeicons="ActivityIcon"
                           phosphor="ActivityIcon"
                           remixicon="RiPulseLine"
+                          qingicon="QiPulse"
                         />
                         Status
                       </SidebarMenuButton>

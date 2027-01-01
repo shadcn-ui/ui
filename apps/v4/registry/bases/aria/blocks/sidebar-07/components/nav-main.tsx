@@ -50,6 +50,7 @@ export function NavMain({
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
+                qingicon="QiChevronRight"
                 className="ml-auto transition-transform duration-200 group-data-expanded/collapsible:rotate-90"
               />
             </SidebarMenuButton>

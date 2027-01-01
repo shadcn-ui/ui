@@ -106,6 +106,7 @@ export function UIElements() {
                     hugeicons="Search01Icon"
                     phosphor="MagnifyingGlassIcon"
                     remixicon="RiSearchLine"
+                    qingicon="QiSearch"
                   />
                 </InputGroupText>
               </InputGroupAddon>
@@ -166,6 +167,7 @@ export function UIElements() {
                   hugeicons="ArrowUp01Icon"
                   phosphor="CaretUpIcon"
                   remixicon="RiArrowUpSLine"
+                  qingicon="QiChevronUp"
                 />
               </Button>
               <DropdownMenu placement="top end" className="w-fit">

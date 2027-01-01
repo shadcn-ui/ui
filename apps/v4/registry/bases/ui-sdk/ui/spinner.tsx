@@ -10,6 +10,7 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
       hugeicons="Loading03Icon"
       phosphor="SpinnerIcon"
       remixicon="RiLoaderLine"
+      qingicon="QiLoader11"
       data-slot="spinner"
       role="status"
       aria-label="Loading"

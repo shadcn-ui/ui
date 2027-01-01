@@ -126,6 +126,7 @@ function CodeBlockCopyButton({
             hugeicons="Tick02Icon"
             phosphor="CheckIcon"
             remixicon="RiCheckLine"
+            qingicon="QiCharCheckL"
           />
         ) : (
           <IconPlaceholder
@@ -134,6 +135,7 @@ function CodeBlockCopyButton({
             hugeicons="Copy01Icon"
             phosphor="CopyIcon"
             remixicon="RiFileCopyLine"
+            qingicon="QiCopy"
           />
         )}
       </Button>

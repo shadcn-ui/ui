@@ -34,6 +34,7 @@ const data = {
           hugeicons="DashboardSquare01Icon"
           phosphor="SquaresFourIcon"
           remixicon="RiDashboardLine"
+          qingicon="QiLayoutDashboard"
         />
       ),
     },
@@ -47,6 +48,7 @@ const data = {
           hugeicons="Menu01Icon"
           phosphor="ListIcon"
           remixicon="RiListUnordered"
+          qingicon="QiListUnordered"
         />
       ),
     },
@@ -60,6 +62,7 @@ const data = {
           hugeicons="ChartHistogramIcon"
           phosphor="ChartBarIcon"
           remixicon="RiBarChartLine"
+          qingicon="QiChartBar"
         />
       ),
     },
@@ -73,6 +76,7 @@ const data = {
           hugeicons="Folder01Icon"
           phosphor="FolderIcon"
           remixicon="RiFolderLine"
+          qingicon="QiFolder"
         />
       ),
     },
@@ -86,6 +90,7 @@ const data = {
           hugeicons="UserGroupIcon"
           phosphor="UsersIcon"
           remixicon="RiGroupLine"
+          qingicon="QiUserGroup"
         />
       ),
     },
@@ -100,6 +105,7 @@ const data = {
           hugeicons="Camera01Icon"
           phosphor="CameraIcon"
           remixicon="RiCameraLine"
+          qingicon="QiCamera"
         />
       ),
       isActive: true,
@@ -124,6 +130,7 @@ const data = {
           hugeicons="File01Icon"
           phosphor="FileTextIcon"
           remixicon="RiFileTextLine"
+          qingicon="QiFileText"
         />
       ),
       url: "#",
@@ -147,6 +154,7 @@ const data = {
           hugeicons="File01Icon"
           phosphor="FileTextIcon"
           remixicon="RiFileTextLine"
+          qingicon="QiFileText"
         />
       ),
       url: "#",
@@ -173,6 +181,7 @@ const data = {
           hugeicons="Settings05Icon"
           phosphor="GearIcon"
           remixicon="RiSettingsLine"
+          qingicon="QiSettings"
         />
       ),
     },
@@ -186,6 +195,7 @@ const data = {
           hugeicons="HelpCircleIcon"
           phosphor="QuestionIcon"
           remixicon="RiQuestionLine"
+          qingicon="QiQuestion"
         />
       ),
     },
@@ -199,6 +209,7 @@ const data = {
           hugeicons="SearchIcon"
           phosphor="MagnifyingGlassIcon"
           remixicon="RiSearchLine"
+          qingicon="QiSearch"
         />
       ),
     },
@@ -214,6 +225,7 @@ const data = {
           hugeicons="Database01Icon"
           phosphor="DatabaseIcon"
           remixicon="RiDatabase2Line"
+          qingicon="QiDatabase"
         />
       ),
     },
@@ -227,6 +239,7 @@ const data = {
           hugeicons="Analytics01Icon"
           phosphor="ChartLineIcon"
           remixicon="RiFileChartLine"
+          qingicon="QiFileChart"
         />
       ),
     },
@@ -240,6 +253,7 @@ const data = {
           hugeicons="File01Icon"
           phosphor="FileIcon"
           remixicon="RiFileLine"
+          qingicon="QiFile"
         />
       ),
     },
@@ -263,6 +277,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   hugeicons="CommandIcon"
                   phosphor="CommandIcon"
                   remixicon="RiCommandLine"
+                  qingicon="QiCharCommand"
                   className="size-5!"
                 />
                 <span className="text-base font-semibold">Acme Inc.</span>

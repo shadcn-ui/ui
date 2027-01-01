@@ -77,6 +77,7 @@ function TooltipWithIcon() {
             hugeicons="AlertCircleIcon"
             phosphor="InfoIcon"
             remixicon="RiInformationLine"
+            qingicon="QiInformation"
           />
           <span className="sr-only">Info</span>
         </TooltipTrigger>

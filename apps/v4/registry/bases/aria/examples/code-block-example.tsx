@@ -231,6 +231,7 @@ function CodeBlockWithHeader() {
               hugeicons="ComputerTerminal01Icon"
               phosphor="TerminalIcon"
               remixicon="RiTerminalBoxLine"
+              qingicon="QiTerminal"
             />
             Terminal
           </CodeBlockTitle>
@@ -337,6 +338,7 @@ function CodeBlockHighlighted() {
               hugeicons="CodeIcon"
               phosphor="FileCodeIcon"
               remixicon="RiFileCodeLine"
+              qingicon="QiFileCode"
             />
             app/api/chat/route.ts
           </CodeBlockTitle>
@@ -376,6 +378,7 @@ function CodeBlockSmall() {
               hugeicons="ComputerTerminal01Icon"
               phosphor="TerminalIcon"
               remixicon="RiTerminalBoxLine"
+              qingicon="QiTerminal"
             />
             pnpm add ai @ai-sdk/react zod
           </CodeBlockTitle>
@@ -413,6 +416,7 @@ function CodeBlockTrace() {
                   hugeicons="ComputerTerminal01Icon"
                   phosphor="TerminalIcon"
                   remixicon="RiTerminalBoxLine"
+                  qingicon="QiTerminal"
                 />
               </TraceIcon>
               <TraceTitle>Ran pnpm add ai @ai-sdk/react zod</TraceTitle>
@@ -436,6 +440,7 @@ function CodeBlockTrace() {
                   hugeicons="ComputerTerminal01Icon"
                   phosphor="TerminalIcon"
                   remixicon="RiTerminalBoxLine"
+                  qingicon="QiTerminal"
                 />
               </TraceIcon>
               <TraceTitle>Failed to run pnpm dev</TraceTitle>
@@ -476,6 +481,7 @@ function CodeBlockTypeset() {
                 hugeicons="CodeIcon"
                 phosphor="FileCodeIcon"
                 remixicon="RiFileCodeLine"
+                qingicon="QiFileCode"
               />
               app/api/chat/route.ts
             </CodeBlockTitle>
@@ -530,6 +536,7 @@ function CodeBlockWithActions() {
                 hugeicons="TextWrapIcon"
                 phosphor="ArrowUDownLeftIcon"
                 remixicon="RiTextWrap"
+                qingicon="QiTextWrap"
               />
             </Button>
             <Button
@@ -544,6 +551,7 @@ function CodeBlockWithActions() {
                 hugeicons="Download01Icon"
                 phosphor="DownloadSimpleIcon"
                 remixicon="RiDownloadLine"
+                qingicon="QiArrowDownBracket"
               />
             </Button>
             <CodeBlockCopyButton value={source} />
@@ -607,6 +615,7 @@ function CodeBlockShowMore() {
               hugeicons="ArrowDown01Icon"
               phosphor="CaretDownIcon"
               remixicon="RiArrowDownSLine"
+              qingicon="QiChevronDown"
               className="transition-transform in-aria-expanded:rotate-180 aria-expanded:rotate-180"
             />
             {expanded ? "Show less" : "Show more"}
@@ -658,6 +667,7 @@ function CodeBlockShowMoreScroll() {
               hugeicons="ArrowDown01Icon"
               phosphor="CaretDownIcon"
               remixicon="RiArrowDownSLine"
+              qingicon="QiChevronDown"
               className="transition-transform in-aria-expanded:rotate-180 aria-expanded:rotate-180"
             />
             {expanded ? "Show less" : "Show more"}
@@ -867,6 +877,7 @@ function CodeBlockHeaderEdges() {
                 hugeicons="CodeIcon"
                 phosphor="FileCodeIcon"
                 remixicon="RiFileCodeLine"
+                qingicon="QiFileCode"
               />
               apps/web/app/(dashboard)/settings/organizations/[organizationId]/members/invitations/page.tsx
             </CodeBlockTitle>

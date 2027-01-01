@@ -73,6 +73,7 @@ export function PartTool({
             hugeicons="SettingsIcon"
             phosphor="TerminalIcon"
             remixicon="RiSettingsLine"
+            qingicon="QiGear6"
             className="size-4"
           />
         </span>

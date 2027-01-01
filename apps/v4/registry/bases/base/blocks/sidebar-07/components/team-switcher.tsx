@@ -59,6 +59,7 @@ export function TeamSwitcher({
               hugeicons="UnfoldMoreIcon"
               phosphor="CaretUpDownIcon"
               remixicon="RiArrowUpDownLine"
+              qingicon="QiChevronUpDown"
               className="ml-auto"
             />
           </DropdownMenuTrigger>
@@ -96,6 +97,7 @@ export function TeamSwitcher({
                     hugeicons="PlusSignIcon"
                     phosphor="PlusIcon"
                     remixicon="RiAddLine"
+                    qingicon="QiCharPlusL"
                     className="size-4"
                   />
                 </div>

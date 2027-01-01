@@ -105,6 +105,7 @@ function DropdownMenuWithIcons() {
                 hugeicons="UserIcon"
                 phosphor="UserIcon"
                 remixicon="RiUserLine"
+                qingicon="QiUser"
               />
               Profile
             </DropdownMenuItem>
@@ -115,6 +116,7 @@ function DropdownMenuWithIcons() {
                 hugeicons="CreditCardIcon"
                 phosphor="CreditCardIcon"
                 remixicon="RiBankCardLine"
+                qingicon="QiCreditCard"
               />
               Billing
             </DropdownMenuItem>
@@ -125,6 +127,7 @@ function DropdownMenuWithIcons() {
                 hugeicons="SettingsIcon"
                 phosphor="GearIcon"
                 remixicon="RiSettingsLine"
+                qingicon="QiGear6"
               />
               Settings
             </DropdownMenuItem>
@@ -138,6 +141,7 @@ function DropdownMenuWithIcons() {
                 hugeicons="LogoutIcon"
                 phosphor="SignOutIcon"
                 remixicon="RiLogoutBoxLine"
+                qingicon="QiArrowBracketRight"
               />
               Log out
             </DropdownMenuItem>
@@ -254,6 +258,7 @@ function DropdownMenuWithCheckboxes() {
                 hugeicons="LayoutIcon"
                 phosphor="LayoutIcon"
                 remixicon="RiLayoutLine"
+                qingicon="QiLayoutLeftBar4"
               />
               Status Bar
             </DropdownMenuCheckboxItem>
@@ -268,6 +273,7 @@ function DropdownMenuWithCheckboxes() {
                 hugeicons="ActivityIcon"
                 phosphor="ActivityIcon"
                 remixicon="RiPulseLine"
+                qingicon="QiPulse"
               />
               Activity Bar
             </DropdownMenuCheckboxItem>
@@ -281,6 +287,7 @@ function DropdownMenuWithCheckboxes() {
                 hugeicons="LayoutLeftIcon"
                 phosphor="SidebarIcon"
                 remixicon="RiSideBarLine"
+                qingicon="QiLayout2ColumnsLeft"
               />
               Panel
             </DropdownMenuCheckboxItem>
@@ -316,6 +323,7 @@ function DropdownMenuWithRadio() {
                   hugeicons="ArrowUp01Icon"
                   phosphor="ArrowUpIcon"
                   remixicon="RiArrowUpLine"
+                  qingicon="QiArrowUp"
                 />
                 Top
               </DropdownMenuRadioItem>
@@ -326,6 +334,7 @@ function DropdownMenuWithRadio() {
                   hugeicons="ArrowDown01Icon"
                   phosphor="ArrowDownIcon"
                   remixicon="RiArrowDownLine"
+                  qingicon="QiArrowDown"
                 />
                 Bottom
               </DropdownMenuRadioItem>
@@ -336,6 +345,7 @@ function DropdownMenuWithRadio() {
                   hugeicons="ArrowRight01Icon"
                   phosphor="ArrowRightIcon"
                   remixicon="RiArrowRightLine"
+                  qingicon="QiArrowRight"
                 />
                 Right
               </DropdownMenuRadioItem>
@@ -377,6 +387,7 @@ function DropdownMenuWithCheckboxesIcons() {
                 hugeicons="MailIcon"
                 phosphor="EnvelopeIcon"
                 remixicon="RiMailLine"
+                qingicon="QiMail"
               />
               Email notifications
             </DropdownMenuCheckboxItem>
@@ -392,6 +403,7 @@ function DropdownMenuWithCheckboxesIcons() {
                 hugeicons="MessageIcon"
                 phosphor="ChatCircleIcon"
                 remixicon="RiChat1Line"
+                qingicon="QiMessageSquare"
               />
               SMS notifications
             </DropdownMenuCheckboxItem>
@@ -407,6 +419,7 @@ function DropdownMenuWithCheckboxesIcons() {
                 hugeicons="NotificationIcon"
                 phosphor="BellIcon"
                 remixicon="RiNotificationLine"
+                qingicon="QiBell"
               />
               Push notifications
             </DropdownMenuCheckboxItem>
@@ -440,6 +453,7 @@ function DropdownMenuWithRadioIcons() {
                   hugeicons="CreditCardIcon"
                   phosphor="CreditCardIcon"
                   remixicon="RiBankCardLine"
+                  qingicon="QiCreditCard"
                 />
                 Credit Card
               </DropdownMenuRadioItem>
@@ -450,6 +464,7 @@ function DropdownMenuWithRadioIcons() {
                   hugeicons="WalletIcon"
                   phosphor="WalletIcon"
                   remixicon="RiWalletLine"
+                  qingicon="QiWallet"
                 />
                 PayPal
               </DropdownMenuRadioItem>
@@ -460,6 +475,7 @@ function DropdownMenuWithRadioIcons() {
                   hugeicons="BankIcon"
                   phosphor="BankIcon"
                   remixicon="RiBankLine"
+                  qingicon="QiBuildingGlass"
                 />
                 Bank Transfer
               </DropdownMenuRadioItem>
@@ -489,6 +505,7 @@ function DropdownMenuWithDestructive() {
                 hugeicons="EditIcon"
                 phosphor="PencilIcon"
                 remixicon="RiPencilLine"
+                qingicon="QiPencil"
               />
               Edit
             </DropdownMenuItem>
@@ -499,6 +516,7 @@ function DropdownMenuWithDestructive() {
                 hugeicons="ShareIcon"
                 phosphor="ShareIcon"
                 remixicon="RiShareLine"
+                qingicon="QiShare"
               />
               Share
             </DropdownMenuItem>
@@ -512,6 +530,7 @@ function DropdownMenuWithDestructive() {
                 hugeicons="Archive02Icon"
                 phosphor="ArchiveIcon"
                 remixicon="RiArchiveLine"
+                qingicon="QiArchiveLine"
               />
               Archive
             </DropdownMenuItem>
@@ -522,6 +541,7 @@ function DropdownMenuWithDestructive() {
                 hugeicons="DeleteIcon"
                 phosphor="TrashIcon"
                 remixicon="RiDeleteBinLine"
+                qingicon="QiDeleteTrash"
               />
               Delete
             </DropdownMenuItem>
@@ -543,6 +563,7 @@ function DropdownMenuWithAvatar() {
             hugeicons="CheckmarkBadgeIcon"
             phosphor="CheckCircleIcon"
             remixicon="RiCheckboxCircleLine"
+            qingicon="QiBadgeCheck"
           />
           Account
         </DropdownMenuItem>
@@ -553,6 +574,7 @@ function DropdownMenuWithAvatar() {
             hugeicons="CreditCardIcon"
             phosphor="CreditCardIcon"
             remixicon="RiBankCardLine"
+            qingicon="QiCreditCard"
           />
           Billing
         </DropdownMenuItem>
@@ -563,6 +585,7 @@ function DropdownMenuWithAvatar() {
             hugeicons="NotificationIcon"
             phosphor="BellIcon"
             remixicon="RiNotificationLine"
+            qingicon="QiBell"
           />
           Notifications
         </DropdownMenuItem>
@@ -576,6 +599,7 @@ function DropdownMenuWithAvatar() {
             hugeicons="LogoutIcon"
             phosphor="SignOutIcon"
             remixicon="RiLogoutBoxLine"
+            qingicon="QiArrowBracketRight"
           />
           Sign Out
         </DropdownMenuItem>
@@ -608,6 +632,7 @@ function DropdownMenuWithAvatar() {
                 hugeicons="UnfoldMoreIcon"
                 phosphor="CaretUpDownIcon"
                 remixicon="RiArrowUpDownLine"
+                qingicon="QiChevronUpDown"
                 className="ml-auto text-muted-foreground"
               />
             </Button>
@@ -663,6 +688,7 @@ function DropdownMenuInDialog() {
                     hugeicons="CopyIcon"
                     phosphor="CopyIcon"
                     remixicon="RiFileCopyLine"
+                    qingicon="QiCopy"
                   />
                   Copy
                 </DropdownMenuItem>
@@ -673,6 +699,7 @@ function DropdownMenuInDialog() {
                     hugeicons="ScissorIcon"
                     phosphor="ScissorsIcon"
                     remixicon="RiScissorsLine"
+                    qingicon="QiScissorsHoriz"
                   />
                   Cut
                 </DropdownMenuItem>
@@ -683,6 +710,7 @@ function DropdownMenuInDialog() {
                     hugeicons="ClipboardIcon"
                     phosphor="ClipboardIcon"
                     remixicon="RiClipboardLine"
+                    qingicon="QiPasteFile"
                   />
                   Paste
                 </DropdownMenuItem>
@@ -713,6 +741,7 @@ function DropdownMenuInDialog() {
                     hugeicons="DeleteIcon"
                     phosphor="TrashIcon"
                     remixicon="RiDeleteBinLine"
+                    qingicon="QiDeleteTrash"
                   />
                   Delete
                 </DropdownMenuItem>
@@ -748,6 +777,7 @@ function DropdownMenuWithInset() {
                 hugeicons="CopyIcon"
                 phosphor="CopyIcon"
                 remixicon="RiFileCopyLine"
+                qingicon="QiCopy"
               />
               Copy
             </DropdownMenuItem>
@@ -758,6 +788,7 @@ function DropdownMenuWithInset() {
                 hugeicons="ScissorIcon"
                 phosphor="ScissorsIcon"
                 remixicon="RiScissorsLine"
+                qingicon="QiScissorsHoriz"
               />
               Cut
             </DropdownMenuItem>
@@ -836,6 +867,7 @@ function DropdownMenuComplex() {
                 hugeicons="UserIcon"
                 phosphor="UserIcon"
                 remixicon="RiUserLine"
+                qingicon="QiUser"
               />
               Profile
               <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
@@ -847,6 +879,7 @@ function DropdownMenuComplex() {
                 hugeicons="CreditCardIcon"
                 phosphor="CreditCardIcon"
                 remixicon="RiBankCardLine"
+                qingicon="QiCreditCard"
               />
               Billing
               <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
@@ -858,6 +891,7 @@ function DropdownMenuComplex() {
                 hugeicons="SettingsIcon"
                 phosphor="GearIcon"
                 remixicon="RiSettingsLine"
+                qingicon="QiGear6"
               />
               Settings
               <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
@@ -876,6 +910,7 @@ function DropdownMenuComplex() {
                 hugeicons="LayoutLeftIcon"
                 phosphor="SidebarIcon"
                 remixicon="RiSideBarLine"
+                qingicon="QiLayout2ColumnsLeft"
               />
               Sidebar
             </DropdownMenuCheckboxItem>
@@ -889,6 +924,7 @@ function DropdownMenuComplex() {
                 hugeicons="LayoutIcon"
                 phosphor="LayoutIcon"
                 remixicon="RiLayoutLine"
+                qingicon="QiLayoutLeftBar4"
               />
               Status Bar
             </DropdownMenuCheckboxItem>
@@ -903,6 +939,7 @@ function DropdownMenuComplex() {
                   hugeicons="UserGroupIcon"
                   phosphor="UsersIcon"
                   remixicon="RiTeamLine"
+                  qingicon="QiUserGroup"
                 />
                 Invite Users
               </DropdownMenuSubTrigger>
@@ -916,6 +953,7 @@ function DropdownMenuComplex() {
                         hugeicons="MailIcon"
                         phosphor="EnvelopeIcon"
                         remixicon="RiMailLine"
+                        qingicon="QiMail"
                       />
                       Email
                     </DropdownMenuItem>
@@ -926,6 +964,7 @@ function DropdownMenuComplex() {
                         hugeicons="MessageIcon"
                         phosphor="ChatCircleIcon"
                         remixicon="RiChat1Line"
+                        qingicon="QiMessageSquare"
                       />
                       Message
                     </DropdownMenuItem>
@@ -939,6 +978,7 @@ function DropdownMenuComplex() {
                         hugeicons="AddCircleIcon"
                         phosphor="PlusCircleIcon"
                         remixicon="RiAddCircleLine"
+                        qingicon="QiCirclePlus"
                       />
                       More...
                     </DropdownMenuItem>
@@ -956,6 +996,7 @@ function DropdownMenuComplex() {
                 hugeicons="HelpCircleIcon"
                 phosphor="QuestionIcon"
                 remixicon="RiQuestionLine"
+                qingicon="QiQuestion"
               />
               Support
             </DropdownMenuItem>
@@ -966,6 +1007,7 @@ function DropdownMenuComplex() {
                 hugeicons="LogoutIcon"
                 phosphor="SignOutIcon"
                 remixicon="RiLogoutBoxLine"
+                qingicon="QiArrowBracketRight"
               />
               Sign Out
               <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>

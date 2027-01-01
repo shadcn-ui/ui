@@ -121,6 +121,7 @@ function SelectWithIcons() {
         hugeicons="Chart03Icon"
         phosphor="ChartLineIcon"
         remixicon="RiLineChartLine"
+        qingicon="QiChartLineUp"
       />
     ),
     bar: (
@@ -130,6 +131,7 @@ function SelectWithIcons() {
         hugeicons="Chart03Icon"
         phosphor="ChartBarIcon"
         remixicon="RiBarChartLine"
+        qingicon="QiChartBar"
       />
     ),
     pie: (
@@ -139,6 +141,7 @@ function SelectWithIcons() {
         hugeicons="Chart03Icon"
         phosphor="ChartPieIcon"
         remixicon="RiPieChartLine"
+        qingicon="QiChartPie"
       />
     ),
   }

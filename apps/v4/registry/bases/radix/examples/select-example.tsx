@@ -102,6 +102,7 @@ function SelectWithIcons() {
                     hugeicons="Chart03Icon"
                     phosphor="ChartLineIcon"
                     remixicon="RiLineChartLine"
+                    qingicon="QiChartLineUp"
                   />
                   Chart Type
                 </>
@@ -117,6 +118,7 @@ function SelectWithIcons() {
                   hugeicons="Chart03Icon"
                   phosphor="ChartBarIcon"
                   remixicon="RiBarChartLine"
+                  qingicon="QiChartLineUp"
                 />
                 Line
               </SelectItem>
@@ -127,6 +129,7 @@ function SelectWithIcons() {
                   hugeicons="Chart03Icon"
                   phosphor="ChartBarIcon"
                   remixicon="RiBarChartLine"
+                  qingicon="QiChartBar"
                 />
                 Bar
               </SelectItem>
@@ -137,6 +140,7 @@ function SelectWithIcons() {
                   hugeicons="Chart03Icon"
                   phosphor="ChartPieIcon"
                   remixicon="RiPieChartLine"
+                  qingicon="QiChartPie"
                 />
                 Pie
               </SelectItem>
@@ -154,6 +158,7 @@ function SelectWithIcons() {
                     hugeicons="Chart03Icon"
                     phosphor="ChartLineIcon"
                     remixicon="RiLineChartLine"
+                    qingicon="QiChartLineUp"
                   />
                   Chart Type
                 </>
@@ -169,6 +174,7 @@ function SelectWithIcons() {
                   hugeicons="Chart03Icon"
                   phosphor="ChartLineIcon"
                   remixicon="RiLineChartLine"
+                  qingicon="QiChartLineUp"
                 />
                 Line
               </SelectItem>
@@ -179,6 +185,7 @@ function SelectWithIcons() {
                   hugeicons="Chart03Icon"
                   phosphor="ChartBarIcon"
                   remixicon="RiBarChartLine"
+                  qingicon="QiChartBar"
                 />
                 Bar
               </SelectItem>
@@ -189,6 +196,7 @@ function SelectWithIcons() {
                   hugeicons="Chart03Icon"
                   phosphor="ChartPieIcon"
                   remixicon="RiPieChartLine"
+                  qingicon="QiChartPie"
                 />
                 Pie
               </SelectItem>

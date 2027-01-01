@@ -46,6 +46,7 @@ function Calendar({
                 hugeicons="ArrowLeftIcon"
                 phosphor="CaretLeftIcon"
                 remixicon="RiArrowLeftSLine"
+                qingicon="QiChevronLeft"
                 className="cn-rtl-flip size-4"
               />
             </CalendarPrimitive.CalendarPrevious>
@@ -61,6 +62,7 @@ function Calendar({
                 hugeicons="ArrowRightIcon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
+                qingicon="QiChevronRight"
                 className="cn-rtl-flip size-4"
               />
             </CalendarPrimitive.CalendarNext>
@@ -167,6 +169,7 @@ function CalendarDropdown({ kind }: { kind: "month" | "year" }) {
               hugeicons="ArrowDownIcon"
               phosphor="CaretDownIcon"
               remixicon="RiArrowDownSLine"
+              qingicon="QiChevronDown"
               className="size-4"
             />
           </span>

@@ -156,6 +156,7 @@ function CalendarInner({
             hugeicons="ArrowLeftIcon"
             phosphor="CaretLeftIcon"
             remixicon="RiArrowLeftSLine"
+            qingicon="QiChevronLeft"
             className="cn-rtl-flip size-4"
           />
         </Button>
@@ -170,6 +171,7 @@ function CalendarInner({
             hugeicons="ArrowRightIcon"
             phosphor="CaretRightIcon"
             remixicon="RiArrowRightSLine"
+            qingicon="QiChevronRight"
             className="cn-rtl-flip size-4"
           />
         </Button>

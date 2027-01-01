@@ -58,6 +58,7 @@ export function AssignIssue() {
                 hugeicons="PlusSignIcon"
                 phosphor="PlusIcon"
                 remixicon="RiAddLine"
+                qingicon="QiCharPlusL"
               />
             </Button>
             <Tooltip>Add user</Tooltip>

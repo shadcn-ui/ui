@@ -60,6 +60,7 @@ function SelectTrigger({
         hugeicons="UnfoldMoreIcon"
         phosphor="CaretDownIcon"
         remixicon="RiArrowDownSLine"
+        qingicon="QiChevronDown"
         className="cn-select-trigger-icon pointer-events-none"
       />
     </SelectPrimitive.SelectTrigger>
@@ -130,6 +131,7 @@ function SelectItem({
           hugeicons="Tick02Icon"
           phosphor="CheckIcon"
           remixicon="RiCheckLine"
+          qingicon="QiCharCheckL"
           className="cn-select-item-indicator-icon pointer-events-none"
         />
       </SelectPrimitive.SelectItemIndicator>

@@ -145,6 +145,7 @@ function DragHandle({ id }: { id: number }) {
         hugeicons="DragDropVerticalIcon"
         phosphor="DotsSixVerticalIcon"
         remixicon="RiDraggable"
+        qingicon="QiDrag"
         className="size-3 text-muted-foreground"
       />
       <span className="sr-only">Drag to reorder</span>
@@ -212,6 +213,7 @@ const columns = columnHelper.columns([
             hugeicons="CheckmarkCircle01Icon"
             phosphor="CheckCircleIcon"
             remixicon="RiCheckboxCircleFill"
+            qingicon="QiCircleCheck"
             className="fill-green-500 dark:fill-green-400"
           />
         ) : (
@@ -221,6 +223,7 @@ const columns = columnHelper.columns([
             hugeicons="Loading03Icon"
             phosphor="SpinnerIcon"
             remixicon="RiLoader4Line"
+            qingicon="QiLoader"
           />
         )}
         {row.original.status}
@@ -326,6 +329,7 @@ const columns = columnHelper.columns([
               hugeicons="MoreVerticalCircle01Icon"
               phosphor="DotsThreeVerticalIcon"
               remixicon="RiMore2Line"
+              qingicon="QiMoreVert"
             />
             <span className="sr-only">Open menu</span>
           </Button>
@@ -477,6 +481,7 @@ export function DataTable({
                   hugeicons="LeftToRightListBulletIcon"
                   phosphor="ColumnsIcon"
                   remixicon="RiLayoutColumnLine"
+                  qingicon="QiLayout3Columns"
                   data-icon="inline-start"
                 />
                 Columns
@@ -486,6 +491,7 @@ export function DataTable({
                   hugeicons="ArrowDown01Icon"
                   phosphor="CaretDownIcon"
                   remixicon="RiArrowDownSLine"
+                  qingicon="QiChevronDown"
                   data-icon="inline-end"
                 />
               </Button>
@@ -521,6 +527,7 @@ export function DataTable({
               hugeicons="Add01Icon"
               phosphor="PlusIcon"
               remixicon="RiAddLine"
+              qingicon="QiCharPlusL"
             />
             <span className="hidden lg:inline">Add Section</span>
           </Button>
@@ -626,6 +633,7 @@ export function DataTable({
                   hugeicons="ArrowLeftDoubleIcon"
                   phosphor="CaretDoubleLeftIcon"
                   remixicon="RiSkipLeftLine"
+                  qingicon="QiChevronDoubleLeft"
                 />
               </Button>
               <Button
@@ -642,6 +650,7 @@ export function DataTable({
                   hugeicons="ArrowLeft01Icon"
                   phosphor="CaretLeftIcon"
                   remixicon="RiArrowLeftSLine"
+                  qingicon="QiChevronLeft"
                 />
               </Button>
               <Button
@@ -658,6 +667,7 @@ export function DataTable({
                   hugeicons="ArrowRight01Icon"
                   phosphor="CaretRightIcon"
                   remixicon="RiArrowRightSLine"
+                  qingicon="QiChevronRight"
                 />
               </Button>
               <Button
@@ -674,6 +684,7 @@ export function DataTable({
                   hugeicons="ArrowRightDoubleIcon"
                   phosphor="CaretDoubleRightIcon"
                   remixicon="RiSkipRightLine"
+                  qingicon="QiChevronDoubleRight"
                 />
               </Button>
             </div>
@@ -789,6 +800,7 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                     hugeicons="ChartUpIcon"
                     phosphor="TrendUpIcon"
                     remixicon="RiArrowUpLine"
+                    qingicon="QiTrendingUp"
                     className="size-4"
                   />
                 </div>

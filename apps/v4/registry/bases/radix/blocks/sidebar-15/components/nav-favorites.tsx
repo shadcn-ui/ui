@@ -53,6 +53,7 @@ export function NavFavorites({
                     hugeicons="MoreHorizontalCircle01Icon"
                     phosphor="DotsThreeOutlineIcon"
                     remixicon="RiMoreLine"
+                    qingicon="QiMore"
                   />
                   <span className="sr-only">More</span>
                 </SidebarMenuAction>
@@ -69,6 +70,7 @@ export function NavFavorites({
                     hugeicons="StarOffIcon"
                     phosphor="StarIcon"
                     remixicon="RiStarOffLine"
+                    qingicon="QiStarOff"
                     className="text-muted-foreground"
                   />
                   <span>Remove from Favorites</span>
@@ -81,6 +83,7 @@ export function NavFavorites({
                     hugeicons="LinkIcon"
                     phosphor="LinkIcon"
                     remixicon="RiLinksLine"
+                    qingicon="QiLink"
                     className="text-muted-foreground"
                   />
                   <span>Copy Link</span>
@@ -92,6 +95,7 @@ export function NavFavorites({
                     hugeicons="ArrowUpRightIcon"
                     phosphor="ArrowUpRightIcon"
                     remixicon="RiArrowRightUpLine"
+                    qingicon="QiArrowUpRight"
                     className="text-muted-foreground"
                   />
                   <span>Open in New Tab</span>
@@ -104,6 +108,7 @@ export function NavFavorites({
                     hugeicons="Delete02Icon"
                     phosphor="TrashIcon"
                     remixicon="RiDeleteBinLine"
+                    qingicon="QiDeleteTrash2"
                     className="text-muted-foreground"
                   />
                   <span>Delete</span>
@@ -120,6 +125,7 @@ export function NavFavorites({
               hugeicons="MoreHorizontalCircle01Icon"
               phosphor="DotsThreeOutlineIcon"
               remixicon="RiMoreLine"
+              qingicon="QiMore"
             />
             <span>More</span>
           </SidebarMenuButton>

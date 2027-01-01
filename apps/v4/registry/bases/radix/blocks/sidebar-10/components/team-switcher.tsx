@@ -49,6 +49,7 @@ export function TeamSwitcher({
                 hugeicons="ArrowDown01Icon"
                 phosphor="CaretDownIcon"
                 remixicon="RiArrowDownSLine"
+                qingicon="QiChevronDown"
                 className="opacity-50"
               />
             </SidebarMenuButton>
@@ -84,6 +85,7 @@ export function TeamSwitcher({
                   hugeicons="PlusSignIcon"
                   phosphor="PlusIcon"
                   remixicon="RiAddLine"
+                  qingicon="QiCharPlusL"
                   className="size-4"
                 />
               </div>
