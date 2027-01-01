@@ -58,6 +58,24 @@ describe("buildUrlFromRegistryConfig", () => {
     expect(url).toBe("https://api.com/button?token=abc123")
   })
 
+  it("should keep placeholders and replacement patterns in names literal", () => {
+    const url = buildUrlFromRegistryConfig(
+      "$&-{style}",
+      "https://api.com/{name}/{style}.json",
+      { style: "default" } as any
+    )
+    expect(url).toBe("https://api.com/$&-{style}/default.json")
+  })
+
+  it("should keep placeholders in env var values literal", () => {
+    process.env.API_VERSION = "{name}"
+    const url = buildUrlFromRegistryConfig(
+      "button",
+      "https://api.com/${API_VERSION}/{name}.json"
+    )
+    expect(url).toBe("https://api.com/{name}/button.json")
+  })
+
   it("should build URL with params", () => {
     const config = {
       url: "https://api.com/{name}",

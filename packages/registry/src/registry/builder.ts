@@ -9,9 +9,8 @@ import { isLocalFile, isUrl } from "@/src/registry/utils"
 import { validateRegistryConfig } from "@/src/registry/validator"
 import { z } from "zod"
 
-const NAME_PLACEHOLDER = "{name}"
-const STYLE_PLACEHOLDER = "{style}"
 const ENV_VAR_PATTERN = /\${(\w+)}/g
+const URL_PLACEHOLDER_PATTERN = /\${\w+}|{name}|{style}/g
 const QUERY_PARAM_SEPARATOR = "?"
 const QUERY_PARAM_DELIMITER = "&"
 
@@ -61,24 +60,31 @@ export function buildUrlFromRegistryConfig(
   config?: Config
 ) {
   if (typeof registryConfig === "string") {
-    let url = registryConfig.replace(NAME_PLACEHOLDER, item)
-    if (config?.style && url.includes(STYLE_PLACEHOLDER)) {
-      url = url.replace(STYLE_PLACEHOLDER, config.style)
-    }
-    return expandEnvVars(url)
+    return fillUrlTemplate(registryConfig, item, config?.style)
   }
 
-  let baseUrl = registryConfig.url.replace(NAME_PLACEHOLDER, item)
-  if (config?.style && baseUrl.includes(STYLE_PLACEHOLDER)) {
-    baseUrl = baseUrl.replace(STYLE_PLACEHOLDER, config.style)
-  }
-  baseUrl = expandEnvVars(baseUrl)
+  const baseUrl = fillUrlTemplate(registryConfig.url, item, config?.style)
 
   if (!registryConfig.params) {
     return baseUrl
   }
 
   return appendQueryParams(baseUrl, registryConfig.params)
+}
+
+// Fills every placeholder in one pass so that inserted values stay literal.
+function fillUrlTemplate(template: string, item: string, style?: string) {
+  return template.replace(URL_PLACEHOLDER_PATTERN, (placeholder) => {
+    if (placeholder === "{name}") {
+      return item
+    }
+
+    if (placeholder === "{style}") {
+      return style || placeholder
+    }
+
+    return expandEnvVars(placeholder)
+  })
 }
 
 export function buildHeadersFromRegistryConfig(
