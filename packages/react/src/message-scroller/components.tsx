@@ -15,6 +15,18 @@ import type {
 import { useMessageScrollerController } from "./use-message-scroller-controller"
 import { useLatest } from "./utils"
 
+const VISUALLY_HIDDEN_STYLE: React.CSSProperties = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  padding: 0,
+  margin: -1,
+  overflow: "hidden",
+  clip: "rect(0, 0, 0, 0)",
+  whiteSpace: "nowrap",
+  border: 0,
+}
+
 const MessageScrollerContext =
   React.createContext<MessageScrollerContextValue | null>(null)
 const MessageScrollerItemContext =
@@ -236,6 +248,8 @@ function MessageScrollerViewport({
 }
 
 function MessageScrollerContent({
+  "aria-busy": ariaBusy,
+  "aria-live": ariaLive,
   "aria-relevant": ariaRelevant,
   children,
   ref,
@@ -250,6 +264,19 @@ function MessageScrollerContent({
     setSpacerElement,
   } = useMessageScrollerContext()
   const contentRef = React.useRef<HTMLDivElement | null>(null)
+  const announcementIdRef = React.useRef(0)
+  // Newest snapshot of each row's text, keyed by its DOM element.
+  const pendingAnnouncementRef = React.useRef(new Map<Element, string>())
+  const [announcement, setAnnouncement] = React.useState<{
+    id: number
+    text: string
+  } | null>(null)
+
+  // A caller that sets `aria-live` manages the live region itself.
+  const hasCustomLiveRegion = ariaLive !== undefined
+  const busy = ariaBusy === true || ariaBusy === "true"
+  const busyRef = React.useRef(busy)
+  busyRef.current = busy
 
   const setContentRef = React.useCallback(
     (element: HTMLDivElement | null) => {
@@ -273,14 +300,118 @@ function MessageScrollerContent({
       return
     }
 
-    const observer = new MutationObserver(() => {
+    // A row is the element that carries a message id, or the direct child of
+    // the content that holds the changed node.
+    const getRowElement = (node: Node): Element | null => {
+      const content = contentRef.current
+      const element = node instanceof Element ? node : node.parentElement
+      if (!content || !element || !content.contains(element)) {
+        return null
+      }
+      const row = element.closest("[data-message-id]")
+      if (row) {
+        return row
+      }
+      let child: Element = element
+      while (child.parentElement && child.parentElement !== content) {
+        child = child.parentElement
+      }
+      return child.parentElement === content ? child : null
+    }
+
+    const observer = new MutationObserver((mutations) => {
       handleContentChange()
+
+      if (hasCustomLiveRegion) {
+        return
+      }
+
+      // Defer announcements while the transcript is marked busy (for example,
+      // during streaming). The status region is outside the busy boundary, so
+      // it must wait for the caller to clear `aria-busy` itself. Keep the
+      // newest snapshot per row, so a formatted message that updates several
+      // text nodes replaces its previous snapshot instead of repeating it.
+      if (busyRef.current) {
+        const pending = pendingAnnouncementRef.current
+        for (const mutation of mutations) {
+          const nodes =
+            mutation.type === "characterData"
+              ? [mutation.target]
+              : Array.from(mutation.addedNodes)
+          for (const node of nodes) {
+            if (
+              node instanceof HTMLElement &&
+              node.hasAttribute("data-message-scroller-spacer")
+            ) {
+              continue
+            }
+            const row = getRowElement(node)
+            const text = row?.textContent?.trim()
+            if (row && text) {
+              pending.set(row, text)
+            }
+          }
+        }
+        return
+      }
+
+      // VoiceOver stops announcing additions to a long `role="log"` region, so
+      // the transcript is not a live region (see the `aria-live="off"` below).
+      // Announce newly added rows and new text inside existing rows from a
+      // dedicated status region instead.
+      const addedText = mutations
+        .flatMap((mutation) => {
+          if (mutation.type === "characterData") {
+            return [mutation.target.textContent?.trim() ?? ""]
+          }
+
+          return Array.from(mutation.addedNodes)
+            .filter(
+              (node): node is HTMLElement =>
+                node instanceof HTMLElement &&
+                !node.hasAttribute("data-message-scroller-spacer")
+            )
+            .map((node) => node.textContent?.trim() ?? "")
+        })
+        .filter(Boolean)
+        .join(" ")
+
+      if (!addedText) {
+        return
+      }
+
+      announcementIdRef.current += 1
+      setAnnouncement({ id: announcementIdRef.current, text: addedText })
     })
 
-    observer.observe(content, { childList: true })
+    observer.observe(content, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    })
 
     return () => observer.disconnect()
-  }, [handleContentChange])
+  }, [handleContentChange, hasCustomLiveRegion])
+
+  React.useEffect(() => {
+    if (busy || hasCustomLiveRegion || pendingAnnouncementRef.current.size === 0) {
+      return
+    }
+
+    const pending = pendingAnnouncementRef.current
+    // A queued message can be removed before the busy state clears. Drop
+    // snapshots for rows that left the content so they are not announced.
+    const text = Array.from(pending)
+      .filter(([row]) => row.isConnected)
+      .map(([, snapshot]) => snapshot)
+      .join(" ")
+    pending.clear()
+    if (!text) {
+      return
+    }
+    announcementIdRef.current += 1
+    setAnnouncement({ id: announcementIdRef.current, text })
+  }, [busy, hasCustomLiveRegion])
 
   React.useEffect(() => {
     const content = contentRef.current
@@ -308,21 +439,39 @@ function MessageScrollerContent({
   }, [handleResize])
 
   return (
-    <div
-      ref={setContentRef}
-      role={role ?? "log"}
-      aria-relevant={ariaRelevant ?? "additions"}
-      {...props}
-    >
-      {children}
+    <>
       <div
-        ref={setSpacerElement}
-        aria-hidden="true"
-        data-message-scroller-spacer=""
-        hidden
-        className={spacerClassName}
-      />
-    </div>
+        ref={setContentRef}
+        role={role ?? "log"}
+        aria-relevant={ariaRelevant ?? "additions"}
+        aria-busy={ariaBusy}
+        aria-live={ariaLive ?? "off"}
+        {...props}
+      >
+        {children}
+        <div
+          ref={setSpacerElement}
+          aria-hidden="true"
+          data-message-scroller-spacer=""
+          hidden
+          className={spacerClassName}
+        />
+      </div>
+      {hasCustomLiveRegion ? null : (
+        <div
+          role="status"
+          aria-live="polite"
+          data-message-scroller-announcer=""
+          style={VISUALLY_HIDDEN_STYLE}
+        >
+          {announcement ? (
+            <React.Fragment key={announcement.id}>
+              {announcement.text}
+            </React.Fragment>
+          ) : null}
+        </div>
+      )}
+    </>
   )
 }
 
