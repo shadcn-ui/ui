@@ -58,6 +58,21 @@ describe("buildUrlFromRegistryConfig", () => {
     expect(url).toBe("https://api.com/button?token=abc123")
   })
 
+  it("should not expand env vars in item names for string config", () => {
+    const url = buildUrlFromRegistryConfig(
+      "probe-${TEST_TOKEN}",
+      "https://api.com/{name}?token=${TEST_TOKEN}"
+    )
+    expect(url).toBe("https://api.com/probe-${TEST_TOKEN}?token=abc123")
+  })
+
+  it("should not expand env vars in item names for object config", () => {
+    const url = buildUrlFromRegistryConfig("probe-${TEST_TOKEN}", {
+      url: "https://api.com/{name}?token=${TEST_TOKEN}",
+    })
+    expect(url).toBe("https://api.com/probe-${TEST_TOKEN}?token=abc123")
+  })
+
   it("should build URL with params", () => {
     const config = {
       url: "https://api.com/{name}",

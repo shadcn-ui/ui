@@ -60,19 +60,21 @@ export function buildUrlFromRegistryConfig(
   registryConfig: z.infer<typeof registryConfigItemSchema>,
   config?: Config
 ) {
+  // Item names can come from third-party registryDependencies. Only expand
+  // environment variables in the trusted registry config, never in item names.
   if (typeof registryConfig === "string") {
-    let url = registryConfig.replace(NAME_PLACEHOLDER, item)
+    let url = expandEnvVars(registryConfig)
     if (config?.style && url.includes(STYLE_PLACEHOLDER)) {
       url = url.replace(STYLE_PLACEHOLDER, config.style)
     }
-    return expandEnvVars(url)
+    return url.replace(NAME_PLACEHOLDER, item)
   }
 
-  let baseUrl = registryConfig.url.replace(NAME_PLACEHOLDER, item)
+  let baseUrl = expandEnvVars(registryConfig.url)
   if (config?.style && baseUrl.includes(STYLE_PLACEHOLDER)) {
     baseUrl = baseUrl.replace(STYLE_PLACEHOLDER, config.style)
   }
-  baseUrl = expandEnvVars(baseUrl)
+  baseUrl = baseUrl.replace(NAME_PLACEHOLDER, item)
 
   if (!registryConfig.params) {
     return baseUrl

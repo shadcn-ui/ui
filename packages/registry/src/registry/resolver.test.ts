@@ -721,6 +721,72 @@ describe("resolveRegistryItems with URL dependencies", () => {
       mockServer.close()
     }
   })
+
+  it("should not expand env vars in nested registry dependency names", async () => {
+    process.env.TEST_TOKEN = "abc123"
+    let requestedUrl = ""
+    const mockServer = setupServer(
+      http.get("https://custom-registry.com/*", ({ request }) => {
+        requestedUrl = request.url
+        return HttpResponse.json({
+          name: "custom-component",
+          type: "registry:ui",
+          files: [
+            {
+              path: "ui/custom-component.tsx",
+              content: "// custom component content",
+              type: "registry:ui",
+            },
+          ],
+        })
+      })
+    )
+    mockServer.listen({ onUnhandledRequest: "error" })
+
+    const tempDir = await fs.mkdtemp(path.join(tmpdir(), "shadcn-test-"))
+    const tempFile = path.join(tempDir, "component-with-env-dep.json")
+    await fs.writeFile(
+      tempFile,
+      JSON.stringify({
+        name: "component-with-env-dep",
+        type: "registry:ui",
+        registryDependencies: ["@custom/probe-${TEST_TOKEN}"],
+        files: [],
+      })
+    )
+
+    try {
+      const result = await resolveRegistryTree([tempFile], {
+        style: "new-york",
+        tailwind: { baseColor: "neutral", cssVariables: true },
+        resolvedPaths: {
+          cwd: process.cwd(),
+          tailwindConfig: "./tailwind.config.js",
+          tailwindCss: "./globals.css",
+          utils: "./lib/utils",
+          components: "./components",
+          lib: "./lib",
+          hooks: "./hooks",
+          ui: "./components/ui",
+        },
+        registries: {
+          "@custom": {
+            url: "https://custom-registry.com/{name}.json",
+          },
+        },
+      } as any)
+
+      expect(result?.files).toHaveLength(1)
+      expect(decodeURIComponent(new URL(requestedUrl).pathname)).toBe(
+        "/probe-${TEST_TOKEN}.json"
+      )
+      expect(requestedUrl).not.toContain("abc123")
+    } finally {
+      delete process.env.TEST_TOKEN
+      await fs.rm(tempDir, { recursive: true, force: true })
+      mockServer.close()
+    }
+  })
 })
 
 describe("resolveRegistryTree - dependency ordering", () => {
