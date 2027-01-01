@@ -459,9 +459,13 @@ function processAtRule(
   params: string,
   properties: any
 ) {
+  // A layer statement sets the order. Only a block can receive rules.
   let atRule = root.nodes?.find(
     (node): node is AtRule =>
-      node.type === "atrule" && node.name === name && node.params === params
+      node.type === "atrule" &&
+      node.name === name &&
+      node.params === params &&
+      (name !== "layer" || node.nodes !== undefined)
   ) as AtRule | undefined
 
   if (!atRule) {

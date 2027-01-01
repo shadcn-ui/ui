@@ -136,7 +136,8 @@ function updateCssVarsPlugin(
         (node) =>
           node.type === "atrule" &&
           node.name === "layer" &&
-          node.params === "base"
+          node.params === "base" &&
+          node.nodes !== undefined
       ) as AtRule | undefined
 
       if (!(baseLayer instanceof AtRule)) {

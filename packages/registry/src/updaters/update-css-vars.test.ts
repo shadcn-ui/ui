@@ -8,6 +8,24 @@ import {
 } from "./update-css-vars"
 
 describe("transformCssVars", () => {
+  it("writes variables to the base block without moving it ahead of imports", async () => {
+    const input = `@layer base;
+@import "./theme.css";
+@layer base {
+  :root {
+    --background: white;
+  }
+}`
+
+    const result = await transformCssVars(
+      input,
+      { light: { background: "black" } },
+      { tailwind: { cssVariables: true } } as Config
+    )
+
+    expect(result).toBe(input.replace("white", "black"))
+  })
+
   it("should add light and dark css vars if not present", async () => {
     expect(
       await transformCssVars(
