@@ -254,9 +254,11 @@ function useQuestionnaireRoot({
 
     return () => {
       setRegistrations((currentRegistrations) =>
-        currentRegistrations.filter(
-          (currentRegistration) => currentRegistration !== registration
-        )
+        currentRegistrations.includes(registration)
+          ? currentRegistrations.filter(
+              (currentRegistration) => currentRegistration !== registration
+            )
+          : currentRegistrations
       )
     }
   }, [])

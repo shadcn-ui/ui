@@ -1273,6 +1273,64 @@ describe("Questionnaire", () => {
     expect(progress().textContent).toBe("Question 2 of 2")
   })
 
+  it("keeps composed refs stable across Strict Mode rerenders", async () => {
+    const refEvents: string[] = []
+    const inputRef: React.RefCallback<HTMLInputElement> = (element) => {
+      refEvents.push(element ? "mount" : "unmount")
+    }
+
+    function StableRefQuestionnaire() {
+      const [version, setVersion] = React.useState(0)
+
+      return (
+        <Questionnaire.Root data-testid="root" defaultItem="focus">
+          <Questionnaire.Item data-testid="focus" name="focus">
+            <Questionnaire.Title>Version {version}</Questionnaire.Title>
+            <Questionnaire.Choices>
+              <Questionnaire.Choice data-testid="choice-docs" value="docs">
+                <Questionnaire.ChoiceInput ref={inputRef} />
+                <Questionnaire.ChoiceLabel>
+                  Documentation
+                </Questionnaire.ChoiceLabel>
+              </Questionnaire.Choice>
+            </Questionnaire.Choices>
+          </Questionnaire.Item>
+          <button
+            data-testid="rerender"
+            type="button"
+            onClick={() => setVersion((current) => current + 1)}
+          >
+            Rerender
+          </button>
+        </Questionnaire.Root>
+      )
+    }
+
+    await act(async () => {
+      root.render(
+        <React.StrictMode>
+          <StableRefQuestionnaire />
+        </React.StrictMode>
+      )
+    })
+
+    const initialRefEvents = [...refEvents]
+
+    expect(item("focus").querySelector("input")).not.toBeNull()
+
+    await act(async () => {
+      requiredElement<HTMLButtonElement>('[data-testid="rerender"]').click()
+    })
+
+    expect(item("focus").querySelector("legend")?.textContent).toBe("Version 1")
+    expect(refEvents).toEqual(initialRefEvents)
+
+    expect(item("focus").dataset.status).toBe("unanswered")
+
+    await choose("choice-docs")
+    expect(item("focus").dataset.status).toBe("answered")
+  })
+
   it("reconciles inserted and removed items in DOM order", async () => {
     const onItemChange = vi.fn()
 

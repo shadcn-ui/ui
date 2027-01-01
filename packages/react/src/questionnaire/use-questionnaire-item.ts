@@ -130,9 +130,11 @@ function useQuestionnaireItem({
 
       return () => {
         setAnswerControlRegistrations((currentRegistrations) =>
-          currentRegistrations.filter(
-            (currentRegistration) => currentRegistration !== registration
-          )
+          currentRegistrations.includes(registration)
+            ? currentRegistrations.filter(
+                (currentRegistration) => currentRegistration !== registration
+              )
+            : currentRegistrations
         )
       }
     },
@@ -213,9 +215,11 @@ function useQuestionnaireItem({
             (currentAnswerId) => currentAnswerId !== answerId
           )
         setSelectedAnswerIds((currentAnswerIds) =>
-          currentAnswerIds.filter(
-            (currentAnswerId) => currentAnswerId !== answerId
-          )
+          currentAnswerIds.includes(answerId)
+            ? currentAnswerIds.filter(
+                (currentAnswerId) => currentAnswerId !== answerId
+              )
+            : currentAnswerIds
         )
       }
     },
