@@ -36,6 +36,7 @@ function useMessageScrollerCommands({
     itemCountRef,
     messageElementsRef,
     modeRef,
+    interactionPauseRef,
     pendingScrollToMessageRef,
     prependRestoreRef,
     scrollMarginRef,
@@ -142,6 +143,9 @@ function useMessageScrollerCommands({
         return false
       }
 
+           // An explicit jump to the start resumes manual control; the
+      // interaction pause ends with it.
+      interactionPauseRef.current = null
       setTailSpacerHeight(0)
       streamingTurnRef.current = null
       modeRef.current = "free-scrolling"
@@ -161,6 +165,9 @@ function useMessageScrollerCommands({
         return false
       }
 
+    // An explicit jump to the end resumes following: the interaction pause
+      // ends here (the scroll button and scrollToEnd both mean "catch up").
+      interactionPauseRef.current = null
       setTailSpacerHeight(0)
       streamingTurnRef.current = null
       modeRef.current = autoScrollRef.current

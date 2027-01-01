@@ -139,7 +139,9 @@ function MessageScroller({ children, ...props }: MessageScrollerProps) {
 function MessageScrollerViewport({
   "aria-label": ariaLabel,
   children,
+  onFocus,
   onKeyDown,
+  onPointerDown,
   onScroll,
   onTouchMove,
   onWheel,
@@ -151,6 +153,7 @@ function MessageScrollerViewport({
 }: MessageScrollerViewportProps) {
   const {
     handleResize,
+    pauseFollowOnInteraction,
     preserveScrollOnPrependRef,
     setViewportElement,
     syncAfterScroll,
@@ -174,6 +177,20 @@ function MessageScrollerViewport({
     onScroll?.(event)
   }
 
+  // A press or focus on a row pauses following for that row, so expanding it
+  // (or selecting text in it) never moves the reader. The pause ends when a
+  // row is added or removed, when the reader scrolls back to the bottom, or
+  // when a scroll command runs.
+  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    pauseFollowOnInteraction(event.target)
+    onPointerDown?.(event)
+  }
+
+  function handleFocus(event: React.FocusEvent<HTMLDivElement>) {
+    pauseFollowOnInteraction(event.target)
+    onFocus?.(event)
+  }
+  
   function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
     userScrollIntent()
     onWheel?.(event)
@@ -223,7 +240,9 @@ function MessageScrollerViewport({
       role={role ?? "region"}
       aria-label={ariaLabel ?? "Messages"}
       tabIndex={tabIndex ?? 0}
+      onFocus={handleFocus}
       onKeyDown={handleKeyDown}
+      onPointerDown={handlePointerDown}
       onScroll={handleScroll}
       onTouchMove={handleTouchMove}
       onWheel={handleWheel}
