@@ -20,9 +20,15 @@ export function GitHubLink() {
 }
 
 export async function StarsCount() {
-  const data = await fetch("https://api.github.com/repos/shadcn-ui/ui", {
+  const [, owner, repo] = new URL(siteConfig.links.github).pathname.split("/")
+  const data = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
     next: { revalidate: 86400 },
   })
+
+  if (!data.ok) {
+    return null
+  }
+
   const json = await data.json()
 
   const formattedCount =
