@@ -172,7 +172,7 @@ export type DesignSystemConfig = z.infer<typeof designSystemConfigSchema>
 
 export const DEFAULT_CONFIG: DesignSystemConfig = {
   base: "base",
-  style: "nova",
+  style: "rhea",
   baseColor: "neutral",
   theme: "neutral",
   chartColor: "neutral",
@@ -632,6 +632,151 @@ export const PRESETS: Preset[] = [
     menuColor: "default",
     radius: "default",
   },
+  // UI SDK.
+  {
+    name: "ui-sdk-vega",
+    title: "Vega (UI SDK)",
+    description: "Vega / Lucide / Inter",
+    base: "ui-sdk",
+    style: "vega",
+    baseColor: "neutral",
+    theme: "neutral",
+    chartColor: "neutral",
+    iconLibrary: "lucide",
+    font: "inter",
+    fontHeading: "inherit",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
+  {
+    name: "ui-sdk-nova",
+    title: "Nova (UI SDK)",
+    description: "Nova / Lucide / Geist",
+    base: "ui-sdk",
+    style: "nova",
+    baseColor: "neutral",
+    theme: "neutral",
+    chartColor: "neutral",
+    iconLibrary: "lucide",
+    font: "geist",
+    fontHeading: "inherit",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
+  {
+    name: "ui-sdk-maia",
+    title: "Maia (UI SDK)",
+    description: "Maia / Hugeicons / Figtree",
+    base: "ui-sdk",
+    style: "maia",
+    baseColor: "neutral",
+    theme: "neutral",
+    chartColor: "neutral",
+    iconLibrary: "hugeicons",
+    font: "figtree",
+    fontHeading: "inherit",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
+  {
+    name: "ui-sdk-lyra",
+    title: "Lyra (UI SDK)",
+    description: "Lyra / Tabler / JetBrains Mono",
+    base: "ui-sdk",
+    style: "lyra",
+    baseColor: "neutral",
+    theme: "neutral",
+    chartColor: "neutral",
+    iconLibrary: "phosphor",
+    font: "jetbrains-mono",
+    fontHeading: "inherit",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
+  {
+    name: "ui-sdk-mira",
+    title: "Mira (UI SDK)",
+    description: "Mira / Hugeicons / Inter",
+    base: "ui-sdk",
+    style: "mira",
+    baseColor: "neutral",
+    theme: "neutral",
+    chartColor: "neutral",
+    iconLibrary: "hugeicons",
+    font: "inter",
+    fontHeading: "inherit",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
+  {
+    name: "ui-sdk-luma",
+    title: "Luma (UI SDK)",
+    description: "Luma / Lucide / Inter",
+    base: "ui-sdk",
+    style: "luma",
+    baseColor: "neutral",
+    theme: "neutral",
+    chartColor: "neutral",
+    iconLibrary: "lucide",
+    font: "inter",
+    fontHeading: "inherit",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
+  {
+    name: "ui-sdk-rhea",
+    title: "Rhea (UI SDK)",
+    description: "Rhea / Lucide / Inter",
+    base: "ui-sdk",
+    style: "rhea",
+    baseColor: "neutral",
+    theme: "neutral",
+    chartColor: "neutral",
+    iconLibrary: "lucide",
+    font: "inter",
+    fontHeading: "inherit",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
+  {
+    name: "ui-sdk-sera",
+    title: "Sera (UI SDK)",
+    description: "Sera / Lucide / Noto Sans + Playfair Display",
+    base: "ui-sdk",
+    style: "sera",
+    baseColor: "taupe",
+    theme: "taupe",
+    chartColor: "taupe",
+    iconLibrary: "lucide",
+    font: "noto-sans",
+    fontHeading: "playfair-display",
+    item: "Item",
+    rtl: false,
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+  },
 ]
 
 export function getThemesForBaseColor(baseColorName: string) {
@@ -781,6 +926,20 @@ export function buildThemeForPreset(config: DesignSystemConfig) {
   })
 }
 
+// Bodiless @layer statements in a registry css object, such as
+// "@layer ui-sdk;". They declare layer order, so they go before any import.
+export function getCssLayerStatements(css: RegistryItem["css"]) {
+  return Object.entries(css ?? {})
+    .filter(
+      ([selector, value]) =>
+        selector.startsWith("@layer ") &&
+        typeof value === "object" &&
+        value !== null &&
+        Object.keys(value).length === 0
+    )
+    .map(([selector]) => `${selector};`)
+}
+
 // Builds a registry:base item from a design system config.
 export function buildRegistryBase(config: DesignSystemConfig) {
   const baseItem = getBase(config.base)
@@ -843,6 +1002,7 @@ export function buildRegistryBase(config: DesignSystemConfig) {
       theme: Object.keys(themeVars).length > 0 ? themeVars : undefined,
     },
     css: {
+      ...(baseItem.css ?? {}),
       '@import "tw-animate-css"': {},
       '@import "shadcn/tailwind.css"': {},
       "@layer base": {

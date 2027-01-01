@@ -61,18 +61,22 @@ export function buildUrlFromRegistryConfig(
   config?: Config
 ) {
   if (typeof registryConfig === "string") {
-    let url = registryConfig.replace(NAME_PLACEHOLDER, item)
+    let url = expandEnvVars(registryConfig).replace(NAME_PLACEHOLDER, item)
     if (config?.style && url.includes(STYLE_PLACEHOLDER)) {
       url = url.replace(STYLE_PLACEHOLDER, config.style)
     }
-    return expandEnvVars(url)
+    return url
   }
 
-  let baseUrl = registryConfig.url.replace(NAME_PLACEHOLDER, item)
+  // Expand env vars before substituting the item name so that placeholders
+  // in the item name stay literal.
+  let baseUrl = expandEnvVars(registryConfig.url).replace(
+    NAME_PLACEHOLDER,
+    item
+  )
   if (config?.style && baseUrl.includes(STYLE_PLACEHOLDER)) {
     baseUrl = baseUrl.replace(STYLE_PLACEHOLDER, config.style)
   }
-  baseUrl = expandEnvVars(baseUrl)
 
   if (!registryConfig.params) {
     return baseUrl

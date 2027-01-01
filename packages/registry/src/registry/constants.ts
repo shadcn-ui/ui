@@ -181,8 +181,8 @@ export const DEPRECATED_COMPONENTS: DeprecatedComponent[] = [
     name: "toast",
     deprecatedBy: "sonner",
     message:
-      "The toast component is only available for Base UI projects. Use the sonner component instead.",
-    availableIn: ["base"],
+      "The toast component is only available for Base UI and UI SDK projects. Use the sonner component instead.",
+    availableIn: ["base", "ui-sdk"],
   },
   {
     name: "toaster",
@@ -198,6 +198,6 @@ export const COMPONENTS_HIDDEN_FROM_SELECTION: {
 }[] = [
   {
     name: "sonner",
-    hiddenIn: ["base"],
+    hiddenIn: ["base", "ui-sdk"],
   },
 ]

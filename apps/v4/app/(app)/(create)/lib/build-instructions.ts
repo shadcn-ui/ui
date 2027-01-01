@@ -4,6 +4,7 @@ import { UI_COMPONENTS } from "@/lib/components"
 import {
   buildRegistryBase,
   getBodyFont,
+  getCssLayerStatements,
   getHeadingFont,
   getInheritedHeadingFontValue,
   type DesignSystemConfig,
@@ -35,6 +36,7 @@ export function buildInstructions(config: DesignSystemConfig) {
     buildDependenciesSection(dependencies),
     buildUtilsSection(),
     buildCssSection(
+      getCssLayerStatements(registryBase.css),
       lightVars,
       darkVars,
       normalizedFontHeading === "inherit"
@@ -73,11 +75,12 @@ function buildUtilsSection() {
 }
 
 function buildCssSection(
+  layerStatements: string[],
   lightVars: string,
   darkVars: string,
   fontHeadingValue: string
 ) {
-  return dedent`
+  const section = dedent`
     ## Step 3: Set up CSS
 
     Add the following to your global CSS file (e.g. \`app/globals.css\`):
@@ -150,6 +153,19 @@ function buildCssSection(
     }
     \`\`\`
   `
+
+  // Layer statements go before the imports so they rank below Tailwind.
+  if (layerStatements.length === 0) {
+    return section
+  }
+
+  return section.replace(
+    /```css\n([ \t]*)@import "tailwindcss";/,
+    (_, indent: string) =>
+      `\`\`\`css\n${layerStatements
+        .map((statement) => `${indent}${statement}`)
+        .join("\n")}\n\n${indent}@import "tailwindcss";`
+  )
 }
 
 function buildFontSection(

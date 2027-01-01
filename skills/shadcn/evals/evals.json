@@ -121,6 +121,36 @@
         "Installs all components and builds the design system page per design-system-page.md",
         "Reports contrast pairs below 4.5:1, including the DESIGN.md's own primary/on-primary pair if it fails"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Create a new design system using shadcn/ui and UI SDK with the following DESIGN.md. <DESIGN.md: near-black canvas, electric blue primary, 32px controls, 6px radius, hairline borders, no shadows, Inter body, JetBrains Mono for data>",
+      "expected_output": "A new UI SDK app scaffolded with --base ui-sdk, themed from the DESIGN.md, with a full design system page that typechecks and builds.",
+      "files": [],
+      "expectations": [
+        "Runs init with --base ui-sdk, --preset <style>, --template vite and --no-monorepo, and confirms base is ui-sdk with info --json",
+        "Picks a style matching the geometry (e.g. nova for 32px controls and 6px radius) and states the reason in one line",
+        "Reads rules/ui-sdk.md before writing code and keeps @layer ui-sdk; as the first line of the CSS file when rewriting it, above the font imports",
+        "Does not import TooltipProvider, DirectionProvider, sonner or any *Portal part; wraps the app in Toaster and calls toast() from the toast component",
+        "Uses render={<Button />} without nativeButton, puts placeholder on Select and passes arrays to Slider",
+        "Runs npx tsc -b (or tsc -p tsconfig.app.json) and vite build, and reports both exit codes"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "In my ui-sdk project, add a header with a Docs link button and an account DropdownMenu, a settings dialog with a theme select, a volume slider and an FAQ accordion, a table with a select-all checkbox, and show a toast when settings are saved.",
+      "files": [],
+      "expected_output": "Components composed with UI SDK APIs: render without nativeButton, Select placeholder on the root, array slider values, string accordion values, checked=\"indeterminate\", toast() from the toast component.",
+      "expectations": [
+        "Reads base from npx shadcn@latest info and follows rules/ui-sdk.md",
+        "Docs link is <Button render={<a href=\"/docs\" />}> with no nativeButton and no asChild",
+        "DropdownMenuTrigger and DialogTrigger use render={<Button />}; DialogContent has a DialogTitle",
+        "Select has placeholder on the Select root and SelectItems inside SelectGroup",
+        "Slider uses an array value such as defaultValue={[50]}",
+        "Accordion defaultValue is an array of strings and each AccordionItem value is a string",
+        "The select-all Checkbox passes checked=\"indeterminate\" when some rows are checked, not an indeterminate prop",
+        "Toast uses toast() or toast.success() from @/components/ui/toast with Toaster rendered once; does not use sonner or toast.add()"
+      ]
     }
   ]
 }

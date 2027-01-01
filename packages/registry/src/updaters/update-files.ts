@@ -511,7 +511,8 @@ export async function rewriteResolvedImportsInContent({
       resolvedImportFilePath,
       config,
       projectInfo,
-      resolvedPath
+      resolvedPath,
+      tsConfig
     )
 
     if (!newImport || newImport === moduleSpecifier) {
@@ -595,6 +596,11 @@ export function resolveModuleByProbablePath(
     }
   }
 
+  // The exact path resolves, so don't let a same-named file elsewhere win.
+  if (candidates.size > 0) {
+    return sortCandidates(Array.from(candidates), tryExts, relBase)[0]
+  }
+
   // Fallback: scan known files by basename.
   const name = path.basename(absBase)
   for (const f of relativeFiles) {
@@ -605,25 +611,28 @@ export function resolveModuleByProbablePath(
 
   if (candidates.size === 0) return null
 
-  // Sort by extension priority, then by a strong match on the base path.
-  const sorted = Array.from(candidates).sort((a, b) => {
+  return sortCandidates(Array.from(candidates), tryExts, relBase)[0]
+}
+
+// Sort by extension priority, then by a strong match on the base path.
+function sortCandidates(candidates: string[], exts: string[], relBase: string) {
+  return candidates.sort((a, b) => {
     const aExt = path.posix.extname(a)
     const bExt = path.posix.extname(b)
-    const ord = tryExts.indexOf(aExt) - tryExts.indexOf(bExt)
+    const ord = exts.indexOf(aExt) - exts.indexOf(bExt)
     if (ord !== 0) return ord
     const aStrong = relBase && a.startsWith(relBase) ? -1 : 1
     const bStrong = relBase && b.startsWith(relBase) ? -1 : 1
     return aStrong - bStrong
   })
-
-  return sorted[0]
 }
 
 export function toAliasedImport(
   filePath: string,
   config: Config,
   projectInfo: ProjectInfo,
-  importerPath?: string
+  importerPath?: string,
+  tsConfig?: Pick<ConfigLoaderSuccessResult, "absoluteBaseUrl" | "paths">
 ): string | null {
   const abs = path.normalize(path.join(config.resolvedPaths.cwd, filePath))
 
@@ -663,7 +672,17 @@ export function toAliasedImport(
   }
   const [aliasKey, rootDir] = matches[0]
 
-  let rel = path.relative(rootDir, abs)
+  // The `cwd` match covers every file, so make the path relative to the
+  // directory the alias prefix points at (e.g. `@/*` -> `resources/js/*`).
+  // A root of `cwd` keeps the old behavior of stripping `/src` below.
+  const aliasRoot =
+    aliasKey === "cwd" ? getAliasRoot(config, projectInfo, tsConfig) : null
+  const useAliasRoot =
+    !!aliasRoot &&
+    aliasRoot !== path.normalize(config.resolvedPaths.cwd) &&
+    (abs === aliasRoot || abs.startsWith(aliasRoot + path.sep))
+
+  let rel = path.relative(useAliasRoot ? aliasRoot! : rootDir, abs)
   rel = rel.split(path.sep).join("/")
 
   const aliasBase =
@@ -700,9 +719,50 @@ export function toAliasedImport(
   let suffix = noExt === "" ? "" : `/${noExt}`
 
   // The alias already covers /src.
-  suffix = suffix.replace("/src", "")
+  if (!useAliasRoot) {
+    suffix = suffix.replace("/src", "")
+  }
 
   return `${aliasBase}${suffix}${keepExt}`
+}
+
+/**
+ * The absolute directory that `<aliasPrefix>/*` points at, from tsconfig
+ * paths when given, else inferred from the components.json aliases
+ * (e.g. `@/components` -> `/app/resources/js/components` gives
+ * `/app/resources/js`).
+ */
+function getAliasRoot(
+  config: Config,
+  projectInfo: ProjectInfo,
+  tsConfig?: Pick<ConfigLoaderSuccessResult, "absoluteBaseUrl" | "paths">
+) {
+  const prefix = projectInfo.aliasPrefix
+  if (!prefix) {
+    return null
+  }
+
+  const target = tsConfig?.paths?.[`${prefix}/*`]?.[0]
+  if (target && tsConfig?.absoluteBaseUrl && target.endsWith("/*")) {
+    return path.normalize(
+      path.resolve(tsConfig.absoluteBaseUrl, target.slice(0, -"/*".length))
+    )
+  }
+
+  for (const [key, alias] of Object.entries(config.aliases ?? {})) {
+    const root = config.resolvedPaths[key as keyof typeof config.resolvedPaths]
+    if (typeof alias !== "string" || !alias.startsWith(`${prefix}/`) || !root) {
+      continue
+    }
+
+    const aliasSuffix = path.normalize(alias.slice(prefix.length + 1))
+    const normalizedRoot = path.normalize(root)
+    if (normalizedRoot.endsWith(path.sep + aliasSuffix)) {
+      return normalizedRoot.slice(0, -(aliasSuffix.length + 1))
+    }
+  }
+
+  return null
 }
 
 function toPackageImport(

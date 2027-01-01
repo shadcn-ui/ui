@@ -1,5 +1,29 @@
 # @shadcn/registry
 
+## 0.3.2
+
+### Patch Changes
+
+- [#13506](https://github.com/shadcn-ui/ui/pull/13506) [`ba63c31`](https://github.com/shadcn-ui/ui/commit/ba63c3151cc0104fc654cd9f0ac68d0a98e9b4c7) Thanks [@shadcn](https://github.com/shadcn)! - Fix registry URLs so they use registry item names exactly as written, without expanding `${VAR}` placeholders in them.
+
+## 0.3.1
+
+### Patch Changes
+
+- [#12964](https://github.com/shadcn-ui/ui/pull/12964) [`40533c6`](https://github.com/shadcn-ui/ui/commit/40533c6e7f8547f2afda01ad18beee3399964d03) Thanks [@shadcn](https://github.com/shadcn)! - Fix import rewriting for projects whose alias root isn't `src/` (e.g. `@/*` -> `resources/js/*`), and keep exact path matches over same-named files.
+
+## 0.3.0
+
+### Minor Changes
+
+- [#12942](https://github.com/shadcn-ui/ui/pull/12942) [`05e7346`](https://github.com/shadcn-ui/ui/commit/05e734641b76aec67a1bed32b0ef9fee28a02047) Thanks [@shadcn](https://github.com/shadcn)! - Add UI SDK as a base option (`ui-sdk`) for `init`, `add` and presets.
+
+## 0.2.2
+
+### Patch Changes
+
+- [#12845](https://github.com/shadcn-ui/ui/pull/12845) [`d4f8278`](https://github.com/shadcn-ui/ui/commit/d4f82786710ce67a28733c015894782be71c3a4b) Thanks [@shadcn](https://github.com/shadcn)! - Upgrade ts-morph to v28 to resolve the minimatch advisory (GHSA-g3hv-75wg-m249).
+
 ## 0.2.1
 
 ### Patch Changes

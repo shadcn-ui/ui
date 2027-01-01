@@ -269,7 +269,18 @@ describe("init options", () => {
     })
 
     expect(result.base).toBe("aria")
-    expect(init.helpInformation()).toContain("(base, radix, aria)")
+    expect(init.helpInformation().replace(/\s+/g, " ")).toContain(
+      "(base, radix, aria, ui-sdk)"
+    )
+  })
+
+  it("accepts ui-sdk as a base", () => {
+    const result = initOptionsSchema.parse({
+      ...createInitOptions("/tmp/project"),
+      base: "ui-sdk",
+    })
+
+    expect(result.base).toBe("ui-sdk")
   })
 
   it("parses pointer flags", () => {

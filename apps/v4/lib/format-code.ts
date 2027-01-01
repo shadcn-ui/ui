@@ -12,8 +12,8 @@ import { Project, ScriptKind, type SourceFile } from "ts-morph"
 import { BASES } from "@/registry/bases"
 
 function getStyleFromStyleName(styleName: string) {
-  const parts = styleName.split("-")
-  return parts.length > 1 ? parts.slice(1).join("-") : styleName
+  const base = BASES.find((base) => styleName.startsWith(`${base.name}-`))
+  return base ? styleName.slice(base.name.length + 1) : styleName
 }
 
 function buildDisplayConfig(styleName: string) {

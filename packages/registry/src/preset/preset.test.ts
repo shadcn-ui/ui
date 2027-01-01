@@ -27,8 +27,13 @@ import {
 
 describe("preset bases", () => {
   it("should include aria without changing preset code versions", () => {
-    expect(PRESET_BASES).toEqual(["radix", "base", "aria"])
+    expect(PRESET_BASES).toEqual(["radix", "base", "aria", "ui-sdk"])
     expect(isPresetBase("aria")).toBe(true)
+    expect(encodePreset({})[0]).toBe("b")
+  })
+
+  it("should include ui-sdk without changing preset code versions", () => {
+    expect(isPresetBase("ui-sdk")).toBe(true)
     expect(encodePreset({})[0]).toBe("b")
   })
 
@@ -40,6 +45,10 @@ describe("preset bases", () => {
     expect(parsePresetStyle("base-vega")).toEqual({
       base: "base",
       style: "vega",
+    })
+    expect(parsePresetStyle("ui-sdk-nova")).toEqual({
+      base: "ui-sdk",
+      style: "nova",
     })
     expect(parsePresetStyle("new-york")).toEqual({
       base: undefined,

@@ -98,7 +98,41 @@ const APPLY_MODES = [
 ] as const
 type ApplyMode = (typeof APPLY_MODES)[number]["value"]
 type ProjectFormTab = "new-project" | "existing-project" | "theme"
-type CopyTarget = "command" | "apply" | "theme"
+type CopyTarget = "command" | "prompt" | "apply" | "theme"
+type NewProjectCopyMode = "prompt" | "command"
+
+const SHADCN_SKILL_COMMAND = "npx skills add shadcn/ui"
+const UI_SDK_SKILL_COMMAND = "npx skills add vercel-labs/ui --skill ui-sdk"
+
+function buildCreatePrompt({
+  command,
+  templateTitle,
+  isMonorepo,
+  base,
+}: {
+  command: string
+  templateTitle: string
+  isMonorepo: boolean
+  base: BaseName
+}) {
+  const isUiSdk = base === "ui-sdk"
+  const skills = isUiSdk
+    ? "the shadcn/ui and UI SDK skills are"
+    : "the shadcn/ui skill is"
+  const skillCommands = isUiSdk
+    ? `${SHADCN_SKILL_COMMAND}\n${UI_SDK_SKILL_COMMAND}`
+    : SHADCN_SKILL_COMMAND
+  const target = isMonorepo
+    ? `${templateTitle} monorepo`
+    : `${templateTitle} app`
+
+  return [
+    `Make sure ${skills} installed. If not, install ${isUiSdk ? "them" : "it"} with:`,
+    skillCommands,
+    `Then create a new ${target} using the following command:`,
+    command,
+  ].join("\n\n")
+}
 type ThemeCssVars = NonNullable<
   ReturnType<typeof buildThemeForPreset>["cssVars"]
 >
@@ -146,7 +180,7 @@ export function ProjectForm({
     framework as (typeof NO_MONOREPO_FRAMEWORKS)[number]
   )
 
-  const commands = React.useMemo(() => {
+  const initFlags = React.useMemo(() => {
     const presetFlag = ` --preset ${presetCode}`
     const baseFlag =
       params.base !== DEFAULT_CONFIG.base ? ` --base ${params.base}` : ""
@@ -154,21 +188,7 @@ export function ProjectForm({
     const monorepoFlag = isMonorepo ? " --monorepo" : ""
     const rtlFlag = params.rtl ? " --rtl" : ""
     const pointerFlag = params.pointer ? " --pointer" : ""
-    const flags = `${presetFlag}${baseFlag}${templateFlag}${monorepoFlag}${rtlFlag}${pointerFlag}`
-
-    return IS_LOCAL_DEV
-      ? {
-          pnpm: `shadcn init${flags}`,
-          npm: `shadcn init${flags}`,
-          yarn: `shadcn init${flags}`,
-          bun: `shadcn init${flags}`,
-        }
-      : {
-          pnpm: `pnpm dlx shadcn${SHADCN_VERSION} init${flags}`,
-          npm: `npx shadcn${SHADCN_VERSION} init${flags}`,
-          yarn: `yarn dlx shadcn${SHADCN_VERSION} init${flags}`,
-          bun: `bunx --bun shadcn${SHADCN_VERSION} init${flags}`,
-        }
+    return `${presetFlag}${baseFlag}${templateFlag}${monorepoFlag}${rtlFlag}${pointerFlag}`
   }, [
     framework,
     isMonorepo,
@@ -178,7 +198,40 @@ export function ProjectForm({
     presetCode,
   ])
 
+  const commands = React.useMemo(() => {
+    return IS_LOCAL_DEV
+      ? {
+          pnpm: `shadcn init${initFlags}`,
+          npm: `shadcn init${initFlags}`,
+          yarn: `shadcn init${initFlags}`,
+          bun: `shadcn init${initFlags}`,
+        }
+      : {
+          pnpm: `pnpm dlx shadcn${SHADCN_VERSION} init${initFlags}`,
+          npm: `npx shadcn${SHADCN_VERSION} init${initFlags}`,
+          yarn: `yarn dlx shadcn${SHADCN_VERSION} init${initFlags}`,
+          bun: `bunx --bun shadcn${SHADCN_VERSION} init${initFlags}`,
+        }
+  }, [initFlags])
+
   const command = commands[packageManager]
+  const [copyMode, setCopyMode] = React.useState<NewProjectCopyMode>("prompt")
+
+  // The prompt always uses npx, even in local dev: it runs in another project.
+  // The agent adapts it to that project's package manager.
+  const promptCommand = `npx shadcn${SHADCN_VERSION} init${initFlags}`
+
+  const prompt = React.useMemo(() => {
+    const templateTitle =
+      TEMPLATES.find((item) => item.value === framework)?.title ?? "Next.js"
+
+    return buildCreatePrompt({
+      command: promptCommand,
+      templateTitle,
+      isMonorepo,
+      base: params.base,
+    })
+  }, [framework, isMonorepo, params.base, promptCommand])
 
   const applyCommands = React.useMemo(() => {
     const presetFlag = ` --preset ${presetCode}`
@@ -274,6 +327,24 @@ export function ProjectForm({
     setCopiedTarget("command")
   }, [command, params.template])
 
+  const handleCopyPrompt = React.useCallback(() => {
+    const properties: Record<string, string> = {
+      command: promptCommand,
+      base: params.base,
+    }
+    if (params.template) {
+      properties.template = params.template
+    }
+    copyToClipboardWithMeta(prompt, {
+      name: "copy_create_prompt",
+      properties,
+    })
+    setCopiedTarget("prompt")
+  }, [params.base, params.template, prompt, promptCommand])
+
+  const handleCopyNewProject =
+    copyMode === "prompt" ? handleCopyPrompt : handleCopy
+
   const handleCopyApply = React.useCallback(() => {
     copyToClipboardWithMeta(applyCommand, {
       name: "copy_apply_command",
@@ -303,7 +374,7 @@ export function ProjectForm({
       <DialogTrigger render={<Button className={cn(className)} />}>
         Get Code
       </DialogTrigger>
-      <DialogContent className="dark top-[64px] no-scrollbar flex max-h-[calc(100svh-2rem)] translate-y-0 flex-col rounded-2xl p-0 shadow-xl **:data-[slot=dialog-close]:top-4.5 **:data-[slot=dialog-close]:right-4 **:data-[slot=field-separator]:h-2 sm:max-w-md">
+      <DialogContent className="dark top-[64px] no-scrollbar flex max-h-[calc(100svh-80px)] translate-y-0 flex-col rounded-2xl p-0 shadow-xl **:data-[slot=dialog-close]:top-4.5 **:data-[slot=dialog-close]:right-4 **:data-[slot=field-separator]:h-2 sm:max-w-xl">
         <div className="flex min-w-0 flex-1 flex-col gap-0 overflow-hidden rounded-2xl">
           <DialogHeader className="border-b px-6 py-5">
             <ToggleGroup
@@ -323,8 +394,8 @@ export function ProjectForm({
             </ToggleGroup>
           </DialogHeader>
           {activeTab === "new-project" && (
-            <div className="no-scrollbar overflow-y-auto">
-              <FieldGroup className="px-6 py-4">
+            <div className="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto">
+              <FieldGroup className="shrink-0 px-6 py-4">
                 <Field className="gap-3">
                   <FieldLabel>Template</FieldLabel>
                   <TemplateGrid
@@ -405,8 +476,8 @@ export function ProjectForm({
                   </Field>
                 </FieldSet>
               </FieldGroup>
-              <DialogFooter className="m-0 min-w-0 p-6">
-                <div className="flex w-full min-w-0 flex-col gap-3">
+              <DialogFooter className="m-0 min-h-0 min-w-0 p-6">
+                <div className="flex min-h-0 w-full min-w-0 flex-col gap-3">
                   <Tabs
                     value={packageManager}
                     onValueChange={(value) => {
@@ -415,10 +486,35 @@ export function ProjectForm({
                         packageManager: value as PackageManager,
                       }))
                     }}
-                    className="min-w-0 gap-0 overflow-hidden rounded-xl border-0 ring-1 ring-border"
+                    className={cn(
+                      "min-h-0 min-w-0 gap-0 overflow-hidden rounded-xl border-0 ring-1 ring-border",
+                      copyMode === "prompt" ? "min-h-32" : "shrink-0"
+                    )}
                   >
-                    <div className="flex items-center gap-2 py-1 pr-1.5 pl-1">
-                      <TabsList className="bg-transparent font-mono">
+                    <div className="flex shrink-0 items-center gap-2 p-1">
+                      <ToggleGroup
+                        value={[copyMode]}
+                        onValueChange={(values) => {
+                          if (values[0]) {
+                            setCopyMode(values[0] as NewProjectCopyMode)
+                          }
+                        }}
+                        aria-label="Copy as"
+                        size="sm"
+                        spacing={1}
+                        className="**:data-[slot=toggle-group-item]:data-pressed:bg-neutral-700/70"
+                      >
+                        <ToggleGroupItem value="prompt">Prompt</ToggleGroupItem>
+                        <ToggleGroupItem value="command">
+                          Command
+                        </ToggleGroupItem>
+                      </ToggleGroup>
+                      <TabsList
+                        className={cn(
+                          "ml-auto bg-transparent font-mono",
+                          copyMode === "prompt" && "hidden"
+                        )}
+                      >
                         {PACKAGE_MANAGERS.map((manager) => {
                           return (
                             <TabsTrigger
@@ -431,36 +527,42 @@ export function ProjectForm({
                           )
                         })}
                       </TabsList>
-                      <Button
-                        size="icon-sm"
-                        variant="ghost"
-                        className="ml-auto"
-                        onClick={handleCopy}
-                      >
-                        {copiedTarget === "command" ? (
-                          <HugeiconsIcon icon={Tick02Icon} />
-                        ) : (
-                          <HugeiconsIcon icon={Copy01Icon} />
-                        )}
-                        <span className="sr-only">Copy command</span>
-                      </Button>
                     </div>
-                    {Object.entries(commands).map(([key, cmd]) => {
+                    {PACKAGE_MANAGERS.map((manager) => {
                       return (
-                        <TabsContent key={key} value={key}>
-                          <div className="relative overflow-hidden border-t bg-popover p-3">
-                            <div className="no-scrollbar overflow-x-auto">
-                              <code className="font-mono text-sm whitespace-nowrap">
-                                {cmd}
-                              </code>
-                            </div>
+                        <TabsContent
+                          key={manager}
+                          value={manager}
+                          className="min-h-0 overflow-y-auto border-t bg-popover"
+                        >
+                          <div className="relative p-3">
+                            {copyMode === "prompt" ? (
+                              <div>
+                                <pre className="font-mono text-sm leading-relaxed break-words whitespace-pre-wrap">
+                                  {prompt}
+                                </pre>
+                              </div>
+                            ) : (
+                              <div className="no-scrollbar overflow-x-auto">
+                                <code className="font-mono text-sm whitespace-nowrap">
+                                  {commands[manager]}
+                                </code>
+                              </div>
+                            )}
                           </div>
                         </TabsContent>
                       )
                     })}
                   </Tabs>
-                  <Button onClick={handleCopy} className="h-9 w-full">
-                    {copiedTarget === "command" ? "Copied" : "Copy Command"}
+                  <Button
+                    onClick={handleCopyNewProject}
+                    className="h-9 w-full shrink-0"
+                  >
+                    {copiedTarget === copyMode
+                      ? "Copied"
+                      : copyMode === "prompt"
+                        ? "Copy Prompt"
+                        : "Copy Command"}
                   </Button>
                 </div>
               </DialogFooter>
@@ -612,7 +714,7 @@ const TemplateGrid = React.memo(function TemplateGrid({
     <RadioGroup
       value={framework}
       onValueChange={handleTemplateChange}
-      className="grid grid-cols-2 gap-2"
+      className="grid grid-cols-2 gap-2 sm:grid-cols-3"
     >
       {TEMPLATES.map((item) => (
         <FieldLabel
@@ -622,7 +724,7 @@ const TemplateGrid = React.memo(function TemplateGrid({
         >
           <Field
             orientation="horizontal"
-            className="w-full rounded-md transition-colors duration-150 hover:bg-neutral-700/45"
+            className="h-full w-full rounded-md transition-colors duration-150 hover:bg-neutral-700/45"
           >
             <FieldContent className="flex flex-row items-center gap-2 px-2.5 py-1.5">
               <div
@@ -692,7 +794,7 @@ const BaseGrid = React.memo(function BaseGrid({
       value={base}
       onValueChange={handleBaseChange}
       aria-label="Base"
-      className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+      className="grid grid-cols-2 gap-2 sm:grid-cols-4"
     >
       {BASES.map((item) => (
         <FieldLabel
@@ -702,19 +804,36 @@ const BaseGrid = React.memo(function BaseGrid({
         >
           <Field
             orientation="horizontal"
-            className="w-full rounded-md transition-colors duration-150 hover:bg-neutral-700/45"
+            className="h-full w-full rounded-md transition-colors duration-150 hover:bg-neutral-700/45"
           >
-            <FieldContent className="flex flex-row items-center gap-2 py-1">
-              <div
-                className="size-4 shrink-0 text-neutral-100 [&_svg]:size-4 *:[svg]:text-neutral-100!"
-                dangerouslySetInnerHTML={{
-                  __html: item.meta?.logo ?? "",
-                }}
-              />
-              <FieldTitle className="whitespace-nowrap">
-                {item.title}
-              </FieldTitle>
-            </FieldContent>
+            {item.name === "ui-sdk" ? (
+              <FieldContent className="flex flex-row items-center gap-2 py-1">
+                {/* The UI SDK logo is a wordmark, so it replaces the title. */}
+                <div
+                  aria-hidden="true"
+                  className="flex h-4 shrink-0 items-center text-neutral-100 [&_svg]:h-3.5 [&_svg]:w-auto *:[svg]:text-neutral-100!"
+                  dangerouslySetInnerHTML={{
+                    __html: item.meta?.logo ?? "",
+                  }}
+                />
+                <FieldTitle className="sr-only">{item.title}</FieldTitle>
+                <span className="ml-auto rounded-full border border-blue-400/40 bg-blue-500/15 px-1.5 py-px text-[0.625rem] leading-none font-medium text-blue-300">
+                  Beta
+                </span>
+              </FieldContent>
+            ) : (
+              <FieldContent className="flex flex-row items-center gap-2 py-1">
+                <div
+                  className="size-4 shrink-0 text-neutral-100 [&_svg]:size-4 *:[svg]:text-neutral-100!"
+                  dangerouslySetInnerHTML={{
+                    __html: item.meta?.logo ?? "",
+                  }}
+                />
+                <FieldTitle className="whitespace-nowrap">
+                  {item.title}
+                </FieldTitle>
+              </FieldContent>
+            )}
             <RadioGroupItem
               value={item.name}
               id={`base-${item.name}`}

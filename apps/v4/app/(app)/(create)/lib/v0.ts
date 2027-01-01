@@ -16,6 +16,7 @@ import { Project, ScriptKind, type SourceFile } from "ts-morph"
 import {
   buildRegistryBase,
   getBodyFont,
+  getCssLayerStatements,
   getHeadingFont,
   getInheritedHeadingFontValue,
   type DesignSystemConfig,
@@ -267,11 +268,15 @@ function buildGlobalsCss(
 }
   `
 
+  const layerStatements = getCssLayerStatements(registryBase.css)
+
   return registryItemFileSchema.parse({
     path: "app/globals.css",
     type: "registry:file",
     target: "app/globals.css",
-    content,
+    content: layerStatements.length
+      ? `${layerStatements.join("\n")}\n\n${content}`
+      : content,
   })
 }
 
@@ -364,7 +369,7 @@ function buildPackageJson(dependencies: string[]) {
         "prettier-plugin-tailwindcss": "^0.7.2",
         postcss: "^8",
         tailwindcss: "^4.1.18",
-        "tw-animate-css": "^1.3.4",
+        "tw-animate-css": "^1.5.0",
         typescript: "^5.9.3",
       },
     },

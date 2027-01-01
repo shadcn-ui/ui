@@ -99,6 +99,10 @@ export async function collectInfo(
 ) {
   const preset = config ? await resolveProjectPreset(config, projectInfo) : null
 
+  // UI SDK has no docs pages or examples of its own yet. Its components share
+  // the Base UI usage, so point at those, and `shadcn docs` links to ui-sdk.dev.
+  const docsBase = base === "ui-sdk" ? "base" : base
+
   return {
     project: projectInfo
       ? {
@@ -148,9 +152,9 @@ export async function collectInfo(
     components,
     links: {
       docs: `${SHADCN_URL}/docs`,
-      components: `${SHADCN_URL}/docs/components/${base}/[component].md`,
+      components: `${SHADCN_URL}/docs/components/${docsBase}/[component].md`,
       ui: `${CODE_BASE}/${base}/ui/[component].tsx`,
-      examples: `${CODE_BASE}/${base}/examples/[component]-example.tsx`,
+      examples: `${CODE_BASE}/${docsBase}/examples/[component]-example.tsx`,
       schema: `${SHADCN_URL}/schema.json`,
     },
   }

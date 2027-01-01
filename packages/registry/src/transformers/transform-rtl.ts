@@ -105,20 +105,37 @@ const RTL_SIDE_PROP_MAPPINGS: Record<string, string> = {
   left: "inline-start",
 }
 
+// UI SDK takes the logical sides "start" and "end" and rejects "inline-*".
+const RTL_SIDE_PROP_MAPPINGS_UI_SDK: Record<string, string> = {
+  right: "end",
+  left: "start",
+}
+
+function getSideMappings(style?: string) {
+  return style?.startsWith("ui-sdk-")
+    ? RTL_SIDE_PROP_MAPPINGS_UI_SDK
+    : RTL_SIDE_PROP_MAPPINGS
+}
+
 // Positioning prefixes to skip for physical side variants.
 const POSITIONING_PREFIXES = ["-left-", "-right-", "left-", "right-"]
 
 export const transformRtl: Transformer = (code, { config }) =>
-  config.rtl ? applyRtl(code) : code
+  config.rtl ? applyRtl(code, getSideMappings(config.style)) : code
 
 // Standalone function to transform source code for RTL.
 // This is used by the build script.
-export async function transformDirection(source: string, rtl: boolean) {
+export async function transformDirection(
+  source: string,
+  rtl: boolean,
+  options: { style?: string } = {}
+) {
   if (!rtl) {
     return source
   }
 
-  return transformSourceText(source, applyRtl)
+  const sideMappings = getSideMappings(options.style)
+  return transformSourceText(source, (code) => applyRtl(code, sideMappings))
 }
 
 function stripQuotes(str: string) {
@@ -234,7 +251,10 @@ export function applyRtlMapping(input: string) {
 // the side props, then the side defaults. A class string visited again maps
 // the value the visit before it wrote, which applyRtlMapping() can change
 // again, as it adds rtl: classes.
-function applyRtl(code: string) {
+function applyRtl(
+  code: string,
+  sideMappings: Record<string, string> = RTL_SIDE_PROP_MAPPINGS
+) {
   const file = parseTransformInput(code)
   if (!file) {
     return code
@@ -253,7 +273,7 @@ function applyRtl(code: string) {
   const sideEdits = [
     ...getSideProps(code, file),
     ...getSideDefaults(code, file),
-  ].flatMap((literal) => getSideEdit(code, literal))
+  ].flatMap((literal) => getSideEdit(code, literal, sideMappings))
 
   return applyEdits(code, [...literals.getEdits(), ...sideEdits])
 }
@@ -348,9 +368,12 @@ function getSideDefaults(code: string, file: t.File) {
 
 // ts-morph's replaceWithText() on a side string with its logical value, in
 // double quotes.
-function getSideEdit(code: string, literal: t.StringLiteral): TextEdit[] {
-  const mappedValue =
-    RTL_SIDE_PROP_MAPPINGS[stripQuotes(getText(code, literal))]
+function getSideEdit(
+  code: string,
+  literal: t.StringLiteral,
+  sideMappings: Record<string, string>
+): TextEdit[] {
+  const mappedValue = sideMappings[stripQuotes(getText(code, literal))]
   if (!mappedValue) {
     return []
   }
