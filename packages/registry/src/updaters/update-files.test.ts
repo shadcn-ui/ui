@@ -1139,6 +1139,101 @@ describe("resolveFilePath with framework", () => {
     ).toBe("/foo/bar/pages/blog/[slug].tsx")
   })
 
+  it.each([
+    {
+      ext: ".tsx",
+      isSrcDir: false,
+      expected: "/foo/bar/pages/index.tsx",
+    },
+    {
+      ext: ".tsx",
+      isSrcDir: true,
+      expected: "/foo/bar/src/pages/index.tsx",
+    },
+    {
+      ext: ".ts",
+      isSrcDir: false,
+      expected: "/foo/bar/pages/index.ts",
+    },
+    {
+      ext: ".ts",
+      isSrcDir: true,
+      expected: "/foo/bar/src/pages/index.ts",
+    },
+    {
+      ext: ".jsx",
+      isSrcDir: false,
+      expected: "/foo/bar/pages/index.jsx",
+    },
+    {
+      ext: ".jsx",
+      isSrcDir: true,
+      expected: "/foo/bar/src/pages/index.jsx",
+    },
+    {
+      ext: ".js",
+      isSrcDir: false,
+      expected: "/foo/bar/pages/index.js",
+    },
+    {
+      ext: ".js",
+      isSrcDir: true,
+      expected: "/foo/bar/src/pages/index.js",
+    },
+  ])(
+    "should resolve root app/page$ext to index$ext for next-pages (isSrcDir: $isSrcDir)",
+    ({ ext, isSrcDir, expected }) => {
+      const prefix = isSrcDir ? "/foo/bar/src" : "/foo/bar"
+      expect(
+        resolveFilePath(
+          {
+            path: `registry/home/page${ext}`,
+            type: "registry:page",
+            target: `app/page${ext}`,
+          },
+          {
+            resolvedPaths: {
+              cwd: "/foo/bar",
+              components: `${prefix}/components`,
+              ui: `${prefix}/primitives`,
+              lib: `${prefix}/lib`,
+              hooks: `${prefix}/hooks`,
+            },
+          } as Config,
+          {
+            isSrcDir,
+            framework: "next-pages",
+          }
+        )
+      ).toBe(expected)
+    }
+  )
+
+  it("should keep nested app/page/page.tsx as pages/page.tsx for next-pages", () => {
+    expect(
+      resolveFilePath(
+        {
+          path: "registry/page/page.tsx",
+          type: "registry:page",
+          target: "app/page/page.tsx",
+        },
+        {
+          resolvedPaths: {
+            cwd: "/foo/bar",
+            components: "/foo/bar/components",
+            ui: "/foo/bar/primitives",
+            lib: "/foo/bar/lib",
+            hooks: "/foo/bar/hooks",
+          },
+        } as Config,
+        {
+          isSrcDir: false,
+          framework: "next-pages",
+        }
+      )
+    ).toBe("/foo/bar/pages/page.tsx")
+  })
+
   it("should resolve for react-router", () => {
     expect(
       resolveFilePath(
