@@ -460,7 +460,7 @@
   }
 
   .cn-context-menu-shortcut {
-    @apply text-muted-foreground group-focus/context-menu-item:text-accent-foreground ml-auto text-[0.625rem] tracking-widest;
+    @apply text-muted-foreground group-focus/context-menu-item:text-accent-foreground group-data-[variant=destructive]/context-menu-item:text-destructive ml-auto text-[0.625rem] tracking-widest;
   }
 
   .cn-context-menu-sub-trigger {
@@ -583,7 +583,7 @@
   }
 
   .cn-dropdown-menu-shortcut {
-    @apply text-muted-foreground group-focus/dropdown-menu-item:text-accent-foreground ml-auto text-[0.625rem] tracking-widest;
+    @apply text-muted-foreground group-focus/dropdown-menu-item:text-accent-foreground group-data-[variant=destructive]/dropdown-menu-item:text-destructive ml-auto text-[0.625rem] tracking-widest;
   }
 
   .cn-dropdown-menu-sub-trigger {
@@ -856,7 +856,7 @@
   }
 
   .cn-menubar-shortcut {
-    @apply text-muted-foreground group-focus/menubar-item:text-accent-foreground text-[0.625rem] tracking-widest;
+    @apply text-muted-foreground group-focus/menubar-item:text-accent-foreground group-data-[variant=destructive]/menubar-item:text-destructive text-[0.625rem] tracking-widest;
   }
 
   .cn-menubar-sub-trigger {
