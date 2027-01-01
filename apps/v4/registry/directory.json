@@ -2833,6 +2833,13 @@
     "logo": "<svg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg' fill='currentColor'><path d='M8 6h4.4L20 18.4V6h4v20h-4.4L12 13.6V26H8z'/></svg>"
   },
   {
+    "name": "@navii",
+    "homepage": "https://navii.dev",
+    "url": "https://navii.dev/r/{name}.json",
+    "description": "Deterministic avatars, avatar groups and team directories for React. Keep uploaded photos and show a mascot when a photo is missing or fails to load.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' aria-hidden='true'><defs><radialGradient id='navii-grad-4fox18' cx='42%' cy='32%' r='68%'><stop offset='0%' stop-color='#FCD34D' /><stop offset='100%' stop-color='#F59E0B' /></radialGradient><filter id='navii-hue-4fox18' color-interpolation-filters='sRGB'><feColorMatrix type='hueRotate' values='23' /></filter></defs><rect x='0' y='0' width='100' height='100' fill='#FCD34D' opacity='0.18' /><g transform='translate(50 94) scale(1.057) translate(-50 -94)' filter='url(#navii-hue-4fox18)'><g class='body'><ellipse cx='50' cy='98' rx='22' ry='2.6' fill='#78350F' opacity='0.16' /><path d='M50 12 C60 12 66 24 66 40 C66 60 74 78 70 90 C64 96 36 96 30 90 C26 78 34 60 34 40 C34 24 40 12 50 12 Z' fill='url(#navii-grad-4fox18)' stroke='rgba(120,53,15,0.18)' stroke-width='0.7' /><ellipse cx='38' cy='33' rx='11' ry='7' fill='#FFFFFF' opacity='0.22' transform='rotate(-18 38 33)' /></g></g><circle cx='37' cy='14' r='6' fill='#F59E0B' stroke='#78350F' stroke-width='0.6' /><circle cx='63' cy='14' r='6' fill='#F59E0B' stroke='#78350F' stroke-width='0.6' /><circle cx='37' cy='14' r='3' fill='#FB7185' opacity='0.6' /><circle cx='63' cy='14' r='3' fill='#FB7185' opacity='0.6' /><g class='eyes'><ellipse cx='44.230000000000004' cy='47' rx='4.32' ry='4.86' fill='#FFFFFF' /><ellipse cx='55.769999999999996' cy='47' rx='4.32' ry='4.86' fill='#FFFFFF' /><circle cx='44.230000000000004' cy='47' r='2.3760000000000003' fill='#78350F' /><circle cx='55.769999999999996' cy='47' r='2.3760000000000003' fill='#78350F' /><circle cx='45.230000000000004' cy='46' r='0.8' fill='#FFFFFF' /><circle cx='56.769999999999996' cy='46' r='0.8' fill='#FFFFFF' /></g><path d='M44.676 58 Q50 63 55.324 58' stroke='#78350F' stroke-width='1.8' stroke-linecap='round' fill='none' /><ellipse cx='38' cy='53' rx='3.6' ry='2.2' fill='#FB7185' opacity='0.5' /><ellipse cx='62' cy='53' rx='3.6' ry='2.2' fill='#FB7185' opacity='0.5' /></svg>"
+  },
+  {
     "name": "@navui",
     "homepage": "https://navui.dev",
     "url": "https://navui.dev/r/{name}.json",
