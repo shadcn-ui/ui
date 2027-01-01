@@ -50,7 +50,7 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "cn-dialog-content fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2 outline-none",
+          "cn-dialog-content fixed top-1/2 left-1/2 z-50 w-full min-w-0 -translate-x-1/2 -translate-y-1/2 outline-none",
           className
         )}
         {...props}
@@ -86,7 +86,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("cn-dialog-header flex flex-col", className)}
+      className={cn("cn-dialog-header flex min-w-0 flex-col pe-8", className)}
       {...props}
     />
   )
@@ -123,7 +123,10 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("cn-dialog-title cn-font-heading", className)}
+      className={cn(
+        "cn-dialog-title cn-font-heading min-w-0 wrap-anywhere",
+        className
+      )}
       {...props}
     />
   )
@@ -136,7 +139,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("cn-dialog-description", className)}
+      className={cn("cn-dialog-description min-w-0 wrap-anywhere", className)}
       {...props}
     />
   )
