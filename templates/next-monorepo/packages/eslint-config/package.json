@@ -18,7 +18,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-only-warn": "^1.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-turbo": "^2.11.17",
-    "globals": "^17.15.0"
+    "eslint-plugin-turbo": "^2.11.18",
+    "globals": "^17.15.1"
   }
 }
