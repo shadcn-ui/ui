@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { Select as SelectPrimitive } from "radix-ui"
+import { Select as SelectPrimitive, Slot } from "radix-ui"
 
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
@@ -49,7 +49,7 @@ function SelectTrigger({
       )}
       {...props}
     >
-      {children}
+      <Slot.Slottable>{children}</Slot.Slottable>
       <SelectPrimitive.Icon asChild>
         <IconPlaceholder
           lucide="ChevronDownIcon"
