@@ -27,6 +27,7 @@ function ComboboxTrigger({
   return (
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
+      aria-label={children ? undefined : "Open popup"}
       className={cn("cn-combobox-trigger", className)}
       {...props}
     >
@@ -47,6 +48,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
+      aria-label="Clear selection"
       render={<InputGroupButton variant="ghost" size="icon-xs" />}
       className={cn("cn-combobox-clear", className)}
       {...props}
@@ -270,6 +272,7 @@ function ComboboxChip({
           render={<Button variant="ghost" size="icon-xs" />}
           className="cn-combobox-chip-remove"
           data-slot="combobox-chip-remove"
+          aria-label="Remove"
         >
           <IconPlaceholder
             lucide="XIcon"
