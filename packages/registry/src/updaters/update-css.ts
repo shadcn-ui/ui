@@ -9,7 +9,11 @@ import {
   registryItemTailwindSchema,
 } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
-import { transformCssVars } from "@/src/updaters/update-css-vars"
+import {
+  getCustomVariantName,
+  hasCustomVariant,
+  transformCssVars,
+} from "@/src/updaters/update-css-vars"
 import { twMerge } from "cn"
 import postcss from "postcss"
 import AtRule from "postcss/lib/at-rule"
@@ -32,10 +36,10 @@ export async function updateCss(
     tailwindConfig?: z.infer<typeof registryItemTailwindSchema>["config"]
   }
 ) {
-  const hasCss = css && Object.keys(css).length > 0
+  const selectors = Object.keys(css ?? {})
   const hasCssVars = Object.keys(options.cssVars ?? {}).length > 0
 
-  if (!config.resolvedPaths.tailwindCss || (!hasCss && !hasCssVars)) {
+  if (!config.resolvedPaths.tailwindCss || (!selectors.length && !hasCssVars)) {
     return
   }
 
@@ -60,6 +64,14 @@ export async function updateCss(
 
   if (hasCssVars) {
     output = await transformCssVars(output, options.cssVars!, config, {
+      // The registry's dark variant will be merged with the rest of its CSS below.
+      addDefaultDarkVariant: !selectors.some((selector) => {
+        const rule = parseAtRule(selector)
+        return (
+          rule?.name === "custom-variant" &&
+          getCustomVariantName(rule.params) === "dark"
+        )
+      }),
       cleanupDefaultNextStyles: options.cleanupDefaultNextStyles,
       tailwindVersion: options.tailwindVersion,
       tailwindConfig: options.tailwindConfig,
@@ -67,7 +79,7 @@ export async function updateCss(
     })
   }
 
-  if (hasCss) {
+  if (selectors.length) {
     output = await transformCss(output, css!)
   }
 
@@ -108,17 +120,29 @@ export async function transformCss(
   return output
 }
 
+function parseAtRule(selector: string) {
+  const match = selector.match(/^\s*@([a-zA-Z-]+)\s*(.*)/)
+  if (!match) return
+
+  const [, name, params] = match
+  return {
+    name,
+    params: name === "custom-variant" ? params.replace(/;\s*$/, "") : params,
+  }
+}
+
 function updateCssPlugin(css: z.infer<typeof registryItemCssSchema>) {
   return {
     postcssPlugin: "update-css",
     Once(root: Root) {
       for (const [selector, properties] of Object.entries(css)) {
-        if (selector.startsWith("@")) {
-          // Handle at-rules (@layer, @utility, etc.)
-          const atRuleMatch = selector.match(/@([a-zA-Z-]+)\s*(.*)/)
-          if (!atRuleMatch) continue
+        const rule = parseAtRule(selector)
+        if (rule) {
+          const { name, params } = rule
 
-          const [, name, params] = atRuleMatch
+          if (name === "custom-variant" && hasCustomVariant(root, params)) {
+            continue
+          }
 
           // Special handling for imports - place them at the top.
           if (name === "import") {

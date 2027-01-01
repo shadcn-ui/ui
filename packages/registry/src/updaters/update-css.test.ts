@@ -1,6 +1,89 @@
-import { describe, expect, it } from "vitest"
+import { promises as fs } from "fs"
+import os from "os"
+import path from "path"
+import type { Config } from "@/src/get-config"
+import { describe, expect, it, onTestFinished } from "vitest"
 
-import { transformCss } from "./update-css"
+import { transformCss, updateCss } from "./update-css"
+
+describe("updateCss", () => {
+  const customDark = "@custom-variant dark (&:where(.dark, .dark *));"
+  const compactDark = "@custom-variant dark(&:where(.dark, .dark *));"
+  const existingDark = '@custom-variant dark (&:where([data-theme="dark"] *));'
+  const otherVariant = "@custom-variant dark-mode (&:is(.night *));"
+
+  it.each([
+    {
+      name: "uses the registry's dark variant instead of adding the default",
+      existing: [],
+      css: { [customDark]: {} },
+      expected: customDark,
+    },
+    {
+      name: "recognizes a padded registry variant",
+      existing: [],
+      css: { [`  ${customDark}  `]: {} },
+      expected: customDark,
+    },
+    {
+      name: "recognizes a variant name followed by a semicolon",
+      existing: [],
+      css: { "@custom-variant dark;": {} },
+      expected: "@custom-variant dark;",
+    },
+    {
+      name: "recognizes a variant without a space before its selector",
+      existing: [],
+      css: { [compactDark]: {} },
+      expected: compactDark,
+    },
+    {
+      name: "preserves a compact handwritten variant on reinstall",
+      existing: [compactDark],
+      css: { [customDark]: {} },
+      expected: compactDark,
+    },
+    {
+      name: "preserves a handwritten dark variant alongside other variants",
+      existing: [otherVariant, existingDark],
+      css: { [customDark]: {} },
+      expected: existingDark,
+    },
+    {
+      name: "adds the default dark variant when only another variant exists",
+      existing: [otherVariant],
+      css: {},
+      expected: "@custom-variant dark (&:is(.dark *));",
+    },
+  ])("$name", async ({ existing, css, expected }) => {
+    const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "shadcn-update-css-"))
+    onTestFinished(() => fs.rm(cwd, { recursive: true, force: true }))
+    const tailwindCss = path.join(cwd, "globals.css")
+    const config = { resolvedPaths: { cwd, tailwindCss } } as Config
+    await fs.writeFile(
+      tailwindCss,
+      ['@import "tailwindcss";', ...existing].join("\n")
+    )
+
+    const install = () =>
+      updateCss(css, config, {
+        silent: true,
+        tailwindVersion: "v4",
+        cssVars: { light: { background: "white" } },
+      })
+
+    await install()
+    const output = await fs.readFile(tailwindCss, "utf8")
+    expect(output).toContain("--background: white")
+    expect(output.match(/@custom-variant dark[\s(;].*/g)).toEqual([expected])
+    for (const variant of existing) {
+      expect(output).toContain(variant)
+    }
+
+    await install()
+    expect(await fs.readFile(tailwindCss, "utf8")).toBe(output)
+  })
+})
 
 describe("transformCss", () => {
   it("should add utility classes", async () => {
