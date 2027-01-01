@@ -4,6 +4,7 @@ import { homedir } from "os"
 import path from "path"
 import { resolveRegistryUrl } from "@/src/registry/builder"
 import { getRegistryHeadersFromContext } from "@/src/registry/context"
+import type { RegistryItemSource } from "@/src/registry/dependency-auth"
 import {
   RegistryFetchError,
   RegistryForbiddenError,
@@ -25,7 +26,10 @@ export function clearRegistryCache() {
 
 export async function fetchRegistry(
   paths: string[],
-  options: { useCache?: boolean } = {}
+  options: {
+    useCache?: boolean
+    source?: RegistryItemSource | null
+  } = {}
 ) {
   options = {
     useCache: true,
@@ -35,8 +39,10 @@ export async function fetchRegistry(
   const results = await Promise.all(
     paths.map(async (path) => {
       const url = resolveRegistryUrl(path)
-      const headers = getRegistryHeadersFromContext(url)
-      const cacheKey = getRegistryCacheKey(url, headers)
+      const requestUrl = options.source?.requestUrl ?? url
+      const headers =
+        options.source?.headers ?? getRegistryHeadersFromContext(url)
+      const cacheKey = getRegistryCacheKey(requestUrl, headers)
 
       if (options.useCache && registryCache.has(cacheKey)) {
         return registryCache.get(cacheKey)
@@ -52,8 +58,10 @@ export async function fetchRegistry(
           requestHeaders.set(key, value)
         }
 
-        const response = await fetchWithProxy(url, {
+        const response = await fetchWithProxy(requestUrl, {
           headers: requestHeaders,
+        }).catch((error) => {
+          throw hideRequestUrl(error, requestUrl, url)
         })
 
         if (!response.ok) {
@@ -62,7 +70,7 @@ export async function fetchRegistry(
           if (
             response.headers.get("content-type")?.includes("application/json")
           ) {
-            const json = await response.json()
+            const json = await parseJson(response, requestUrl, url)
             const parsed = z
               .object({
                 // RFC 7807.
@@ -80,6 +88,14 @@ export async function fetchRegistry(
 
               if (parsed.data.error) {
                 messageFromServer = `[${parsed.data.error}] ${messageFromServer}`
+              }
+
+              if (messageFromServer) {
+                messageFromServer = hideAddedParams(
+                  messageFromServer,
+                  requestUrl,
+                  url
+                )
               }
             }
           }
@@ -103,7 +119,7 @@ export async function fetchRegistry(
           throw new RegistryFetchError(url, response.status, messageFromServer)
         }
 
-        return response.json()
+        return parseJson(response, requestUrl, url)
       })()
 
       if (options.useCache) {
@@ -114,6 +130,47 @@ export async function fetchRegistry(
   )
 
   return results
+}
+
+// A JSON syntax error quotes the response, which may repeat the added params.
+async function parseJson(response: Response, requestUrl: string, url: string) {
+  try {
+    return await response.json()
+  } catch (error) {
+    throw requestUrl === url ? error : new Error(`Invalid JSON from ${url}`)
+  }
+}
+
+// Shows the original URL in error text, without the params added to the request.
+function hideAddedParams(text: string, requestUrl: string, url: string) {
+  const { searchParams } = new URL(url)
+  const addedParams = Array.from(new URL(requestUrl).searchParams).filter(
+    ([key]) => !searchParams.has(key)
+  )
+
+  return addedParams.reduce(
+    (safeText, [key, value]) =>
+      [
+        new URLSearchParams([[key, value]]).toString(),
+        `${key}=${value}`,
+      ].reduce(
+        (result, param) => result.split(param).join(`${key}=***`),
+        safeText
+      ),
+    text.split(requestUrl).join(url)
+  )
+}
+
+function hideRequestUrl(error: unknown, requestUrl: string, url: string) {
+  if (requestUrl === url || !(error instanceof Error)) {
+    return error
+  }
+
+  const safeError = new Error(
+    hideAddedParams(error.message, requestUrl, url)
+  ) as Error & { cause?: unknown }
+  safeError.cause = (error as Error & { cause?: unknown }).cause
+  return safeError
 }
 
 function getRegistryCacheKey(
