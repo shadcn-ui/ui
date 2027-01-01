@@ -3845,7 +3845,7 @@
     "url": "https://demo.shadcv.de/r/{name}.json",
     "description": "Portable, print-ready A4 resume (CV) component for React and Tailwind CSS v4, styled with your shadcn tokens.",
     "author": "Jan Hindemit",
-    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M6 3h8l4 4v14H6z'/><path d='M14 3v4h4'/><circle cx='10' cy='11' r='1.5'/><path d='M8.5 16c.3-1 1-1.5 1.5-1.5s1.2.5 1.5 1.5M14 11h2M14 14h2'/></svg>"
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='var(--foreground)' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path fill='none' d='M6 3h8l4 4v14H6z'/><path fill='none' d='M14 3v4h4'/><circle fill='none' cx='10' cy='11' r='1.5'/><path fill='none' d='M8.5 16c.3-1 1-1.5 1.5-1.5s1.2.5 1.5 1.5M14 11h2M14 14h2'/></svg>"
   },
   {
     "name": "@shaderscn",
