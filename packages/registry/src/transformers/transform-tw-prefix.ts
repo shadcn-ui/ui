@@ -178,32 +178,19 @@ export function applyPrefix(
   prefix: string = "",
   tailwindVersion: TailwindVersion
 ) {
-  if (tailwindVersion === "v3") {
-    return input
-      .split(" ")
-      .map((className) => {
-        const [variant, value, modifier] = splitClassName(className)
-        if (variant) {
-          return modifier
-            ? `${variant}:${prefix}${value}/${modifier}`
-            : `${variant}:${prefix}${value}`
-        } else {
-          return modifier
-            ? `${prefix}${value}/${modifier}`
-            : `${prefix}${value}`
-        }
-      })
-      .join(" ")
-  }
+  return input.replace(/\S+/g, (className) => {
+    if (tailwindVersion === "v3") {
+      const [variant, value, modifier] = splitClassName(className)
+      const utility = modifier
+        ? `${prefix}${value}/${modifier}`
+        : `${prefix}${value}`
+      return variant ? `${variant}:${utility}` : utility
+    }
 
-  return input
-    .split(" ")
-    .map((className) =>
-      className.indexOf(`${prefix}:`) === 0
-        ? className
-        : `${prefix}:${className.trim()}`
-    )
-    .join(" ")
+    return className.startsWith(`${prefix}:`)
+      ? className
+      : `${prefix}:${className}`
+  })
 }
 
 export function applyPrefixesCss(

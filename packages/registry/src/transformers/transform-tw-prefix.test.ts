@@ -535,8 +535,14 @@ function Card({ className, isActive, size, ...props }: React.ComponentProps<"div
     `)
   })
 
-  test("turns an empty className into a bare prefix", async () => {
-    // Current behavior: className="" becomes className="tw-".
+  test("prefixes every utility in a multiline JSX attribute", async () => {
+    const code = '<div className="flex\nitems-center\thover:bg-muted" />'
+    expect(await prefix(code, v4Config)).toContain(
+      'className="tw:flex\ntw:items-center\ttw:hover:bg-muted"'
+    )
+  })
+
+  test("keeps an empty className empty", async () => {
     expect(
       await prefix(
         `export function Foo() {
@@ -547,7 +553,7 @@ function Card({ className, isActive, size, ...props }: React.ComponentProps<"div
       )
     ).toMatchInlineSnapshot(`
       "export function Foo() {
-        return <p className="tw-">Empty</p>
+        return <p className="">Empty</p>
       }
       "
     `)
@@ -850,6 +856,16 @@ const c = <div className={cn?.("tw-px-2", a ? "tw-py-1" : "tw-py-2")} />
 })
 
 describe("applyPrefix edge cases", () => {
+  test("preserves whitespace between utilities and variants", () => {
+    const input = "flex\tgap-2\r\nhover:bg-muted/50"
+    expect(applyPrefix(input, "tw-", "v3")).toBe(
+      "tw-flex\ttw-gap-2\r\nhover:tw-bg-muted/50"
+    )
+    expect(applyPrefix(input, "tw", "v4")).toBe(
+      "tw:flex\ttw:gap-2\r\ntw:hover:bg-muted/50"
+    )
+  })
+
   test("v3", () => {
     expect([
       applyPrefix("flex  items-center", "tw-", "v3"),
@@ -864,11 +880,11 @@ describe("applyPrefix edge cases", () => {
       applyPrefix("flex hover:bg-muted", undefined, "v3"),
     ]).toMatchInlineSnapshot(`
       [
-        "tw-flex tw- tw-items-center",
-        "tw- tw-flex tw-",
+        "tw-flex  tw-items-center",
+        " tw-flex ",
         "tw--mt-2 tw-!p-2 tw-bg-primary/50 hover:tw-bg-primary/[0.5]",
         "group-data-[size=sm]/card:tw-px-4 [&>svg]:tw-size-4",
-        "tw-",
+        "",
         "flex hover:bg-muted",
       ]
     `)
@@ -884,10 +900,10 @@ describe("applyPrefix edge cases", () => {
       applyPrefix("flex", "tw", null),
     ]).toMatchInlineSnapshot(`
       [
-        "tw:flex tw: tw:items-center",
-        "tw: tw:flex tw:",
+        "tw:flex  tw:items-center",
+        " tw:flex ",
         "tw:-mt-2 tw:!p-2 tw:flex tw:hover:bg-muted",
-        "tw:",
+        "",
         ":flex :hover:bg-muted",
         "tw:flex",
       ]

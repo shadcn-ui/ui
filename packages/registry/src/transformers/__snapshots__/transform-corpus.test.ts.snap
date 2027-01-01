@@ -4804,9 +4804,6 @@ exports[`install chain (prefix-v3) > radix-nova--marker.tsx 1`] = `
 "@@ -7 +7 @@
 -   "group/marker relative flex min-h-4 w-full items-center gap-2 text-left text-sm text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3 [a]:hover:text-foreground",
 +   "tw-group/marker tw-relative tw-flex tw-min-h-4 tw-w-full tw-items-center tw-gap-2 tw-text-left tw-text-sm tw-text-stone-500 [&_svg:not([class*=size-])]:tw-size-4 [a]:tw-underline [a]:tw-underline-offset-3 [a]:hover:tw-text-stone-950 dark:tw-text-stone-400 dark:[a]:hover:tw-text-stone-50",
-@@ -11 +11 @@
--         default: "",
-+         default: "tw-",
 @@ -13 +13 @@
 -           "before:mr-1 before:h-px before:min-w-0 before:flex-1 before:bg-border after:ml-1 after:h-px after:min-w-0 after:flex-1 after:bg-border",
 -         border: "border-b border-border pb-2",
@@ -5802,9 +5799,6 @@ exports[`install chain (prefix-v4) > radix-nova--marker.tsx 1`] = `
 "@@ -7 +7 @@
 -   "group/marker relative flex min-h-4 w-full items-center gap-2 text-left text-sm text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3 [a]:hover:text-foreground",
 +   "tw:group/marker tw:relative tw:flex tw:min-h-4 tw:w-full tw:items-center tw:gap-2 tw:text-left tw:text-sm tw:text-muted-foreground tw:[&_svg:not([class*=size-])]:size-4 tw:[a]:underline tw:[a]:underline-offset-3 tw:[a]:hover:text-foreground",
-@@ -11 +11 @@
--         default: "",
-+         default: "tw:",
 @@ -13 +13 @@
 -           "before:mr-1 before:h-px before:min-w-0 before:flex-1 before:bg-border after:ml-1 after:h-px after:min-w-0 after:flex-1 after:bg-border",
 -         border: "border-b border-border pb-2",
@@ -11704,9 +11698,6 @@ exports[`transformTwPrefixes (prefix-v3) > radix-nova--marker.tsx 1`] = `
 "@@ -7 +7 @@
 -   "group/marker relative flex min-h-4 w-full items-center gap-2 text-left text-sm text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3 [a]:hover:text-foreground",
 +   "tw-group/marker tw-relative tw-flex tw-min-h-4 tw-w-full tw-items-center tw-gap-2 tw-text-left tw-text-sm tw-text-muted-foreground [&_svg:not([class*=size-])]:tw-size-4 [a]:tw-underline [a]:tw-underline-offset-3 [a]:hover:tw-text-foreground",
-@@ -11 +11 @@
--         default: "",
-+         default: "tw-",
 @@ -13 +13 @@
 -           "before:mr-1 before:h-px before:min-w-0 before:flex-1 before:bg-border after:ml-1 after:h-px after:min-w-0 after:flex-1 after:bg-border",
 -         border: "border-b border-border pb-2",
@@ -12397,9 +12388,6 @@ exports[`transformTwPrefixes (prefix-v4) > radix-nova--marker.tsx 1`] = `
 "@@ -7 +7 @@
 -   "group/marker relative flex min-h-4 w-full items-center gap-2 text-left text-sm text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3 [a]:hover:text-foreground",
 +   "tw:group/marker tw:relative tw:flex tw:min-h-4 tw:w-full tw:items-center tw:gap-2 tw:text-left tw:text-sm tw:text-muted-foreground tw:[&_svg:not([class*=size-])]:size-4 tw:[a]:underline tw:[a]:underline-offset-3 tw:[a]:hover:text-foreground",
-@@ -11 +11 @@
--         default: "",
-+         default: "tw:",
 @@ -13 +13 @@
 -           "before:mr-1 before:h-px before:min-w-0 before:flex-1 before:bg-border after:ml-1 after:h-px after:min-w-0 after:flex-1 after:bg-border",
 -         border: "border-b border-border pb-2",
