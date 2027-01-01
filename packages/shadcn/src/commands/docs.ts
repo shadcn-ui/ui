@@ -64,11 +64,14 @@ export const docs = new Command()
         )?.[base]
 
         if (!links || Object.keys(links).length === 0) {
-          logger.warn(
-            `No documentation links available for ${highlighter.info(
-              component
-            )}.`
-          )
+          const message = `No documentation links available for ${highlighter.info(
+            component
+          )}.`
+          if (opts.json) {
+            console.warn(message)
+          } else {
+            logger.warn(message)
+          }
           continue
         }
 
