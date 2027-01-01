@@ -8,6 +8,18 @@ import fs from "fs-extra"
 import prompts from "prompts"
 import { z } from "zod"
 
+const CONTROL_CHARACTERS = /[\u0000-\u001F\u007F-\u009F]/
+
+function getProjectNameError(name: string) {
+  if (name.length > 128) {
+    return "Name should be less than 128 characters."
+  }
+
+  if (CONTROL_CHARACTERS.test(name)) {
+    return "Name cannot contain control characters."
+  }
+}
+
 export async function createProject(
   options: Pick<
     z.infer<typeof initOptionsSchema>,
@@ -54,15 +66,20 @@ export async function createProject(
         message: "What is your project named?",
         initial: projectName,
         format: (value: string) => value.trim(),
-        validate: (value: string) =>
-          value.length > 128
-            ? `Name should be less than 128 characters.`
-            : true,
+        validate: (value: string) => getProjectNameError(value) ?? true,
       },
     ])
 
     template = type ?? template
     projectName = name ?? projectName
+  }
+
+  const projectNameError = getProjectNameError(projectName)
+  if (projectNameError) {
+    logger.break()
+    logger.error(projectNameError)
+    logger.break()
+    process.exit(1)
   }
 
   // Re-resolve after potential template change from prompt.
