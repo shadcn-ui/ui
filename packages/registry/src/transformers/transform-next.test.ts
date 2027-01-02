@@ -553,15 +553,13 @@ export const config = { matcher: ["/dashboard"] }`)
       `)
     })
 
-    test("renames the exported name of a plain re-export", async () => {
-      // Current behavior: the re-exported name changes, so it no longer matches the source module.
+    test("aliases a plain re-export without changing the source binding", async () => {
       expect(
         await transformNextIn(`export { middleware } from "./lib/middleware"`)
-      ).toMatchInlineSnapshot(`"export { proxy } from "./lib/middleware""`)
+      ).toMatchInlineSnapshot(`"export { middleware as proxy } from "./lib/middleware""`)
     })
 
-    test("renames the export of an imported binding but not the import", async () => {
-      // Current behavior: the export refers to an undeclared proxy.
+    test("exports an imported middleware binding as proxy", async () => {
       expect(
         await transformNextIn(`import { middleware } from "./lib/middleware"
 
@@ -569,8 +567,13 @@ export { middleware }`)
       ).toMatchInlineSnapshot(`
         "import { middleware } from "./lib/middleware"
 
-        export { proxy }"
+        export { middleware as proxy }"
       `)
+    })
+
+    test("preserves unrelated re-export aliases", async () => {
+      const code = `export { middleware as auth } from "./lib/middleware"`
+      expect(await transformNextIn(code)).toBe(code)
     })
   })
 
@@ -755,13 +758,13 @@ export type Middleware = typeof proxy
 `)
   })
 
-  test("renames re-exported names, but not a string alias", async () => {
+  test("aliases a plain re-export but leaves string aliases alone", async () => {
     expect(
       await transformNextIn(`export { middleware } from "./auth"
 export { "middleware" as auth, handler as "middleware" } from "./handlers"
 `)
-    ).toBe(`export { proxy } from "./auth"
-export { proxy as auth, handler as "middleware" } from "./handlers"
+    ).toBe(`export { middleware as proxy } from "./auth"
+export { "middleware" as auth, handler as "middleware" } from "./handlers"
 `)
   })
 

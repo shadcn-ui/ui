@@ -86,10 +86,8 @@ function getDeclarations(program: t.Program) {
   )
 }
 
-// ts-morph's ExportSpecifier#setName("proxy") on each export specifier of the
-// top-level export declarations named middleware, and setAlias("proxy") on
-// each alias written middleware. Both replace the name as written, without
-// renaming anything else.
+// Only rename the public export. A remaining middleware binding may come
+// from an import or a re-export whose source still provides middleware.
 function getExportEdits(code: string, program: t.Program) {
   const edits: TextEdit[] = []
 
@@ -103,31 +101,12 @@ function getExportEdits(code: string, program: t.Program) {
         continue
       }
 
-      // Babel's types leave out that the local name can be a string literal,
-      // as in `export { "a b" as name } from "./module"`.
-      const local = specifier.local as t.Identifier | t.StringLiteral
-      const { exported } = specifier
-      // getName() reads a string literal's value, and an identifier as
-      // written.
-      if (
-        local.type === "StringLiteral"
-          ? local.value === "middleware"
-          : isMiddleware(code, local)
-      ) {
-        edits.push({ start: local.start!, end: local.end!, text: "proxy" })
-      }
-
-      // Babel gives `export { name }` an exported name of its own, at the
-      // same position. ts-morph has an alias node only after `as`.
-      if (
-        exported.start !== local.start &&
-        exported.type === "Identifier" &&
-        isMiddleware(code, exported)
-      ) {
+      const { local, exported } = specifier
+      if (exported.type === "Identifier" && isMiddleware(code, exported)) {
         edits.push({
           start: exported.start!,
           end: exported.end!,
-          text: "proxy",
+          text: exported.start === local.start ? "middleware as proxy" : "proxy",
         })
       }
     }
