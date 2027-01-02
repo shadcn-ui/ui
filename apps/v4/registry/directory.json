@@ -100,6 +100,14 @@
     "logo": "<svg width='256' height='256' viewBox='0 0 256 256' fill='none' xmlns='http://www.w3.org/2000/svg'><rect width='256' height='256' fill='var(--foreground)'/><path d='M146 48H106.136L48 208H87.8644L116.932 128C116.932 128 122 114.5 124.4 108L131.466 88L146 48Z' fill='var(--background)'/><path d='M110 48H149.864L168.032 98H127.84L110 48Z' fill='var(--background)'/><path d='M139.587 113.833L171.458 208H208L172.807 113.833H139.587Z' fill='var(--background)'/><path d='M173 114L140.8 208H104L139.545 114H173Z' fill='var(--background)' /></svg>"
   },
   {
+    "name": "@aeo-inspector",
+    "homepage": "https://github.com/dario933/aeo-inspector-locations",
+    "url": "https://raw.githubusercontent.com/dario933/aeo-inspector-locations/main/r/{name}.json",
+    "description": "Branch cards, holiday hours and service areas for US businesses. Publish visible facts and optional address JSON-LD from the same data.",
+    "author": "Orion CMD LLC",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='var(--foreground)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M27 13c0 7-11 16-11 16S5 20 5 13a11 11 0 1 1 22 0Z'/><path d='m11 13 3 3 7-7'/></svg>"
+  },
+  {
     "name": "@aevr",
     "homepage": "https://ui.aevr.online",
     "url": "https://ui.aevr.online/r/{name}.json",
