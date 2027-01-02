@@ -36,6 +36,34 @@ describe("shadcn add", () => {
     ).toBe(true)
   })
 
+  it("preserves the b2 theme when adding login-01", async () => {
+    const fixturePath = await createFixtureTestDirectory("next-app")
+    const cssPath = path.join(fixturePath, "app/globals.css")
+    const init = await npxShadcn(fixturePath, [
+      "init",
+      "--base",
+      "base",
+      "--preset",
+      "b2",
+      "--pointer",
+      "--yes",
+    ])
+    expectCommandSuccess(init)
+
+    const theme = await fs.readFile(cssPath, "utf-8")
+    expect(theme).toContain("--color-primary: var(--primary)")
+    expect(theme).toContain("--color-input: var(--input)")
+    expect(theme).toContain("--color-muted-foreground: var(--muted-foreground)")
+    expect(theme).toContain("cursor: pointer")
+
+    const add = await npxShadcn(fixturePath, ["add", "login-01", "--yes"])
+    expectCommandSuccess(add)
+    expect(
+      await fs.pathExists(path.join(fixturePath, "app/login/page.tsx"))
+    ).toBe(true)
+    expect(await fs.readFile(cssPath, "utf-8")).toBe(theme)
+  })
+
   it("should add multiple items to project", async () => {
     const fixturePath = await createFixtureTestDirectory("next-app")
     await npxShadcn(fixturePath, ["init", "--defaults"])
