@@ -44,6 +44,23 @@ describe("calendar registry items", () => {
     }
   )
 
+  it.each(sourceFiles.map((file) => [relative(appDir, file), file]))(
+    "%s forwards the day button ref used for keyboard focus",
+    (_, file) => {
+      const source = readFileSync(file, "utf-8")
+
+      // CalendarDayButton focuses its button when react-day-picker marks
+      // the day as focused. That only works if the ref created for the
+      // effect is actually passed to the rendered button; without it
+      // ref.current stays null and arrow-key navigation never moves
+      // focus (see #13233). Implementations without this effect (e.g.
+      // the aria base) manage focus themselves and are exempt.
+      if (source.includes("modifiers.focused) ref.current?.focus()")) {
+        expect(source).toContain("ref={ref}")
+      }
+    }
+  )
+
   it.each(publicFiles.map((file) => [relative(appDir, file), file]))(
     "%s publishes the react-day-picker v10 month_grid class key",
     (_, file) => {
