@@ -465,6 +465,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect width='24' height='24' rx='6' fill='#0090ff'/><g fill='#ffffff'><path d='M11.5 11.5H6A5.5 5.5 0 0 1 11.5 6Z'/><rect x='12.5' y='6' width='5.5' height='5.5' rx='1'/><path d='M6 12.5H11.5V18H6Z'/><circle cx='15.25' cy='15.25' r='2.75'/></g></svg>"
   },
   {
+    "name": "@carat",
+    "homepage": "https://caratui.pages.dev",
+    "url": "https://caratui.pages.dev/r/{name}.json",
+    "description": "Components and blocks for wallet, payment and chat apps, with three styles in light and dark and a choice of five icon libraries.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='4.135 2.954 29.539 29.539' fill='none'><rect x='4.135' y='2.954' width='29.539' height='29.539' rx='7.09' fill='url(#carat-a)'/><path fill='url(#carat-b)' d='M16.506 19.415c.793-.257 1.189-.386 1.462-.188.274.199.274.616.274 1.449v3.602c0 .465 0 .698-.127.872-.127.175-.349.246-.791.39l-1.172.379c-.315.101-.472.152-.629.127-.157-.025-.291-.122-.558-.316l-2.252-1.636c-.268-.195-.402-.292-.474-.434-.072-.141-.072-.307-.073-.637l-.002-1.232c0-.465 0-.698.126-.873.127-.174.348-.246.79-.39l3.426-1.113ZM19.841 19.227c.273-.198.67-.069 1.462.188l3.425 1.113c.443.144.664.216.791.39.127.175.126.408.126.873l-.002 1.232c0 .33 0 .496-.073.637-.072.142-.206.239-.474.434l-2.252 1.636c-.267.194-.401.291-.558.316-.157.025-.314-.026-.629-.127l-1.172-.38c-.442-.143-.664-.214-.79-.389-.127-.174-.127-.407-.127-.872v-3.602c0-.833 0-1.25.273-1.449ZM13.158 12.719c.443-.145.664-.217.869-.15.205.066.342.254.615.631l2.117 2.914c.49.674.735 1.011.631 1.333-.104.321-.501.45-1.294.707l-3.425 1.113c-.442.144-.664.216-.869.149-.205-.067-.341-.255-.614-.632l-.723-.997c-.194-.268-.291-.402-.316-.559-.025-.157.026-.314.129-.629l.86-2.647c.102-.315.153-.472.266-.584.112-.113.269-.164.583-.267l1.171-.382ZM23.782 12.569c.205-.067.427.005.869.15l1.171.382c.314.103.472.154.584.267.112.112.163.269.266.584l.86 2.647c.102.315.153.472.128.629-.025.157-.122.291-.316.559l-.722.997c-.273.377-.41.565-.615.632-.205.067-.426-.005-.869-.149l-3.425-1.113c-.793-.257-1.189-.386-1.293-.707-.105-.322.14-.659.63-1.333l2.117-2.914c.273-.377.41-.565.615-.631ZM20.296 9.32c.331 0 .497 0 .638.072.142.072.239.206.434.473l.725.996c.274.376.411.564.411.78 0 .215-.136.403-.41.78l-2.117 2.914c-.49.674-.734 1.011-1.072 1.011-.338 0-.583-.337-1.073-1.011l-2.117-2.914c-.273-.377-.41-.565-.41-.78 0-.216.137-.404.411-.78l.725-.996c.195-.267.292-.401.434-.473.142-.072.307-.072.638-.072h2.783Z'/><defs><linearGradient id='carat-a' x1='18.9' x2='18.9' y1='2.95' y2='32.5' gradientUnits='userSpaceOnUse'><stop stop-color='#56BCFF'/><stop offset='1' stop-color='#1D85DC'/></linearGradient><linearGradient id='carat-b' x1='18.9' x2='18.9' y1='9.3' y2='26' gradientUnits='userSpaceOnUse'><stop stop-color='#fff'/><stop offset='1' stop-color='#D6E8FF'/></linearGradient></defs></svg>"
+  },
+  {
     "name": "@cesco",
     "homepage": "https://ui.cescovalle.com",
     "url": "https://ui.cescovalle.com/r/{style}/{name}.json",
@@ -594,6 +601,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3' fill='var(--foreground)'><path d='M.17 0H.83A.17 .17 0 0 1 1 .17V.83A.17 .17 0 0 1 .83 1H.17A.17 .17 0 0 1 0 .83V.17A.17 .17 0 0 1 .17 0Z'/><path d='M2.17 2H2.83A.17 .17 0 0 1 3 2.17V2.83A.17 .17 0 0 1 2.83 3H2.17A.17 .17 0 0 1 2 2.83V2.17A.17 .17 0 0 1 2.17 2Z'/><path d='M2.17 0H2.83A.17 .17 0 0 1 3 .17V.83A.17 .17 0 0 1 2.83 1H2.32A.32 .32 0 0 0 2 1.32V1.83A.17 .17 0 0 1 1.83 2H1.32A.32 .32 0 0 0 1 2.32V2.83A.17 .17 0 0 1 .83 3H.17A.17 .17 0 0 1 0 2.83V2.17A.17 .17 0 0 1 .17 2H.68A.32 .32 0 0 0 1 1.68V1.17A.17 .17 0 0 1 1.17 1H1.68A.32 .32 0 0 0 2 .68V.17A.17 .17 0 0 1 2.17 0Z'/></svg>"
   },
   {
+    "name": "@cottoncandy",
+    "homepage": "https://cottoncandy.dev",
+    "url": "https://cottoncandy.dev/r/{name}.json",
+    "description": "React components and blocks for apps that people and AI agents use together: chat sidebars, approvals, task lists, tables and charts. Free set under MIT, with a paid Pro tier.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='var(--foreground)'><path d='M82.627 21.2A0.75 0.75 0 0 0 83.214 19.983A45 45 0 1 0 83.214 76.017A0.75 0.75 0 0 0 82.627 74.8H48A26.8 26.8 0 0 1 48 21.2Z'/><path d='M48 25.9H86.759A0.75 0.75 0 0 1 87.416 26.288A45 45 0 0 1 87.416 69.712A0.75 0.75 0 0 1 86.759 70.1H48A22.1 22.1 0 0 1 48 25.9Z'/></svg>"
+  },
+  {
     "name": "@coven",
     "homepage": "https://figmatro.com/free/",
     "url": "https://figmatro.com/r/{name}.json",
@@ -637,6 +651,13 @@
     "url": "https://critui.com/r/{name}.json",
     "description": "React components for game interfaces: HUD bars, inventory slots, player and server rows, each in five switchable game styles. MIT licensed, built for shadcn/ui.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='4' fill='#0d0f12'/><path d='M44 20H24v24h20' fill='none' stroke='#b5f23d' stroke-width='7'/></svg>"
+  },
+  {
+    "name": "@cropskit",
+    "homepage": "https://cropskit.vercel.app",
+    "url": "https://cropskit.vercel.app/r/{name}.json",
+    "description": "Ethereum wallet connection blocks for wagmi and viem: connect modal, account popover, inline panels, and network switcher.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -6 32 32' fill='var(--foreground)'><path d='M0 0h12l2 4H2zm14 0h12l-2 4h-8zM4 8h18l-2 4H6zm4 8h10l-2 4h-6z'/></svg>"
   },
   {
     "name": "@crucible",
@@ -1677,6 +1698,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='#1d1b2c' d='M0 0h32v32H0z'/><path fill='#f77dab' d='M9 6h17l-3 20H6z'/></svg>"
   },
   {
+    "name": "@flavia",
+    "homepage": "https://ui.frontendex.com",
+    "url": "https://ui.frontendex.com/r/{name}.json",
+    "description": "A React and Tailwind design system with 100+ components for data-heavy and AI apps: tables, charts, calendars, chat and agent UI, plus five switchable looks.",
+    "author": "Osama Mursleen",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -10 344 344' fill='var(--foreground)'><path d='M10 186C8 168 6 153 7 135C10 55 75 0 172 0H338L311 43C289 77 261 91 218 91H153C81 91 32 122 10 186Z'/><path d='M0 324C4 210 26 139 134 120C95 146 89 192 87 284C60 294 27 310 0 324Z'/><path d='M105 216C111 154 144 111 198 111H297L270 154C255 178 236 193 207 193H182C150 193 124 198 105 216Z'/></svg>"
+  },
+  {
     "name": "@flick",
     "homepage": "https://flick-ui.vercel.app",
     "url": "https://flick-ui.vercel.app/r/{name}.json",
@@ -1941,6 +1970,13 @@
     "url": "https://glowyx-ui.com/r/{name}.json",
     "description": "Accessible React components, many built on Base UI, with charts, animated effects, hooks and fonts, for Tailwind CSS v4 and your own shadcn/ui theme. Free, MIT.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='var(--foreground)'/><path fill='var(--background)' d='M15.47 24.49Q10.49 24.49 8 22.39Q5.5 20.29 5.5 16.01Q5.5 13.2 6.8 11.31Q8.09 9.42 10.55 8.46Q13.01 7.51 16.45 7.51Q18.59 7.51 20.41 7.89Q22.23 8.27 23.6 9.04Q24.96 9.8 25.72 10.96Q26.48 12.12 26.48 13.67H21.75Q21.75 13.01 21.34 12.51Q20.93 12.02 20.21 11.71Q19.5 11.41 18.59 11.26Q17.67 11.11 16.66 11.11Q15.23 11.11 14.08 11.4Q12.94 11.68 12.13 12.26Q11.32 12.84 10.9 13.7Q10.48 14.57 10.48 15.71V16.28Q10.48 17.9 11.16 18.91Q11.83 19.93 13.12 20.41Q14.41 20.89 16.26 20.89Q17.95 20.89 19.18 20.59Q20.41 20.29 21.07 19.7Q21.74 19.11 21.74 18.3V18.16H16V15.04H26.5V24.21H23.66L23.2 22.24Q22.28 23.01 21.09 23.51Q19.91 24.02 18.5 24.25Q17.09 24.49 15.47 24.49Z'/></svg>"
+  },
+  {
+    "name": "@goker",
+    "homepage": "https://ui.goker.dev",
+    "url": "https://ui.goker.dev/r/{name}.json",
+    "description": "Zero-dependency Web Components and copy-paste React components (shadcn/ui, Base UI, coss ui, React Spectrum 2) by Goker Cebeci — including ReForm v2 (Zod + RHF), Trust Version (trust.txt), f4Player, canvasResize, droparea, flipclock, donateme, and blackboard.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 350' fill='currentColor'><path d='M293.8,133.9c-2.3-42.5-36.9-75.1-77.2-73-24.6,1.3-45.8,15.3-57.9,35.7-14.2-20.8-37.4-33.8-62.8-32.5-40.4,2.2-71.2,39.7-68.9,83.9s37,78.2,77.4,76.1c15.5-.9,30.2-7,41.8-17.3,3.3,12,7.4,23.3,11.6,35.4.7,2,.1,4.2-1.5,5.6-15.6,13.8-48.9,41.5-59.8,53.1-21.8,22.2-26.5,34.6,8,11.2,24-15.1,51.3-29.7,70.7-47.9,11.2-9.4,10.2-21.1,4.7-33.4-5.9-12.1-9.3-24.1-11.2-39.2,14.2,15.2,34.3,24.2,56.1,23,40.4-2.1,71.3-38.3,69-80.8ZM100.1,199.3c-28,0-50.7-24.9-50.7-55.6s22.7-55.6,50.7-55.6,50.7,24.9,50.7,55.6-22.7,55.6-50.7,55.6ZM221.9,192.3c-27.8,0-50.3-23.9-50.3-53.3s22.5-53.3,50.3-53.3,50.3,23.9,50.3,53.3-22.5,53.3-50.3,53.3Z'/><circle cx='101.1' cy='143.2' r='15.7'/><circle cx='221.9' cy='139.1' r='15.7'/></svg>"
   },
   {
     "name": "@goodui",
@@ -3396,6 +3432,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='16' fill='#0066FF'/><path d='M20 44 33 20M33 44 46 20' stroke='#FFFFFF' stroke-width='7.5' stroke-linecap='round' fill='none'/></svg>"
   },
   {
+    "name": "@perceptionui",
+    "homepage": "https://perceptionui.dev",
+    "url": "https://perceptionui.dev/r/{name}.json",
+    "description": "Components for people who notice. React components on Base UI and Tailwind CSS v4, where every animation can be interrupted and every color is an OKLCH token.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='12 12 76 76' fill='var(--foreground)'><rect x='36' y='14' width='50' height='50' rx='13' fill-opacity='.42'/><path fill-rule='evenodd' d='M27 36H51A13 13 0 0 1 64 49V73A13 13 0 0 1 51 86H27A13 13 0 0 1 14 73V49A13 13 0 0 1 27 36ZM40 50A10 10 0 1 0 60 50A10 10 0 1 0 40 50Z'/></svg>"
+  },
+  {
     "name": "@pestoui",
     "homepage": "https://pestoui.vercel.app",
     "url": "https://pestoui.vercel.app/r/{name}.json",
@@ -3465,6 +3508,13 @@
     "url": "https://icons.pixilui.com/r/{name}.json",
     "description": "Open-source animated icons for AI products. They play on hover and follow an agent's run: waiting, working, done, failed. CSS only, with no animation library.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3.5 0 19 19' shape-rendering='crispEdges'><path fill='var(--foreground)' d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM10 10h1v1h-1zM0 11h1v1h-1zM7 11h5v1h-5zM0 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h1v1h-1zM3 13h2v1h-2zM7 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM0 15h2v1h-2zM5 15h1v1h-1zM8 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM7 18h2v1h-2z'/><path fill='#3F78FF' d='M1 2h1v1h-1zM1 3h1v1h-1z'/><path fill='#5A8BFF' d='M2 3h1v1h-1zM1 4h3v1h-3zM1 5h1v1h-1z'/><path fill='#7480FF' d='M2 5h3v1h-3zM1 6h4v1h-4zM1 7h2v1h-2z'/><path fill='#8B7BFF' d='M5 6h1v1h-1zM3 7h4v1h-4zM1 8h5v1h-5zM1 9h3v1h-3z'/><path fill='#A57FFD' d='M6 8h2v1h-2zM4 9h5v1h-5zM1 10h5v1h-5zM1 11h3v1h-3zM1 12h1v1h-1z'/><path fill='#BE84FA' d='M6 10h4v1h-4zM4 11h3v1h-3zM2 12h2v1h-2zM5 12h2v1h-2zM1 13h2v1h-2zM1 14h1v1h-1z'/><path fill='#D88AE8' d='M5 13h2v1h-2zM6 14h2v1h-2z'/><path fill='#EE93D6' d='M6 15h2v1h-2zM7 16h1v1h-1z'/><path fill='#F8A3CF' d='M8 16h1v1h-1zM7 17h2v1h-2z'/></svg>"
+  },
+  {
+    "name": "@plankui",
+    "homepage": "https://plankui.com",
+    "url": "https://plankui.com/r/shadcn/{name}.json",
+    "description": "Free, MIT-licensed React components, blocks and charts for Tailwind CSS v4, with six themes and five styles that restyle every part at once.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect width='96' height='96' rx='24' fill='#2463EE'/><g transform='matrix(.94 -.2444 0 .94 23.56 27.25)'><path fill='#6C96F9' d='M12.6.5 18.6 6.5Q19 7 19 7.7V55.5Q19 58 16.5 58H8.5Q7.2 58 6.6 57.4L.7 51.4ZM45.1.7 51.1 6.7Q52 7.7 52 9.2V32.8Q52 36 48.8 36H22.1Q21.4 36 20.9 35.6L14.9 29.6Z'/><path fill='#fff' d='M2.5 0h8.8A1.7 1.7 0 0 1 13 1.7v1.05a.45.45 0 0 1-.45.45h-4.6a.45.45 0 0 0-.45.45v4.6a.45.45 0 0 0 .45.45h4.6a.45.45 0 0 1 .45.45V49.5a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 0 49.5v-47A2.5 2.5 0 0 1 2.5 0ZM16.1 0h26.7A3.2 3.2 0 0 1 46 3.2v23.6a3.2 3.2 0 0 1-3.2 3.2H16.1a1.6 1.6 0 0 1-1.6-1.6V7.75a.45.45 0 0 0-.45-.45h-4.6A.45.45 0 0 1 9 6.85v-1.8a.45.45 0 0 1 .45-.45h4.6a.45.45 0 0 0 .45-.45V1.6A1.6 1.6 0 0 1 16.1 0Z'/></g></svg>"
   },
   {
     "name": "@plate",
@@ -4062,6 +4112,14 @@
     "url": "https://www.shaderscn.com/r/{name}.json",
     "description": "Copy-paste shader sections and components for shadcn/ui, built on Paper Shaders.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='var(--foreground, #0a0a0a)'><path d='M0 5.2c4-3 8-3 12 0s8 3 12 0v3.4c-4 3-8 3-12 0s-8-3-12 0z' fill-opacity='.35'/><path d='M0 11.4c4-3 8-3 12 0s8 3 12 0v3.4c-4 3-8 3-12 0s-8-3-12 0z' fill-opacity='.65'/><path d='M0 17.6c4-3 8-3 12 0s8 3 12 0V21c-4 3-8 3-12 0s-8-3-12 0z'/></svg>"
+  },
+  {
+    "name": "@shakeeb",
+    "homepage": "https://mdshakeeb.vercel.app/docs",
+    "url": "https://mdshakeeb.vercel.app/r/{name}.json",
+    "description": "Interactive React components for navigating conversations and long pages and comparing work schedules.",
+    "author": "Shakeebul Islam",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='var(--foreground)'><path d='M0 19 8 5h5L5 19Zm6 4L16 5h5L11 23Zm8 0 8-14h5l-8 14Z'/></svg>"
   },
   {
     "name": "@shark",
@@ -5141,6 +5199,13 @@
     "url": "https://ui.visantlabs.com/r/{name}.json",
     "description": "Brand-aware React components, blocks and app kits from Visant Labs: tokens, motion and analog-sound feedback that dress in your brand.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='177.9 0 165 78.12' fill='var(--foreground)'><path d='M284.59,0l-106.69,39.05,58.41,39.07,106.94-39.07L284.59,0Zm-87.23,39.05l63.22-24.15,63.22,24.15-63.29,24.13-63.16-24.13Z'/><path d='M260.45,63.2L245.65,39.05L260.45,14.9L275.51,39.05Z'/></svg>"
+  },
+  {
+    "name": "@vui",
+    "homepage": "https://vui.homielab.com",
+    "url": "https://vui.homielab.com/r/{name}.json",
+    "description": "Vietnam UI: a design system drawn from Lý dynasty celadon, black lacquer and the lotus. React components, blocks and Vietnamese helpers (lunar calendar, VND, VietQR), light and dark themes, WCAG 2.2 AA.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='rotate(-4 32 32)'><rect x='6' y='6' width='52' height='52' rx='3' fill='var(--foreground)'/><rect x='10' y='10' width='44' height='44' rx='2' fill='none' stroke='var(--background)' stroke-width='2'/><path fill='var(--background)' d='M19 19h10l3 14 3-14h10l-9 25h-8z'/></g></svg>"
   },
   {
     "name": "@vyrn",
