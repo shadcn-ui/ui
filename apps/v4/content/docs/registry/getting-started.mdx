@@ -543,7 +543,7 @@ You can also test your registry with a namespace. From a project with a
 `components.json` file, add your registry URL template to the project.
 
 ```bash
-npx shadcn@latest registry add @acme=http://localhost:3000/r/{name}.json
+npx shadcn@latest registry add "@acme=http://localhost:3000/r/{name}.json"
 ```
 
 The `{name}` placeholder must resolve to an item JSON file. For example,
@@ -606,7 +606,7 @@ be served separately at `https://acme.com/r/registry.json`.
 They can add the namespace with the CLI.
 
 ```bash
-npx shadcn@latest registry add @acme=https://acme.com/r/{name}.json
+npx shadcn@latest registry add "@acme=https://acme.com/r/{name}.json"
 ```
 
 Or they can add it manually under the `registries` field in their
