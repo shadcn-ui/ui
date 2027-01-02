@@ -90,11 +90,19 @@ export default function BugReportForm() {
                     {...field}
                     id="form-rhf-demo-title"
                     aria-invalid={fieldState.invalid}
+                    aria-describedby={
+                      fieldState.invalid
+                        ? "form-rhf-demo-title-error"
+                        : undefined
+                    }
                     placeholder="Login button not working on mobile"
                     autoComplete="off"
                   />
                   {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
+                    <FieldError
+                      id="form-rhf-demo-title-error"
+                      errors={[fieldState.error]}
+                    />
                   )}
                 </Field>
               )}
@@ -115,6 +123,11 @@ export default function BugReportForm() {
                       rows={6}
                       className="min-h-24 resize-none"
                       aria-invalid={fieldState.invalid}
+                      aria-describedby={
+                        fieldState.invalid
+                          ? "form-rhf-demo-description-help form-rhf-demo-description-error"
+                          : "form-rhf-demo-description-help"
+                      }
                     />
                     <InputGroupAddon align="block-end">
                       <InputGroupText className="tabular-nums">
@@ -122,12 +135,15 @@ export default function BugReportForm() {
                       </InputGroupText>
                     </InputGroupAddon>
                   </InputGroup>
-                  <FieldDescription>
+                  <FieldDescription id="form-rhf-demo-description-help">
                     Include steps to reproduce, expected behavior, and what
                     actually happened.
                   </FieldDescription>
                   {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
+                    <FieldError
+                      id="form-rhf-demo-description-error"
+                      errors={[fieldState.error]}
+                    />
                   )}
                 </Field>
               )}
