@@ -14,6 +14,7 @@ export default defineConfig({
       "**/fixtures/**",
       "**/templates/**",
       "**/packages/tests/**",
+      "**/*.browser.test.*",
     ],
   },
   plugins: [

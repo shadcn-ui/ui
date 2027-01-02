@@ -5,6 +5,13 @@ on:
     branches: ["*"]
     paths:
       - "packages/react/**"
+      - "packages/shadcn/src/tailwind.css"
+      - "apps/v4/registry/**"
+      - "apps/v4/app/*.css"
+      - "apps/v4/package.json"
+      - "apps/v4/postcss.config.mjs"
+      - "apps/v4/vitest.browser.config.ts"
+      - "pnpm-lock.yaml"
       - ".github/workflows/browser-tests.yml"
 
 jobs:
@@ -54,3 +61,5 @@ jobs:
         run: pnpm --filter=@shadcn/react exec playwright install --with-deps chromium
 
       - run: pnpm --filter=@shadcn/react test:browser
+      - run: pnpm --filter=shadcn... build
+      - run: pnpm --filter=v4 test:browser

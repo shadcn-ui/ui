@@ -1,0 +1,4 @@
+@import "../app/globals.css";
+@import "./styles/style-nova.css" layer(base);
+
+@source "./bases/ui-sdk/ui/accordion.tsx";
