@@ -3,7 +3,20 @@ import { describe, expect, it } from "vitest"
 
 import { DEFAULT_CONFIG } from "@/registry/config"
 
-import { buildPresetUrlUpdate, DEFAULT_PRESET_CODE } from "./search-params"
+import {
+  buildPresetUrlUpdate,
+  DEFAULT_PRESET_CODE,
+  loadDesignSystemSearchParams,
+  resolvePresetParams,
+} from "./search-params"
+
+function resolveUrl(query: string) {
+  const searchParams = new URLSearchParams(query)
+  return resolvePresetParams(
+    loadDesignSystemSearchParams(searchParams),
+    searchParams
+  )
+}
 
 describe("DEFAULT_PRESET_CODE", () => {
   it("decodes to the default config", () => {
@@ -25,6 +38,7 @@ describe("buildPresetUrlUpdate", () => {
       item: "preview-02",
       size: 100,
       custom: false,
+      primary: null,
     })
 
     expect(update.preset).toBeTypeOf("string")
@@ -41,6 +55,7 @@ describe("buildPresetUrlUpdate", () => {
       item: "preview-02",
       size: 100,
       custom: false,
+      primary: null,
     })
 
     expect(update.template).toBe("start")
@@ -56,10 +71,67 @@ describe("buildPresetUrlUpdate", () => {
         item: "preview-02",
         size: 100,
         custom: false,
+        primary: null,
       },
       { template: "vite" }
     )
 
     expect(update.template).toBe("vite")
+  })
+
+  it("keeps the custom primary when a design system param changes", () => {
+    const update = buildPresetUrlUpdate(
+      {
+        ...DEFAULT_CONFIG,
+        preset: "b0",
+        template: "next",
+        item: "preview-02",
+        size: 100,
+        custom: false,
+        primary: "7c3aed",
+      },
+      { font: "geist" }
+    )
+
+    expect(decodePreset(update.preset as string)?.primary).toBe("7c3aed")
+  })
+
+  it("encodes the custom primary into a 'c' preset code", () => {
+    const update = buildPresetUrlUpdate({
+      ...DEFAULT_CONFIG,
+      preset: "b0",
+      template: "next",
+      item: "preview-02",
+      size: 100,
+      custom: false,
+      primary: "7c3aed",
+    })
+
+    expect(update.preset).toMatch(/^c/)
+    expect(update.primary).toBeNull()
+  })
+
+  it("returns to a 'b' preset code when the custom primary is removed", () => {
+    const update = buildPresetUrlUpdate({
+      ...DEFAULT_CONFIG,
+      preset: "c0Y9zJ0",
+      template: "next",
+      item: "preview-02",
+      size: 100,
+      custom: false,
+      primary: null,
+    })
+
+    expect(update.preset).toMatch(/^b/)
+  })
+})
+
+describe("resolvePresetParams", () => {
+  it("reads the custom primary from a 'c' preset code", () => {
+    expect(resolveUrl("preset=c0Y9zJ0").primary).toBe("7c3aed")
+  })
+
+  it("has no custom primary for a plain 'b' preset code", () => {
+    expect(resolveUrl("preset=b0").primary).toBeNull()
   })
 })
