@@ -64,7 +64,7 @@
   "@optics": "https://optics.agusmayol.com.ar/r/{name}.json",
   "@oui": "https://oui.mw10013.workers.dev/r/{name}.json",
   "@paceui": "https://ui.paceui.com/r/{name}.json",
-  "@plate": "https://platejs.org/r/{name}.json",
+  "@plate": "https://platejs.org/r/{style}/{name}.json",
   "@prompt-kit": "https://prompt-kit.com/c/{name}.json",
   "@prosekit": "https://prosekit.dev/r/{name}.json",
   "@phucbm": "https://phucbm.com/r/{name}.json",
