@@ -150,6 +150,31 @@ describe("applyRtlMapping", () => {
     expect(applyRtlMapping("data-[side=right]:slide-in-from-left-2")).toBe(
       "data-[side=right]:slide-in-from-left-2"
     )
+    expect(applyRtlMapping("data-[side=left]:slide-out-to-right")).toBe(
+      "data-[side=left]:slide-out-to-right"
+    )
+  })
+
+  it("transforms directional slide animations for non-physical variants", () => {
+    expect(applyRtlMapping("slide-in-from-right")).toBe("slide-in-from-end")
+    expect(applyRtlMapping("slide-out-to-right")).toBe("slide-out-to-end")
+    expect(applyRtlMapping("slide-in-from-left")).toBe("slide-in-from-start")
+    expect(applyRtlMapping("slide-out-to-left")).toBe("slide-out-to-start")
+    expect(applyRtlMapping("data-[state=open]:slide-in-from-right")).toBe(
+      "data-[state=open]:slide-in-from-end"
+    )
+    expect(applyRtlMapping("data-[state=closed]:slide-out-to-right")).toBe(
+      "data-[state=closed]:slide-out-to-end"
+    )
+    expect(applyRtlMapping("data-[state=open]:slide-in-from-left-10")).toBe(
+      "data-[state=open]:slide-in-from-start-10"
+    )
+    expect(applyRtlMapping("data-[state=open]:slide-in-from-top")).toBe(
+      "data-[state=open]:slide-in-from-top"
+    )
+    expect(applyRtlMapping("data-[state=closed]:slide-out-to-bottom")).toBe(
+      "data-[state=closed]:slide-out-to-bottom"
+    )
   })
 
   it("does not transform unrelated classes", () => {
@@ -1613,6 +1638,42 @@ function Foo({ className }) {
       <ChevronRightIcon className="rtl:rotate-180 ms-auto" />
       <ContextMenuContent side="inline-end" />
     </div>
+  )
+}
+`)
+  })
+
+  it("transforms SheetContent directional slide animations for RTL", async () => {
+    const input = `"use client"
+
+function SheetContent({ className, side = "right" }) {
+  return (
+    <div
+      className={cn(
+        side === "right" &&
+          "inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm",
+        side === "left" &&
+          "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm",
+        className
+      )}
+    />
+  )
+}
+`
+
+    expect(await transformDirection(input, true)).toBe(`"use client"
+
+function SheetContent({ className, side = "right" }) {
+  return (
+    <div
+      className={cn(
+        side === "right" &&
+          "inset-y-0 end-0 h-full w-3/4 border-s data-[state=closed]:slide-out-to-end data-[state=open]:slide-in-from-end sm:max-w-sm",
+        side === "left" &&
+          "inset-y-0 start-0 h-full w-3/4 border-e data-[state=closed]:slide-out-to-start data-[state=open]:slide-in-from-start sm:max-w-sm",
+        className
+      )}
+    />
   )
 }
 `)
