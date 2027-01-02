@@ -30,12 +30,13 @@ function TooltipContent({
   sideOffset = 4,
   align = "center",
   alignOffset = 0,
+  positionMethod = "fixed",
   children,
   ...props
 }: TooltipPrimitive.Popup.Props &
   Pick<
     TooltipPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
+    "align" | "alignOffset" | "positionMethod" | "side" | "sideOffset"
   >) {
   return (
     <TooltipPrimitive.Portal>
@@ -44,6 +45,7 @@ function TooltipContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
+        positionMethod={positionMethod}
         className="isolate z-50"
       >
         <TooltipPrimitive.Popup
