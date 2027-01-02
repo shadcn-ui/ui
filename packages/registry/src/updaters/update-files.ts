@@ -712,16 +712,24 @@ export function toAliasedImport(
   const keepExt = CODE_EXTENSIONS.includes(ext) ? "" : ext
   let noExt = rel.slice(0, rel.length - ext.length)
 
+  // The cwd alias already covers a leading /src segment. Only that
+  // segment is stripped: `src-*` names and `src` segments under other
+  // aliases are real path segments. A lone `src` (e.g. `src.tsx` at
+  // the root) is a file name, not the directory, so it is kept;
+  // `src/index` still collapses to the alias root below.
+  const stripSrc =
+    aliasKey === "cwd" && !useAliasRoot && noExt.startsWith("src/")
+  if (stripSrc) {
+    noExt = noExt.slice("src/".length)
+  }
+
   if (noExt.endsWith("/index")) {
     noExt = noExt.slice(0, -"/index".length)
+  } else if (stripSrc && noExt === "index" && keepExt === "") {
+    noExt = ""
   }
 
-  let suffix = noExt === "" ? "" : `/${noExt}`
-
-  // The alias already covers /src.
-  if (!useAliasRoot) {
-    suffix = suffix.replace("/src", "")
-  }
+  const suffix = noExt === "" ? "" : `/${noExt}`
 
   return `${aliasBase}${suffix}${keepExt}`
 }
