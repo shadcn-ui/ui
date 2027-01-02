@@ -1,5 +1,5 @@
 import { SocksClient, type SocksProxy } from "socks"
-import { Agent, Dispatcher, EnvHttpProxyAgent } from "undici"
+import { Agent, buildConnector, Dispatcher, EnvHttpProxyAgent } from "undici"
 
 const HTTP_PROXY_ENV_VARS = [
   "HTTPS_PROXY",
@@ -42,17 +42,28 @@ function parseSocksUrl(value: string): SocksProxy | undefined {
 }
 
 function createSocksAgent(proxy: SocksProxy): Agent {
+  const connectTls = buildConnector({})
+
   return new Agent({
     connect: (opts, callback) => {
+      const isHttps = opts.protocol === "https:"
+      const defaultPort = isHttps ? 443 : 80
+
       SocksClient.createConnection({
         proxy,
         command: "connect",
         destination: {
           host: opts.hostname ?? "",
-          port: Number(opts.port),
+          port: opts.port ? Number(opts.port) : defaultPort,
         },
       })
-        .then(({ socket }) => callback(null, socket))
+        .then(({ socket }) => {
+          if (isHttps) {
+            connectTls({ ...opts, httpSocket: socket }, callback)
+          } else {
+            callback(null, socket)
+          }
+        })
         .catch((err: Error) => callback(err, null))
     },
   })
