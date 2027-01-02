@@ -38,13 +38,13 @@ function TooltipContent({
       align={align}
       alignOffset={alignOffset}
       className={cn(
-        "cn-tooltip-content w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background data-starting-style:opacity-0 data-closed:fill-mode-forwards",
+        "cn-tooltip-content isolate w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background data-starting-style:opacity-0 data-closed:fill-mode-forwards",
         className
       )}
       {...props}
     >
       {children}
-      <TooltipPrimitive.TooltipArrow className="cn-tooltip-arrow bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
+      <TooltipPrimitive.TooltipArrow className="cn-tooltip-arrow -z-10 bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
     </TooltipPrimitive.TooltipContent>
   )
 }
