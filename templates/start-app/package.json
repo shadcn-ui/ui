@@ -34,7 +34,7 @@
     "eslint": "^10",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "typescript": "^6.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8"
   }
 }
