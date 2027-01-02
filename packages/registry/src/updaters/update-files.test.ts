@@ -3683,6 +3683,29 @@ describe("toAliasedImport", () => {
     expect(toAliasedImport(filePath, config, projectInfo)).toBe("@/pages/home")
   })
 
+  it.each([
+    ["components/src-utils/button.tsx", "@/components/src-utils/button"],
+    ["components/src/button.tsx", "@/components/src/button"],
+    ["components/src.tsx", "@/components/src"],
+    ["pages/src-button.tsx", "@/pages/src-button"],
+    ["src-utils/button.tsx", "@/src-utils/button"],
+    ["src.ts", "@/src"],
+    ["src/pages/src-button.tsx", "@/pages/src-button"],
+    ["src/index.ts", "@"],
+  ])(
+    "strips only the leading src directory under cwd from %s",
+    (filePath, expected) => {
+      const config = {
+        resolvedPaths: { cwd: "/app", components: "/app/components" },
+        aliases: { components: "@/components" },
+      } as Config
+
+      expect(
+        toAliasedImport(filePath, config, { aliasPrefix: "@" } as ProjectInfo)
+      ).toBe(expected)
+    }
+  )
+
   it("should preserve extensions for package imports that target bare wildcards", () => {
     const filePath = "src/components/ui/button.tsx"
     const config = {
@@ -3831,6 +3854,9 @@ describe("toAliasedImport", () => {
       expect(
         toAliasedImport("resources/js/routes/profile.ts", config, projectInfo)
       ).toBe("@/routes/profile")
+      expect(
+        toAliasedImport("resources/js/src/profile.ts", config, projectInfo)
+      ).toBe("@/src/profile")
       expect(
         toAliasedImport(
           "resources/js/components/ui/button.tsx",
