@@ -67,7 +67,13 @@ function ComboboxClear({
 }: React.ComponentProps<typeof ComboboxPrimitive.ComboboxClear>) {
   return (
     <ComboboxPrimitive.ComboboxClear
-      render={<InputGroupButton variant="ghost" size="icon-xs" />}
+      render={
+        <InputGroupButton
+          variant="ghost"
+          size="icon-xs"
+          data-combobox-clear=""
+        />
+      }
       className={cn("cn-combobox-clear", className)}
       {...props}
     >
@@ -111,7 +117,7 @@ function ComboboxInput({
         {showTrigger && (
           <ComboboxPrimitive.ComboboxTrigger
             render={<InputGroupButton size="icon-xs" variant="ghost" />}
-            className="cn-combobox-trigger group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
+            className="cn-combobox-trigger group-has-data-combobox-clear/input-group:hidden data-pressed:bg-transparent"
             disabled={disabled}
           >
             <IconPlaceholder
