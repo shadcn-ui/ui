@@ -316,6 +316,27 @@ describe("applyRtlMapping", () => {
     )
   })
 
+  it("respects explicit direction anywhere in a variant chain", () => {
+    const input =
+      "md:rtl:text-right hover:ltr:ml-2 sm:rtl:hover:translate-x-1/2 dark:focus:ltr:space-x-2"
+    expect(applyRtlMapping(input)).toBe(input)
+  })
+
+  it("still maps classes when a selector or custom variant contains rtl", () => {
+    expect(
+      applyRtlMapping("[&[data-state='a:rtl:b']]:ml-2 not-rtl:text-left")
+    ).toBe("[&[data-state='a:rtl:b']]:ms-2 not-rtl:text-start")
+  })
+
+  it("keeps manual direction overrides alongside automatic RTL styles", async () => {
+    const result = await transformWithRtl(
+      '<div className="md:ml-2 md:rtl:mr-4 md:ltr:translate-x-1/2" />'
+    )
+    expect(result).toBe(
+      '<div className="md:ms-2 md:rtl:mr-4 md:ltr:translate-x-1/2" />'
+    )
+  })
+
   it("skips manually specified ltr:/rtl: translate pairs", () => {
     expect(applyRtlMapping("ltr:-translate-x-1/2 rtl:-translate-x-1/2")).toBe(
       "ltr:-translate-x-1/2 rtl:-translate-x-1/2"
