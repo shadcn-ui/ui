@@ -2,6 +2,8 @@ import * as React from "react"
 
 import type { UseRenderComponentProps } from "../use-render"
 
+const ANCHOR_FLOOR_ATTRIBUTE = "data-message-scroller-anchor-floor"
+
 // Default scrollEdgeThreshold. Sub-pixel tolerance so edge detection does not
 // flicker across engines that round scrollTop differently.
 const DEFAULT_SCROLL_EDGE_THRESHOLD = 8
@@ -207,6 +209,7 @@ const EMPTY_MESSAGE_SCROLLER_VISIBILITY_STATE: MessageScrollerVisibilityState =
   }
 
 export {
+  ANCHOR_FLOOR_ATTRIBUTE,
   AUTOSCROLLING_CLEAR_DELAY,
   DEFAULT_SCROLL_EDGE_THRESHOLD,
   DEFAULT_SCROLL_MARGIN,
