@@ -191,13 +191,14 @@ function Sidebar({
         data-sidebar="sidebar"
         data-slot="sidebar"
         data-mobile="true"
-        className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+        className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground"
         style={
           {
             "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
           } as React.CSSProperties
         }
         side={side}
+        showCloseButton={false}
         {...props}
       >
         <SheetHeader className="sr-only">
