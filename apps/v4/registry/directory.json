@@ -2775,6 +2775,14 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='var(--foreground)'><circle cx='12' cy='12' r='7.2'/><circle cx='18.6' cy='12.0' r='3.4'/><circle cx='16.67' cy='16.67' r='3.4'/><circle cx='12.0' cy='18.6' r='3.4'/><circle cx='7.33' cy='16.67' r='3.4'/><circle cx='5.4' cy='12.0' r='3.4'/><circle cx='7.33' cy='7.33' r='3.4'/><circle cx='12.0' cy='5.4' r='3.4'/><circle cx='16.67' cy='7.33' r='3.4'/></svg>"
   },
   {
+    "name": "@mauvi-ui",
+    "homepage": "https://jzdkg.github.io/mauvi-ui/",
+    "url": "https://jzdkg.github.io/mauvi-ui/r/{name}.json",
+    "description": "60 open-source React components for AI agent interfaces: tool calls, approvals, activity logs, traces, queues and diffs. MIT, no Tailwind required.",
+    "author": "JZDKG",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='#5844c6'/><path fill='white' d='M6 24V8h4l6 9 6-9h4v16h-4V14l-6 9-6-9v10Z'/></svg>"
+  },
+  {
     "name": "@mcpblocks",
     "homepage": "https://mcpblocks.dev",
     "url": "https://mcpblocks.dev/r/{name}.json",
