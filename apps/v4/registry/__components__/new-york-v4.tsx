@@ -3222,6 +3222,16 @@ export const Components: Record<string, any> = {
       ) || "toggle-group-spacing"
     return { default: mod.default || mod[exportName] }
   }),
+  "toggle-group-vertical": React.lazy(async () => {
+    const mod = await import(
+      "@/registry/new-york-v4/examples/toggle-group-vertical"
+    )
+    const exportName =
+      Object.keys(mod).find(
+        (key) => typeof mod[key] === "function" || typeof mod[key] === "object"
+      ) || "toggle-group-vertical"
+    return { default: mod.default || mod[exportName] }
+  }),
   "toggle-demo": React.lazy(async () => {
     const mod = await import("@/registry/new-york-v4/examples/toggle-demo")
     const exportName =

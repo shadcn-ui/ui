@@ -385,6 +385,7 @@ const shards: Record<
       "toggle-group-sm",
       "toggle-group-single",
       "toggle-group-spacing",
+      "toggle-group-vertical",
       "toggle-demo",
       "toggle-disabled",
       "toggle-lg",

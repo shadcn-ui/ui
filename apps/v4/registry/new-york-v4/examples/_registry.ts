@@ -2459,6 +2459,17 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "toggle-group-vertical",
+    type: "registry:example",
+    registryDependencies: ["toggle-group"],
+    files: [
+      {
+        path: "examples/toggle-group-vertical.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "toggle-demo",
     type: "registry:example",
     registryDependencies: ["toggle"],
