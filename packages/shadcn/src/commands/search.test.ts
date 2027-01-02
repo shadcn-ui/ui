@@ -1,4 +1,5 @@
 import { ensureRegistriesInConfig } from "@/src/utils/registries"
+import { loadEnvFiles } from "@shadcn/registry/internal/env-loader"
 import { getConfig } from "@shadcn/registry/internal/get-config"
 import { searchRegistries } from "@shadcn/registry/internal/registry/search"
 import fsExtra from "fs-extra"
@@ -158,7 +159,10 @@ describe("search command", () => {
       })
     ).rejects.toThrow("process.exit:0")
 
-    expect(searchRegistries).toHaveBeenCalled()
+    expect(searchRegistries).toHaveBeenCalledWith(
+      ["@shadcn"],
+      expect.objectContaining({ limit: 100, offset: 0 })
+    )
     expect(log).toHaveBeenCalledWith(
       expect.stringContaining("Found 2 items in @shadcn")
     )
@@ -167,6 +171,45 @@ describe("search command", () => {
       expect.stringContaining('"pagination"')
     )
 
+    log.mockRestore()
+    exit.mockRestore()
+  })
+
+  it.each([
+    ["limit", "-1"],
+    ["limit", "0.5"],
+    ["limit", "9007199254740992"],
+    ["offset", "-1"],
+    ["offset", "2abc"],
+    ["offset", ""],
+  ])("rejects --%s %j before loading registries", async (option, value) => {
+    const exit = mockProcessExit()
+
+    await expect(
+      search.parseAsync(["@shadcn", `--${option}`, value], { from: "user" })
+    ).rejects.toMatchObject({
+      issues: [expect.objectContaining({ path: [option] })],
+    })
+
+    expect(loadEnvFiles).not.toHaveBeenCalled()
+    expect(searchRegistries).not.toHaveBeenCalled()
+    exit.mockRestore()
+  })
+
+  it("preserves a zero limit and a positive offset", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {})
+    const exit = mockProcessExit()
+
+    await expect(
+      search.parseAsync(["@shadcn", "--limit", "0", "--offset", "2"], {
+        from: "user",
+      })
+    ).rejects.toThrow("process.exit:0")
+
+    expect(searchRegistries).toHaveBeenCalledWith(
+      ["@shadcn"],
+      expect.objectContaining({ limit: 0, offset: 2 })
+    )
     log.mockRestore()
     exit.mockRestore()
   })
