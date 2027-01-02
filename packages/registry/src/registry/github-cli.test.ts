@@ -121,7 +121,7 @@ describe("github-cli", () => {
           "github.com",
           `repos/acme/ui/contents/components/ui/button.tsx?ref=${SHA}`,
           "-H",
-          "Accept: application/vnd.github.raw+json",
+          "Accept: application/vnd.github.raw",
           "-H",
           "X-GitHub-Api-Version: 2022-11-28",
         ],
@@ -299,9 +299,7 @@ describe("github-cli", () => {
       ).resolves.toBe("file content")
 
       expect(capturedHeaders?.get("authorization")).toBe("Bearer test-token")
-      expect(capturedHeaders?.get("accept")).toBe(
-        "application/vnd.github.raw+json"
-      )
+      expect(capturedHeaders?.get("accept")).toBe("application/vnd.github.raw")
       expect(capturedHeaders?.get("x-github-api-version")).toBe("2022-11-28")
     })
 
