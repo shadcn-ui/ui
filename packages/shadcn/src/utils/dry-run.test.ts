@@ -1226,6 +1226,25 @@ describe("formatDryRunResult --diff", () => {
     expect(output).toContain("size-9")
   })
 
+  it("should show a semicolon change inside a string literal", () => {
+    const result = createResult({
+      files: [
+        {
+          path: "components/ui/button.tsx",
+          action: "overwrite",
+          content: 'const separator = ";"',
+          existingContent: 'const separator = ""',
+          type: "registry:ui",
+        },
+      ],
+    })
+
+    const output = formatDryRunResult(result, ["button"], { diff: "button" })
+
+    expect(output).not.toContain("Formatting-only changes")
+    expect(output).toContain('const separator = ";"')
+  })
+
   it("should detect semicolon-only differences as formatting-only", () => {
     const result = createResult({
       files: [
