@@ -1827,13 +1827,6 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='currentColor'><path fill-rule='evenodd' d='M0 0H32V32H0ZM2.5 2.5V29.5H29.5V2.5Z'/><path d='M5 5H27V13.4L5 17Z'/><path d='M5 21.5L27 17.9V27H5Z'/></svg>"
   },
   {
-    "name": "@framecn",
-    "homepage": "https://framecn.vercel.app",
-    "url": "https://framecn.vercel.app/r/{name}.json",
-    "description": "Beautiful videos, made simple. Ready to use, customizable video components for React.",
-    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4'/><g stroke='var(--foreground)' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M6.72 4.36v2.36M27.96 25.6H25.6m-4.13 0H13.8c-3.337 0-5.007 0-6.043-1.037S6.72 21.857 6.72 18.52v-7.67M25.6 27.96v-11.8c0-4.45 0-6.675-1.383-8.057S20.61 6.72 16.16 6.72H4.36' stroke-width='1.77'/><path d='m21.824 16.16-5.664 5.664M20.691 9.93 9.93 20.69' stroke-width='2.266'/></g></svg>"
-  },
-  {
     "name": "@furin",
     "homepage": "https://furin.dev",
     "url": "https://furin.dev/r/{name}.json",
