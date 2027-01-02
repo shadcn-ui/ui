@@ -25,6 +25,17 @@
 }
 
 /* Custom variants */
+/* React Aria restores focus from script, which browsers treat as keyboard focus.
+   Use its own data-focus-visible there. Text inputs keep the native behavior. */
+@custom-variant focus-visible {
+  &:is(
+    :where([data-rac])[data-focus-visible],
+    :where(:not([data-rac]), input, textarea):focus-visible
+  ) {
+    @slot;
+  }
+}
+
 @custom-variant data-open {
   &:where([data-state="open"]),
   &:where([data-open]:not([data-open="false"])) {
