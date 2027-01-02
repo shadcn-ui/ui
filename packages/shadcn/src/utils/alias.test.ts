@@ -28,6 +28,26 @@ describe("deriveAliasFromComponents", () => {
   test("returns an empty string when components alias has no sibling base", () => {
     expect(deriveAliasFromComponents("#custom/ui", "lib")).toBe("")
   })
+
+  test("normalizes trailing slashes on components and lib aliases", () => {
+    expect(deriveAliasFromComponents("@/components/", "ui")).toBe(
+      "@/components/ui"
+    )
+    expect(deriveAliasFromComponents("@/components/", "lib")).toBe("@/lib")
+    expect(deriveAliasFromComponents("@/components/", "hooks")).toBe("@/hooks")
+    expect(deriveAliasFromComponents("#custom/components/", "utils")).toBe(
+      "#custom/lib/utils"
+    )
+    expect(
+      deriveAliasFromComponents("#custom/components/", "utils", "#custom/lib/")
+    ).toBe("#custom/lib/utils")
+    expect(getInitAliasDefaults("@/components/")).toEqual({
+      ui: "@/components/ui",
+      lib: "@/lib",
+      hooks: "@/hooks",
+      utils: "@/lib/utils",
+    })
+  })
 })
 
 describe("getInitAliasDefaults", () => {
