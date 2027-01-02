@@ -2188,7 +2188,7 @@
   {
     "name": "@iconaut",
     "homepage": "https://iconaut.design",
-    "url": "https://iconaut.design/r/{name}.json",
+    "url": "https://www.iconaut.design/r/{name}.json",
     "description": "Free, MIT-licensed icons in line, solid and duotone on one 24 by 24 grid, each drawn natively at 16, 20 and 24px. Each one installs as a React component without dependencies.",
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='var(--foreground)'><path fill-rule='evenodd' d='M7.50 3.00H16.50A4.50 4.50 0 0 1 21.00 7.50V16.50A4.50 4.50 0 0 1 16.50 21.00H7.50A4.50 4.50 0 0 1 3.00 16.50V7.50A4.50 4.50 0 0 1 7.50 3.00ZM8.94 9.48H8.94A1.26 1.26 0 0 1 10.20 10.74V13.26A1.26 1.26 0 0 1 8.94 14.52H8.94A1.26 1.26 0 0 1 7.68 13.26V10.74A1.26 1.26 0 0 1 8.94 9.48ZM15.06 9.48H15.06A1.26 1.26 0 0 1 16.32 10.74V13.26A1.26 1.26 0 0 1 15.06 14.52H15.06A1.26 1.26 0 0 1 13.80 13.26V10.74A1.26 1.26 0 0 1 15.06 9.48Z'/></svg>"
   },
