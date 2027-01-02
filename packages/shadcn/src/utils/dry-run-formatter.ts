@@ -33,13 +33,12 @@ function formatHeader(componentNames: string[]) {
   )}`
 }
 
-// Check if a CSS path matches a filter.
+function normalizeFilterPath(value: string) {
+  return value.replace(/\\/g, "/")
+}
+
 function matchesCssPath(cssPath: string, filterPath: string) {
-  return (
-    cssPath === filterPath ||
-    cssPath.includes(filterPath) ||
-    cssPath.endsWith(filterPath)
-  )
+  return normalizeFilterPath(cssPath).includes(normalizeFilterPath(filterPath))
 }
 
 // Push a content box (border + lines + border) into the output.
@@ -461,18 +460,13 @@ function formatFontsSection(result: DryRunResult, lines: string[]) {
 // Resolve a partial path filter against the file list.
 // Returns matching files. Supports partial matching (e.g. "button" matches "components/ui/button.tsx").
 export function resolveFilterPath(files: DryRunFile[], filterPath: string) {
-  // Exact match first.
-  const exact = files.filter((f) => f.path === filterPath)
+  const filter = normalizeFilterPath(filterPath)
+  const exact = files.filter((f) => normalizeFilterPath(f.path) === filter)
   if (exact.length > 0) {
     return exact
   }
 
-  // Partial match: check if the filter appears in the path.
-  return files.filter(
-    (f) =>
-      f.path.includes(filterPath) ||
-      f.path.replace(/\\/g, "/").includes(filterPath)
-  )
+  return files.filter((f) => normalizeFilterPath(f.path).includes(filter))
 }
 
 type HunkEntry = {
