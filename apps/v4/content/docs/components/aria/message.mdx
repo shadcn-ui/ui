@@ -145,6 +145,31 @@ Use `MessageHeader` for a sender name and `MessageFooter` for metadata such as a
   previewClassName="h-auto theme-blue"
 />
 
+## Timestamps
+
+Use a `<time>` element in `MessageFooter` to display the send time. Keep the ISO timestamp in `dateTime` and format the visible text with `Intl.DateTimeFormat`.
+
+```tsx showLineNumbers
+const formatter = new Intl.DateTimeFormat("en-US", {
+  timeStyle: "short",
+  timeZone: "America/New_York",
+})
+
+function SentTime({ sentAt }: { sentAt: Date }) {
+  return (
+    <MessageFooter>
+      <time dateTime={sentAt.toISOString()}>{formatter.format(sentAt)}</time>
+    </MessageFooter>
+  )
+}
+```
+
+Render `<SentTime sentAt={message.sentAt} />` after `Bubble` inside `MessageContent`. For one timestamp per `MessageGroup`, include it only in the last message.
+
+- Replace the example locale and time zone with the reader's preferences.
+- For relative times like "2 minutes ago", use `Intl.RelativeTimeFormat` and keep the same `dateTime` value.
+- If you hide the time until hover, also reveal it on keyboard focus and tap.
+
 ## Actions
 
 Place message-level actions in `MessageFooter`, such as copy, retry, or feedback buttons.
@@ -239,7 +264,7 @@ Displays content above the message, such as a sender name. Stays aligned to the 
 
 ### MessageFooter
 
-Displays content below the message, such as status or actions. Aligns to the message side.
+Displays content below the message, such as a timestamp, status, or actions. Aligns to the message side.
 
 | Prop        | Type     | Default | Description                                |
 | ----------- | -------- | ------- | ------------------------------------------ |
