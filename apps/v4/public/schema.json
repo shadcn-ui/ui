@@ -115,7 +115,10 @@
           "oneOf": [
             {
               "type": "string",
-              "pattern": "\\{name\\}"
+              "anyOf": [
+                { "pattern": "\\{name\\}" },
+                { "pattern": "^[a-zA-Z0-9-]+/[a-zA-Z0-9._-]+(#\\S+)?$" }
+              ]
             },
             {
               "type": "object",

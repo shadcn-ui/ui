@@ -2,7 +2,11 @@ import { createHash } from "crypto"
 import path from "path"
 import { Config, getTargetStyleFromConfig } from "@/src/get-config"
 import { getProjectTailwindVersionFromConfig } from "@/src/get-project-info"
-import { isGitHubItemAddress, resolveItemAddress } from "@/src/registry/address"
+import {
+  expandGitHubNamespace,
+  isGitHubItemAddress,
+  resolveItemAddress,
+} from "@/src/registry/address"
 import {
   getRegistryBaseColor,
   getShadcnRegistryIndex,
@@ -48,7 +52,7 @@ export function resolveRegistryItemsFromRegistries(
   config: Config
 ) {
   const registryHeaders: Record<string, Record<string, string>> = {}
-  const resolvedItems = [...items]
+  const resolvedItems = items.map((item) => expandGitHubNamespace(item, config))
 
   if (!config?.registries) {
     setRegistryHeaders({})
@@ -89,7 +93,8 @@ export async function fetchRegistryItems(
   }
 
   const results = await Promise.all(
-    items.map(async (item) => {
+    items.map(async (address) => {
+      const item = expandGitHubNamespace(address, config)
       const resolvedAddress = resolveItemAddress(item)
 
       if (resolvedAddress.scheme === "github") {
@@ -159,7 +164,9 @@ export async function resolveRegistryTree(
   let allDependencyItems: z.infer<typeof registryItemWithSourceSchema>[] = []
   let allDependencyRegistryNames: string[] = []
 
-  const uniqueNames = Array.from(new Set(names))
+  const uniqueNames = Array.from(
+    new Set(names.map((name) => expandGitHubNamespace(name, config)))
+  )
 
   const results = await fetchRegistryItems(uniqueNames, config, options)
 
@@ -307,7 +314,7 @@ export async function resolveRegistryTree(
     sourceMap.set(item, source)
   })
 
-  payload = topologicalSortRegistryItems(payload, sourceMap)
+  payload = topologicalSortRegistryItems(payload, sourceMap, config)
 
   // Sort the payload so that registry:theme items come first,
   // while maintaining the relative order of all items.
@@ -678,7 +685,8 @@ function extractItemIdentifierFromDependency(dependency: string) {
 
 function topologicalSortRegistryItems(
   items: z.infer<typeof registryItemWithSourceSchema>[],
-  sourceMap: Map<z.infer<typeof registryItemWithSourceSchema>, string>
+  sourceMap: Map<z.infer<typeof registryItemWithSourceSchema>, string>,
+  config: Config
 ) {
   const itemMap = new Map<
     string,
@@ -725,7 +733,8 @@ function topologicalSortRegistryItems(
     const itemHash = computeItemHash(item, itemSource)
 
     if (item.registryDependencies) {
-      item.registryDependencies.forEach((dep) => {
+      item.registryDependencies.forEach((dependency) => {
+        const dep = expandGitHubNamespace(dependency, config)
         let depHash: string | undefined
 
         const exactMatches = depToHashes.get(dep) || []

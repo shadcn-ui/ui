@@ -86,6 +86,44 @@ describe("addRegistriesToConfig", () => {
     }
   })
 
+  it("should write a GitHub registry to components.json", async () => {
+    const tempDir = await fs.mkdtemp(path.join(tmpdir(), "shadcn-test-"))
+    const componentsJsonFile = path.join(tempDir, "components.json")
+
+    await fs.writeJson(componentsJsonFile, { style: "new-york" })
+
+    try {
+      await addRegistriesToConfig(["@acme=acme/ui#v1.2.0"], tempDir, {
+        silent: true,
+      })
+
+      const config = await fs.readJson(componentsJsonFile)
+      expect(config.registries).toEqual({ "@acme": "acme/ui#v1.2.0" })
+    } finally {
+      await fs.rm(tempDir, { recursive: true })
+    }
+  })
+
+  it("should refuse a value that is not a URL template or GitHub registry", async () => {
+    const tempDir = await fs.mkdtemp(path.join(tmpdir(), "shadcn-test-"))
+    const componentsJsonFile = path.join(tempDir, "components.json")
+
+    await fs.writeJson(componentsJsonFile, { style: "new-york" })
+
+    try {
+      await expect(
+        addRegistriesToConfig(["@acme=acme/ui/button"], tempDir, {
+          silent: true,
+        })
+      ).rejects.toThrow("Invalid registry URL")
+      expect(await fs.readJson(componentsJsonFile)).toEqual({
+        style: "new-york",
+      })
+    } finally {
+      await fs.rm(tempDir, { recursive: true })
+    }
+  })
+
   it("should prefer components.json over package.json when both exist", async () => {
     const tempDir = await fs.mkdtemp(path.join(tmpdir(), "shadcn-test-"))
     const componentsJsonFile = path.join(tempDir, "components.json")

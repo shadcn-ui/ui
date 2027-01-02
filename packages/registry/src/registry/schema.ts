@@ -1,12 +1,28 @@
+import { isGitHubRegistrySource } from "@/src/registry/github-source"
 import { z } from "zod"
+
+function isRegistryUrlOrGitHubSource(value: string) {
+  if (value.includes("{name}")) {
+    return true
+  }
+
+  try {
+    return isGitHubRegistrySource(value)
+  } catch {
+    // The source has an invalid ref.
+    return false
+  }
+}
 
 // Note: if you edit the schema here, you must also edit the schema in the
 // apps/v4/public/schema/registry-item.json file.
 
 export const registryConfigItemSchema = z.union([
   // Simple string format: "https://example.com/{name}.json"
-  z.string().refine((s) => s.includes("{name}"), {
-    message: "Registry URL must include {name} placeholder",
+  // or a GitHub registry: "owner/repo", "owner/repo#ref"
+  z.string().refine(isRegistryUrlOrGitHubSource, {
+    message:
+      "Registry URL must include {name} placeholder or be a GitHub repository (owner/repo or owner/repo#ref)",
   }),
   // Advanced object format with auth options
   z.object({
