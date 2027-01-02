@@ -2768,6 +2768,13 @@
     "logo": "<svg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'><rect width='32' height='32' rx='8' fill='var(--foreground)'/><path d='M16 6C12.134 6 9 9.134 9 13C9 18.25 16 26 16 26C16 26 23 18.25 23 13C23 9.134 19.866 6 16 6Z' fill='var(--background)'/><circle cx='16' cy='13' r='3' fill='var(--foreground)'/></svg>"
   },
   {
+    "name": "@marvie",
+    "homepage": "https://moodizone.github.io/marvie-ui-kit/",
+    "url": "https://moodizone.github.io/marvie-ui-kit/r/{name}.json",
+    "description": "React Native components for Expo, styled with Tailwind CSS 4 through Uniwind: inputs, navigation, cards, store, calendar and charts, with light, dark and right-to-left support.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke='var(--foreground)' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'><path d='M16 76V26L48 58L80 26V76'/></svg>"
+  },
+  {
     "name": "@materialcn",
     "homepage": "https://github.com/guillermo-rebolledo/materialcn",
     "url": "https://guillermo-rebolledo.github.io/materialcn/r/{name}.json",
