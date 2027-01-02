@@ -251,6 +251,8 @@ const [date, setDate] = React.useState<CalendarValue>(todayDate())
 
 Render `Toaster` once near the root and call `toast()` from the `toast` component. Not `toast.add()` (Base UI) and not `sonner`.
 
+`Toaster` defaults to `side="bottom"` and `align="end"`. Use `side="top"` and `align="start"`, `"center"`, or `"end"` to change its placement. Start and end follow the page direction.
+
 **Incorrect:**
 
 ```tsx
