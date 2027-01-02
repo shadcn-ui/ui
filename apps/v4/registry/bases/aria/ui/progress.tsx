@@ -80,7 +80,7 @@ function ProgressTrack({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       className={cn(
-        "cn-progress-track relative flex w-full items-center overflow-x-hidden",
+        "cn-progress-track relative flex w-full items-center overflow-x-hidden forced-colors:outline",
         className
       )}
       data-slot="progress-track"
@@ -99,7 +99,10 @@ function ProgressIndicator({
   return (
     <span
       data-slot="progress-indicator"
-      className={cn("cn-progress-indicator h-full transition-all", className)}
+      className={cn(
+        "cn-progress-indicator h-full transition-all forced-colors:bg-[Highlight]",
+        className
+      )}
       style={{
         ...style,
         width: `${isIndeterminate ? 100 : (percentage ?? 0)}%`,
