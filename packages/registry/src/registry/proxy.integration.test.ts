@@ -1,4 +1,6 @@
+import { readFileSync } from "fs"
 import { createServer, type Server } from "http"
+import { createServer as createHttpsServer } from "https"
 import {
   connect as netConnect,
   createServer as netCreateServer,
@@ -6,10 +8,20 @@ import {
   type Server as NetServer,
   type Socket,
 } from "net"
+import path from "path"
+import * as tls from "tls"
+import { rootCertificates } from "tls"
 import { fetch } from "undici"
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest"
 
 import { createProxyDispatcher } from "./proxy"
+
+// Added in Node 22.15; @types/node here predates it, hence the cast.
+const setDefaultCACertificates = (
+  tls as unknown as {
+    setDefaultCACertificates?: (certs: string[]) => void
+  }
+).setDefaultCACertificates
 
 const PROXY_ENV_VARS = [
   "HTTP_PROXY",
@@ -24,6 +36,9 @@ const PROXY_ENV_VARS = [
 
 let originServer: Server
 let originUrl: string
+let httpsOriginServer: ReturnType<typeof createHttpsServer>
+let httpsOriginPort: number
+let httpsOriginCert: string
 let proxyServer: Server
 let proxyUrl: string
 let socksServer: NetServer
@@ -57,9 +72,8 @@ function close(server: Server | NetServer): Promise<void> {
 }
 
 // Minimal SOCKS5 server (no auth) for integration tests. Implements the
-// CONNECT command for IPv4 and domain destinations — enough to route an
-// HTTP fetch through it. References RFC 1928.
-function createSocksServer(): NetServer {
+// CONNECT command for IPv4 and domain destinations. References RFC 1928.
+function createSocksServer(defaultPorts: Map<number, number>): NetServer {
   return netCreateServer((client: Socket) => {
     let phase: "greeting" | "request" | "tunneling" = "greeting"
     let buffer = Buffer.alloc(0)
@@ -105,7 +119,8 @@ function createSocksServer(): NetServer {
         const port = buffer.readUInt16BE(headerLen - 2)
         socksHits.push({ host, port })
 
-        const upstream = netConnect(port, host, () => {
+        const upstreamPort = defaultPorts.get(port) ?? port
+        const upstream = netConnect(upstreamPort, host, () => {
           // Reply: success, IPv4, 0.0.0.0:0 as bound address (acceptable per RFC).
           client.write(Buffer.from([0x05, 0x00, 0x00, 0x01, 0, 0, 0, 0, 0, 0]))
           phase = "tunneling"
@@ -131,6 +146,24 @@ beforeAll(async () => {
     res.end(JSON.stringify({ from: "origin" }))
   })
   originUrl = await listen(originServer)
+
+  // This self-signed certificate is intentionally outside Node's trust store.
+  const tlsFixture = path.resolve(__dirname, "../../test/fixtures/socks-tls")
+  httpsOriginCert = readFileSync(
+    path.join(tlsFixture, "localhost-cert.pem"),
+    "utf8"
+  )
+  httpsOriginServer = createHttpsServer(
+    {
+      key: readFileSync(path.join(tlsFixture, "localhost-key.pem")),
+      cert: httpsOriginCert,
+    },
+    (_req, res) => {
+      res.writeHead(200, { "Content-Type": "application/json" })
+      res.end(JSON.stringify({ from: "https-origin" }))
+    }
+  )
+  httpsOriginPort = (await listenTcp(httpsOriginServer)).port
 
   // The test proxy is CONNECT-only — it tunnels TCP via the `connect` handler
   // below. Direct HTTP requests (treating the proxy as an origin server) are
@@ -160,7 +193,14 @@ beforeAll(async () => {
   })
   proxyUrl = await listen(proxyServer)
 
-  socksServer = createSocksServer()
+  // Forward standard ports to ephemeral ports so the test needs no privileged
+  // binds. The proxy still records the actual port requested by the client.
+  socksServer = createSocksServer(
+    new Map([
+      [80, Number(new URL(originUrl).port)],
+      [443, httpsOriginPort],
+    ])
+  )
   const socksAddr = await listenTcp(socksServer)
   socksUrl = `socks5://${socksAddr.host}:${socksAddr.port}`
 
@@ -172,6 +212,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await close(originServer)
+  await close(httpsOriginServer)
   await close(proxyServer)
   await close(socksServer)
   for (const name of PROXY_ENV_VARS) {
@@ -256,6 +297,68 @@ describe("proxy dispatcher integration", () => {
   })
 
   describe("SOCKS via ALL_PROXY", () => {
+    it("uses port 80 for HTTP without an explicit port", async () => {
+      const dispatcher = createProxyDispatcher({ ALL_PROXY: socksUrl })!
+      try {
+        const response = await fetch("http://127.0.0.1/test.json", {
+          dispatcher,
+        })
+        expect(await response.json()).toEqual({ from: "origin" })
+        expect(socksHits).toEqual([{ host: "127.0.0.1", port: 80 }])
+      } finally {
+        await dispatcher.close()
+      }
+    })
+
+    it.each(["default", "explicit"] as const)(
+      "uses TLS and verifies the certificate for HTTPS (%s port)",
+      async (portKind) => {
+        const dispatcher = createProxyDispatcher({ ALL_PROXY: socksUrl })!
+        const url = new URL("https://127.0.0.1/test.json")
+        if (portKind === "explicit") {
+          url.port = String(httpsOriginPort)
+        }
+
+        try {
+          await expect(fetch(url, { dispatcher })).rejects.toMatchObject({
+            cause: { code: "DEPTH_ZERO_SELF_SIGNED_CERT" },
+          })
+          expect(socksHits).toEqual([
+            { host: url.hostname, port: Number(url.port || 443) },
+          ])
+        } finally {
+          await dispatcher.close()
+        }
+      }
+    )
+    ;(setDefaultCACertificates ? it : it.skip).each([
+      "default",
+      "explicit",
+    ] as const)(
+      "completes an HTTPS request through the SOCKS tunnel (%s port)",
+      async (portKind) => {
+        // Trust the fixture certificate for this test only, so the full
+        // request (not just the TLS handshake failure) is exercised.
+        setDefaultCACertificates!([...rootCertificates, httpsOriginCert])
+        const dispatcher = createProxyDispatcher({ ALL_PROXY: socksUrl })!
+        const url = new URL("https://localhost/test.json")
+        if (portKind === "explicit") {
+          url.port = String(httpsOriginPort)
+        }
+
+        try {
+          const response = await fetch(url, { dispatcher })
+          expect(await response.json()).toEqual({ from: "https-origin" })
+          expect(socksHits).toEqual([
+            { host: url.hostname, port: Number(url.port || 443) },
+          ])
+        } finally {
+          setDefaultCACertificates!([...rootCertificates])
+          await dispatcher.close()
+        }
+      }
+    )
+
     it.each(["ALL_PROXY", "all_proxy"] as const)(
       "routes HTTP requests through the SOCKS5 proxy when %s=socks5://...",
       async (name) => {
