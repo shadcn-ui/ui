@@ -124,6 +124,8 @@ describe("search command", () => {
       search.parseAsync(
         [
           "@acme",
+          "@custom/registry",
+          "@shadcn/registry",
           "acme/ui",
           "https://example.com/registry.json",
           "--cwd",
@@ -136,7 +138,7 @@ describe("search command", () => {
     ).rejects.toThrow("process.exit:0")
 
     expect(ensureRegistriesInConfig).toHaveBeenCalledWith(
-      ["@acme/registry"],
+      ["@acme/registry", "@custom/registry"],
       expect.any(Object),
       {
         silent: true,

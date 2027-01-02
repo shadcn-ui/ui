@@ -10,6 +10,7 @@ import { BUILTIN_REGISTRIES } from "@shadcn/registry/internal/registry/constants
 import { clearRegistryContext } from "@shadcn/registry/internal/registry/context"
 import {
   findUnknownSearchTypes,
+  normalizeSearchRegistry,
   printSearchResults,
   resolveSearchRegistries,
   SEARCHABLE_TYPES,
@@ -152,6 +153,7 @@ export const search = new Command()
       const { config: updatedConfig, newRegistries } =
         await ensureRegistriesInConfig(
           registries
+            .map(normalizeSearchRegistry)
             .filter(
               (registry) =>
                 registry.startsWith("@") &&
