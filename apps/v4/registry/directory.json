@@ -2316,6 +2316,13 @@
     "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='currentColor' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><path d='M16 3.5 26.8 9.75 16 16 5.2 9.75z'/><path d='M5.2 9.75 16 16v12.5L5.2 22.25z' fill-opacity='.55'/><path d='M26.8 9.75 16 16v12.5l10.8-6.25z' fill-opacity='.22'/></svg>"
   },
   {
+    "name": "@istmx",
+    "homepage": "https://ui.istmx.xyz",
+    "url": "https://ui.istmx.xyz/r/{name}.json",
+    "description": "Animated React and Tailwind components, blocks and full pages, plus WebGL shaders and AI chat interfaces. Built for you and your AI agent, with an MCP server.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='20 12 224 224'><path fill='var(--foreground)' d='M120 120H76A44 44 0 1 1 120 76ZM120 136V180A44 44 0 1 1 76 136ZM136 136H180A44 44 0 1 1 136 180Z'/><path fill='#2563eb' d='M184 24A48 48 0 0 1 184 120 48 48 0 0 1 184 24Z'/><path fill='#fff' d='M163 67A7 7 0 0 1 177 67V77A7 7 0 0 1 163 77ZM191 67A7 7 0 0 1 205 67V77A7 7 0 0 1 191 77Z'/></svg>"
+  },
+  {
     "name": "@jalco",
     "homepage": "https://ui.justinlevine.me",
     "url": "https://ui.justinlevine.me/r/{name}.json",
