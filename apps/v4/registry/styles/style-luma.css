@@ -431,7 +431,7 @@
   }
 
   .cn-tabs-list {
-    @apply rounded-full p-1 group-data-horizontal/tabs:h-9 group-data-vertical/tabs:rounded-2xl data-[variant=line]:rounded-none;
+    @apply rounded-full p-1 [--tabs-list-height:--spacing(9)] group-data-vertical/tabs:rounded-2xl data-[variant=line]:rounded-none;
   }
 
   .cn-tabs-trigger {

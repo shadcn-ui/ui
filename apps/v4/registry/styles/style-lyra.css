@@ -1301,7 +1301,7 @@
   }
 
   .cn-tabs-list {
-    @apply rounded-none p-[3px] group-data-horizontal/tabs:h-8 data-[variant=line]:rounded-none;
+    @apply rounded-none p-[3px] [--tabs-list-height:--spacing(8)] data-[variant=line]:rounded-none;
   }
 
   .cn-tabs-trigger {
